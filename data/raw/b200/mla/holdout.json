@@ -1,0 +1,1713 @@
+{
+  "forecast_id": "2b1d229b99f341cc912e63636149f068a14f8465aa84ef7597923a31abd9c245",
+  "boundary": "prepared_absorbed_mla_decode_core",
+  "device": "NVIDIA B200",
+  "uuid": "6c73cf23-7823-89b2-6935-606cdcacd19a",
+  "torch": "2.13.0+cu130",
+  "cuda": "13.0",
+  "flashinfer": "0.7.0.post1",
+  "vllm": "0.32.0",
+  "operator_sha256": "0d65de94f36911018770375e80fdf53dbea434493224f9ccb8185f2a64f4d155",
+  "collector_sha256": "8a840d50a70439806908adc4eb361495858c657fc9afa20e086668e5d616a019",
+  "entry": "FlashInferMLAImpl.forward_mqa; explicit FLASHINFER_MLA backend",
+  "rows": [
+    {
+      "shape": [
+        1,
+        1,
+        2
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.508000031113625,
+        6.612000055611134,
+        6.331999786198139,
+        6.304000038653612,
+        6.508000195026398,
+        6.3240001909434795,
+        6.256000138819218
+      ]
+    },
+    {
+      "shape": [
+        4,
+        1,
+        32
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.632000043988228,
+        6.943999789655209,
+        6.72800000756979,
+        6.719999946653843,
+        6.767999846488237,
+        6.583999842405319,
+        6.515999790281057
+      ]
+    },
+    {
+      "shape": [
+        16,
+        1,
+        256
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            16
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.628000013530254,
+        6.703999824821949,
+        6.800000090152025,
+        6.835999898612499,
+        6.72800000756979,
+        6.744000129401684,
+        6.783999968320131
+      ]
+    },
+    {
+      "shape": [
+        64,
+        1,
+        2048
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64MultiCtasKvVarSeqQ8Kv256StaticSwapsAbForGen",
+          "grid": [
+            2,
+            1,
+            64
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        36.86400130391121,
+        37.671998143196106,
+        37.47599944472313,
+        37.71999850869179,
+        37.755999714136124,
+        37.83600032329559,
+        38.15599903464317
+      ]
+    },
+    {
+      "shape": [
+        64,
+        1,
+        16384
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64MultiCtasKvVarSeqQ8Kv256StaticSwapsAbForGen",
+          "grid": [
+            2,
+            1,
+            64
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        228.99200022220612,
+        230.0959974527359,
+        230.93999922275543,
+        229.4120043516159,
+        229.8240065574646,
+        230.0799936056137,
+        229.74400222301483
+      ]
+    },
+    {
+      "shape": [
+        8,
+        1,
+        131072
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64MultiCtasKvVarSeqQ8Kv256StaticSwapsAbForGen",
+          "grid": [
+            18,
+            1,
+            8
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        214.91199731826782,
+        215.83999693393707,
+        215.39999544620514,
+        215.92800319194794,
+        216.12000465393066,
+        216.43200516700745,
+        216.19200706481934
+      ]
+    },
+    {
+      "shape": [
+        1,
+        2,
+        32
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.375999957323074,
+        6.399999838322401,
+        6.459999829530716,
+        6.448000203818083,
+        6.4119999296963215,
+        6.424000021070242,
+        6.463999859988689
+      ]
+    },
+    {
+      "shape": [
+        4,
+        2,
+        256
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.632000043988228,
+        6.599999964237213,
+        6.575999781489372,
+        6.583999842405319,
+        6.508000195026398,
+        6.6720000468194485,
+        6.6280001774430275
+      ]
+    },
+    {
+      "shape": [
+        16,
+        2,
+        2048
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvVarSeqQ8Kv256StaticSwapsAbForGen",
+          "grid": [
+            4,
+            2,
+            16
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        12.28800043463707,
+        13.419999741017818,
+        13.476000167429447,
+        13.423999771475792,
+        13.44399992376566,
+        13.447999954223633,
+        13.411999680101871
+      ]
+    },
+    {
+      "shape": [
+        64,
+        2,
+        16384
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64MultiCtasKvVarSeqQ8Kv256StaticSwapsAbForGen",
+          "grid": [
+            2,
+            1,
+            64
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        227.2000014781952,
+        229.88800704479218,
+        228.62400114536285,
+        229.54000532627106,
+        228.0919998884201,
+        229.5760065317154,
+        228.74000668525696
+      ]
+    },
+    {
+      "shape": [
+        8,
+        2,
+        131072
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64MultiCtasKvVarSeqQ8Kv256StaticSwapsAbForGen",
+          "grid": [
+            18,
+            1,
+            8
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        216.19200706481934,
+        217.508003115654,
+        216.68800711631775,
+        215.84799885749817,
+        216.78000688552856,
+        217.41999685764313,
+        216.7080044746399
+      ]
+    },
+    {
+      "shape": [
+        1024,
+        2,
+        2
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            1,
+            1024
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        41.98399931192398,
+        43.3959998190403,
+        42.97599941492081,
+        43.375998735427856,
+        42.83199831843376,
+        42.8679995238781,
+        43.1240014731884
+      ]
+    },
+    {
+      "shape": [
+        1,
+        4,
+        256
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.375999957323074,
+        6.500000134110451,
+        6.515999790281057,
+        6.200000178068876,
+        6.231999956071377,
+        6.295999977737665,
+        6.244000047445297
+      ]
+    },
+    {
+      "shape": [
+        4,
+        4,
+        2048
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64MultiCtasKvVarSeqQ8Kv256StaticSwapsAbForGen",
+          "grid": [
+            4,
+            4,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        9.67200007289648,
+        10.76400000602007,
+        10.688000358641148,
+        10.80000028014183,
+        10.715999640524387,
+        10.6800002977252,
+        10.792000219225883
+      ]
+    },
+    {
+      "shape": [
+        16,
+        4,
+        16384
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64MultiCtasKvVarSeqQ8Kv256StaticSwapsAbForGen",
+          "grid": [
+            9,
+            1,
+            16
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        66.04799628257751,
+        66.63200259208679,
+        66.96800142526627,
+        66.42399728298187,
+        66.89199805259705,
+        66.91999733448029,
+        67.13999807834625
+      ]
+    },
+    {
+      "shape": [
+        8,
+        4,
+        131072
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64MultiCtasKvVarSeqQ8Kv256StaticSwapsAbForGen",
+          "grid": [
+            18,
+            1,
+            8
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        215.16799926757812,
+        215.43599665164948,
+        215.33599495887756,
+        215.3480052947998,
+        216.44000709056854,
+        215.3639942407608,
+        215.5119925737381
+      ]
+    },
+    {
+      "shape": [
+        256,
+        4,
+        2
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            1,
+            256
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        14.592000283300877,
+        15.491999685764313,
+        15.647999942302704,
+        15.495999716222286,
+        15.371999703347683,
+        15.475999563932419,
+        15.560000203549862
+      ]
+    },
+    {
+      "shape": [
+        1024,
+        4,
+        32
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            1,
+            1024
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        41.731998324394226,
+        42.796000838279724,
+        42.57600009441376,
+        42.64799878001213,
+        42.82800108194351,
+        42.85600036382675,
+        42.92000085115433
+      ]
+    },
+    {
+      "shape": [
+        1,
+        8,
+        2048
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64MultiCtasKvVarSeqQ8Kv256StaticSwapsAbForGen",
+          "grid": [
+            4,
+            4,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        9.655999951064587,
+        10.54800022393465,
+        10.739999823272228,
+        10.54800022393465,
+        10.491999797523022,
+        10.684000328183174,
+        10.664000175893307
+      ]
+    },
+    {
+      "shape": [
+        4,
+        8,
+        16384
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64MultiCtasKvVarSeqQ8Kv256StaticSwapsAbForGen",
+          "grid": [
+            32,
+            1,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        18.17999966442585,
+        19.02800053358078,
+        19.303999841213226,
+        19.071999937295914,
+        19.13999952375889,
+        19.1040001809597,
+        19.088000059127808
+      ]
+    },
+    {
+      "shape": [
+        8,
+        8,
+        131072
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64MultiCtasKvVarSeqQ8Kv256StaticSwapsAbForGen",
+          "grid": [
+            18,
+            1,
+            8
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        213.3760005235672,
+        215.07999300956726,
+        214.49600160121918,
+        214.4239991903305,
+        214.8360013961792,
+        214.11199867725372,
+        215.3880000114441
+      ]
+    },
+    {
+      "shape": [
+        64,
+        8,
+        2
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            2,
+            64
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        7.4280002154409885,
+        8.51999968290329,
+        8.456000126898289,
+        8.472000248730183,
+        8.336000144481659,
+        8.368000388145447,
+        8.25200043618679
+      ]
+    },
+    {
+      "shape": [
+        256,
+        8,
+        32
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            1,
+            256
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        14.588000252842903,
+        15.691999346017838,
+        15.491999685764313,
+        15.507999807596207,
+        15.440000221133232,
+        15.491999685764313,
+        15.623999759554863
+      ]
+    },
+    {
+      "shape": [
+        1024,
+        8,
+        256
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            1,
+            1024
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        64.25599753856659,
+        65.43999910354614,
+        65.1559978723526,
+        65.28399884700775,
+        65.08400291204453,
+        65.16800075769424,
+        64.79199975728989
+      ]
+    },
+    {
+      "shape": [
+        1,
+        16,
+        16384
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64MultiCtasKvVarSeqQ16Kv256StaticSwapsAbForGen",
+          "grid": [
+            32,
+            4,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        15.87199978530407,
+        17.136000096797943,
+        16.912000253796577,
+        16.899999231100082,
+        17.335999757051468,
+        16.915999352931976,
+        17.047999426722527
+      ]
+    },
+    {
+      "shape": [
+        4,
+        16,
+        131072
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64MultiCtasKvVarSeqQ16Kv256StaticSwapsAbForGen",
+          "grid": [
+            37,
+            1,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        116.48000031709671,
+        118.2359978556633,
+        117.74399876594543,
+        118.05199831724167,
+        118.02399903535843,
+        117.49199777841568,
+        117.58799850940704
+      ]
+    },
+    {
+      "shape": [
+        16,
+        16,
+        2
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            16
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.147999782115221,
+        7.335999980568886,
+        7.25199980661273,
+        7.2119999676942825,
+        7.168000098317862,
+        7.391999941319227,
+        7.331999950110912
+      ]
+    },
+    {
+      "shape": [
+        64,
+        16,
+        32
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            2,
+            64
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        7.935999892652035,
+        9.200000204145908,
+        9.02399979531765,
+        8.87999963015318,
+        8.899999782443047,
+        8.871999569237232,
+        8.976000361144543
+      ]
+    },
+    {
+      "shape": [
+        256,
+        16,
+        256
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            1,
+            256
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        15.615999698638916,
+        16.683999449014664,
+        16.712000593543053,
+        16.659999266266823,
+        16.815999522805214,
+        16.55600033700466,
+        16.416000202298164
+      ]
+    },
+    {
+      "shape": [
+        512,
+        16,
+        2048
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            1,
+            512
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        223.36000204086304,
+        225.16800463199615,
+        225.76400637626648,
+        225.21600127220154,
+        225.14399886131287,
+        225.7000058889389,
+        225.63199698925018
+      ]
+    },
+    {
+      "shape": [
+        1,
+        32,
+        131072
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvVarSeqQ16Kv256StaticSwapsAbForGen",
+          "grid": [
+            37,
+            4,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        66.17599725723267,
+        67.50400364398956,
+        67.56799668073654,
+        67.44399666786194,
+        67.62000173330307,
+        67.4000009894371,
+        67.4080029129982
+      ]
+    },
+    {
+      "shape": [
+        4,
+        32,
+        2
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            8,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.888000130653381,
+        7.203999906778336,
+        7.031999994069338,
+        7.2639998979866505,
+        7.087999954819679,
+        7.1760001592338085,
+        6.9599999114871025
+      ]
+    },
+    {
+      "shape": [
+        16,
+        32,
+        32
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            8,
+            16
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        7.168000098317862,
+        8.179999887943268,
+        8.187999948859215,
+        8.344000205397606,
+        8.287999778985977,
+        8.167999796569347,
+        8.244000375270844
+      ]
+    },
+    {
+      "shape": [
+        64,
+        32,
+        256
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            2,
+            64
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        9.139999747276306,
+        10.312000289559364,
+        10.259999893605709,
+        10.243999771773815,
+        10.227999649941921,
+        10.292000137269497,
+        10.027999989688396
+      ]
+    },
+    {
+      "shape": [
+        256,
+        32,
+        2048
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            2,
+            256
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        172.15999960899353,
+        175.06000399589539,
+        172.69599437713623,
+        172.85999655723572,
+        172.84800112247467,
+        173.30799996852875,
+        173.3040064573288
+      ]
+    },
+    {
+      "shape": [
+        64,
+        32,
+        16384
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            2,
+            64
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        325.24800300598145,
+        327.0600140094757,
+        325.5999982357025,
+        325.85200667381287,
+        326.088011264801,
+        326.8960118293762,
+        326.73999667167664
+      ]
+    },
+    {
+      "shape": [
+        1,
+        64,
+        2
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            16,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.888000130653381,
+        7.143999915570021,
+        7.027999963611364,
+        7.027999963611364,
+        7.195999845862389,
+        6.972000002861023,
+        7.083999924361706
+      ]
+    },
+    {
+      "shape": [
+        4,
+        64,
+        32
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            16,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.043999921530485,
+        7.375999819487333,
+        7.375999819487333,
+        7.375999819487333,
+        7.443999871611595,
+        7.300000172108412,
+        7.443999871611595
+      ]
+    },
+    {
+      "shape": [
+        16,
+        64,
+        256
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            8,
+            16
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        7.840000092983246,
+        8.91599990427494,
+        8.91599990427494,
+        8.828000165522099,
+        8.8919997215271,
+        8.980000391602516,
+        8.956000208854675
+      ]
+    },
+    {
+      "shape": [
+        64,
+        64,
+        2048
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64MultiCtasKvGmemSepVarSeqQ64Kv128StaticKeepsAbForGen",
+          "grid": [
+            2,
+            1,
+            64
+          ],
+          "block": [
+            384,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, false, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+          "grid": [
+            4,
+            1,
+            64
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        45.05600035190582,
+        46.720001846551895,
+        46.92399874329567,
+        46.70799896121025,
+        46.80800065398216,
+        46.46800085902214,
+        46.431999653577805
+      ]
+    },
+    {
+      "shape": [
+        64,
+        64,
+        16384
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64MultiCtasKvGmemSepVarSeqQ64Kv128StaticKeepsAbForGen",
+          "grid": [
+            2,
+            1,
+            64
+          ],
+          "block": [
+            384,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, false, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+          "grid": [
+            4,
+            1,
+            64
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        230.01599311828613,
+        233.99999737739563,
+        232.63199627399445,
+        234.17599499225616,
+        232.76400566101074,
+        234.0960055589676,
+        233.47200453281403
+      ]
+    },
+    {
+      "shape": [
+        8,
+        64,
+        131072
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64MultiCtasKvGmemSepVarSeqQ64Kv128StaticKeepsAbForGen",
+          "grid": [
+            18,
+            1,
+            8
+          ],
+          "block": [
+            384,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, false, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+          "grid": [
+            8,
+            1,
+            8
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        224.12799298763275,
+        225.75999796390533,
+        225.57200491428375,
+        226.2279987335205,
+        225.44799745082855,
+        225.39600729942322,
+        226.2199968099594
+      ]
+    },
+    {
+      "shape": [
+        1,
+        128,
+        32
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            32,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.888000130653381,
+        7.067999802529812,
+        7.083999924361706,
+        7.075999863445759,
+        7.108000107109547,
+        7.007999811321497,
+        7.160000037401915
+      ]
+    },
+    {
+      "shape": [
+        4,
+        128,
+        256
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            32,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.912000011652708,
+        8.023999631404877,
+        7.956000044941902,
+        8.104000240564346,
+        7.952000014483929,
+        8.183999918401241,
+        7.9840002581477165
+      ]
+    },
+    {
+      "shape": [
+        16,
+        128,
+        2048
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvGmemSepVarSeqQ64Kv128Static2CtaKeepsAbForGen",
+          "grid": [
+            8,
+            1,
+            16
+          ],
+          "block": [
+            384,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, false, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+          "grid": [
+            8,
+            2,
+            16
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        17.40800030529499,
+        19.34799924492836,
+        19.036000594496727,
+        19.03199963271618,
+        18.823999911546707,
+        18.883999437093735,
+        18.959999084472656
+      ]
+    },
+    {
+      "shape": [
+        64,
+        128,
+        16384
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64VarSeqQ64Kv128Persistent2CtaKeepsAbForGen",
+          "grid": [
+            2,
+            1,
+            64
+          ],
+          "block": [
+            384,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        251.77600979804993,
+        250.1400113105774,
+        251.11201405525208,
+        250.59199333190918,
+        251.15200877189636,
+        251.02800130844116,
+        250.88000297546387
+      ]
+    },
+    {
+      "shape": [
+        8,
+        128,
+        131072
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvGmemSepVarSeqQ64Kv128Static2CtaKeepsAbForGen",
+          "grid": [
+            18,
+            1,
+            8
+          ],
+          "block": [
+            384,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, false, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+          "grid": [
+            8,
+            2,
+            8
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        248.19199740886688,
+        246.18400633335114,
+        246.28399312496185,
+        246.32400274276733,
+        246.2639957666397,
+        246.411994099617,
+        246.39999866485596
+      ]
+    },
+    {
+      "shape": [
+        1024,
+        128,
+        2
+      ],
+      "verified": true,
+      "selector": "auto",
+      "dispatch": "trtllm-gen",
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64VarSeqQ64Kv128Persistent2CtaKeepsAbForGen",
+          "grid": [
+            2,
+            1,
+            1024
+          ],
+          "block": [
+            384,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        78.20799946784973,
+        78.25999706983566,
+        78.13599705696106,
+        78.99600267410278,
+        79.3439969420433,
+        79.61200177669525,
+        78.33199948072433
+      ]
+    }
+  ],
+  "id": "7ad04cecc78e2bbbbf4935577086006edf4e2c8feab4c1764d7d2f562bec8893"
+}

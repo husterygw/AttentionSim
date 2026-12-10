@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "attention-sim"
+version = "0.1.0"
+description = "Microbenchmark-driven inference attention simulator"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23"]
+
+[project.optional-dependencies]
+dsa-module = ["gemm-sim==1.6.0"]
+delta-module = ["gemm-sim==1.6.0"]
+mla-module = ["gemm-sim==1.6.0"]
+gated-mla = ["gemm-sim==1.6.0"]
+shape-import = ["pyarrow", "PyYAML"]
+
+[project.scripts]
+attention-sim = "attention_sim.cli:main"
+

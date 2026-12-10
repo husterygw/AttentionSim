@@ -1,0 +1,871 @@
+{
+  "forecast_id": "fafc7a00f740c118df109f4a5e7f608b86857d94868cd0d61d365488c67c93e0",
+  "measurement_id": "cdb6ca47e3ad2340dd20dfe7ee43e1324dc8bfd8e9e2986dde7c568eb48e1af8",
+  "passed": true,
+  "overall": {
+    "old": {
+      "n": 48,
+      "p50_pct": 14.48849206029919,
+      "p90_pct": 29.476418985456956,
+      "meets_target": true,
+      "under": 44
+    },
+    "candidate": {
+      "n": 48,
+      "p50_pct": 7.189527746188135,
+      "p90_pct": 19.96189897175422,
+      "meets_target": true,
+      "under": 26
+    }
+  },
+  "by_mode": {
+    "single_tile_varlen": {
+      "old": {
+        "n": 25,
+        "p50_pct": 12.090331408546163,
+        "p90_pct": 20.71673893289992,
+        "meets_target": true,
+        "under": 22
+      },
+      "candidate": {
+        "n": 25,
+        "p50_pct": 7.468163030172659,
+        "p90_pct": 16.389975632606518,
+        "meets_target": true,
+        "under": 10
+      }
+    },
+    "static_persistent": {
+      "old": {
+        "n": 23,
+        "p50_pct": 17.928757033075026,
+        "p90_pct": 29.692618790118875,
+        "meets_target": false,
+        "under": 22
+      },
+      "candidate": {
+        "n": 23,
+        "p50_pct": 5.717041465773365,
+        "p90_pct": 26.183194431837137,
+        "meets_target": true,
+        "under": 16
+      }
+    }
+  },
+  "heads_128": {
+    "old": {
+      "n": 6,
+      "p50_pct": 20.711216179926232,
+      "p90_pct": 29.958991130447693,
+      "meets_target": false,
+      "under": 6
+    },
+    "candidate": {
+      "n": 6,
+      "p50_pct": 9.578889945990088,
+      "p90_pct": 26.906520042508618,
+      "meets_target": true,
+      "under": 6
+    }
+  },
+  "multiwave": {
+    "old": {
+      "n": 28,
+      "p50_pct": 15.904954785474844,
+      "p90_pct": 26.934742696050684,
+      "meets_target": false,
+      "under": 26
+    },
+    "candidate": {
+      "n": 28,
+      "p50_pct": 7.189527746188135,
+      "p90_pct": 19.08322229730104,
+      "meets_target": true,
+      "under": 15
+    }
+  },
+  "trace_matches": 48,
+  "historical_replay": {
+    "old": {
+      "n": 48,
+      "p50_pct": 16.0194056170055,
+      "p90_pct": 25.076699334694062,
+      "meets_target": false,
+      "under": 48
+    },
+    "candidate": {
+      "n": 48,
+      "p50_pct": 6.467731722996961,
+      "p90_pct": 16.01116277090089,
+      "meets_target": true,
+      "under": 27
+    }
+  },
+  "primitive_checks": {
+    "rectangles": 399,
+    "reserved": {
+      "static_1": {
+        "n": 44,
+        "p50_pct": 2.5984149372443257,
+        "p90_pct": 8.5912483027189,
+        "meets_target": true
+      },
+      "static_2": {
+        "n": 5,
+        "p50_pct": 1.257244969423954,
+        "p90_pct": 3.930188824583003,
+        "meets_target": true
+      },
+      "varlen": {
+        "n": 78,
+        "p50_pct": 5.461018381780692,
+        "p90_pct": 10.414482299195567,
+        "meets_target": true
+      }
+    },
+    "shared_controls": 29,
+    "median_private_to_shared": 1.0289423302883707,
+    "entry_checks": [
+      {
+        "shape": [
+          1,
+          64,
+          48
+        ],
+        "vllm_allocated_us": 6.439999910071492,
+        "direct_allocated_us": 7.083999924361706,
+        "direct_reuse_us": 7.096000015735626,
+        "identical_grid": true
+      },
+      {
+        "shape": [
+          8,
+          8,
+          48
+        ],
+        "vllm_allocated_us": 7.120000198483467,
+        "direct_allocated_us": 7.1000000461936,
+        "direct_reuse_us": 7.077999878674746,
+        "identical_grid": true
+      },
+      {
+        "shape": [
+          2,
+          64,
+          112
+        ],
+        "vllm_allocated_us": 7.8039998188614845,
+        "direct_allocated_us": 7.966000121086836,
+        "direct_reuse_us": 7.825999986380339,
+        "identical_grid": true
+      },
+      {
+        "shape": [
+          16,
+          8,
+          112
+        ],
+        "vllm_allocated_us": 7.846000138670206,
+        "direct_allocated_us": 7.799999788403511,
+        "direct_reuse_us": 7.8119998797774315,
+        "identical_grid": true
+      },
+      {
+        "shape": [
+          2,
+          32,
+          240
+        ],
+        "vllm_allocated_us": 10.433999821543694,
+        "direct_allocated_us": 10.552000254392624,
+        "direct_reuse_us": 10.532000102102757,
+        "identical_grid": true
+      },
+      {
+        "shape": [
+          8,
+          8,
+          240
+        ],
+        "vllm_allocated_us": 10.565999895334244,
+        "direct_allocated_us": 10.613999795168638,
+        "direct_reuse_us": 10.646000038832426,
+        "identical_grid": true
+      },
+      {
+        "shape": [
+          2,
+          32,
+          640
+        ],
+        "vllm_allocated_us": 26.039999909698963,
+        "direct_allocated_us": 26.03799942880869,
+        "direct_reuse_us": 26.04600042104721,
+        "identical_grid": true
+      },
+      {
+        "shape": [
+          8,
+          8,
+          640
+        ],
+        "vllm_allocated_us": 26.30000002682209,
+        "direct_allocated_us": 26.22999995946884,
+        "direct_reuse_us": 26.21999941766262,
+        "identical_grid": true
+      },
+      {
+        "shape": [
+          1,
+          32,
+          1792
+        ],
+        "vllm_allocated_us": 36.76600009202957,
+        "direct_allocated_us": 36.67000122368336,
+        "direct_reuse_us": 36.796001717448235,
+        "identical_grid": true
+      },
+      {
+        "shape": [
+          4,
+          8,
+          1792
+        ],
+        "vllm_allocated_us": 44.63599994778633,
+        "direct_allocated_us": 44.614000245928764,
+        "direct_reuse_us": 44.533999636769295,
+        "identical_grid": true
+      }
+    ]
+  },
+  "regressions": {
+    "split": 14,
+    "single_token": 72
+  },
+  "rows": [
+    {
+      "shape": [
+        32,
+        1,
+        64
+      ],
+      "mode": "static_persistent",
+      "workers": 32,
+      "baseline_us": 6.144361185660172,
+      "core_us": 6.9842008557750335,
+      "measured_us": 7.147999946027994,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        256,
+        1,
+        128
+      ],
+      "mode": "static_persistent",
+      "workers": 256,
+      "baseline_us": 9.98313513559264,
+      "core_us": 12.127019614354598,
+      "measured_us": 11.876000091433525,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "mode": "single_tile_varlen",
+      "workers": 8,
+      "baseline_us": 29.798466652365665,
+      "core_us": 34.42029126497027,
+      "measured_us": 32.29999914765358,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        256,
+        1,
+        256
+      ],
+      "mode": "static_persistent",
+      "workers": 256,
+      "baseline_us": 15.395150498332434,
+      "core_us": 20.37333487277027,
+      "measured_us": 19.7720006108284,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        2,
+        1,
+        32768
+      ],
+      "mode": "single_tile_varlen",
+      "workers": 256,
+      "baseline_us": 434.3148599644857,
+      "core_us": 497.8884903227324,
+      "measured_us": 438.9120042324066,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        4,
+        1,
+        3072
+      ],
+      "mode": "single_tile_varlen",
+      "workers": 48,
+      "baseline_us": 42.02814410174532,
+      "core_us": 48.71897923697027,
+      "measured_us": 52.928000688552856,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        32,
+        2,
+        128
+      ],
+      "mode": "static_persistent",
+      "workers": 64,
+      "baseline_us": 6.612000055611134,
+      "core_us": 7.434180795908244,
+      "measured_us": 7.38399988040328,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        256,
+        2,
+        32
+      ],
+      "mode": "static_persistent",
+      "workers": 512,
+      "baseline_us": 14.959601238621651,
+      "core_us": 17.55922621671108,
+      "measured_us": 17.22400076687336,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        2,
+        2,
+        1536
+      ],
+      "mode": "single_tile_varlen",
+      "workers": 24,
+      "baseline_us": 24.01542906383319,
+      "core_us": 28.066569098148648,
+      "measured_us": 26.340000331401825,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        256,
+        2,
+        256
+      ],
+      "mode": "static_persistent",
+      "workers": 512,
+      "baseline_us": 34.35740400551599,
+      "core_us": 37.75182193624054,
+      "measured_us": 44.53200101852417,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        1,
+        2,
+        16384
+      ],
+      "mode": "single_tile_varlen",
+      "workers": 128,
+      "baseline_us": 215.0012475745689,
+      "core_us": 234.75792715124052,
+      "measured_us": 202.2559940814972,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        16,
+        2,
+        6144
+      ],
+      "mode": "single_tile_varlen",
+      "workers": 768,
+      "baseline_us": 260.1821002663692,
+      "core_us": 331.79323943135944,
+      "measured_us": 294.871985912323,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        32,
+        4,
+        32
+      ],
+      "mode": "static_persistent",
+      "workers": 128,
+      "baseline_us": 6.5903213953355415,
+      "core_us": 7.21154605914196,
+      "measured_us": 7.348000071942806,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        128,
+        4,
+        128
+      ],
+      "mode": "static_persistent",
+      "workers": 512,
+      "baseline_us": 16.405080721990483,
+      "core_us": 20.927010067809196,
+      "measured_us": 20.09199932217598,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        1,
+        4,
+        256
+      ],
+      "mode": "static_persistent",
+      "workers": 4,
+      "baseline_us": 8.861457004344889,
+      "core_us": 10.112880136816216,
+      "measured_us": 10.048000141978264,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        16,
+        4,
+        1024
+      ],
+      "mode": "single_tile_varlen",
+      "workers": 256,
+      "baseline_us": 24.267737541534725,
+      "core_us": 40.01527128198919,
+      "measured_us": 38.67200016975403,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        1,
+        4,
+        4096
+      ],
+      "mode": "single_tile_varlen",
+      "workers": 64,
+      "baseline_us": 54.04614467572953,
+      "core_us": 62.799261219391894,
+      "measured_us": 56.759998202323914,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        2,
+        4,
+        6144
+      ],
+      "mode": "single_tile_varlen",
+      "workers": 192,
+      "baseline_us": 86.89542879749622,
+      "core_us": 100.97471339356485,
+      "measured_us": 84.49999988079071,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        16,
+        8,
+        16
+      ],
+      "mode": "static_persistent",
+      "workers": 128,
+      "baseline_us": 6.510857093547072,
+      "core_us": 7.071221732012872,
+      "measured_us": 7.499999832361937,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        32,
+        8,
+        32
+      ],
+      "mode": "static_persistent",
+      "workers": 256,
+      "baseline_us": 9.126026829943765,
+      "core_us": 10.443127688805541,
+      "measured_us": 10.78800018876791,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        1,
+        8,
+        2048
+      ],
+      "mode": "single_tile_varlen",
+      "workers": 64,
+      "baseline_us": 30.16271518676409,
+      "core_us": 35.51232121286216,
+      "measured_us": 33.004000782966614,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        128,
+        8,
+        256
+      ],
+      "mode": "static_persistent",
+      "workers": 1024,
+      "baseline_us": 67.15003984376185,
+      "core_us": 67.01253055618108,
+      "measured_us": 70.91999799013138,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        1,
+        8,
+        4096
+      ],
+      "mode": "single_tile_varlen",
+      "workers": 128,
+      "baseline_us": 58.71259228985276,
+      "core_us": 65.04572282648378,
+      "measured_us": 58.46399813890457,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        4,
+        8,
+        3072
+      ],
+      "mode": "single_tile_varlen",
+      "workers": 384,
+      "baseline_us": 75.70449295939166,
+      "core_us": 101.19317200356217,
+      "measured_us": 86.7839977145195,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        8,
+        16,
+        64
+      ],
+      "mode": "static_persistent",
+      "workers": 128,
+      "baseline_us": 6.759845239150944,
+      "core_us": 7.492194713400136,
+      "measured_us": 7.751999888569117,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        16,
+        16,
+        16
+      ],
+      "mode": "static_persistent",
+      "workers": 256,
+      "baseline_us": 8.978594321052771,
+      "core_us": 10.162479034547365,
+      "measured_us": 10.940000414848328,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        1,
+        16,
+        1024
+      ],
+      "mode": "single_tile_varlen",
+      "workers": 64,
+      "baseline_us": 18.221000442281365,
+      "core_us": 21.868851209597295,
+      "measured_us": 20.959999412298203,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        256,
+        16,
+        256
+      ],
+      "mode": "static_persistent",
+      "workers": 4096,
+      "baseline_us": 264.10015933593183,
+      "core_us": 259.0655787968243,
+      "measured_us": 240.2999997138977,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        2,
+        16,
+        10240
+      ],
+      "mode": "single_tile_varlen",
+      "workers": 1280,
+      "baseline_us": 675.4711182674746,
+      "core_us": 749.3502492021216,
+      "measured_us": 714.4960165023804,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        8,
+        16,
+        12288
+      ],
+      "mode": "single_tile_varlen",
+      "workers": 6144,
+      "baseline_us": 3819.3636504316555,
+      "core_us": 4226.246362610838,
+      "measured_us": 4542.364120483398,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        4,
+        32,
+        64
+      ],
+      "mode": "static_persistent",
+      "workers": 128,
+      "baseline_us": 6.759845239150944,
+      "core_us": 7.492194713400136,
+      "measured_us": 10.192000307142735,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        64,
+        32,
+        32
+      ],
+      "mode": "static_persistent",
+      "workers": 2048,
+      "baseline_us": 54.38043216771975,
+      "core_us": 54.53271437154433,
+      "measured_us": 76.9679993391037,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        4,
+        32,
+        256
+      ],
+      "mode": "static_persistent",
+      "workers": 128,
+      "baseline_us": 9.872387513378952,
+      "core_us": 11.84106020131892,
+      "measured_us": 13.500000350177288,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        8,
+        32,
+        512
+      ],
+      "mode": "single_tile_varlen",
+      "workers": 512,
+      "baseline_us": 40.407875042164186,
+      "core_us": 49.81116704611892,
+      "measured_us": 61.423998326063156,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        1,
+        32,
+        8192
+      ],
+      "mode": "single_tile_varlen",
+      "workers": 1024,
+      "baseline_us": 443.54318081703343,
+      "core_us": 493.3028667197216,
+      "measured_us": 473.1079936027527,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        2,
+        32,
+        12288
+      ],
+      "mode": "single_tile_varlen",
+      "workers": 3072,
+      "baseline_us": 1910.431825222347,
+      "core_us": 2128.877473722519,
+      "measured_us": 2295.828104019165,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        1,
+        64,
+        128
+      ],
+      "mode": "static_persistent",
+      "workers": 64,
+      "baseline_us": 6.612000055611134,
+      "core_us": 7.434180795908244,
+      "measured_us": 9.415999986231327,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        4,
+        64,
+        32
+      ],
+      "mode": "static_persistent",
+      "workers": 256,
+      "baseline_us": 9.126026829943765,
+      "core_us": 10.443127688805541,
+      "measured_us": 12.31599971652031,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        1,
+        64,
+        512
+      ],
+      "mode": "single_tile_varlen",
+      "workers": 128,
+      "baseline_us": 13.128401165143872,
+      "core_us": 15.546329898429729,
+      "measured_us": 16.575999557971954,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        32,
+        64,
+        1024
+      ],
+      "mode": "single_tile_varlen",
+      "workers": 8192,
+      "baseline_us": 818.101460057487,
+      "core_us": 896.1709165668541,
+      "measured_us": 882.5560212135315,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        1,
+        64,
+        3072
+      ],
+      "mode": "single_tile_varlen",
+      "workers": 768,
+      "baseline_us": 150.90667224187104,
+      "core_us": 175.80685529022432,
+      "measured_us": 177.4040013551712,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        2,
+        64,
+        10240
+      ],
+      "mode": "single_tile_varlen",
+      "workers": 5120,
+      "baseline_us": 2697.384473030783,
+      "core_us": 2969.1268857955865,
+      "measured_us": 3224.7159481048584,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        1,
+        128,
+        128
+      ],
+      "mode": "static_persistent",
+      "workers": 128,
+      "baseline_us": 7.072190488023417,
+      "core_us": 8.053492021916488,
+      "measured_us": 10.731999762356281,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        32,
+        128,
+        16
+      ],
+      "mode": "static_persistent",
+      "workers": 4096,
+      "baseline_us": 106.88897161241118,
+      "core_us": 101.24802111405785,
+      "measured_us": 142.31200516223907,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        1,
+        128,
+        256
+      ],
+      "mode": "static_persistent",
+      "workers": 128,
+      "baseline_us": 9.872387513378952,
+      "core_us": 11.84106020131892,
+      "measured_us": 13.307999819517136,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        16,
+        128,
+        1024
+      ],
+      "mode": "single_tile_varlen",
+      "workers": 8192,
+      "baseline_us": 818.101460057487,
+      "core_us": 896.1709165668541,
+      "measured_us": 930.616021156311,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        1,
+        128,
+        8192
+      ],
+      "mode": "single_tile_varlen",
+      "workers": 4096,
+      "baseline_us": 1769.6727232290182,
+      "core_us": 1947.6930580184865,
+      "measured_us": 2120.163917541504,
+      "trace_match": true
+    },
+    {
+      "shape": [
+        2,
+        128,
+        4096
+      ],
+      "mode": "single_tile_varlen",
+      "workers": 4096,
+      "baseline_us": 992.6030128325865,
+      "core_us": 1092.0311599381812,
+      "measured_us": 1180.1680326461792,
+      "trace_match": true
+    }
+  ]
+}

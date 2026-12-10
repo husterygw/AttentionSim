@@ -1,0 +1,148 @@
+{
+  "by_route": {
+    "cutlass_decode": 7306,
+    "cutlass_prefill": 5418,
+    "simt_paged": 12403,
+    "unsupported_dimension": 32698,
+    "unsupported_dtype": 57825
+  },
+  "catalog_sha256": "b09489bb4247577b93c96a8f03cd3d094b9f0e50b203826cc3c6490dbf1f5df4",
+  "geometries": 57825,
+  "per_device_unique": {
+    "B200": {
+      "cutlass_decode": 7306,
+      "cutlass_prefill": 5418,
+      "simt_paged": 12403,
+      "unsupported_dimension": 28838,
+      "unsupported_dtype": 57825
+    },
+    "B300": {
+      "cutlass_decode": 6762,
+      "cutlass_prefill": 5324,
+      "simt_paged": 12403,
+      "unsupported_dimension": 28838,
+      "unsupported_dtype": 57187
+    },
+    "H100": {
+      "cutlass_decode": 6762,
+      "cutlass_prefill": 5324,
+      "simt_paged": 12403,
+      "unsupported_dimension": 32698,
+      "unsupported_dtype": 55809
+    },
+    "H200": {
+      "cutlass_decode": 6762,
+      "cutlass_prefill": 5324,
+      "simt_paged": 12403,
+      "unsupported_dimension": 32698,
+      "unsupported_dtype": 55809
+    },
+    "RTXPRO6000": {
+      "cutlass_decode": 6759,
+      "cutlass_prefill": 5324,
+      "simt_paged": 12401,
+      "unsupported_dimension": 31319,
+      "unsupported_dtype": 54661
+    }
+  },
+  "shape_recipes": 115650,
+  "source_columns": [
+    "op_name",
+    "batch_size",
+    "num_heads",
+    "num_key_value_heads",
+    "head_dim",
+    "isl",
+    "step",
+    "window_size",
+    "attn_dtype",
+    "kv_cache_dtype",
+    "beam_width",
+    "device",
+    "framework",
+    "version"
+  ],
+  "source_files": [
+    {
+      "config": "b200_vllm_0_24_0.yaml",
+      "hardware": "B200",
+      "phase": "context",
+      "rows": 49980,
+      "sha256": "e91cf72ac82f1605367203c1aed86750234d49fd2633befb7d9e364db8f44a76",
+      "source": "data/calibration/b200_sxm/vllm/0.24.0/context_attention_perf.parquet"
+    },
+    {
+      "config": "b200_vllm_0_24_0.yaml",
+      "hardware": "B200",
+      "phase": "generation",
+      "rows": 61810,
+      "sha256": "2a8405b0736f442d4f931499546f1864d3fe5e7361068b06ac13dc83ded2bb55",
+      "source": "data/calibration/b200_sxm/vllm/0.24.0/generation_attention_perf.parquet"
+    },
+    {
+      "config": "b300_vllm_0_24_0.yaml",
+      "hardware": "B300",
+      "phase": "context",
+      "rows": 49776,
+      "sha256": "e83d02034e362b07460403657b30aeb0143344739760aa3fc6b25462e336e1b7",
+      "source": "data/calibration/b300_sxm/vllm/0.24.0/context_attention_perf.parquet"
+    },
+    {
+      "config": "b300_vllm_0_24_0.yaml",
+      "hardware": "B300",
+      "phase": "generation",
+      "rows": 60738,
+      "sha256": "1b038a3ef0f9de49e831148a649de8a75c955f2507815491e6b34dec99fd9daa",
+      "source": "data/calibration/b300_sxm/vllm/0.24.0/generation_attention_perf.parquet"
+    },
+    {
+      "config": "h100_vllm_0_24_0.yaml",
+      "hardware": "H100",
+      "phase": "context",
+      "rows": 50830,
+      "sha256": "cea40c31b8c273297c935617ee70588589feea894aa3137e5cff11d11812ccdd",
+      "source": "data/calibration/h100_sxm/vllm/0.24.0/context_attention_perf.parquet"
+    },
+    {
+      "config": "h100_vllm_0_24_0.yaml",
+      "hardware": "H100",
+      "phase": "generation",
+      "rows": 62166,
+      "sha256": "20d81d2b77f464af61a7c1ac9ae262010c5a74c73db490da85dd4420899819cf",
+      "source": "data/calibration/h100_sxm/vllm/0.24.0/generation_attention_perf.parquet"
+    },
+    {
+      "config": "h200_vllm_0_24_0.yaml",
+      "hardware": "H200",
+      "phase": "context",
+      "rows": 50830,
+      "sha256": "29e92f9aad6a05e8c37b7477c5058d465eca7e340399ea1f80879189af8b3f19",
+      "source": "/data/ygw/llm_sim/aiconfigurator/aic-core/src/aiconfigurator_core/systems/data/h200_sxm/attention/vllm/0.24.0/context_attention_perf.parquet"
+    },
+    {
+      "config": "h200_vllm_0_24_0.yaml",
+      "hardware": "H200",
+      "phase": "generation",
+      "rows": 62166,
+      "sha256": "6deb59b0dc6706bea27593a9df60edb48ca2e05e11215413389cdcdb89e9d195",
+      "source": "/data/ygw/llm_sim/aiconfigurator/aic-core/src/aiconfigurator_core/systems/data/h200_sxm/attention/vllm/0.24.0/generation_attention_perf.parquet"
+    },
+    {
+      "config": "rtx_pro_6000_vllm_0_24_0.yaml",
+      "hardware": "RTXPRO6000",
+      "phase": "context",
+      "rows": 50163,
+      "sha256": "dbde342ef25af6f0eb212c7a74808826a8f9711ab3128d32fd2cc3dd53817290",
+      "source": "data/calibration/rtx_pro_6000_server/vllm/0.24.0/context_attention_perf.parquet"
+    },
+    {
+      "config": "rtx_pro_6000_vllm_0_24_0.yaml",
+      "hardware": "RTXPRO6000",
+      "phase": "generation",
+      "rows": 60301,
+      "sha256": "2c55a49352651a86cd69f5fe955affd33494d670a991d9de9ff2dc2120a9995d",
+      "source": "data/calibration/rtx_pro_6000_server/vllm/0.24.0/generation_attention_perf.parquet"
+    }
+  ],
+  "source_rows": 558760
+}

@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "capture_max_length": 8192,
+  "device": "b200",
+  "runtime": "vllm 0.32.0",
+  "raw_id": "b2e868595ffc3735e0e39c343858bd6782fbd711bfa7e38b92ff43c87a43a9db",
+  "routes": [
+    "context/bf16/bf16/bf16",
+    "context/bf16/bf16/fp8_block",
+    "context/bf16/bf16/nvfp4",
+    "context/bf16/fp8/bf16",
+    "context/bf16/fp8/fp8_block",
+    "context/bf16/fp8/nvfp4",
+    "context/fp8/fp8/bf16",
+    "context/fp8/fp8/fp8_block",
+    "context/fp8/fp8/nvfp4",
+    "generation/bf16/bf16/bf16",
+    "generation/bf16/bf16/fp8_block",
+    "generation/bf16/bf16/nvfp4",
+    "generation/bf16/fp8/bf16",
+    "generation/bf16/fp8/fp8_block",
+    "generation/bf16/fp8/nvfp4"
+  ],
+  "projection": {
+    "bf16": [
+      4.0803041867181085,
+      0.05832591205970171,
+      0.28944311716547705,
+      0.9729754722530081
+    ],
+    "fp8_block": [
+      4.970763282259287,
+      0.13592562321292467,
+      0.0,
+      304.0336261269794
+    ],
+    "nvfp4": [
+      4.581927271044539,
+      0.108288365893455,
+      0.0,
+      1.0589407517337814
+    ]
+  },
+  "glue": {
+    "dual_norm": [
+      3.267373132013427,
+      0.7215035684616987
+    ],
+    "prefill_output_copy": [
+      1.525361609420698,
+      0.4547885817569617
+    ],
+    "rope": [
+      3.643060720368895,
+      7.806916033468778
+    ]
+  },
+  "decode": {
+    "bf16": {
+      "core": [
+        10.770673490653666,
+        0.22375819632995253,
+        0.0
+      ],
+      "kv_update": [
+        1.9812911043299324,
+        18.99968686124205
+      ],
+      "q_prepare": [
+        2.257715124243232,
+        5.2069584411519525
+      ]
+    },
+    "fp8": {
+      "core": [
+        9.967863020203003,
+        0.28017867879188557,
+        0.0
+      ],
+      "kv_update": [
+        2.020054398654872,
+        14.032031533822224
+      ],
+      "q_prepare": [
+        1.6879117485188568,
+        1.281749405836101
+      ]
+    }
+  },
+  "id": "a20decd10eaa0d774bf25ed556043489204c4a176414aa3bd5204f0fbc1815b7"
+}

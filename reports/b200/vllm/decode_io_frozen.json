@@ -1,0 +1,1742 @@
+{
+  "suite_sha256": "1141a78199b269e452a72285e16248b9b62169c1d3f60cb24a2569ac416fadec",
+  "profile_id": "e21189af96e46d8b5a8ae9ea4a10118fe40eaf8addf9bc29a90f60d76074d219",
+  "waves_id": "c86575051a51db31114b9df19b01193cce1f604384b21e4acb45621b0f5c9516",
+  "base_id": "e8e6682c7284322efbdce66b1d2c47fb2950b9c9aebe23820042f0bd1d31fb65",
+  "merge_id": "a17412dc24c48fe719c2e53eacfc46198198322b36767fd7e2d23f21e21792f9",
+  "source_sha256": {
+    "attention_sim.decode_io": "50c8615659c4204a3f66234afa301a218ddd49b4f097308235319c98bc1d24ec",
+    "attention_sim.vllm_b200": "92e1bd7e1ff5bb09079c2abc8d15022df01e3bfdf0ef2d18ff764fdd9e71e207",
+    "attention_sim.grouped_merge": "ecd4aaa84f5ccabf4ff644b08336bca4ad31f759097696d70d2bf33491c5a7d0"
+  },
+  "rows": [
+    {
+      "shape": [
+        64,
+        12,
+        1,
+        1,
+        1023
+      ],
+      "window": 0,
+      "id": "generation-64-12-1-128-1-1023-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          1,
+          64
+        ],
+        "merge": "cluster",
+        "old_core": 14.34113111245663,
+        "core": 14.34113111245663,
+        "old_combined": 16.71869432752088,
+        "combined": 16.71869432752088,
+        "diagnostics": null,
+        "tiles": 2,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        64,
+        16,
+        1,
+        1,
+        2047
+      ],
+      "window": 0,
+      "id": "generation-64-16-1-128-1-2047-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          1,
+          64
+        ],
+        "merge": "cluster",
+        "old_core": 18.764042449036744,
+        "core": 18.764042449036744,
+        "old_combined": 21.141605664100993,
+        "combined": 21.141605664100993,
+        "diagnostics": null,
+        "tiles": 4,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        64,
+        8,
+        1,
+        1,
+        4095
+      ],
+      "window": 0,
+      "id": "generation-64-8-1-128-1-4095-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          1,
+          64
+        ],
+        "merge": "cluster",
+        "old_core": 33.29159809349176,
+        "core": 31.122179538702927,
+        "old_combined": 35.669161308556006,
+        "combined": 33.49974275376717,
+        "diagnostics": {
+          "first_read_us": 1.5039999499999999,
+          "first_joint_us": 8.167935534334973,
+          "exposed_startup_us": 6.663935584334974,
+          "overlap_us": 0.17066646000000008,
+          "recurring_read_us": 20.122665679999997,
+          "bytes_floor_us": 18.114758217677135,
+          "compute_us": 4.7804078261586,
+          "memory_us": 21.661977049527632,
+          "split_tokens": 2048,
+          "memory_tier": "hbm+l2",
+          "critical": "memory"
+        },
+        "tiles": 8,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        64,
+        32,
+        1,
+        1,
+        8191
+      ],
+      "window": 0,
+      "id": "generation-64-32-1-128-1-8191-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          1,
+          64
+        ],
+        "merge": "cluster",
+        "old_core": 57.26704392830919,
+        "core": 50.37325433971931,
+        "old_combined": 59.64460714337344,
+        "combined": 52.75081755478356,
+        "diagnostics": {
+          "first_read_us": 1.6026664899999998,
+          "first_joint_us": 7.355207698620689,
+          "exposed_startup_us": 5.7525412086206895,
+          "overlap_us": 0.39466655000000017,
+          "recurring_read_us": 39.170667640000005,
+          "bytes_floor_us": 36.300139274409545,
+          "compute_us": 17.42618115912903,
+          "memory_us": 40.914579808110545,
+          "split_tokens": 4096,
+          "memory_tier": "hbm+l2",
+          "critical": "memory"
+        },
+        "tiles": 16,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        64,
+        5,
+        1,
+        1,
+        16383
+      ],
+      "window": 8192,
+      "id": "generation-64-5-1-128-1-16383-8192-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          1,
+          64
+        ],
+        "merge": "cluster",
+        "old_core": 56.75403295128167,
+        "core": 52.53139578477494,
+        "old_combined": 59.13159616634592,
+        "combined": 54.90895899983919,
+        "diagnostics": {
+          "first_read_us": 1.5039999499999999,
+          "first_joint_us": 8.253859820049259,
+          "exposed_startup_us": 6.749859870049258,
+          "overlap_us": 0.17066646000000008,
+          "recurring_read_us": 41.67999986125,
+          "bytes_floor_us": 36.180963233503775,
+          "compute_us": 10.88124584278798,
+          "memory_us": 43.20606944845478,
+          "split_tokens": 4352,
+          "memory_tier": "hbm+l2",
+          "critical": "memory"
+        },
+        "tiles": 17,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        64,
+        12,
+        1,
+        1,
+        16383
+      ],
+      "window": 0,
+      "id": "generation-64-12-1-128-1-16383-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          1,
+          64
+        ],
+        "merge": "cluster",
+        "old_core": 104.25618033933024,
+        "core": 104.25618033933024,
+        "old_combined": 106.63374355439448,
+        "combined": 106.63374355439448,
+        "diagnostics": null,
+        "tiles": 32,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        16,
+        16,
+        1,
+        1,
+        2047
+      ],
+      "window": 0,
+      "id": "generation-16-16-1-128-1-2047-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          4,
+          1,
+          16
+        ],
+        "merge": "cluster",
+        "old_core": 13.492277970817792,
+        "core": 10.938347054962392,
+        "old_combined": 15.705611342016631,
+        "combined": 13.151680426161231,
+        "diagnostics": {
+          "first_read_us": 1.36000001,
+          "first_joint_us": 6.769548646683084,
+          "exposed_startup_us": 5.409548636683084,
+          "overlap_us": 0.3600001399999999,
+          "recurring_read_us": 0.9653334599999994,
+          "bytes_floor_us": 0.9285675675675674,
+          "compute_us": 0.626089403185048,
+          "memory_us": 2.3325316681981976,
+          "split_tokens": 512,
+          "memory_tier": "l2",
+          "critical": "memory"
+        },
+        "tiles": 2,
+        "prior_branch": "page_probe"
+      }
+    },
+    {
+      "shape": [
+        32,
+        24,
+        1,
+        1,
+        4095
+      ],
+      "window": 0,
+      "id": "generation-32-24-1-128-1-4095-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "old_core": 19.076035377355495,
+        "core": 19.076035377355495,
+        "old_combined": 21.42270206235059,
+        "combined": 21.42270206235059,
+        "diagnostics": null,
+        "tiles": 4,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        32,
+        24,
+        1,
+        1,
+        8191
+      ],
+      "window": 0,
+      "id": "generation-32-24-1-128-1-8191-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "old_core": 33.58812971062499,
+        "core": 33.58812971062499,
+        "old_combined": 35.93479639562008,
+        "combined": 35.93479639562008,
+        "diagnostics": null,
+        "tiles": 8,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        32,
+        5,
+        1,
+        1,
+        32767
+      ],
+      "window": 8192,
+      "id": "generation-32-5-1-128-1-32767-8192-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "old_core": 33.44501304662513,
+        "core": 33.79769383524676,
+        "old_combined": 35.79167973162022,
+        "combined": 36.144360520241854,
+        "diagnostics": {
+          "first_read_us": 2.0106667300000005,
+          "first_joint_us": 8.64319295004926,
+          "exposed_startup_us": 6.632526220049259,
+          "overlap_us": 0.28800011000000003,
+          "recurring_read_us": 22.247999427499998,
+          "bytes_floor_us": 18.090481616751887,
+          "compute_us": 5.463562280180222,
+          "memory_us": 24.269700976102385,
+          "split_tokens": 2304,
+          "memory_tier": "hbm+l2",
+          "critical": "memory"
+        },
+        "tiles": 9,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        32,
+        8,
+        1,
+        1,
+        16383
+      ],
+      "window": 0,
+      "id": "generation-32-8-1-128-1-16383-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "old_core": 57.15727688449837,
+        "core": 50.431993384179904,
+        "old_combined": 59.503943569493465,
+        "combined": 52.778660069175,
+        "diagnostics": {
+          "first_read_us": 2.0106667300000005,
+          "first_joint_us": 8.557268664334973,
+          "exposed_startup_us": 6.546601934334973,
+          "overlap_us": 0.28800011000000003,
+          "recurring_read_us": 38.78666904000001,
+          "bytes_floor_us": 36.17654930606282,
+          "compute_us": 10.198118030070706,
+          "memory_us": 40.81499147976382,
+          "split_tokens": 4096,
+          "memory_tier": "hbm+l2",
+          "critical": "memory"
+        },
+        "tiles": 16,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        32,
+        6,
+        1,
+        1,
+        32767
+      ],
+      "window": 0,
+      "id": "generation-32-6-1-128-1-32767-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "old_core": 104.32138596667008,
+        "core": 90.38423889322446,
+        "old_combined": 106.66805265166518,
+        "combined": 92.73090557821956,
+        "diagnostics": {
+          "first_read_us": 2.0106667300000005,
+          "first_joint_us": 8.61455152147783,
+          "exposed_startup_us": 6.60388479147783,
+          "overlap_us": 0.28800011000000003,
+          "recurring_read_us": 78.80266784,
+          "bytes_floor_us": 72.33102897492087,
+          "compute_us": 21.03744782774999,
+          "memory_us": 80.82657635232286,
+          "split_tokens": 8192,
+          "memory_tier": "hbm+l2",
+          "critical": "memory"
+        },
+        "tiles": 32,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        32,
+        24,
+        1,
+        1,
+        1023
+      ],
+      "window": 0,
+      "id": "generation-32-24-1-128-1-1023-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "old_core": 13.503448048358232,
+        "core": 10.802850372502832,
+        "old_combined": 15.850114733353326,
+        "combined": 13.149517057497926,
+        "diagnostics": {
+          "first_read_us": 1.3866666499999998,
+          "first_joint_us": 6.532189298308701,
+          "exposed_startup_us": 5.145522648308702,
+          "overlap_us": 0.48000001999999986,
+          "recurring_read_us": 0.9119999400000001,
+          "bytes_floor_us": 0.9429639639639639,
+          "compute_us": 0.7350293766430844,
+          "memory_us": 2.3202611845945946,
+          "split_tokens": 512,
+          "memory_tier": "l2",
+          "critical": "memory"
+        },
+        "tiles": 2,
+        "prior_branch": "page_probe"
+      }
+    },
+    {
+      "shape": [
+        64,
+        6,
+        1,
+        1,
+        2047
+      ],
+      "window": 0,
+      "id": "generation-64-6-1-128-1-2047-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          1,
+          64
+        ],
+        "merge": "cluster",
+        "old_core": 18.685933786976477,
+        "core": 14.818415461235842,
+        "old_combined": 21.063497002040727,
+        "combined": 17.19597867630009,
+        "diagnostics": {
+          "first_read_us": 1.5039999499999999,
+          "first_joint_us": 8.225218391477831,
+          "exposed_startup_us": 6.721218441477831,
+          "overlap_us": 0.17066646000000008,
+          "recurring_read_us": 3.933333159999999,
+          "bytes_floor_us": 3.6962747747747744,
+          "compute_us": 1.8074353368837064,
+          "memory_us": 5.448130407297296,
+          "split_tokens": 1024,
+          "memory_tier": "l2",
+          "critical": "memory"
+        },
+        "tiles": 4,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        64,
+        3,
+        1,
+        1,
+        4095
+      ],
+      "window": 0,
+      "id": "generation-64-3-1-128-1-4095-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          1,
+          64
+        ],
+        "merge": "cluster",
+        "old_core": 33.173458651853714,
+        "core": 31.010796884256223,
+        "old_combined": 35.551021866917964,
+        "combined": 33.38836009932047,
+        "diagnostics": {
+          "first_read_us": 1.5039999499999999,
+          "first_joint_us": 8.355245137509577,
+          "exposed_startup_us": 6.851245187509578,
+          "overlap_us": 0.17066646000000008,
+          "recurring_read_us": 20.122665679999997,
+          "bytes_floor_us": 18.092688580472363,
+          "compute_us": 4.790314507318021,
+          "memory_us": 21.639907412322863,
+          "split_tokens": 2048,
+          "memory_tier": "hbm+l2",
+          "critical": "memory"
+        },
+        "tiles": 8,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        64,
+        16,
+        1,
+        1,
+        8191
+      ],
+      "window": 0,
+      "id": "generation-64-16-1-128-1-8191-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          1,
+          64
+        ],
+        "merge": "cluster",
+        "old_core": 56.89599566875522,
+        "core": 56.89599566875522,
+        "old_combined": 59.27355888381947,
+        "combined": 59.27355888381947,
+        "diagnostics": null,
+        "tiles": 16,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        64,
+        6,
+        1,
+        1,
+        16383
+      ],
+      "window": 0,
+      "id": "generation-64-6-1-128-1-16383-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          1,
+          64
+        ],
+        "merge": "cluster",
+        "old_core": 104.03397068434468,
+        "core": 89.54076814858428,
+        "old_combined": 106.41153389940892,
+        "combined": 91.91833136364852,
+        "diagnostics": {
+          "first_read_us": 1.5039999499999999,
+          "first_joint_us": 8.225218391477831,
+          "exposed_startup_us": 6.721218441477831,
+          "overlap_us": 0.17066646000000008,
+          "recurring_read_us": 78.63999958000001,
+          "bytes_floor_us": 72.34427075724372,
+          "compute_us": 21.03744782774999,
+          "memory_us": 80.17048309464573,
+          "split_tokens": 8192,
+          "memory_tier": "hbm+l2",
+          "critical": "memory"
+        },
+        "tiles": 32,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        32,
+        5,
+        1,
+        1,
+        2047
+      ],
+      "window": 0,
+      "id": "generation-32-5-1-128-1-2047-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "old_core": 14.386257965869513,
+        "core": 12.916491203018252,
+        "old_combined": 16.732924650864607,
+        "combined": 15.263157888013346,
+        "diagnostics": {
+          "first_read_us": 2.0106667300000005,
+          "first_joint_us": 8.64319295004926,
+          "exposed_startup_us": 6.632526220049259,
+          "overlap_us": 0.28800011000000003,
+          "recurring_read_us": 1.3733327399999995,
+          "bytes_floor_us": 1.8472376126126124,
+          "compute_us": 0.5774051578259698,
+          "memory_us": 3.388498343873874,
+          "split_tokens": 512,
+          "memory_tier": "l2",
+          "critical": "memory"
+        },
+        "tiles": 2,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        32,
+        32,
+        1,
+        1,
+        4095
+      ],
+      "window": 0,
+      "id": "generation-32-32-1-128-1-4095-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "old_core": 19.095113171893896,
+        "core": 19.095113171893896,
+        "old_combined": 21.441779856888992,
+        "combined": 21.441779856888992,
+        "diagnostics": null,
+        "tiles": 4,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        32,
+        12,
+        1,
+        1,
+        8191
+      ],
+      "window": 0,
+      "id": "generation-32-12-1-128-1-8191-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "old_core": 33.415101617068,
+        "core": 31.112387627155705,
+        "old_combined": 35.76176830206309,
+        "combined": 33.4590543121508,
+        "diagnostics": {
+          "first_read_us": 1.6106667499999998,
+          "first_joint_us": 8.037369910049259,
+          "exposed_startup_us": 6.426703160049259,
+          "overlap_us": 0.2933331699999999,
+          "recurring_read_us": 20.00266744,
+          "bytes_floor_us": 18.105930362795227,
+          "compute_us": 5.920027037361554,
+          "memory_us": 21.639817754645726,
+          "split_tokens": 2048,
+          "memory_tier": "hbm+l2",
+          "critical": "memory"
+        },
+        "tiles": 8,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        64,
+        6,
+        1,
+        1,
+        1023
+      ],
+      "window": 0,
+      "id": "generation-64-6-1-128-1-1023-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          1,
+          64
+        ],
+        "merge": "cluster",
+        "old_core": 14.126799489220467,
+        "core": 12.093082241235843,
+        "old_combined": 16.504362704284716,
+        "combined": 14.47064545630009,
+        "diagnostics": {
+          "first_read_us": 1.5039999499999999,
+          "first_joint_us": 8.225218391477831,
+          "exposed_startup_us": 6.721218441477831,
+          "overlap_us": 0.17066646000000008,
+          "recurring_read_us": 1.20799994,
+          "bytes_floor_us": 1.8535360360360358,
+          "compute_us": 0.5771918013042305,
+          "memory_us": 2.722797187297297,
+          "split_tokens": 512,
+          "memory_tier": "l2",
+          "critical": "memory"
+        },
+        "tiles": 2,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        64,
+        4,
+        1,
+        1,
+        2047
+      ],
+      "window": 0,
+      "id": "generation-64-4-1-128-1-2047-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          1,
+          64
+        ],
+        "merge": "cluster",
+        "old_core": 18.587111792564418,
+        "core": 14.724898926899995,
+        "old_combined": 20.964675007628667,
+        "combined": 17.102462141964242,
+        "diagnostics": {
+          "first_read_us": 1.5039999499999999,
+          "first_joint_us": 8.282501248620687,
+          "exposed_startup_us": 6.778501298620688,
+          "overlap_us": 0.17066646000000008,
+          "recurring_read_us": 3.933333159999999,
+          "bytes_floor_us": 3.6926756756756753,
+          "compute_us": 1.8077530093474747,
+          "memory_us": 5.444531308198197,
+          "split_tokens": 1024,
+          "memory_tier": "l2",
+          "critical": "memory"
+        },
+        "tiles": 4,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        64,
+        32,
+        1,
+        1,
+        4095
+      ],
+      "window": 0,
+      "id": "generation-64-32-1-128-1-4095-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          1,
+          64
+        ],
+        "merge": "cluster",
+        "old_core": 33.65243706302648,
+        "core": 31.322585639719303,
+        "old_combined": 36.03000027809073,
+        "combined": 33.70014885478355,
+        "diagnostics": {
+          "first_read_us": 1.6026664899999998,
+          "first_joint_us": 7.355207698620689,
+          "exposed_startup_us": 5.7525412086206895,
+          "overlap_us": 0.39466655000000017,
+          "recurring_read_us": 20.11999894,
+          "bytes_floor_us": 18.220692476260044,
+          "compute_us": 8.183414769912387,
+          "memory_us": 21.863911108110543,
+          "split_tokens": 2048,
+          "memory_tier": "hbm+l2",
+          "critical": "memory"
+        },
+        "tiles": 8,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        64,
+        3,
+        1,
+        1,
+        8191
+      ],
+      "window": 0,
+      "id": "generation-64-3-1-128-1-8191-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          1,
+          64
+        ],
+        "merge": "cluster",
+        "old_core": 56.788065517136424,
+        "core": 50.10413108425623,
+        "old_combined": 59.16562873220067,
+        "combined": 52.48169429932048,
+        "diagnostics": {
+          "first_read_us": 1.5039999499999999,
+          "first_joint_us": 8.355245137509577,
+          "exposed_startup_us": 6.851245187509578,
+          "overlap_us": 0.17066646000000008,
+          "recurring_read_us": 39.215999880000005,
+          "bytes_floor_us": 36.17213537862186,
+          "compute_us": 10.207980309056214,
+          "memory_us": 40.73324161232287,
+          "split_tokens": 4096,
+          "memory_tier": "hbm+l2",
+          "critical": "memory"
+        },
+        "tiles": 16,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        8,
+        40,
+        8,
+        1,
+        1023
+      ],
+      "window": 0,
+      "id": "generation-8-40-8-128-1-1023-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          8,
+          8
+        ],
+        "merge": "cluster",
+        "old_core": 14.07738849201444,
+        "core": 12.046323974067919,
+        "old_combined": 16.448055152796805,
+        "combined": 14.416990634850283,
+        "diagnostics": {
+          "first_read_us": 1.5039999499999999,
+          "first_joint_us": 8.253859820049259,
+          "exposed_startup_us": 6.749859870049258,
+          "overlap_us": 0.17066646000000008,
+          "recurring_read_us": 1.20799994,
+          "bytes_floor_us": 1.8517364864864863,
+          "compute_us": 0.5774051578259698,
+          "memory_us": 2.7209976377477476,
+          "split_tokens": 512,
+          "memory_tier": "l2",
+          "critical": "memory"
+        },
+        "tiles": 2,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        8,
+        24,
+        8,
+        1,
+        2047
+      ],
+      "window": 0,
+      "id": "generation-8-24-8-128-1-2047-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          8,
+          8
+        ],
+        "merge": "cluster",
+        "old_core": 18.673181366208333,
+        "core": 14.813621230582008,
+        "old_combined": 21.043848026990695,
+        "combined": 17.18428789136437,
+        "diagnostics": {
+          "first_read_us": 1.5039999499999999,
+          "first_joint_us": 8.355245137509577,
+          "exposed_startup_us": 6.851245187509578,
+          "overlap_us": 0.17066646000000008,
+          "recurring_read_us": 3.933333159999999,
+          "bytes_floor_us": 3.690876126126126,
+          "compute_us": 1.8079118455793588,
+          "memory_us": 5.442731758648648,
+          "split_tokens": 1024,
+          "memory_tier": "l2",
+          "critical": "memory"
+        },
+        "tiles": 4,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        32,
+        8,
+        2,
+        1,
+        4095
+      ],
+      "window": 0,
+      "id": "generation-32-8-2-128-1-4095-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          2,
+          32
+        ],
+        "merge": "cluster",
+        "old_core": 33.08870208350138,
+        "core": 30.924688958465612,
+        "old_combined": 35.50559100802391,
+        "combined": 33.34157788298815,
+        "diagnostics": {
+          "first_read_us": 1.5039999499999999,
+          "first_joint_us": 8.282501248620687,
+          "exposed_startup_us": 6.778501298620688,
+          "overlap_us": 0.17066646000000008,
+          "recurring_read_us": 20.122665679999997,
+          "bytes_floor_us": 18.097102507913316,
+          "compute_us": 4.788333171086137,
+          "memory_us": 21.644321339763817,
+          "split_tokens": 2048,
+          "memory_tier": "hbm+l2",
+          "critical": "memory"
+        },
+        "tiles": 8,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        32,
+        12,
+        2,
+        1,
+        8191
+      ],
+      "window": 0,
+      "id": "generation-32-12-2-128-1-8191-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          2,
+          32
+        ],
+        "merge": "cluster",
+        "old_core": 56.804756953779275,
+        "core": 50.11676844858428,
+        "old_combined": 59.22164587830181,
+        "combined": 52.53365737310681,
+        "diagnostics": {
+          "first_read_us": 1.5039999499999999,
+          "first_joint_us": 8.225218391477831,
+          "exposed_startup_us": 6.721218441477831,
+          "overlap_us": 0.17066646000000008,
+          "recurring_read_us": 39.215999880000005,
+          "bytes_floor_us": 36.185377160944725,
+          "compute_us": 10.20206294166491,
+          "memory_us": 40.746483394645736,
+          "split_tokens": 4096,
+          "memory_tier": "hbm+l2",
+          "critical": "memory"
+        },
+        "tiles": 16,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        16,
+        20,
+        4,
+        1,
+        16383
+      ],
+      "window": 8192,
+      "id": "generation-16-20-4-128-1-16383-8192-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          4,
+          16
+        ],
+        "merge": "cluster",
+        "old_core": 56.75403295128167,
+        "core": 52.53139578477494,
+        "old_combined": 59.16558850186024,
+        "combined": 54.94295133535351,
+        "diagnostics": {
+          "first_read_us": 1.5039999499999999,
+          "first_joint_us": 8.253859820049259,
+          "exposed_startup_us": 6.749859870049258,
+          "overlap_us": 0.17066646000000008,
+          "recurring_read_us": 41.67999986125,
+          "bytes_floor_us": 36.180963233503775,
+          "compute_us": 10.88124584278798,
+          "memory_us": 43.20606944845478,
+          "split_tokens": 4352,
+          "memory_tier": "hbm+l2",
+          "critical": "memory"
+        },
+        "tiles": 17,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        32,
+        32,
+        2,
+        1,
+        16383
+      ],
+      "window": 0,
+      "id": "generation-32-32-2-128-1-16383-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          2,
+          32
+        ],
+        "merge": "cluster",
+        "old_core": 104.12520939932062,
+        "core": 104.12520939932062,
+        "old_combined": 106.54209832384316,
+        "combined": 106.54209832384316,
+        "diagnostics": null,
+        "tiles": 32,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        4,
+        40,
+        2,
+        1,
+        2047
+      ],
+      "window": 0,
+      "id": "generation-4-40-2-128-1-2047-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          4,
+          2,
+          4
+        ],
+        "merge": "cluster",
+        "old_core": 13.427149707871333,
+        "core": 10.72048283618328,
+        "old_combined": 15.593117964267767,
+        "combined": 12.886451092579714,
+        "diagnostics": {
+          "first_read_us": 1.19200003,
+          "first_joint_us": 6.2296980414285725,
+          "exposed_startup_us": 5.0376980114285725,
+          "overlap_us": 0.33600055999999956,
+          "recurring_read_us": 0.8933334399999997,
+          "bytes_floor_us": 0.4651835585585585,
+          "compute_us": 0.7420000053125001,
+          "memory_us": 2.0898323438738737,
+          "split_tokens": 512,
+          "memory_tier": "l2",
+          "critical": "memory"
+        },
+        "tiles": 2,
+        "prior_branch": "page_probe"
+      }
+    },
+    {
+      "shape": [
+        8,
+        64,
+        4,
+        1,
+        4095
+      ],
+      "window": 0,
+      "id": "generation-8-64-4-128-1-4095-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          4,
+          4,
+          8
+        ],
+        "merge": "cluster",
+        "old_core": 18.8905576328171,
+        "core": 15.439066807000266,
+        "old_combined": 21.22922425689625,
+        "combined": 17.777733431079415,
+        "diagnostics": {
+          "first_read_us": 1.6106667499999998,
+          "first_joint_us": 7.922804195763545,
+          "exposed_startup_us": 6.312137445763545,
+          "overlap_us": 0.2933331699999999,
+          "recurring_read_us": 4.37066603,
+          "bytes_floor_us": 3.6998738738738735,
+          "compute_us": 2.1133476240866287,
+          "memory_us": 5.995729176396396,
+          "split_tokens": 1024,
+          "memory_tier": "l2",
+          "critical": "memory"
+        },
+        "tiles": 4,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        8,
+        20,
+        4,
+        1,
+        8191
+      ],
+      "window": 8192,
+      "id": "generation-8-20-4-128-1-8191-8192-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          4,
+          4,
+          8
+        ],
+        "merge": "cluster",
+        "old_core": 33.44501304662513,
+        "core": 31.435026747746765,
+        "old_combined": 35.783679670704274,
+        "combined": 33.773693371825914,
+        "diagnostics": {
+          "first_read_us": 2.0106667300000005,
+          "first_joint_us": 8.64319295004926,
+          "exposed_startup_us": 6.632526220049259,
+          "overlap_us": 0.28800011000000003,
+          "recurring_read_us": 19.885332339999998,
+          "bytes_floor_us": 18.090481616751887,
+          "compute_us": 4.786351834854253,
+          "memory_us": 21.907033888602385,
+          "split_tokens": 2048,
+          "memory_tier": "hbm+l2",
+          "critical": "memory"
+        },
+        "tiles": 8,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        4,
+        40,
+        8,
+        1,
+        32767
+      ],
+      "window": 8192,
+      "id": "generation-4-40-8-128-1-32767-8192-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          4,
+          8,
+          4
+        ],
+        "merge": "cluster",
+        "old_core": 33.44501304662513,
+        "core": 33.79769383524676,
+        "old_combined": 35.776060624201634,
+        "combined": 36.12874141282327,
+        "diagnostics": {
+          "first_read_us": 2.0106667300000005,
+          "first_joint_us": 8.64319295004926,
+          "exposed_startup_us": 6.632526220049259,
+          "overlap_us": 0.28800011000000003,
+          "recurring_read_us": 22.247999427499998,
+          "bytes_floor_us": 18.090481616751887,
+          "compute_us": 5.463562280180222,
+          "memory_us": 24.269700976102385,
+          "split_tokens": 2304,
+          "memory_tier": "hbm+l2",
+          "critical": "memory"
+        },
+        "tiles": 9,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        16,
+        48,
+        2,
+        1,
+        16383
+      ],
+      "window": 0,
+      "id": "generation-16-48-2-128-1-16383-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          4,
+          2,
+          16
+        ],
+        "merge": "cluster",
+        "old_core": 57.202736575907686,
+        "core": 57.202736575907686,
+        "old_combined": 59.482144006899766,
+        "combined": 59.482144006899766,
+        "diagnostics": null,
+        "tiles": 16,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        8,
+        24,
+        4,
+        1,
+        32767
+      ],
+      "window": 0,
+      "id": "generation-8-24-4-128-1-32767-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          4,
+          4,
+          8
+        ],
+        "merge": "cluster",
+        "old_core": 104.32138596667008,
+        "core": 90.38423889322446,
+        "old_combined": 106.66005259074923,
+        "combined": 92.72290551730362,
+        "diagnostics": {
+          "first_read_us": 2.0106667300000005,
+          "first_joint_us": 8.61455152147783,
+          "exposed_startup_us": 6.60388479147783,
+          "overlap_us": 0.28800011000000003,
+          "recurring_read_us": 78.80266784,
+          "bytes_floor_us": 72.33102897492087,
+          "compute_us": 21.03744782774999,
+          "memory_us": 80.82657635232286,
+          "split_tokens": 8192,
+          "memory_tier": "hbm+l2",
+          "critical": "memory"
+        },
+        "tiles": 32,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        4,
+        64,
+        8,
+        1,
+        1023
+      ],
+      "window": 0,
+      "id": "generation-4-64-8-128-1-1023-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          8,
+          4
+        ],
+        "merge": "cluster",
+        "old_core": 13.341675949389217,
+        "core": 10.84374516353382,
+        "old_combined": 15.672723526965722,
+        "combined": 13.174792741110323,
+        "diagnostics": {
+          "first_read_us": 1.27466643,
+          "first_joint_us": 7.052013255254512,
+          "exposed_startup_us": 5.777346825254512,
+          "overlap_us": 0.2213333799999999,
+          "recurring_read_us": 0.9680004100000001,
+          "bytes_floor_us": 0.9285675675675674,
+          "compute_us": 0.5726150338473341,
+          "memory_us": 2.249865038198198,
+          "split_tokens": 512,
+          "memory_tier": "l2",
+          "critical": "memory"
+        },
+        "tiles": 2,
+        "prior_branch": "page_probe"
+      }
+    },
+    {
+      "shape": [
+        32,
+        40,
+        2,
+        1,
+        2047
+      ],
+      "window": 0,
+      "id": "generation-32-40-2-128-1-2047-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          2,
+          32
+        ],
+        "merge": "cluster",
+        "old_core": 18.977038026687538,
+        "core": 14.915048100413472,
+        "old_combined": 21.39392695121007,
+        "combined": 17.331937024936003,
+        "diagnostics": {
+          "first_read_us": 1.6026664899999998,
+          "first_joint_us": 7.69890484147783,
+          "exposed_startup_us": 6.096238351477831,
+          "overlap_us": 0.39466655000000017,
+          "recurring_read_us": 3.901333330000001,
+          "bytes_floor_us": 3.721468468468468,
+          "compute_us": 2.6731504231301537,
+          "memory_us": 5.539990810990991,
+          "split_tokens": 1024,
+          "memory_tier": "l2",
+          "critical": "memory"
+        },
+        "tiles": 4,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        16,
+        20,
+        4,
+        1,
+        4095
+      ],
+      "window": 8192,
+      "id": "generation-16-20-4-128-1-4095-8192-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          4,
+          16
+        ],
+        "merge": "cluster",
+        "old_core": 33.13942608599897,
+        "core": 30.97406160352494,
+        "old_combined": 35.55098163657754,
+        "combined": 33.38561715410351,
+        "diagnostics": {
+          "first_read_us": 1.5039999499999999,
+          "first_joint_us": 8.253859820049259,
+          "exposed_startup_us": 6.749859870049258,
+          "overlap_us": 0.17066646000000008,
+          "recurring_read_us": 20.122665679999997,
+          "bytes_floor_us": 18.101516435354274,
+          "compute_us": 4.786351834854253,
+          "memory_us": 21.64873526720477,
+          "split_tokens": 2048,
+          "memory_tier": "hbm+l2",
+          "critical": "memory"
+        },
+        "tiles": 8,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        16,
+        40,
+        4,
+        1,
+        8191
+      ],
+      "window": 0,
+      "id": "generation-16-40-4-128-1-8191-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          4,
+          16
+        ],
+        "merge": "cluster",
+        "old_core": 57.06560777710298,
+        "core": 57.06560777710298,
+        "old_combined": 59.47716332768155,
+        "combined": 59.47716332768155,
+        "diagnostics": null,
+        "tiles": 16,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        32,
+        10,
+        2,
+        1,
+        16383
+      ],
+      "window": 8192,
+      "id": "generation-32-10-2-128-1-16383-8192-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          2,
+          32
+        ],
+        "merge": "cluster",
+        "old_core": 56.75403295128167,
+        "core": 52.53139578477494,
+        "old_combined": 59.170921875804204,
+        "combined": 54.948284709297475,
+        "diagnostics": {
+          "first_read_us": 1.5039999499999999,
+          "first_joint_us": 8.253859820049259,
+          "exposed_startup_us": 6.749859870049258,
+          "overlap_us": 0.17066646000000008,
+          "recurring_read_us": 41.67999986125,
+          "bytes_floor_us": 36.180963233503775,
+          "compute_us": 10.88124584278798,
+          "memory_us": 43.20606944845478,
+          "split_tokens": 4352,
+          "memory_tier": "hbm+l2",
+          "critical": "memory"
+        },
+        "tiles": 17,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        8,
+        48,
+        8,
+        1,
+        16383
+      ],
+      "window": 0,
+      "id": "generation-8-48-8-128-1-16383-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          2,
+          8,
+          8
+        ],
+        "merge": "cluster",
+        "old_core": 104.03397068434468,
+        "core": 89.54076814858428,
+        "old_combined": 106.40463734512704,
+        "combined": 91.91143480936664,
+        "diagnostics": {
+          "first_read_us": 1.5039999499999999,
+          "first_joint_us": 8.225218391477831,
+          "exposed_startup_us": 6.721218441477831,
+          "overlap_us": 0.17066646000000008,
+          "recurring_read_us": 78.63999958000001,
+          "bytes_floor_us": 72.34427075724372,
+          "compute_us": 21.03744782774999,
+          "memory_us": 80.17048309464573,
+          "split_tokens": 8192,
+          "memory_tier": "hbm+l2",
+          "critical": "memory"
+        },
+        "tiles": 32,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        16,
+        64,
+        2,
+        1,
+        2047
+      ],
+      "window": 0,
+      "id": "generation-16-64-2-128-1-2047-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          4,
+          2,
+          16
+        ],
+        "merge": "cluster",
+        "old_core": 14.535978874137879,
+        "core": 14.535978874137879,
+        "old_combined": 16.815386305129962,
+        "combined": 16.815386305129962,
+        "diagnostics": null,
+        "tiles": 2,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        4,
+        40,
+        8,
+        1,
+        4095
+      ],
+      "window": 0,
+      "id": "generation-4-40-8-128-1-4095-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          4,
+          8,
+          4
+        ],
+        "merge": "cluster",
+        "old_core": 18.945392263625525,
+        "core": 15.94582527301825,
+        "old_combined": 21.27643984120203,
+        "combined": 18.276872850594756,
+        "diagnostics": {
+          "first_read_us": 2.0106667300000005,
+          "first_joint_us": 8.64319295004926,
+          "exposed_startup_us": 6.632526220049259,
+          "overlap_us": 0.28800011000000003,
+          "recurring_read_us": 4.4026668099999995,
+          "bytes_floor_us": 3.689976351351351,
+          "compute_us": 1.8075941731155907,
+          "memory_us": 6.417832413873874,
+          "split_tokens": 1024,
+          "memory_tier": "l2",
+          "critical": "memory"
+        },
+        "tiles": 4,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        4,
+        40,
+        8,
+        1,
+        8191
+      ],
+      "window": 8192,
+      "id": "generation-4-40-8-128-1-8191-8192-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          4,
+          8,
+          4
+        ],
+        "merge": "cluster",
+        "old_core": 33.44501304662513,
+        "core": 31.435026747746765,
+        "old_combined": 35.776060624201634,
+        "combined": 33.76607432532327,
+        "diagnostics": {
+          "first_read_us": 2.0106667300000005,
+          "first_joint_us": 8.64319295004926,
+          "exposed_startup_us": 6.632526220049259,
+          "overlap_us": 0.28800011000000003,
+          "recurring_read_us": 19.885332339999998,
+          "bytes_floor_us": 18.090481616751887,
+          "compute_us": 4.786351834854253,
+          "memory_us": 21.907033888602385,
+          "split_tokens": 2048,
+          "memory_tier": "hbm+l2",
+          "critical": "memory"
+        },
+        "tiles": 8,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        16,
+        10,
+        2,
+        1,
+        16383
+      ],
+      "window": 8192,
+      "id": "generation-16-10-2-128-1-16383-8192-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          4,
+          2,
+          16
+        ],
+        "merge": "cluster",
+        "old_core": 33.44501304662513,
+        "core": 33.79769383524676,
+        "old_combined": 35.72442047761721,
+        "combined": 36.07710126623884,
+        "diagnostics": {
+          "first_read_us": 2.0106667300000005,
+          "first_joint_us": 8.64319295004926,
+          "exposed_startup_us": 6.632526220049259,
+          "overlap_us": 0.28800011000000003,
+          "recurring_read_us": 22.247999427499998,
+          "bytes_floor_us": 18.090481616751887,
+          "compute_us": 5.463562280180222,
+          "memory_us": 24.269700976102385,
+          "split_tokens": 2304,
+          "memory_tier": "hbm+l2",
+          "critical": "memory"
+        },
+        "tiles": 9,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        16,
+        40,
+        2,
+        1,
+        16383
+      ],
+      "window": 0,
+      "id": "generation-16-40-2-128-1-16383-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          4,
+          2,
+          16
+        ],
+        "merge": "cluster",
+        "old_core": 57.282609602341076,
+        "core": 57.282609602341076,
+        "old_combined": 59.562017033333156,
+        "combined": 59.562017033333156,
+        "diagnostics": null,
+        "tiles": 16,
+        "prior_branch": "bandwidth"
+      }
+    },
+    {
+      "shape": [
+        16,
+        32,
+        2,
+        1,
+        32767
+      ],
+      "window": 0,
+      "id": "generation-16-32-2-128-1-32767-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "pred": {
+        "grid": [
+          4,
+          2,
+          16
+        ],
+        "merge": "cluster",
+        "old_core": 104.24122054076844,
+        "core": 90.0599798401315,
+        "old_combined": 106.52062797176052,
+        "combined": 92.33938727112358,
+        "diagnostics": {
+          "first_read_us": 1.6106667499999998,
+          "first_joint_us": 7.922804195763545,
+          "exposed_startup_us": 6.312137445763545,
+          "overlap_us": 0.2933331699999999,
+          "recurring_read_us": 78.97066404000002,
+          "bytes_floor_us": 72.35309861212563,
+          "compute_us": 25.982505231503858,
+          "memory_us": 80.61664220952764,
+          "split_tokens": 8192,
+          "memory_tier": "hbm+l2",
+          "critical": "memory"
+        },
+        "tiles": 32,
+        "prior_branch": "bandwidth"
+      }
+    }
+  ]
+}

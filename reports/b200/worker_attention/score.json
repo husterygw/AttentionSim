@@ -1,0 +1,770 @@
+{
+  "profile_id": "1555ed90d36ce4a0dc71c9ce4636f8a49f2ebf91465b09ec6459a710ddccd8b9",
+  "holdout_sha256": "5c33d982c30edf9fb8f6b8464e13176bb78b42c062beb105b926e0e28a7bcaa0",
+  "panel_sha256": "87f24e9479ad1b0c18d7e49d5612e478f0ebe9d663cc8e6cb6b7c267d016fe7d",
+  "cohorts": {
+    "dense-1-bf16-chunk": {
+      "n": 24,
+      "p50": 9.29119388353702,
+      "p90": 23.121355818444695,
+      "median_absolute_us": 3.683956895324302,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "dense-1-bf16-chunk",
+          "phase": "chunk",
+          "b": 16,
+          "q": 32,
+          "p": 128,
+          "id": "dense-1-bf16-chunk-chunk-b16-q32-p128",
+          "cache": "bf16",
+          "kv_heads": 1
+        },
+        "predicted_us": 33.15796976553778,
+        "actual_us": 25.7275390625,
+        "samples_us": [
+          25.6962890625,
+          25.791015625,
+          25.7275390625
+        ]
+      },
+      "planned": 24,
+      "kernel_route_matches": 72,
+      "directions": {
+        "total": 19,
+        "resolved": 19,
+        "correct": 19
+      },
+      "passed": true,
+      "rejected": {}
+    },
+    "dense-1-bf16-decode": {
+      "n": 24,
+      "p50": 20.37206498681833,
+      "p90": 31.192320099801368,
+      "median_absolute_us": 2.431788332211128,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "dense-1-bf16-decode",
+          "phase": "decode",
+          "b": 2,
+          "q": 1,
+          "p": 127,
+          "id": "dense-1-bf16-decode-decode-b2-q1-p127",
+          "cache": "bf16",
+          "kv_heads": 1
+        },
+        "predicted_us": 8.751008753882823,
+        "actual_us": 12.896484375,
+        "samples_us": [
+          12.896484375,
+          12.767578125,
+          12.9921875
+        ]
+      },
+      "planned": 24,
+      "kernel_route_matches": 72,
+      "directions": {
+        "total": 34,
+        "resolved": 27,
+        "correct": 14
+      },
+      "passed": false,
+      "rejected": {}
+    },
+    "dense-1-bf16-prefill": {
+      "n": 24,
+      "p50": 8.293981092646762,
+      "p90": 15.520818657249944,
+      "median_absolute_us": 2.727914256793131,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "dense-1-bf16-prefill",
+          "phase": "prefill",
+          "b": 1,
+          "q": 4096,
+          "p": 0,
+          "id": "dense-1-bf16-prefill-prefill-b1-q4096-p0",
+          "cache": "bf16",
+          "kv_heads": 1
+        },
+        "predicted_us": 119.62850544511903,
+        "actual_us": 148.767578125,
+        "samples_us": [
+          148.767578125,
+          149.248046875,
+          148.1279296875
+        ]
+      },
+      "planned": 24,
+      "kernel_route_matches": 72,
+      "directions": {
+        "total": 33,
+        "resolved": 33,
+        "correct": 33
+      },
+      "passed": true,
+      "rejected": {}
+    },
+    "dense-1-fp8-chunk": {
+      "n": 24,
+      "p50": 7.592482253647148,
+      "p90": 27.759103200754588,
+      "median_absolute_us": 2.273941325137736,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "dense-1-fp8-chunk",
+          "phase": "chunk",
+          "b": 16,
+          "q": 32,
+          "p": 128,
+          "id": "dense-1-fp8-chunk-chunk-b16-q32-p128",
+          "cache": "fp8",
+          "kv_heads": 1
+        },
+        "predicted_us": 30.468422169589775,
+        "actual_us": 22.5283203125,
+        "samples_us": [
+          22.4638671875,
+          22.5283203125,
+          22.591796875
+        ]
+      },
+      "planned": 24,
+      "kernel_route_matches": 72,
+      "directions": {
+        "total": 19,
+        "resolved": 19,
+        "correct": 19
+      },
+      "passed": true,
+      "rejected": {}
+    },
+    "dense-1-fp8-decode": {
+      "n": 24,
+      "p50": 6.489690958633664,
+      "p90": 16.298551649263366,
+      "median_absolute_us": 0.6060229015532537,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "dense-1-fp8-decode",
+          "phase": "decode",
+          "b": 16,
+          "q": 1,
+          "p": 31,
+          "id": "dense-1-fp8-decode-decode-b16-q1-p31",
+          "cache": "fp8",
+          "kv_heads": 1
+        },
+        "predicted_us": 8.259432371963255,
+        "actual_us": 10.0478515625,
+        "samples_us": [
+          9.953125,
+          10.2080078125,
+          10.0478515625
+        ]
+      },
+      "planned": 24,
+      "kernel_route_matches": 72,
+      "directions": {
+        "total": 34,
+        "resolved": 22,
+        "correct": 17
+      },
+      "passed": false,
+      "rejected": {}
+    },
+    "dense-1-fp8-prefill": {
+      "n": 24,
+      "p50": 10.100586817564643,
+      "p90": 13.15277297501802,
+      "median_absolute_us": 2.1903421715231497,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "dense-1-fp8-prefill",
+          "phase": "prefill",
+          "b": 1,
+          "q": 256,
+          "p": 0,
+          "id": "dense-1-fp8-prefill-prefill-b1-q256-p0",
+          "cache": "fp8",
+          "kv_heads": 1
+        },
+        "predicted_us": 8.65647481428725,
+        "actual_us": 10.2080078125,
+        "samples_us": [
+          10.2080078125,
+          10.240234375,
+          10.1767578125
+        ]
+      },
+      "planned": 24,
+      "kernel_route_matches": 72,
+      "directions": {
+        "total": 33,
+        "resolved": 32,
+        "correct": 32
+      },
+      "passed": true,
+      "rejected": {}
+    },
+    "dense-32-bf16-chunk": {
+      "n": 24,
+      "p50": 8.217581944314663,
+      "p90": 27.19057448480236,
+      "median_absolute_us": 3.6957920460460567,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "dense-32-bf16-chunk",
+          "phase": "chunk",
+          "b": 16,
+          "q": 32,
+          "p": 128,
+          "id": "dense-32-bf16-chunk-chunk-b16-q32-p128",
+          "cache": "bf16",
+          "kv_heads": 32
+        },
+        "predicted_us": 35.497016894941275,
+        "actual_us": 26.6865234375,
+        "samples_us": [
+          26.6865234375,
+          26.17578125,
+          26.6884765625
+        ]
+      },
+      "planned": 24,
+      "kernel_route_matches": 72,
+      "directions": {
+        "total": 19,
+        "resolved": 19,
+        "correct": 19
+      },
+      "passed": true,
+      "rejected": {}
+    },
+    "dense-32-bf16-decode": {
+      "n": 24,
+      "p50": 14.398727135205302,
+      "p90": 26.354534816271318,
+      "median_absolute_us": 2.5545554411385885,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "dense-32-bf16-decode",
+          "phase": "decode",
+          "b": 16,
+          "q": 1,
+          "p": 31,
+          "id": "dense-32-bf16-decode-decode-b16-q1-p31",
+          "cache": "bf16",
+          "kv_heads": 32
+        },
+        "predicted_us": 8.173961536780334,
+        "actual_us": 13.1201171875,
+        "samples_us": [
+          13.1201171875,
+          13.0244140625,
+          13.15234375
+        ]
+      },
+      "planned": 24,
+      "kernel_route_matches": 72,
+      "directions": {
+        "total": 34,
+        "resolved": 32,
+        "correct": 29
+      },
+      "passed": true,
+      "rejected": {}
+    },
+    "dense-32-bf16-prefill": {
+      "n": 24,
+      "p50": 8.077470604870962,
+      "p90": 16.415566650043914,
+      "median_absolute_us": 2.4354453716606717,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "dense-32-bf16-prefill",
+          "phase": "prefill",
+          "b": 1,
+          "q": 4096,
+          "p": 0,
+          "id": "dense-32-bf16-prefill-prefill-b1-q4096-p0",
+          "cache": "bf16",
+          "kv_heads": 32
+        },
+        "predicted_us": 122.45081692831725,
+        "actual_us": 148.798828125,
+        "samples_us": [
+          148.798828125,
+          148.1279296875,
+          148.8642578125
+        ]
+      },
+      "planned": 24,
+      "kernel_route_matches": 72,
+      "directions": {
+        "total": 33,
+        "resolved": 32,
+        "correct": 32
+      },
+      "passed": true,
+      "rejected": {}
+    },
+    "dense-32-fp8-chunk": {
+      "n": 24,
+      "p50": 6.290421018016978,
+      "p90": 28.172505858736145,
+      "median_absolute_us": 2.327565695536837,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "dense-32-fp8-chunk",
+          "phase": "chunk",
+          "b": 16,
+          "q": 32,
+          "p": 128,
+          "id": "dense-32-fp8-chunk-chunk-b16-q32-p128",
+          "cache": "fp8",
+          "kv_heads": 32
+        },
+        "predicted_us": 31.020673389828822,
+        "actual_us": 22.6240234375,
+        "samples_us": [
+          22.4638671875,
+          22.6884765625,
+          22.6240234375
+        ]
+      },
+      "planned": 24,
+      "kernel_route_matches": 72,
+      "directions": {
+        "total": 19,
+        "resolved": 19,
+        "correct": 19
+      },
+      "passed": true,
+      "rejected": {}
+    },
+    "dense-32-fp8-decode": {
+      "n": 24,
+      "p50": 13.680717995019709,
+      "p90": 20.512302316625473,
+      "median_absolute_us": 1.3526145285791165,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "dense-32-fp8-decode",
+          "phase": "decode",
+          "b": 16,
+          "q": 1,
+          "p": 31,
+          "id": "dense-32-fp8-decode-decode-b16-q1-p31",
+          "cache": "fp8",
+          "kv_heads": 32
+        },
+        "predicted_us": 7.170339662860116,
+        "actual_us": 9.568359375,
+        "samples_us": [
+          9.6318359375,
+          9.568359375,
+          9.4716796875
+        ]
+      },
+      "planned": 24,
+      "kernel_route_matches": 72,
+      "directions": {
+        "total": 34,
+        "resolved": 30,
+        "correct": 28
+      },
+      "passed": true,
+      "rejected": {}
+    },
+    "dense-32-fp8-prefill": {
+      "n": 24,
+      "p50": 10.52410650884833,
+      "p90": 13.180106730770468,
+      "median_absolute_us": 2.3031244437297866,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "dense-32-fp8-prefill",
+          "phase": "prefill",
+          "b": 1,
+          "q": 256,
+          "p": 0,
+          "id": "dense-32-fp8-prefill-prefill-b1-q256-p0",
+          "cache": "fp8",
+          "kv_heads": 32
+        },
+        "predicted_us": 8.63092947407219,
+        "actual_us": 10.400390625,
+        "samples_us": [
+          10.400390625,
+          10.400390625,
+          10.3681640625
+        ]
+      },
+      "planned": 24,
+      "kernel_route_matches": 72,
+      "directions": {
+        "total": 33,
+        "resolved": 33,
+        "correct": 33
+      },
+      "passed": true,
+      "rejected": {}
+    },
+    "dense-8-bf16-chunk": {
+      "n": 24,
+      "p50": 7.988597146179089,
+      "p90": 26.281621065609237,
+      "median_absolute_us": 2.8830904839561633,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "dense-8-bf16-chunk",
+          "phase": "chunk",
+          "b": 16,
+          "q": 512,
+          "p": 4096,
+          "id": "dense-8-bf16-chunk-chunk-b16-q512-p4096",
+          "cache": "bf16",
+          "kv_heads": 8
+        },
+        "predicted_us": 328.088913123519,
+        "actual_us": 480.4169921875,
+        "samples_us": [
+          443.6796875,
+          508.0634765625,
+          480.4169921875
+        ]
+      },
+      "planned": 24,
+      "kernel_route_matches": 72,
+      "directions": {
+        "total": 19,
+        "resolved": 19,
+        "correct": 19
+      },
+      "passed": true,
+      "rejected": {}
+    },
+    "dense-8-bf16-decode": {
+      "n": 24,
+      "p50": 6.408139357473319,
+      "p90": 17.510582901965297,
+      "median_absolute_us": 0.5004062700987784,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "dense-8-bf16-decode",
+          "phase": "decode",
+          "b": 16,
+          "q": 1,
+          "p": 8190,
+          "id": "dense-8-bf16-decode-decode-b16-q1-p8190",
+          "cache": "bf16",
+          "kv_heads": 8
+        },
+        "predicted_us": 104.67616937710582,
+        "actual_us": 82.015625,
+        "samples_us": [
+          81.7919921875,
+          82.015625,
+          83.3916015625
+        ]
+      },
+      "planned": 24,
+      "kernel_route_matches": 72,
+      "directions": {
+        "total": 34,
+        "resolved": 25,
+        "correct": 23
+      },
+      "passed": true,
+      "rejected": {}
+    },
+    "dense-8-bf16-prefill": {
+      "n": 24,
+      "p50": 9.326725882845599,
+      "p90": 16.034427660104246,
+      "median_absolute_us": 2.6278288512756482,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "dense-8-bf16-prefill",
+          "phase": "prefill",
+          "b": 1,
+          "q": 4096,
+          "p": 0,
+          "id": "dense-8-bf16-prefill-prefill-b1-q4096-p0",
+          "cache": "bf16",
+          "kv_heads": 8
+        },
+        "predicted_us": 120.07471026519305,
+        "actual_us": 147.8076171875,
+        "samples_us": [
+          147.552734375,
+          147.8076171875,
+          149.0244140625
+        ]
+      },
+      "planned": 24,
+      "kernel_route_matches": 72,
+      "directions": {
+        "total": 33,
+        "resolved": 33,
+        "correct": 33
+      },
+      "passed": true,
+      "rejected": {}
+    },
+    "dense-8-fp8-chunk": {
+      "n": 24,
+      "p50": 7.057295076518844,
+      "p90": 27.772165573724784,
+      "median_absolute_us": 2.052097735201915,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "dense-8-fp8-chunk",
+          "phase": "chunk",
+          "b": 16,
+          "q": 32,
+          "p": 128,
+          "id": "dense-8-fp8-chunk-chunk-b16-q32-p128",
+          "cache": "fp8",
+          "kv_heads": 8
+        },
+        "predicted_us": 30.723231752664915,
+        "actual_us": 22.431640625,
+        "samples_us": [
+          22.1435546875,
+          22.431640625,
+          22.5283203125
+        ]
+      },
+      "planned": 24,
+      "kernel_route_matches": 72,
+      "directions": {
+        "total": 19,
+        "resolved": 17,
+        "correct": 17
+      },
+      "passed": true,
+      "rejected": {}
+    },
+    "dense-8-fp8-decode": {
+      "n": 24,
+      "p50": 4.073246825759558,
+      "p90": 15.782553916946835,
+      "median_absolute_us": 0.32869553137719665,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "dense-8-fp8-decode",
+          "phase": "decode",
+          "b": 16,
+          "q": 1,
+          "p": 8190,
+          "id": "dense-8-fp8-decode-decode-b16-q1-p8190",
+          "cache": "fp8",
+          "kv_heads": 8
+        },
+        "predicted_us": 59.38909697451671,
+        "actual_us": 46.6240234375,
+        "samples_us": [
+          46.240234375,
+          49.6318359375,
+          46.6240234375
+        ]
+      },
+      "planned": 24,
+      "kernel_route_matches": 72,
+      "directions": {
+        "total": 34,
+        "resolved": 25,
+        "correct": 22
+      },
+      "passed": true,
+      "rejected": {}
+    },
+    "dense-8-fp8-prefill": {
+      "n": 24,
+      "p50": 10.459288815367229,
+      "p90": 13.542848369854966,
+      "median_absolute_us": 2.4075129980889853,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "dense-8-fp8-prefill",
+          "phase": "prefill",
+          "b": 1,
+          "q": 256,
+          "p": 0,
+          "id": "dense-8-fp8-prefill-prefill-b1-q256-p0",
+          "cache": "fp8",
+          "kv_heads": 8
+        },
+        "predicted_us": 8.605401638709038,
+        "actual_us": 10.302734375,
+        "samples_us": [
+          10.3037109375,
+          10.2080078125,
+          10.302734375
+        ]
+      },
+      "planned": 24,
+      "kernel_route_matches": 72,
+      "directions": {
+        "total": 33,
+        "resolved": 33,
+        "correct": 33
+      },
+      "passed": true,
+      "rejected": {}
+    },
+    "gdn-chunk": {
+      "n": 24,
+      "p50": 4.0471619591815,
+      "p90": 9.436825352196385,
+      "median_absolute_us": 2.660403187757467,
+      "worst": {
+        "case": {
+          "kind": "gdn",
+          "cohort": "gdn-chunk",
+          "phase": "chunk",
+          "b": 4,
+          "q": 32,
+          "p": 128,
+          "id": "gdn-chunk-chunk-b4-q32-p128"
+        },
+        "predicted_us": 34.63602197379354,
+        "actual_us": 39.7119140625,
+        "samples_us": [
+          39.7119140625,
+          39.775390625,
+          39.6474609375
+        ]
+      },
+      "planned": 24,
+      "kernel_route_matches": 72,
+      "directions": {
+        "total": 19,
+        "resolved": 19,
+        "correct": 19
+      },
+      "passed": true,
+      "rejected": {}
+    },
+    "gdn-decode": {
+      "n": 24,
+      "p50": 7.031488012333876,
+      "p90": 9.809201092110001,
+      "median_absolute_us": 0.5155444758354619,
+      "worst": {
+        "case": {
+          "kind": "gdn",
+          "cohort": "gdn-decode",
+          "phase": "decode",
+          "b": 1,
+          "q": 1,
+          "p": 255,
+          "id": "gdn-decode-decode-b1-q1-p255"
+        },
+        "predicted_us": 4.8201873215051725,
+        "actual_us": 5.3759765625,
+        "samples_us": [
+          5.3759765625,
+          5.34375,
+          5.4072265625
+        ]
+      },
+      "planned": 24,
+      "kernel_route_matches": 72,
+      "directions": {
+        "total": 20,
+        "resolved": 20,
+        "correct": 20
+      },
+      "passed": true,
+      "rejected": {}
+    },
+    "gdn-prefill": {
+      "n": 24,
+      "p50": 5.026987443595621,
+      "p90": 10.703267994030027,
+      "median_absolute_us": 2.281111460593271,
+      "worst": {
+        "case": {
+          "kind": "gdn",
+          "cohort": "gdn-prefill",
+          "phase": "prefill",
+          "b": 1,
+          "q": 512,
+          "p": 0,
+          "id": "gdn-prefill-prefill-b1-q512-p0"
+        },
+        "predicted_us": 54.97297112714794,
+        "actual_us": 64.5771484375,
+        "samples_us": [
+          64.48046875,
+          64.798828125,
+          64.5771484375
+        ]
+      },
+      "planned": 24,
+      "kernel_route_matches": 72,
+      "directions": {
+        "total": 36,
+        "resolved": 31,
+        "correct": 31
+      },
+      "passed": true,
+      "rejected": {}
+    },
+    "kda-decode": {
+      "n": 24,
+      "p50": 10.306852108491494,
+      "p90": 17.022218486816236,
+      "median_absolute_us": 1.463543949034717,
+      "worst": {
+        "case": {
+          "kind": "kda",
+          "cohort": "kda-decode",
+          "phase": "decode",
+          "b": 12,
+          "q": 1,
+          "p": 4095,
+          "id": "kda-decode-decode-b12-q1-p4095",
+          "heads": 96
+        },
+        "predicted_us": 28.02055768828891,
+        "actual_us": 37.087890625,
+        "samples_us": [
+          38.5283203125,
+          36.4482421875,
+          37.087890625
+        ]
+      },
+      "planned": 24,
+      "kernel_route_matches": 72,
+      "directions": {
+        "total": 20,
+        "resolved": 18,
+        "correct": 18
+      },
+      "passed": true,
+      "rejected": {}
+    }
+  }
+}

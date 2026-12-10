@@ -1,0 +1,4666 @@
+{
+  "frozen_sha256": "4b7478fceb6b3cbad69abbed5475945a700bd8b5b3a27c067c6d4d16e16dd0a1",
+  "device": "_CudaDeviceProperties(name='NVIDIA B200', major=10, minor=0, total_memory=182624MB, multi_processor_count=148, uuid=6c73cf23-7823-89b2-6935-606cdcacd19a, pci_bus_id=95, pci_device_id=0, pci_domain_id=0, L2_cache_size=126MB)",
+  "rows": [
+    {
+      "shape": [
+        1,
+        16,
+        1,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 32,
+      "predicted_us": 18.234212741870458,
+      "split": 16,
+      "samples_us": [
+        8.635733524958292,
+        10.356266299883524,
+        10.368000467618307,
+        10.409599542617798,
+        10.353066523869833,
+        10.314666231473288,
+        10.342400272687277
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ16Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            16,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 183576
+        }
+      ],
+      "verified": true,
+      "observed_split": 16,
+      "us": 10.353066523869833
+    },
+    {
+      "shape": [
+        1,
+        16,
+        1,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 148,
+      "predicted_us": 18.234212741870458,
+      "split": 16,
+      "samples_us": [
+        10.435199737548828,
+        10.403199990590414,
+        10.410666465759277,
+        10.424533486366272,
+        10.364799698193869,
+        10.361599922180176,
+        10.463999708493551
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ16Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            16,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 183576
+        }
+      ],
+      "verified": true,
+      "observed_split": 16,
+      "us": 10.410666465759277
+    },
+    {
+      "shape": [
+        1,
+        16,
+        1,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "global",
+      "budget": 32,
+      "predicted_us": 13.220411569058882,
+      "split": 32,
+      "samples_us": [
+        13.315199812253317,
+        13.327999909718832,
+        13.283200065294901,
+        13.272533814112345,
+        13.25759987036387,
+        13.237333297729492,
+        13.240533073743185
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ16Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 149776
+        }
+      ],
+      "verified": true,
+      "observed_split": 32,
+      "us": 13.272533814112345
+    },
+    {
+      "shape": [
+        1,
+        16,
+        1,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "global",
+      "budget": 148,
+      "predicted_us": 13.220411569058882,
+      "split": 32,
+      "samples_us": [
+        12.458667159080505,
+        14.18239971001943,
+        14.386133352915445,
+        14.217600226402283,
+        14.222932855288187,
+        14.211199680964151,
+        14.235732952753702
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ16Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 149776
+        }
+      ],
+      "verified": true,
+      "observed_split": 32,
+      "us": 14.217600226402283
+    },
+    {
+      "shape": [
+        1,
+        16,
+        1,
+        1,
+        32767
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "global",
+      "budget": 32,
+      "predicted_us": 17.553745612680896,
+      "split": 32,
+      "samples_us": [
+        13.346133629480997,
+        15.084800124168396,
+        15.146666765213013,
+        17.264000574747723,
+        15.118933717409769,
+        15.126400192578634,
+        15.13813336690267
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ16Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 149776
+        }
+      ],
+      "verified": true,
+      "observed_split": 32,
+      "us": 15.126400192578634
+    },
+    {
+      "shape": [
+        1,
+        16,
+        1,
+        1,
+        32767
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "global",
+      "budget": 148,
+      "predicted_us": 15.517151714889764,
+      "split": 64,
+      "samples_us": [
+        18.41599941253662,
+        18.327466646830242,
+        18.375466267267864,
+        18.34133267402649,
+        18.509866793950398,
+        18.405334154764812,
+        18.360533316930134
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ16Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            64,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 149776
+        }
+      ],
+      "verified": true,
+      "observed_split": 64,
+      "us": 18.375466267267864
+    },
+    {
+      "shape": [
+        1,
+        16,
+        1,
+        1,
+        65535
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "global",
+      "budget": 32,
+      "predicted_us": 26.513745541552687,
+      "split": 32,
+      "samples_us": [
+        18.976000944773357,
+        18.871466318766277,
+        18.93120010693868,
+        18.81386637687683,
+        18.901334206263225,
+        18.845866123835247,
+        18.900267283121746
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ16Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 149776
+        }
+      ],
+      "verified": true,
+      "observed_split": 32,
+      "us": 18.900267283121746
+    },
+    {
+      "shape": [
+        1,
+        16,
+        1,
+        1,
+        65535
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "global",
+      "budget": 148,
+      "predicted_us": 20.286529490697415,
+      "split": 128,
+      "samples_us": [
+        24.064000447591145,
+        25.68853298823039,
+        25.587199131647747,
+        25.44320027033488,
+        25.39413372675578,
+        25.465599695841473,
+        25.518933931986492
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ16Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            128,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 149776
+        }
+      ],
+      "verified": true,
+      "observed_split": 128,
+      "us": 25.465599695841473
+    },
+    {
+      "shape": [
+        1,
+        32,
+        4,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 32,
+      "predicted_us": 20.062841590437085,
+      "split": 8,
+      "samples_us": [
+        9.317333499590555,
+        11.016533772150675,
+        11.321600278218588,
+        11.020800471305847,
+        11.083733042081198,
+        11.065600315729776,
+        11.05386714140574
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            8,
+            4,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 8,
+      "us": 11.05386714140574
+    },
+    {
+      "shape": [
+        1,
+        32,
+        4,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 148,
+      "predicted_us": 25.62157775052264,
+      "split": 16,
+      "samples_us": [
+        10.583466291427612,
+        10.16319990158081,
+        10.135466853777567,
+        10.160000125567118,
+        10.200533270835876,
+        10.148266951243082,
+        10.175999999046326
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            16,
+            4,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 16,
+      "us": 10.16319990158081
+    },
+    {
+      "shape": [
+        1,
+        32,
+        4,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 32,
+      "predicted_us": 29.022841519308876,
+      "split": 8,
+      "samples_us": [
+        14.769066373507181,
+        14.69439963499705,
+        14.664533734321594,
+        14.667733510335287,
+        14.705066879590353,
+        14.93226687113444,
+        14.663466811180115
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            8,
+            4,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 8,
+      "us": 14.69439963499705
+    },
+    {
+      "shape": [
+        1,
+        32,
+        4,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "global",
+      "budget": 148,
+      "predicted_us": 15.142073401954754,
+      "split": 32,
+      "samples_us": [
+        12.253866593043009,
+        14.02133305867513,
+        13.93280029296875,
+        14.017066359519958,
+        16.807466745376587,
+        13.993600010871887,
+        13.913599650065104
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            32,
+            4,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 141072
+        }
+      ],
+      "verified": true,
+      "observed_split": 32,
+      "us": 13.993600010871887
+    },
+    {
+      "shape": [
+        1,
+        32,
+        4,
+        1,
+        32767
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 32,
+      "predicted_us": 46.64150885362703,
+      "split": 8,
+      "samples_us": [
+        20.446934302647907,
+        22.13546633720398,
+        22.13653326034546,
+        22.156800826390583,
+        22.175999482472736,
+        22.143999735514324,
+        22.190932432810467
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            8,
+            4,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 8,
+      "us": 22.143999735514324
+    },
+    {
+      "shape": [
+        1,
+        32,
+        4,
+        1,
+        32767
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "global",
+      "budget": 148,
+      "predicted_us": 19.134765147139724,
+      "split": 37,
+      "samples_us": [
+        17.530665795008343,
+        17.49653418858846,
+        17.50933329264323,
+        17.45599905649821,
+        17.580799261728924,
+        17.462400595347088,
+        17.56160060564677
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            37,
+            4,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 141072
+        }
+      ],
+      "verified": true,
+      "observed_split": 37,
+      "us": 17.50933329264323
+    },
+    {
+      "shape": [
+        1,
+        32,
+        4,
+        1,
+        65535
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 32,
+      "predicted_us": 81.88015071120908,
+      "split": 8,
+      "samples_us": [
+        44.96533473332723,
+        44.97919877370199,
+        44.96426582336426,
+        45.03466685612997,
+        44.89386479059855,
+        44.93866761525472,
+        44.90346511205038
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            8,
+            4,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 8,
+      "us": 44.96426582336426
+    },
+    {
+      "shape": [
+        1,
+        32,
+        4,
+        1,
+        65535
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "global",
+      "budget": 148,
+      "predicted_us": 31.852452327563398,
+      "split": 37,
+      "samples_us": [
+        30.27626673380534,
+        31.778132915496826,
+        31.940267483393352,
+        31.862399975458782,
+        31.958399216334026,
+        31.795199712117512,
+        32.01599915822347
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            37,
+            4,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 141072
+        }
+      ],
+      "verified": true,
+      "observed_split": 37,
+      "us": 31.862399975458782
+    },
+    {
+      "shape": [
+        2,
+        32,
+        4,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 32,
+      "predicted_us": 26.926674734083647,
+      "split": 4,
+      "samples_us": [
+        12.798933188120523,
+        14.548266927401224,
+        14.541866381963095,
+        14.528000354766846,
+        14.55573340257009,
+        14.518400033315023,
+        14.507733782132467
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            4,
+            4,
+            2
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 4,
+      "us": 14.528000354766846
+    },
+    {
+      "shape": [
+        2,
+        32,
+        4,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "global",
+      "budget": 148,
+      "predicted_us": 14.402077255815614,
+      "split": 16,
+      "samples_us": [
+        12.18239963054657,
+        12.147200107574463,
+        12.194133798281351,
+        12.214400370915731,
+        12.122666835784912,
+        12.098133563995361,
+        12.11840013662974
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            16,
+            4,
+            2
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 141072
+        }
+      ],
+      "verified": true,
+      "observed_split": 16,
+      "us": 12.147200107574463
+    },
+    {
+      "shape": [
+        2,
+        32,
+        4,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 32,
+      "predicted_us": 44.54534206840181,
+      "split": 4,
+      "samples_us": [
+        22.087466716766357,
+        22.066134214401245,
+        23.901865879694622,
+        22.146133581797283,
+        22.0576008160909,
+        22.066134214401245,
+        22.078933318456013
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            4,
+            4,
+            2
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 4,
+      "us": 22.078933318456013
+    },
+    {
+      "shape": [
+        2,
+        32,
+        4,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "global",
+      "budget": 148,
+      "predicted_us": 18.33882233848942,
+      "split": 18,
+      "samples_us": [
+        13.273599743843079,
+        15.064533551534018,
+        15.213867028554281,
+        15.04853367805481,
+        15.032533804575602,
+        14.983466267585754,
+        14.999467134475708
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            18,
+            4,
+            2
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 141072
+        }
+      ],
+      "verified": true,
+      "observed_split": 18,
+      "us": 15.032533804575602
+    },
+    {
+      "shape": [
+        2,
+        32,
+        4,
+        1,
+        32767
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 32,
+      "predicted_us": 79.78529111492955,
+      "split": 4,
+      "samples_us": [
+        42.90026823679606,
+        44.68373457590739,
+        44.693334897359215,
+        44.62080001831055,
+        44.62186495463053,
+        44.66346502304077,
+        44.65493361155192
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            4,
+            4,
+            2
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 4,
+      "us": 44.65493361155192
+    },
+    {
+      "shape": [
+        2,
+        32,
+        4,
+        1,
+        32767
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "global",
+      "budget": 148,
+      "predicted_us": 31.377296903186608,
+      "split": 18,
+      "samples_us": [
+        29.624533653259277,
+        29.769599437713623,
+        29.668267567952473,
+        29.59573268890381,
+        29.66933250427246,
+        29.629866282145183,
+        29.83679970105489
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            18,
+            4,
+            2
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 141072
+        }
+      ],
+      "verified": true,
+      "observed_split": 18,
+      "us": 29.668267567952473
+    },
+    {
+      "shape": [
+        2,
+        32,
+        4,
+        1,
+        65535
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 32,
+      "predicted_us": 150.25996045220222,
+      "split": 4,
+      "samples_us": [
+        81.20746612548828,
+        81.35573069254558,
+        81.36853377024333,
+        81.24693234761556,
+        81.2000036239624,
+        81.33013248443604,
+        81.40052954355876
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            4,
+            4,
+            2
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 4,
+      "us": 81.33013248443604
+    },
+    {
+      "shape": [
+        2,
+        32,
+        4,
+        1,
+        65535
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "global",
+      "budget": 148,
+      "predicted_us": 52.52096065960743,
+      "split": 18,
+      "samples_us": [
+        45.97333272298177,
+        47.65439828236898,
+        47.64586687088013,
+        47.69279956817627,
+        47.788798809051514,
+        47.53706852595011,
+        47.70026604334513
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            18,
+            4,
+            2
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 141072
+        }
+      ],
+      "verified": true,
+      "observed_split": 18,
+      "us": 47.65439828236898
+    },
+    {
+      "shape": [
+        4,
+        32,
+        8,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "none",
+      "budget": 32,
+      "predicted_us": 77.70800410665623,
+      "split": 1,
+      "samples_us": [
+        41.87626838684082,
+        43.5701330502828,
+        43.69066556294759,
+        43.63626639048258,
+        43.83680025736491,
+        43.67573261260986,
+        43.7280019124349
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+          "grid": [
+            1,
+            8,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 143232
+        }
+      ],
+      "verified": true,
+      "observed_split": 1,
+      "us": 43.67573261260986
+    },
+    {
+      "shape": [
+        4,
+        32,
+        8,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 148,
+      "predicted_us": 37.44266051829979,
+      "split": 4,
+      "samples_us": [
+        26.69546604156494,
+        26.766933997472126,
+        26.61120096842448,
+        26.81279977162679,
+        26.589866479237873,
+        26.82986656824748,
+        26.680533091227215
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            4,
+            8,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 4,
+      "us": 26.69546604156494
+    },
+    {
+      "shape": [
+        4,
+        32,
+        8,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "none",
+      "budget": 32,
+      "predicted_us": 148.18267344392888,
+      "split": 1,
+      "samples_us": [
+        80.61760266621907,
+        80.58666388193767,
+        80.48746585845947,
+        80.5781364440918,
+        80.35199642181396,
+        80.51626682281494,
+        80.6495984395345
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+          "grid": [
+            1,
+            8,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 143232
+        }
+      ],
+      "verified": true,
+      "observed_split": 1,
+      "us": 80.5781364440918
+    },
+    {
+      "shape": [
+        4,
+        32,
+        8,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 148,
+      "predicted_us": 61.05726738358249,
+      "split": 4,
+      "samples_us": [
+        43.2426651318868,
+        45.03573179244995,
+        44.99413172403971,
+        44.968533515930176,
+        44.91200049718221,
+        45.07840077082316,
+        45.073068141937256
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            4,
+            8,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 4,
+      "us": 44.99413172403971
+    },
+    {
+      "shape": [
+        4,
+        32,
+        8,
+        1,
+        32767
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "none",
+      "budget": 32,
+      "predicted_us": 289.1320121184742,
+      "split": 1,
+      "samples_us": [
+        151.6149361928304,
+        153.3749262491862,
+        153.35680643717447,
+        153.49334081013998,
+        153.42186292012533,
+        153.4122625986735,
+        153.4880002339681
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+          "grid": [
+            1,
+            8,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 143232
+        }
+      ],
+      "verified": true,
+      "observed_split": 1,
+      "us": 153.4122625986735
+    },
+    {
+      "shape": [
+        4,
+        32,
+        8,
+        1,
+        32767
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 148,
+      "predicted_us": 108.28648111414789,
+      "split": 4,
+      "samples_us": [
+        81.28960132598877,
+        81.21279875437419,
+        81.04000091552734,
+        81.3109318415324,
+        81.13919893900554,
+        81.10613028208415,
+        80.9600035349528
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            4,
+            8,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 4,
+      "us": 81.13919893900554
+    },
+    {
+      "shape": [
+        4,
+        32,
+        8,
+        1,
+        65535
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "none",
+      "budget": 32,
+      "predicted_us": 571.0306894675648,
+      "split": 1,
+      "samples_us": [
+        299.453862508138,
+        299.14452234903973,
+        299.20212427775067,
+        299.37388102213544,
+        299.21706517537433,
+        299.09013112386066,
+        299.2416063944499
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+          "grid": [
+            1,
+            8,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 143232
+        }
+      ],
+      "verified": true,
+      "observed_split": 1,
+      "us": 299.21706517537433
+    },
+    {
+      "shape": [
+        4,
+        32,
+        8,
+        1,
+        65535
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 148,
+      "predicted_us": 202.7449085752787,
+      "split": 4,
+      "samples_us": [
+        150.72852770487467,
+        152.45439211527506,
+        152.36266454060873,
+        152.35093434651694,
+        152.50560442606607,
+        152.50560442606607,
+        152.47467358907065
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            4,
+            8,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 4,
+      "us": 152.45439211527506
+    },
+    {
+      "shape": [
+        2,
+        16,
+        2,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 32,
+      "predicted_us": 20.062841590437085,
+      "split": 8,
+      "samples_us": [
+        9.314133723576864,
+        10.990933577219645,
+        11.057066917419434,
+        11.057066917419434,
+        11.062399546305338,
+        11.087999741236368,
+        11.046399672826132
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            8,
+            2,
+            2
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 8,
+      "us": 11.057066917419434
+    },
+    {
+      "shape": [
+        2,
+        16,
+        2,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 148,
+      "predicted_us": 25.62157775052264,
+      "split": 16,
+      "samples_us": [
+        10.198400417963663,
+        10.23253301779429,
+        10.201600193977356,
+        10.241066416104635,
+        10.222933689753214,
+        10.199466347694397,
+        10.25279959042867
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            16,
+            2,
+            2
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 16,
+      "us": 10.222933689753214
+    },
+    {
+      "shape": [
+        2,
+        16,
+        2,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 32,
+      "predicted_us": 29.022841519308876,
+      "split": 8,
+      "samples_us": [
+        14.840533336003622,
+        14.684800306955973,
+        14.698666334152222,
+        14.703999956448873,
+        14.684800306955973,
+        14.69439963499705,
+        14.657066265741983
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            8,
+            2,
+            2
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 8,
+      "us": 14.69439963499705
+    },
+    {
+      "shape": [
+        2,
+        16,
+        2,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "global",
+      "budget": 148,
+      "predicted_us": 15.142073401954754,
+      "split": 32,
+      "samples_us": [
+        12.248532970746359,
+        14.006400108337402,
+        13.985066612561544,
+        14.007467031478882,
+        13.980799913406372,
+        14.014933506647745,
+        13.963733116785685
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            32,
+            2,
+            2
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 141072
+        }
+      ],
+      "verified": true,
+      "observed_split": 32,
+      "us": 13.985066612561544
+    },
+    {
+      "shape": [
+        2,
+        16,
+        2,
+        1,
+        32767
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 32,
+      "predicted_us": 46.64150885362703,
+      "split": 8,
+      "samples_us": [
+        20.50879995028178,
+        22.308266162872314,
+        22.23573327064514,
+        22.285866737365723,
+        22.30293353398641,
+        22.294400135676067,
+        22.242132822672527
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            8,
+            2,
+            2
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 8,
+      "us": 22.285866737365723
+    },
+    {
+      "shape": [
+        2,
+        16,
+        2,
+        1,
+        32767
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "global",
+      "budget": 148,
+      "predicted_us": 19.134765147139724,
+      "split": 37,
+      "samples_us": [
+        17.36746629079183,
+        17.345066865285236,
+        17.36639936765035,
+        17.38026738166809,
+        17.425066232681274,
+        17.341866095860798,
+        17.388800779978435
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            37,
+            2,
+            2
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 141072
+        }
+      ],
+      "verified": true,
+      "observed_split": 37,
+      "us": 17.36746629079183
+    },
+    {
+      "shape": [
+        2,
+        16,
+        2,
+        1,
+        65535
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 32,
+      "predicted_us": 81.88015071120908,
+      "split": 8,
+      "samples_us": [
+        44.93653376897176,
+        44.99413172403971,
+        44.868266582489014,
+        45.03466685612997,
+        44.917333126068115,
+        45.07733186086019,
+        44.95999813079834
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            8,
+            2,
+            2
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 8,
+      "us": 44.95999813079834
+    },
+    {
+      "shape": [
+        2,
+        16,
+        2,
+        1,
+        65535
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "global",
+      "budget": 148,
+      "predicted_us": 31.852452327563398,
+      "split": 37,
+      "samples_us": [
+        30.134399731953938,
+        31.733334064483643,
+        31.850665807724,
+        31.706666946411133,
+        31.965865691502888,
+        31.7194660504659,
+        31.964800755182903
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            37,
+            2,
+            2
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 141072
+        }
+      ],
+      "verified": true,
+      "observed_split": 37,
+      "us": 31.733334064483643
+    },
+    {
+      "shape": [
+        4,
+        16,
+        2,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 32,
+      "predicted_us": 26.926674734083647,
+      "split": 4,
+      "samples_us": [
+        12.794666488965353,
+        14.685866236686707,
+        14.524799585342407,
+        14.532267053922018,
+        14.538666605949402,
+        14.547200004259745,
+        14.582399527231852
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            4,
+            2,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 4,
+      "us": 14.538666605949402
+    },
+    {
+      "shape": [
+        4,
+        16,
+        2,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "global",
+      "budget": 148,
+      "predicted_us": 14.402077255815614,
+      "split": 16,
+      "samples_us": [
+        12.256000439325968,
+        12.150399883588156,
+        12.158933281898499,
+        12.321066856384277,
+        12.186666329701742,
+        12.243200341860453,
+        12.179199854532877
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            16,
+            2,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 141072
+        }
+      ],
+      "verified": true,
+      "observed_split": 16,
+      "us": 12.186666329701742
+    },
+    {
+      "shape": [
+        4,
+        16,
+        2,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 32,
+      "predicted_us": 44.54534206840181,
+      "split": 4,
+      "samples_us": [
+        22.0085342725118,
+        22.014933824539185,
+        22.066134214401245,
+        22.09920088450114,
+        22.203733523686726,
+        22.09920088450114,
+        22.036266326904297
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            4,
+            2,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 4,
+      "us": 22.066134214401245
+    },
+    {
+      "shape": [
+        4,
+        16,
+        2,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "global",
+      "budget": 148,
+      "predicted_us": 18.33882233848942,
+      "split": 18,
+      "samples_us": [
+        13.340800007184347,
+        15.13813336690267,
+        15.16266663869222,
+        15.122133493423462,
+        15.124266346295675,
+        15.070933103561401,
+        15.094400445620218
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            18,
+            2,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 141072
+        }
+      ],
+      "verified": true,
+      "observed_split": 18,
+      "us": 15.122133493423462
+    },
+    {
+      "shape": [
+        4,
+        16,
+        2,
+        1,
+        32767
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 32,
+      "predicted_us": 79.78529111492955,
+      "split": 4,
+      "samples_us": [
+        43.03786754608154,
+        44.7487990061442,
+        44.68373457590739,
+        44.659201304117836,
+        44.869331518809,
+        44.79893445968628,
+        44.839465618133545
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            4,
+            2,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 4,
+      "us": 44.7487990061442
+    },
+    {
+      "shape": [
+        4,
+        16,
+        2,
+        1,
+        32767
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "global",
+      "budget": 148,
+      "predicted_us": 31.377296903186608,
+      "split": 18,
+      "samples_us": [
+        29.918932914733887,
+        30.01599907875061,
+        29.89013393719991,
+        30.014934142430622,
+        29.832533995310467,
+        30.062933762868244,
+        29.92746631304423
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            18,
+            2,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 141072
+        }
+      ],
+      "verified": true,
+      "observed_split": 18,
+      "us": 29.92746631304423
+    },
+    {
+      "shape": [
+        4,
+        16,
+        2,
+        1,
+        65535
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 32,
+      "predicted_us": 150.25996045220222,
+      "split": 4,
+      "samples_us": [
+        81.69493675231934,
+        81.47413730621338,
+        81.5989335378011,
+        81.59039815266927,
+        81.4901351928711,
+        81.5445343653361,
+        81.50293032328288
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            4,
+            2,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 4,
+      "us": 81.5445343653361
+    },
+    {
+      "shape": [
+        4,
+        16,
+        2,
+        1,
+        65535
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "global",
+      "budget": 148,
+      "predicted_us": 52.52096065960743,
+      "split": 18,
+      "samples_us": [
+        46.38186693191528,
+        47.898666063944496,
+        47.997868061065674,
+        48.044800758361816,
+        47.99040158589681,
+        47.900799910227455,
+        48.05333216985067
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            18,
+            2,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 141072
+        }
+      ],
+      "verified": true,
+      "observed_split": 18,
+      "us": 47.99040158589681
+    },
+    {
+      "shape": [
+        8,
+        32,
+        4,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "none",
+      "budget": 32,
+      "predicted_us": 77.60371070269557,
+      "split": 1,
+      "samples_us": [
+        42.4234668413798,
+        44.2250649134318,
+        44.33600107828776,
+        44.39040025075277,
+        44.12800073623657,
+        44.160000483194985,
+        44.20586824417114
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            8
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 143232
+        }
+      ],
+      "verified": true,
+      "observed_split": 1,
+      "us": 44.20586824417114
+    },
+    {
+      "shape": [
+        8,
+        32,
+        4,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 148,
+      "predicted_us": 43.88613618921567,
+      "split": 4,
+      "samples_us": [
+        26.987733443578083,
+        27.188267310460407,
+        27.04213261604309,
+        27.18506654103597,
+        27.056000630060833,
+        27.081600824991863,
+        26.925865809122723
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            4,
+            4,
+            8
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 4,
+      "us": 27.056000630060833
+    },
+    {
+      "shape": [
+        8,
+        32,
+        4,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "none",
+      "budget": 32,
+      "predicted_us": 148.07838003996824,
+      "split": 1,
+      "samples_us": [
+        80.72853088378906,
+        80.62079747517903,
+        80.74666659037273,
+        81.01653258005778,
+        80.73386351267497,
+        80.74560165405273,
+        80.78719774881999
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            8
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 143232
+        }
+      ],
+      "verified": true,
+      "observed_split": 1,
+      "us": 80.74560165405273
+    },
+    {
+      "shape": [
+        8,
+        32,
+        4,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 148,
+      "predicted_us": 67.50074305449837,
+      "split": 4,
+      "samples_us": [
+        43.447466691335045,
+        45.194665590922035,
+        45.09760141372681,
+        45.11786699295044,
+        45.22240161895752,
+        45.133864879608154,
+        45.09333372116089
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            4,
+            4,
+            8
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 4,
+      "us": 45.11786699295044
+    },
+    {
+      "shape": [
+        8,
+        32,
+        4,
+        1,
+        32767
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "none",
+      "budget": 32,
+      "predicted_us": 289.0277187145135,
+      "split": 1,
+      "samples_us": [
+        152.16107368469238,
+        153.66400082906088,
+        153.75787417093912,
+        153.6896069844564,
+        153.77492904663086,
+        153.81973584493002,
+        153.78880500793457
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            8
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 143232
+        }
+      ],
+      "verified": true,
+      "observed_split": 1,
+      "us": 153.75787417093912
+    },
+    {
+      "shape": [
+        8,
+        32,
+        4,
+        1,
+        32767
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 148,
+      "predicted_us": 114.72995678506378,
+      "split": 4,
+      "samples_us": [
+        81.28320376078288,
+        80.99199930826823,
+        81.0869296391805,
+        81.04320367177327,
+        81.05279604593913,
+        80.94613552093506,
+        81.08053207397461
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            4,
+            4,
+            8
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 4,
+      "us": 81.05279604593913
+    },
+    {
+      "shape": [
+        8,
+        32,
+        4,
+        1,
+        65535
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "none",
+      "budget": 32,
+      "predicted_us": 570.9263960636042,
+      "split": 1,
+      "samples_us": [
+        299.4592030843099,
+        299.4144121805827,
+        299.52319463094074,
+        299.48800404866535,
+        299.62345759073895,
+        299.5157241821289,
+        299.46667353312176
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            8
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 143232
+        }
+      ],
+      "verified": true,
+      "observed_split": 1,
+      "us": 299.48800404866535
+    },
+    {
+      "shape": [
+        8,
+        32,
+        4,
+        1,
+        65535
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 148,
+      "predicted_us": 209.1883842461946,
+      "split": 4,
+      "samples_us": [
+        151.3429323832194,
+        153.08052698771158,
+        152.89066632588705,
+        153.03893089294434,
+        153.30665906270346,
+        153.21386655171713,
+        153.07307243347168
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            4,
+            4,
+            8
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 4,
+      "us": 153.07307243347168
+    },
+    {
+      "shape": [
+        1,
+        8,
+        1,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 32,
+      "predicted_us": 15.704169780398987,
+      "split": 16,
+      "samples_us": [
+        8.220799763997396,
+        10.097066561381022,
+        9.939199686050415,
+        9.906133015950521,
+        9.930666287740072,
+        9.894399841626486,
+        9.972266356150309
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            16,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 16,
+      "us": 9.930666287740072
+    },
+    {
+      "shape": [
+        1,
+        8,
+        1,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "cluster",
+      "budget": 148,
+      "predicted_us": 15.704169780398987,
+      "split": 16,
+      "samples_us": [
+        9.992532928784689,
+        10.016000270843506,
+        10.009599725405375,
+        10.035199920336405,
+        10.038399696350098,
+        10.006399949391684,
+        9.971200426419577
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            16,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 174872
+        }
+      ],
+      "verified": true,
+      "observed_split": 16,
+      "us": 10.009599725405375
+    },
+    {
+      "shape": [
+        1,
+        8,
+        1,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "global",
+      "budget": 32,
+      "predicted_us": 13.659143973425568,
+      "split": 32,
+      "samples_us": [
+        12.414933244387308,
+        12.523733576138815,
+        12.441600362459818,
+        12.568533420562744,
+        12.441600362459818,
+        12.501333157221476,
+        12.65066663424174
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 141072
+        }
+      ],
+      "verified": true,
+      "observed_split": 32,
+      "us": 12.501333157221476
+    },
+    {
+      "shape": [
+        1,
+        8,
+        1,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "global",
+      "budget": 148,
+      "predicted_us": 13.659143973425568,
+      "split": 32,
+      "samples_us": [
+        11.430399616559347,
+        13.165866335233053,
+        13.149866461753845,
+        13.16480040550232,
+        13.168000181516012,
+        14.569600423177084,
+        13.158399860064188
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 141072
+        }
+      ],
+      "verified": true,
+      "observed_split": 32,
+      "us": 13.16480040550232
+    },
+    {
+      "shape": [
+        1,
+        8,
+        1,
+        1,
+        32767
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "global",
+      "budget": 32,
+      "predicted_us": 17.99247801704758,
+      "split": 32,
+      "samples_us": [
+        12.589866916338602,
+        14.291200041770935,
+        14.244266351064047,
+        14.260266224543253,
+        14.292266964912415,
+        14.230400323867798,
+        14.23466702302297
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 141072
+        }
+      ],
+      "verified": true,
+      "observed_split": 32,
+      "us": 14.244266351064047
+    },
+    {
+      "shape": [
+        1,
+        8,
+        1,
+        1,
+        32767
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "global",
+      "budget": 148,
+      "predicted_us": 15.84276926083455,
+      "split": 64,
+      "samples_us": [
+        17.25119948387146,
+        17.195733388264973,
+        17.21493403116862,
+        17.220266660054524,
+        17.232000827789307,
+        17.169066270192463,
+        17.217065890630085
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            64,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 141072
+        }
+      ],
+      "verified": true,
+      "observed_split": 64,
+      "us": 17.217065890630085
+    },
+    {
+      "shape": [
+        1,
+        8,
+        1,
+        1,
+        65535
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "global",
+      "budget": 32,
+      "predicted_us": 26.952477945919377,
+      "split": 32,
+      "samples_us": [
+        17.951999107996624,
+        18.139733870824177,
+        18.009599049886067,
+        17.922133207321167,
+        18.033067385355633,
+        18.01813244819641,
+        18.09706687927246
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 141072
+        }
+      ],
+      "verified": true,
+      "observed_split": 32,
+      "us": 18.01813244819641
+    },
+    {
+      "shape": [
+        1,
+        8,
+        1,
+        1,
+        65535
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "evaluation",
+      "merge": "global",
+      "budget": 148,
+      "predicted_us": 20.24499175812951,
+      "split": 128,
+      "samples_us": [
+        23.307732741038006,
+        25.02080003420512,
+        24.987733364105225,
+        25.012266635894775,
+        25.04533330599467,
+        25.100799401601154,
+        25.042132536570232
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            128,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 141072
+        }
+      ],
+      "verified": true,
+      "observed_split": 128,
+      "us": 25.02080003420512
+    },
+    {
+      "shape": [
+        1,
+        16,
+        1,
+        1,
+        24575
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "regression",
+      "merge": "global",
+      "budget": 32,
+      "predicted_us": 15.387078590869889,
+      "split": 32,
+      "samples_us": [
+        12.454400459925333,
+        14.204800128936768,
+        14.236799875895182,
+        14.196266730626425,
+        14.189866185188293,
+        14.199466506640116,
+        14.102400342623392
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ16Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 149776
+        }
+      ],
+      "verified": true,
+      "observed_split": 32,
+      "us": 14.196266730626425
+    },
+    {
+      "shape": [
+        1,
+        16,
+        1,
+        1,
+        24575
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "regression",
+      "merge": "global",
+      "budget": 148,
+      "predicted_us": 14.44720573878707,
+      "split": 48,
+      "samples_us": [
+        16.243199507395428,
+        16.25173290570577,
+        16.220800081888836,
+        16.265599926312763,
+        16.20693306128184,
+        16.228266557057697,
+        16.228266557057697
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ16Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            48,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 149776
+        }
+      ],
+      "verified": true,
+      "observed_split": 48,
+      "us": 16.228266557057697
+    },
+    {
+      "shape": [
+        1,
+        16,
+        1,
+        1,
+        49151
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "regression",
+      "merge": "global",
+      "budget": 32,
+      "predicted_us": 22.033745577116793,
+      "split": 32,
+      "samples_us": [
+        17.117865880330402,
+        16.985599199930828,
+        16.965333620707195,
+        16.945066054662068,
+        16.985599199930828,
+        16.9813334941864,
+        16.96959932645162
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ16Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 149776
+        }
+      ],
+      "verified": true,
+      "observed_split": 32,
+      "us": 16.9813334941864
+    },
+    {
+      "shape": [
+        1,
+        16,
+        1,
+        1,
+        49151
+      ],
+      "phase": "generation",
+      "window": 0,
+      "purpose": "regression",
+      "merge": "global",
+      "budget": 148,
+      "predicted_us": 18.411215158836026,
+      "split": 96,
+      "samples_us": [
+        19.281067450841267,
+        20.873600244522095,
+        20.9333340326945,
+        20.9333340326945,
+        20.844799280166626,
+        20.860799153645832,
+        20.86720069249471
+      ],
+      "launches": [
+        {
+          "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "smem": 0
+        },
+        {
+          "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ16Kv256StaticGroupedSwapsAbForGen",
+          "grid": [
+            96,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "smem": 149776
+        }
+      ],
+      "verified": true,
+      "observed_split": 96,
+      "us": 20.86720069249471
+    }
+  ],
+  "pairs": [
+    {
+      "shape": [
+        1,
+        16,
+        1,
+        1,
+        8191
+      ],
+      "splits": [
+        16,
+        16
+      ],
+      "eligible": false,
+      "same_kernel": true,
+      "purpose": "evaluation",
+      "resolved": false,
+      "predicted_delta_us": 0.0,
+      "delta_us": 0.057599941889444395,
+      "correct": false,
+      "max_output_delta": 0.0
+    },
+    {
+      "shape": [
+        1,
+        16,
+        1,
+        1,
+        16383
+      ],
+      "splits": [
+        32,
+        32
+      ],
+      "eligible": false,
+      "same_kernel": true,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": 0.0,
+      "delta_us": 0.9450664122899379,
+      "correct": false,
+      "max_output_delta": 0.0
+    },
+    {
+      "shape": [
+        1,
+        16,
+        1,
+        1,
+        32767
+      ],
+      "splits": [
+        32,
+        64
+      ],
+      "eligible": true,
+      "same_kernel": true,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": -2.036593897791132,
+      "delta_us": 3.24906607468923,
+      "correct": false,
+      "max_output_delta": 0.0001220703125
+    },
+    {
+      "shape": [
+        1,
+        16,
+        1,
+        1,
+        65535
+      ],
+      "splits": [
+        32,
+        128
+      ],
+      "eligible": true,
+      "same_kernel": true,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": -6.227216050855272,
+      "delta_us": 6.565332412719727,
+      "correct": false,
+      "max_output_delta": 0.0001220703125
+    },
+    {
+      "shape": [
+        1,
+        32,
+        4,
+        1,
+        8191
+      ],
+      "splits": [
+        8,
+        16
+      ],
+      "eligible": true,
+      "same_kernel": true,
+      "purpose": "evaluation",
+      "resolved": false,
+      "predicted_delta_us": 5.558736160085555,
+      "delta_us": -0.8906672398249302,
+      "correct": false,
+      "max_output_delta": 0.000244140625
+    },
+    {
+      "shape": [
+        1,
+        32,
+        4,
+        1,
+        16383
+      ],
+      "splits": [
+        8,
+        32
+      ],
+      "eligible": true,
+      "same_kernel": false,
+      "purpose": "evaluation",
+      "resolved": false,
+      "predicted_delta_us": -13.880768117354123,
+      "delta_us": -0.7007996241251622,
+      "correct": true,
+      "max_output_delta": 0.000244140625
+    },
+    {
+      "shape": [
+        1,
+        32,
+        4,
+        1,
+        32767
+      ],
+      "splits": [
+        8,
+        37
+      ],
+      "eligible": true,
+      "same_kernel": false,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": -27.506743706487306,
+      "delta_us": -4.634666442871094,
+      "correct": true,
+      "max_output_delta": 0.0001220703125
+    },
+    {
+      "shape": [
+        1,
+        32,
+        4,
+        1,
+        65535
+      ],
+      "splits": [
+        8,
+        37
+      ],
+      "eligible": true,
+      "same_kernel": false,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": -50.027698383645685,
+      "delta_us": -13.101865847905476,
+      "correct": true,
+      "max_output_delta": 0.0001220703125
+    },
+    {
+      "shape": [
+        2,
+        32,
+        4,
+        1,
+        8191
+      ],
+      "splits": [
+        4,
+        16
+      ],
+      "eligible": true,
+      "same_kernel": false,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": -12.524597478268033,
+      "delta_us": -2.380800247192383,
+      "correct": true,
+      "max_output_delta": 0.00048828125
+    },
+    {
+      "shape": [
+        2,
+        32,
+        4,
+        1,
+        16383
+      ],
+      "splits": [
+        4,
+        18
+      ],
+      "eligible": true,
+      "same_kernel": false,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": -26.20651972991239,
+      "delta_us": -7.046399513880411,
+      "correct": true,
+      "max_output_delta": 0.000244140625
+    },
+    {
+      "shape": [
+        2,
+        32,
+        4,
+        1,
+        32767
+      ],
+      "splits": [
+        4,
+        18
+      ],
+      "eligible": true,
+      "same_kernel": false,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": -48.407994211742945,
+      "delta_us": -14.986666043599445,
+      "correct": true,
+      "max_output_delta": 0.000244140625
+    },
+    {
+      "shape": [
+        2,
+        32,
+        4,
+        1,
+        65535
+      ],
+      "splits": [
+        4,
+        18
+      ],
+      "eligible": true,
+      "same_kernel": false,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": -97.7389997925948,
+      "delta_us": -33.675734202067055,
+      "correct": true,
+      "max_output_delta": 0.0001220703125
+    },
+    {
+      "shape": [
+        4,
+        32,
+        8,
+        1,
+        8191
+      ],
+      "splits": [
+        1,
+        4
+      ],
+      "eligible": true,
+      "same_kernel": false,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": -40.265343588356444,
+      "delta_us": -16.980266571044922,
+      "correct": true,
+      "max_output_delta": 0.00048828125
+    },
+    {
+      "shape": [
+        4,
+        32,
+        8,
+        1,
+        16383
+      ],
+      "splits": [
+        1,
+        4
+      ],
+      "eligible": true,
+      "same_kernel": false,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": -87.12540606034639,
+      "delta_us": -35.584004720052086,
+      "correct": true,
+      "max_output_delta": 0.000244140625
+    },
+    {
+      "shape": [
+        4,
+        32,
+        8,
+        1,
+        32767
+      ],
+      "splits": [
+        1,
+        4
+      ],
+      "eligible": true,
+      "same_kernel": false,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": -180.84553100432635,
+      "delta_us": -72.27306365966795,
+      "correct": true,
+      "max_output_delta": 0.000244140625
+    },
+    {
+      "shape": [
+        4,
+        32,
+        8,
+        1,
+        65535
+      ],
+      "splits": [
+        1,
+        4
+      ],
+      "eligible": true,
+      "same_kernel": false,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": -368.2857808922861,
+      "delta_us": -146.76267306009927,
+      "correct": true,
+      "max_output_delta": 0.0001220703125
+    },
+    {
+      "shape": [
+        2,
+        16,
+        2,
+        1,
+        8191
+      ],
+      "splits": [
+        8,
+        16
+      ],
+      "eligible": true,
+      "same_kernel": true,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": 5.558736160085555,
+      "delta_us": -0.8341332276662197,
+      "correct": false,
+      "max_output_delta": 0.000244140625
+    },
+    {
+      "shape": [
+        2,
+        16,
+        2,
+        1,
+        16383
+      ],
+      "splits": [
+        8,
+        32
+      ],
+      "eligible": true,
+      "same_kernel": false,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": -13.880768117354123,
+      "delta_us": -0.709333022435505,
+      "correct": true,
+      "max_output_delta": 0.000244140625
+    },
+    {
+      "shape": [
+        2,
+        16,
+        2,
+        1,
+        32767
+      ],
+      "splits": [
+        8,
+        37
+      ],
+      "eligible": true,
+      "same_kernel": false,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": -27.506743706487306,
+      "delta_us": -4.918400446573894,
+      "correct": true,
+      "max_output_delta": 0.0001220703125
+    },
+    {
+      "shape": [
+        2,
+        16,
+        2,
+        1,
+        65535
+      ],
+      "splits": [
+        8,
+        37
+      ],
+      "eligible": true,
+      "same_kernel": false,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": -50.027698383645685,
+      "delta_us": -13.226664066314697,
+      "correct": true,
+      "max_output_delta": 0.0001220703125
+    },
+    {
+      "shape": [
+        4,
+        16,
+        2,
+        1,
+        8191
+      ],
+      "splits": [
+        4,
+        16
+      ],
+      "eligible": true,
+      "same_kernel": false,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": -12.524597478268033,
+      "delta_us": -2.3520002762476597,
+      "correct": true,
+      "max_output_delta": 0.00048828125
+    },
+    {
+      "shape": [
+        4,
+        16,
+        2,
+        1,
+        16383
+      ],
+      "splits": [
+        4,
+        18
+      ],
+      "eligible": true,
+      "same_kernel": false,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": -26.20651972991239,
+      "delta_us": -6.944000720977783,
+      "correct": true,
+      "max_output_delta": 0.000244140625
+    },
+    {
+      "shape": [
+        4,
+        16,
+        2,
+        1,
+        32767
+      ],
+      "splits": [
+        4,
+        18
+      ],
+      "eligible": true,
+      "same_kernel": false,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": -48.407994211742945,
+      "delta_us": -14.821332693099972,
+      "correct": true,
+      "max_output_delta": 0.000244140625
+    },
+    {
+      "shape": [
+        4,
+        16,
+        2,
+        1,
+        65535
+      ],
+      "splits": [
+        4,
+        18
+      ],
+      "eligible": true,
+      "same_kernel": false,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": -97.7389997925948,
+      "delta_us": -33.55413277943929,
+      "correct": true,
+      "max_output_delta": 0.0001220703125
+    },
+    {
+      "shape": [
+        8,
+        32,
+        4,
+        1,
+        8191
+      ],
+      "splits": [
+        1,
+        4
+      ],
+      "eligible": true,
+      "same_kernel": false,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": -33.717574513479896,
+      "delta_us": -17.14986761411031,
+      "correct": true,
+      "max_output_delta": 0.00048828125
+    },
+    {
+      "shape": [
+        8,
+        32,
+        4,
+        1,
+        16383
+      ],
+      "splits": [
+        1,
+        4
+      ],
+      "eligible": true,
+      "same_kernel": false,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": -80.57763698546987,
+      "delta_us": -35.627734661102295,
+      "correct": true,
+      "max_output_delta": 0.000244140625
+    },
+    {
+      "shape": [
+        8,
+        32,
+        4,
+        1,
+        32767
+      ],
+      "splits": [
+        1,
+        4
+      ],
+      "eligible": true,
+      "same_kernel": false,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": -174.29776192944973,
+      "delta_us": -72.70507812499999,
+      "correct": true,
+      "max_output_delta": 0.000244140625
+    },
+    {
+      "shape": [
+        8,
+        32,
+        4,
+        1,
+        65535
+      ],
+      "splits": [
+        1,
+        4
+      ],
+      "eligible": true,
+      "same_kernel": false,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": -361.73801181740964,
+      "delta_us": -146.41493161519367,
+      "correct": true,
+      "max_output_delta": 0.0001220703125
+    },
+    {
+      "shape": [
+        1,
+        8,
+        1,
+        1,
+        8191
+      ],
+      "splits": [
+        16,
+        16
+      ],
+      "eligible": false,
+      "same_kernel": true,
+      "purpose": "evaluation",
+      "resolved": false,
+      "predicted_delta_us": 0.0,
+      "delta_us": 0.07893343766530236,
+      "correct": false,
+      "max_output_delta": 0.0
+    },
+    {
+      "shape": [
+        1,
+        8,
+        1,
+        1,
+        16383
+      ],
+      "splits": [
+        32,
+        32
+      ],
+      "eligible": false,
+      "same_kernel": true,
+      "purpose": "evaluation",
+      "resolved": false,
+      "predicted_delta_us": 0.0,
+      "delta_us": 0.6634672482808437,
+      "correct": false,
+      "max_output_delta": 0.0
+    },
+    {
+      "shape": [
+        1,
+        8,
+        1,
+        1,
+        32767
+      ],
+      "splits": [
+        32,
+        64
+      ],
+      "eligible": true,
+      "same_kernel": true,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": -2.149708756213032,
+      "delta_us": 2.9727995395660383,
+      "correct": false,
+      "max_output_delta": 0.0001220703125
+    },
+    {
+      "shape": [
+        1,
+        8,
+        1,
+        1,
+        65535
+      ],
+      "splits": [
+        32,
+        128
+      ],
+      "eligible": true,
+      "same_kernel": true,
+      "purpose": "evaluation",
+      "resolved": true,
+      "predicted_delta_us": -6.707486187789868,
+      "delta_us": 7.002667586008709,
+      "correct": false,
+      "max_output_delta": 0.0001220703125
+    },
+    {
+      "shape": [
+        1,
+        16,
+        1,
+        1,
+        24575
+      ],
+      "splits": [
+        32,
+        48
+      ],
+      "eligible": true,
+      "same_kernel": true,
+      "purpose": "regression",
+      "resolved": true,
+      "predicted_delta_us": -0.9398728520828197,
+      "delta_us": 2.0319998264312726,
+      "correct": false,
+      "max_output_delta": 0.000244140625
+    },
+    {
+      "shape": [
+        1,
+        16,
+        1,
+        1,
+        49151
+      ],
+      "splits": [
+        32,
+        96
+      ],
+      "eligible": true,
+      "same_kernel": true,
+      "purpose": "regression",
+      "resolved": true,
+      "predicted_delta_us": -3.6225304182807676,
+      "delta_us": 3.8858671983083077,
+      "correct": false,
+      "max_output_delta": 0.0001220703125
+    }
+  ]
+}

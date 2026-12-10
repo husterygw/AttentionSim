@@ -1,0 +1,585 @@
+{
+  "forecast_id": "28d4dc8728d15637fb5ff82c18901b952d1be4eff365f023627bc4788259090b",
+  "raw_id": "d734c7928aa3150ca8a8c077c45dae12fd789cf8c8ce30a2b8deeccc292eb82a",
+  "profile_id": "a20decd10eaa0d774bf25ed556043489204c4a176414aa3bd5204f0fbc1815b7",
+  "boundary": "union of occupied GPU intervals from input GEMM through output projection",
+  "passed_groups": 6,
+  "errors": {
+    "generation": {
+      "n": 144,
+      "p50": 7.073294280519421,
+      "p90": 12.525440852269165,
+      "median_bias_pct": -7.073294280519421,
+      "passed": true
+    },
+    "generation/bf16/bf16/bf16": {
+      "n": 24,
+      "p50": 10.973072304825621,
+      "p90": 12.65237189477846,
+      "median_bias_pct": -10.973072304825621,
+      "passed": true,
+      "planned": 24
+    },
+    "generation/bf16/bf16/fp8_block": {
+      "n": 24,
+      "p50": 5.3528776508430305,
+      "p90": 12.7805238064544,
+      "median_bias_pct": -5.3528776508430305,
+      "passed": true,
+      "planned": 24
+    },
+    "generation/bf16/bf16/nvfp4": {
+      "n": 24,
+      "p50": 2.7959986130510597,
+      "p90": 10.01994030303051,
+      "median_bias_pct": -2.7959986130510597,
+      "passed": true,
+      "planned": 24
+    },
+    "generation/bf16/fp8/bf16": {
+      "n": 24,
+      "p50": 9.580330245806845,
+      "p90": 13.511551479822105,
+      "median_bias_pct": -9.580330245806845,
+      "passed": true,
+      "planned": 24
+    },
+    "generation/bf16/fp8/fp8_block": {
+      "n": 24,
+      "p50": 5.270745866961379,
+      "p90": 10.425217785416242,
+      "median_bias_pct": -5.270745866961379,
+      "passed": true,
+      "planned": 24
+    },
+    "generation/bf16/fp8/nvfp4": {
+      "n": 24,
+      "p50": 3.279515902400343,
+      "p90": 7.95731816331478,
+      "median_bias_pct": -3.279515902400343,
+      "passed": true,
+      "planned": 24
+    }
+  },
+  "worst": {
+    "generation/bf16/bf16/bf16": {
+      "case": {
+        "split": "worker_decode_holdout",
+        "phase": "generation",
+        "b": 1,
+        "h": 128,
+        "q": 1,
+        "p": 2062,
+        "compute": "bf16",
+        "cache": "bf16",
+        "gemm": "bf16",
+        "capture_max_length": 8192
+      },
+      "predicted_us": 92.75514751825271,
+      "measured_us": 109.6630859375,
+      "ape_pct": 15.418076442681528,
+      "stages": {
+        "core": {
+          "trace_us": 21.919,
+          "predicted_us": 15.554405916686264,
+          "delta_us": 6.364594083313737
+        },
+        "dual_norm": {
+          "trace_us": 3.04,
+          "predicted_us": 3.2688507713216364,
+          "delta_us": -0.22885077132163634
+        },
+        "input_proj": {
+          "trace_us": 8.416,
+          "predicted_us": 5.846274688126119,
+          "delta_us": 2.5697253118738814
+        },
+        "kv_update": {
+          "trace_us": 2.112,
+          "predicted_us": 1.9922349239620079,
+          "delta_us": 0.11976507603799225
+        },
+        "output_proj": {
+          "trace_us": 45.728,
+          "predicted_us": 41.40848969698166,
+          "delta_us": 4.31951030301834
+        },
+        "q_absorb": {
+          "trace_us": 5.824,
+          "predicted_us": 5.799999926239252,
+          "delta_us": 0.024000073760747753
+        },
+        "q_prepare": {
+          "trace_us": 2.656,
+          "predicted_us": 2.641613756192483,
+          "delta_us": 0.014386243807517296
+        },
+        "q_proj": {
+          "trace_us": 17.024,
+          "predicted_us": 8.483763099319901,
+          "delta_us": 8.5402369006801
+        },
+        "rope": {
+          "trace_us": 4.256,
+          "predicted_us": 3.707514619141213,
+          "delta_us": 0.5484853808587871
+        },
+        "unattributed": {
+          "trace_us": 0,
+          "predicted_us": 0,
+          "delta_us": 0
+        },
+        "v_up": {
+          "trace_us": 5.631,
+          "predicted_us": 4.052000120282173,
+          "delta_us": 1.578999879717827
+        }
+      }
+    },
+    "generation/bf16/bf16/fp8_block": {
+      "case": {
+        "split": "worker_decode_holdout",
+        "phase": "generation",
+        "b": 1,
+        "h": 128,
+        "q": 1,
+        "p": 2062,
+        "compute": "bf16",
+        "cache": "bf16",
+        "gemm": "fp8_block",
+        "capture_max_length": 8192
+      },
+      "predicted_us": 83.21569201942818,
+      "measured_us": 97.662109375,
+      "ape_pct": 14.792243837475304,
+      "stages": {
+        "core": {
+          "trace_us": 21.632,
+          "predicted_us": 15.554405916686264,
+          "delta_us": 6.077594083313738
+        },
+        "dual_norm": {
+          "trace_us": 3.008,
+          "predicted_us": 3.2688507713216364,
+          "delta_us": -0.26085077132163637
+        },
+        "input_proj": {
+          "trace_us": 11.136,
+          "predicted_us": 7.0378472952884295,
+          "delta_us": 4.09815270471157
+        },
+        "kv_update": {
+          "trace_us": 2.08,
+          "predicted_us": 1.9922349239620079,
+          "delta_us": 0.08776507603799222
+        },
+        "output_proj": {
+          "trace_us": 25.215,
+          "predicted_us": 24.028772517118014,
+          "delta_us": 1.1862274828819857
+        },
+        "output_quant": {
+          "trace_us": 5.664,
+          "predicted_us": 5.007401481825791,
+          "delta_us": 0.6565985181742091
+        },
+        "q_absorb": {
+          "trace_us": 6.88,
+          "predicted_us": 5.799999926239252,
+          "delta_us": 1.0800000737607478
+        },
+        "q_prepare": {
+          "trace_us": 2.848,
+          "predicted_us": 2.641613756192483,
+          "delta_us": 0.20638624380751702
+        },
+        "q_proj": {
+          "trace_us": 14.368,
+          "predicted_us": 10.125050691370916,
+          "delta_us": 4.242949308629084
+        },
+        "rope": {
+          "trace_us": 3.872,
+          "predicted_us": 3.707514619141213,
+          "delta_us": 0.16448538085878672
+        },
+        "unattributed": {
+          "trace_us": 0,
+          "predicted_us": 0,
+          "delta_us": 0
+        },
+        "v_up": {
+          "trace_us": 5.632,
+          "predicted_us": 4.052000120282173,
+          "delta_us": 1.5799998797178265
+        }
+      }
+    },
+    "generation/bf16/bf16/nvfp4": {
+      "case": {
+        "split": "worker_decode_holdout",
+        "phase": "generation",
+        "b": 1,
+        "h": 128,
+        "q": 1,
+        "p": 2062,
+        "compute": "bf16",
+        "cache": "bf16",
+        "gemm": "nvfp4",
+        "capture_max_length": 8192
+      },
+      "predicted_us": 68.11233372249814,
+      "measured_us": 78.3681640625,
+      "ape_pct": 13.086730386873246,
+      "stages": {
+        "core": {
+          "trace_us": 21.984,
+          "predicted_us": 15.554405916686264,
+          "delta_us": 6.429594083313738
+        },
+        "dual_norm": {
+          "trace_us": 2.432,
+          "predicted_us": 3.2688507713216364,
+          "delta_us": -0.8368507713216364
+        },
+        "input_proj": {
+          "trace_us": 6.624,
+          "predicted_us": 5.5040659470329905,
+          "delta_us": 1.1199340529670092
+        },
+        "kv_update": {
+          "trace_us": 1.951,
+          "predicted_us": 1.9922349239620079,
+          "delta_us": -0.041234923962007786
+        },
+        "output_proj": {
+          "trace_us": 16.257,
+          "predicted_us": 13.786262390138983,
+          "delta_us": 2.4707376098610183
+        },
+        "output_quant": {
+          "trace_us": 5.631,
+          "predicted_us": 4.924099303965915,
+          "delta_us": 0.7069006960340856
+        },
+        "q_absorb": {
+          "trace_us": 7.617,
+          "predicted_us": 5.799999926239252,
+          "delta_us": 1.817000073760748
+        },
+        "q_prepare": {
+          "trace_us": 2.657,
+          "predicted_us": 2.641613756192483,
+          "delta_us": 0.015386243807517186
+        },
+        "q_proj": {
+          "trace_us": 9.312,
+          "predicted_us": 6.881286047535223,
+          "delta_us": 2.4307139524647763
+        },
+        "rope": {
+          "trace_us": 3.968,
+          "predicted_us": 3.707514619141213,
+          "delta_us": 0.2604853808587868
+        },
+        "unattributed": {
+          "trace_us": 0,
+          "predicted_us": 0,
+          "delta_us": 0
+        },
+        "v_up": {
+          "trace_us": 5.888,
+          "predicted_us": 4.052000120282173,
+          "delta_us": 1.8359998797178267
+        }
+      }
+    },
+    "generation/bf16/fp8/bf16": {
+      "case": {
+        "split": "worker_decode_holdout",
+        "phase": "generation",
+        "b": 32,
+        "h": 128,
+        "q": 1,
+        "p": 112,
+        "compute": "bf16",
+        "cache": "fp8",
+        "gemm": "bf16",
+        "capture_max_length": 8192
+      },
+      "predicted_us": 97.22154325404234,
+      "measured_us": 113.59765625,
+      "ape_pct": 14.415889848922525,
+      "stages": {
+        "core": {
+          "trace_us": 9.536,
+          "predicted_us": 9.368300050952406,
+          "delta_us": 0.16769994904759322
+        },
+        "core_reduction": {
+          "trace_us": 5.792,
+          "predicted_us": 5.601910909366268,
+          "delta_us": 0.19008909063373203
+        },
+        "dual_norm": {
+          "trace_us": 2.848,
+          "predicted_us": 3.314657589876133,
+          "delta_us": -0.4666575898761329
+        },
+        "input_proj": {
+          "trace_us": 13.472,
+          "predicted_us": 5.846274688126119,
+          "delta_us": 7.625725311873881
+        },
+        "kv_update": {
+          "trace_us": 2.88,
+          "predicted_us": 2.2786928038862833,
+          "delta_us": 0.6013071961137166
+        },
+        "output_proj": {
+          "trace_us": 47.073,
+          "predicted_us": 41.40848969698166,
+          "delta_us": 5.664510303018339
+        },
+        "q_absorb": {
+          "trace_us": 6.016,
+          "predicted_us": 5.807999987155199,
+          "delta_us": 0.20800001284480096
+        },
+        "q_prepare": {
+          "trace_us": 4.704,
+          "predicted_us": 4.711937994710347,
+          "delta_us": -0.007937994710347063
+        },
+        "q_proj": {
+          "trace_us": 16.512,
+          "predicted_us": 8.483763099319901,
+          "delta_us": 8.028236900680099
+        },
+        "rope": {
+          "trace_us": 5.696,
+          "predicted_us": 5.705585481083078,
+          "delta_us": -0.009585481083078662
+        },
+        "unattributed": {
+          "trace_us": 0,
+          "predicted_us": 0,
+          "delta_us": 0
+        },
+        "v_up": {
+          "trace_us": 5.728,
+          "predicted_us": 4.693930952584949,
+          "delta_us": 1.0340690474150511
+        }
+      }
+    },
+    "generation/bf16/fp8/fp8_block": {
+      "case": {
+        "split": "worker_decode_holdout",
+        "phase": "generation",
+        "b": 2,
+        "h": 128,
+        "q": 1,
+        "p": 496,
+        "compute": "bf16",
+        "cache": "fp8",
+        "gemm": "fp8_block",
+        "capture_max_length": 8192
+      },
+      "predicted_us": 79.44664718349418,
+      "measured_us": 89.859375,
+      "ape_pct": 11.587803516890494,
+      "stages": {
+        "core": {
+          "trace_us": 15.457,
+          "predicted_us": 12.038909255751669,
+          "delta_us": 3.4180907442483317
+        },
+        "dual_norm": {
+          "trace_us": 3.104,
+          "predicted_us": 3.2703284106298462,
+          "delta_us": -0.16632841062984616
+        },
+        "input_proj": {
+          "trace_us": 10.72,
+          "predicted_us": 7.047052713535927,
+          "delta_us": 3.6729472864640735
+        },
+        "kv_update": {
+          "trace_us": 2.625,
+          "predicted_us": 2.036219298981835,
+          "delta_us": 0.5887807010181652
+        },
+        "output_proj": {
+          "trace_us": 25.153,
+          "predicted_us": 24.22211080255475,
+          "delta_us": 0.93088919744525
+        },
+        "output_quant": {
+          "trace_us": 5.504,
+          "predicted_us": 5.152958484682292,
+          "delta_us": 0.351041515317708
+        },
+        "q_absorb": {
+          "trace_us": 6.816,
+          "predicted_us": 5.787999927997589,
+          "delta_us": 1.0280000720024107
+        },
+        "q_prepare": {
+          "trace_us": 1.953,
+          "predicted_us": 1.876913388905825,
+          "delta_us": 0.07608661109417514
+        },
+        "q_proj": {
+          "trace_us": 14.145,
+          "predicted_us": 10.148004461546497,
+          "delta_us": 3.9969955384535023
+        },
+        "rope": {
+          "trace_us": 4.095,
+          "predicted_us": 3.7719685179135314,
+          "delta_us": 0.32303148208646837
+        },
+        "unattributed": {
+          "trace_us": 0,
+          "predicted_us": 0,
+          "delta_us": 0
+        },
+        "v_up": {
+          "trace_us": 5.664,
+          "predicted_us": 4.094181920994412,
+          "delta_us": 1.5698180790055876
+        }
+      }
+    },
+    "generation/bf16/fp8/nvfp4": {
+      "case": {
+        "split": "worker_decode_holdout",
+        "phase": "generation",
+        "b": 2,
+        "h": 128,
+        "q": 1,
+        "p": 112,
+        "compute": "bf16",
+        "cache": "fp8",
+        "gemm": "nvfp4",
+        "capture_max_length": 8192
+      },
+      "predicted_us": 63.569949725066344,
+      "measured_us": 70.14453125,
+      "ape_pct": 9.372906779434299,
+      "stages": {
+        "core": {
+          "trace_us": 16.064,
+          "predicted_us": 11.539239791244572,
+          "delta_us": 4.524760208755428
+        },
+        "dual_norm": {
+          "trace_us": 2.144,
+          "predicted_us": 3.2703284106298462,
+          "delta_us": -1.1263284106298461
+        },
+        "input_proj": {
+          "trace_us": 7.008,
+          "predicted_us": 5.5040659470329905,
+          "delta_us": 1.5039340529670095
+        },
+        "kv_update": {
+          "trace_us": 2.432,
+          "predicted_us": 2.036219298981835,
+          "delta_us": 0.3957807010181651
+        },
+        "output_proj": {
+          "trace_us": 16.352,
+          "predicted_us": 13.883647169864606,
+          "delta_us": 2.4683528301353945
+        },
+        "output_quant": {
+          "trace_us": 5.217,
+          "predicted_us": 4.924099303965915,
+          "delta_us": 0.292900696034085
+        },
+        "q_absorb": {
+          "trace_us": 6.656,
+          "predicted_us": 5.787999927997589,
+          "delta_us": 0.8680000720024106
+        },
+        "q_prepare": {
+          "trace_us": 1.792,
+          "predicted_us": 1.876913388905825,
+          "delta_us": -0.0849133889058249
+        },
+        "q_proj": {
+          "trace_us": 8.576,
+          "predicted_us": 6.881286047535223,
+          "delta_us": 1.6947139524647774
+        },
+        "rope": {
+          "trace_us": 3.68,
+          "predicted_us": 3.7719685179135314,
+          "delta_us": -0.09196851791353122
+        },
+        "unattributed": {
+          "trace_us": 0,
+          "predicted_us": 0,
+          "delta_us": 0
+        },
+        "v_up": {
+          "trace_us": 5.6,
+          "predicted_us": 4.094181920994412,
+          "delta_us": 1.5058180790055875
+        }
+      }
+    }
+  },
+  "failures": {},
+  "directions": {
+    "generation/fp8_block": {
+      "pairs": 48,
+      "informative": 41,
+      "correct": 35,
+      "passed": true,
+      "ratio_error": {
+        "n": 41,
+        "p50": 3.2247597275934847,
+        "p90": 11.40783466601556,
+        "median_bias_pct": -3.2247597275934847,
+        "passed": true
+      }
+    },
+    "generation/nvfp4": {
+      "pairs": 48,
+      "informative": 48,
+      "correct": 48,
+      "passed": true,
+      "ratio_error": {
+        "n": 48,
+        "p50": 6.054208040808301,
+        "p90": 10.669299982540082,
+        "median_bias_pct": -6.054208040808301,
+        "passed": true
+      }
+    }
+  },
+  "span_to_busy_median": {
+    "generation": 1.00387017863738
+  },
+  "decode_profile_id": "74ef868192e71cc909f8417905ed96e5f62006d9874ae76474c9754cc886e247",
+  "reduction_dispatch_matches": {
+    "generation/bf16/bf16/bf16": 24,
+    "generation/bf16/bf16/fp8_block": 24,
+    "generation/bf16/bf16/nvfp4": 24,
+    "generation/bf16/fp8/bf16": 24,
+    "generation/bf16/fp8/fp8_block": 24,
+    "generation/bf16/fp8/nvfp4": 24
+  },
+  "span_errors": {
+    "generation": {
+      "n": 144,
+      "p50": 7.6617406297480315,
+      "p90": 12.881610614105478,
+      "median_bias_pct": -7.6617406297480315,
+      "passed": true
+    }
+  }
+}

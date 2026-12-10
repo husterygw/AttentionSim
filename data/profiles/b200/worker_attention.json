@@ -1,0 +1,261 @@
+{
+  "schema": 1,
+  "device": "b200",
+  "vllm": "0.32.0",
+  "primitive_sha256": "0f37d9604f1318c8ee7db29107c7283728b46b67a94e8e28e7f8c4509f6d6e10",
+  "services": {
+    "dense-1-bf16-chunk": {
+      "attention_gflop": 0.30845397416186754,
+      "cache_mb": 1.266221765733551,
+      "critical_key_tiles": 1.1999425711876812,
+      "tile_waves": 7.180929593567809
+    },
+    "dense-1-bf16-prefill": {
+      "attention_gflop": 0.6425130675385865,
+      "cache_mb": 9.760255627244025,
+      "startup": 6.269171096862738,
+      "tile_waves": 1.13817937042158
+    },
+    "dense-1-fp8-chunk": {
+      "attention_gflop": 0.2663803874987644,
+      "cache_mb": 2.078772861675547,
+      "critical_key_tiles": 1.1032586115688472,
+      "tile_waves": 6.64383398383088
+    },
+    "dense-1-fp8-prefill": {
+      "attention_gflop": 0.5873670480579875,
+      "cache_mb": 16.33330645192713,
+      "startup": 6.065652640919056,
+      "tile_waves": 1.2027851893725665
+    },
+    "dense-32-bf16-chunk": {
+      "attention_gflop": 0.2843976130795528,
+      "cache_mb": 0.07723294950872728,
+      "critical_key_tiles": 1.2789094418244797,
+      "startup": 0.3768193774977271,
+      "tile_waves": 7.2445527127032
+    },
+    "dense-32-bf16-decode": {
+      "cache_mb": 0.19189678383099099,
+      "hbm_mb": 0.15053388247661847,
+      "key_chunks": 0.005885193876265882,
+      "startup": 6.558304884096817
+    },
+    "dense-32-bf16-prefill": {
+      "attention_gflop": 0.6589504274944759,
+      "cache_mb": 0.3068786402438531,
+      "startup": 6.0791251719067905,
+      "tile_waves": 1.2973831819936705
+    },
+    "dense-32-fp8-chunk": {
+      "attention_gflop": 0.26343301066327307,
+      "cache_mb": 0.09678908878099896,
+      "critical_key_tiles": 1.1442059059697995,
+      "startup": 0.5862478222299525,
+      "tile_waves": 6.4492040399541954
+    },
+    "dense-32-fp8-decode": {
+      "cache_mb": 0.18575237698680055,
+      "hbm_mb": 0.16184536503755076,
+      "key_chunks": 0.02356071439417126,
+      "startup": 6.367653234356445
+    },
+    "dense-32-fp8-prefill": {
+      "attention_gflop": 0.6004679077425096,
+      "cache_mb": 0.5342349708142478,
+      "startup": 6.086016458324149,
+      "tile_waves": 1.1008738614667553
+    },
+    "dense-8-bf16-chunk": {
+      "attention_gflop": 0.29714332912945357,
+      "cache_mb": 0.19672607935392517,
+      "critical_key_tiles": 1.2326656636149964,
+      "tile_waves": 7.2448651089447536
+    },
+    "dense-8-bf16-decode": {
+      "cache_mb": 0.15463001112316985,
+      "hbm_mb": 0.17859402040522832,
+      "key_chunks": 0.1553245603915981,
+      "startup": 6.996699415125885
+    },
+    "dense-8-bf16-prefill": {
+      "attention_gflop": 0.6437196044277487,
+      "cache_mb": 1.2296419524938096,
+      "startup": 6.167408864861018,
+      "tile_waves": 1.1955812999172162
+    },
+    "dense-8-fp8-chunk": {
+      "attention_gflop": 0.25909032128114134,
+      "cache_mb": 0.3063781390117113,
+      "critical_key_tiles": 1.1275510506677735,
+      "startup": 0.018707785397148985,
+      "tile_waves": 6.632216158617079
+    },
+    "dense-8-fp8-decode": {
+      "cache_mb": 0.140410980955626,
+      "hbm_mb": 0.21590313390932137,
+      "key_chunks": 0.1498033644897839,
+      "startup": 6.645904755784059
+    },
+    "dense-8-fp8-prefill": {
+      "attention_gflop": 0.5915819212881919,
+      "cache_mb": 2.094131557231806,
+      "startup": 6.05045837733354,
+      "tile_waves": 1.138037428263788
+    },
+    "gdn-prompt-batched": {
+      "startup": 1.5600862045790116,
+      "state_waves": 15.178685301857087,
+      "tokens_k": 9.050616882198002
+    },
+    "gdn-prompt-single": {
+      "startup": 39.823463725676,
+      "tokens_k": 29.588881643499896
+    },
+    "kda-decode": {
+      "startup": 8.612877911000558,
+      "state_mb": 0.12853198433775603
+    }
+  },
+  "primitive_routes": {
+    "dense-1-bf16-chunk": [
+      [
+        "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16VarSeqQ256Kv128PersistentContext"
+      ]
+    ],
+    "dense-1-bf16-prefill": [
+      [
+        "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16VarSeqQ256Kv128PersistentContext"
+      ]
+    ],
+    "dense-1-fp8-chunk": [
+      [
+        "fmhaSm100aKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ256Kv128PersistentContext"
+      ]
+    ],
+    "dense-1-fp8-prefill": [
+      [
+        "fmhaSm100aKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ256Kv128PersistentContext"
+      ]
+    ],
+    "dense-32-bf16-chunk": [
+      [
+        "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16VarSeqQ256Kv128PersistentContext"
+      ]
+    ],
+    "dense-32-bf16-decode": [
+      [
+        "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen"
+      ],
+      [
+        "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+      ]
+    ],
+    "dense-32-bf16-prefill": [
+      [
+        "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16VarSeqQ256Kv128PersistentContext"
+      ]
+    ],
+    "dense-32-fp8-chunk": [
+      [
+        "fmhaSm100aKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ256Kv128PersistentContext"
+      ]
+    ],
+    "dense-32-fp8-decode": [
+      [
+        "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen"
+      ],
+      [
+        "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+      ]
+    ],
+    "dense-32-fp8-prefill": [
+      [
+        "fmhaSm100aKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ256Kv128PersistentContext"
+      ]
+    ],
+    "dense-8-bf16-chunk": [
+      [
+        "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16VarSeqQ256Kv128PersistentContext"
+      ]
+    ],
+    "dense-8-bf16-decode": [
+      [
+        "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen"
+      ],
+      [
+        "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen"
+      ],
+      [
+        "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+      ]
+    ],
+    "dense-8-bf16-prefill": [
+      [
+        "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16VarSeqQ256Kv128PersistentContext"
+      ]
+    ],
+    "dense-8-fp8-chunk": [
+      [
+        "fmhaSm100aKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ256Kv128PersistentContext"
+      ]
+    ],
+    "dense-8-fp8-decode": [
+      [
+        "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen"
+      ],
+      [
+        "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen"
+      ],
+      [
+        "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+      ]
+    ],
+    "dense-8-fp8-prefill": [
+      [
+        "fmhaSm100aKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ256Kv128PersistentContext"
+      ]
+    ],
+    "gdn-prompt-batched": [
+      [
+        "ChunkedKernel"
+      ]
+    ],
+    "gdn-prompt-single": [
+      [
+        "CPDeltaRule",
+        "CPDeltaRule",
+        "CPDeltaRule",
+        "CPDeltaRule"
+      ]
+    ],
+    "kda-decode": [
+      [
+        "kda_decode_fusion_many_heads_kernel"
+      ]
+    ]
+  },
+  "verified": [
+    "dense-1-bf16-chunk",
+    "dense-1-bf16-prefill",
+    "dense-1-fp8-chunk",
+    "dense-1-fp8-prefill",
+    "dense-32-bf16-chunk",
+    "dense-32-bf16-decode",
+    "dense-32-bf16-prefill",
+    "dense-32-fp8-chunk",
+    "dense-32-fp8-decode",
+    "dense-32-fp8-prefill",
+    "dense-8-bf16-chunk",
+    "dense-8-bf16-decode",
+    "dense-8-bf16-prefill",
+    "dense-8-fp8-chunk",
+    "dense-8-fp8-decode",
+    "dense-8-fp8-prefill",
+    "gdn-chunk",
+    "gdn-decode",
+    "gdn-prefill",
+    "kda-decode"
+  ],
+  "id": "1555ed90d36ce4a0dc71c9ce4636f8a49f2ebf91465b09ec6459a710ddccd8b9"
+}

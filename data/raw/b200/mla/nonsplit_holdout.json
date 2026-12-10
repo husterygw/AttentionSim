@@ -1,0 +1,2756 @@
+{
+  "forecast_id": "fafc7a00f740c118df109f4a5e7f608b86857d94868cd0d61d365488c67c93e0",
+  "boundary": "prepared_mla_core",
+  "catalog_default_routes": {
+    "FLASHINFER_MLA/FLASHINFER_MLA": 72,
+    "FLASH_ATTN/FLASH_ATTN": 904
+  },
+  "device": "NVIDIA B200",
+  "uuid": "6c73cf23-7823-89b2-6935-606cdcacd19a",
+  "torch": "2.13.0+cu130",
+  "cuda": "13.0",
+  "vllm": "0.32.0",
+  "flashinfer": "0.7.0.post1",
+  "collector_sha256": "56648c6dd680184b72fd335b5e35c2558afd3d23911ead10da2f58c8c5e41d91",
+  "bench_sha256": "ce8ea66d28306b9fdab373d7f51d18b522c6316db59b37a24f805894d4d6c147",
+  "fa4_sha256": "827fc6a2d4ef8d1cc3ac991d33cab5cbe5a66ec7a82c9636ebf64b61ad780773",
+  "rows": [
+    {
+      "shape": [
+        32,
+        1,
+        64
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          192,
+          192,
+          1
+        ],
+        "k_stride": [
+          192,
+          192,
+          1
+        ],
+        "v_stride": [
+          256,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.335999816656113,
+        7.187999784946442,
+        7.147999946027994,
+        7.151999976485968,
+        8.191999979317188,
+        7.120000198483467,
+        7.139999885112047
+      ]
+    },
+    {
+      "shape": [
+        256,
+        1,
+        128
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          192,
+          192,
+          1
+        ],
+        "k_stride": [
+          192,
+          192,
+          1
+        ],
+        "v_stride": [
+          256,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        11.264000087976456,
+        12.07599975168705,
+        11.876000091433525,
+        12.044000439345837,
+        11.831999756395817,
+        11.951999738812447,
+        11.739999987185001
+      ]
+    },
+    {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          192,
+          192,
+          1
+        ],
+        "k_stride": [
+          192,
+          192,
+          1
+        ],
+        "v_stride": [
+          256,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            8,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        31.491998583078384,
+        32.3759987950325,
+        32.29999914765358,
+        32.2519987821579,
+        32.30400010943413,
+        32.15999901294708,
+        32.29999914765358
+      ]
+    },
+    {
+      "shape": [
+        256,
+        1,
+        256
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          192,
+          192,
+          1
+        ],
+        "k_stride": [
+          192,
+          192,
+          1
+        ],
+        "v_stride": [
+          256,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        19.195999950170517,
+        19.82400007545948,
+        19.79600079357624,
+        19.7720006108284,
+        19.936000928282738,
+        19.66400071978569,
+        19.711999222636223
+      ]
+    },
+    {
+      "shape": [
+        2,
+        1,
+        32768
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          192,
+          192,
+          1
+        ],
+        "k_stride": [
+          192,
+          192,
+          1
+        ],
+        "v_stride": [
+          256,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            257,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        438.7519955635071,
+        438.9120042324066,
+        439.40800428390503,
+        439.6679997444153,
+        439.1799867153168,
+        438.1040036678314,
+        438.47599625587463
+      ]
+    },
+    {
+      "shape": [
+        4,
+        1,
+        3072
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          192,
+          192,
+          1
+        ],
+        "k_stride": [
+          192,
+          192,
+          1
+        ],
+        "v_stride": [
+          256,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            51,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        52.480001002550125,
+        53.00400033593178,
+        52.928000688552856,
+        52.91200056672096,
+        53.02400141954422,
+        52.955999970436096,
+        52.827998995780945
+      ]
+    },
+    {
+      "shape": [
+        32,
+        2,
+        128
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          384,
+          192,
+          1
+        ],
+        "k_stride": [
+          384,
+          192,
+          1
+        ],
+        "v_stride": [
+          512,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            64,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.6559999249875546,
+        7.60400015860796,
+        7.499999832361937,
+        7.459999993443489,
+        7.38399988040328,
+        7.296000141650438,
+        7.356000132858753
+      ]
+    },
+    {
+      "shape": [
+        256,
+        2,
+        32
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          384,
+          192,
+          1
+        ],
+        "k_stride": [
+          384,
+          192,
+          1
+        ],
+        "v_stride": [
+          512,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        16.680000349879265,
+        17.588000744581223,
+        17.419999465346336,
+        17.19599962234497,
+        17.187999561429024,
+        17.232000827789307,
+        17.22400076687336
+      ]
+    },
+    {
+      "shape": [
+        2,
+        2,
+        1536
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          384,
+          192,
+          1
+        ],
+        "k_stride": [
+          384,
+          192,
+          1
+        ],
+        "v_stride": [
+          512,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            26,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        25.615999475121498,
+        26.340000331401825,
+        26.364000514149666,
+        26.32799930870533,
+        26.35199949145317,
+        26.280000805854797,
+        26.388000696897507
+      ]
+    },
+    {
+      "shape": [
+        256,
+        2,
+        256
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          384,
+          192,
+          1
+        ],
+        "k_stride": [
+          384,
+          192,
+          1
+        ],
+        "v_stride": [
+          512,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        43.79599913954735,
+        44.68400031328201,
+        44.69599947333336,
+        44.53599825501442,
+        44.4599986076355,
+        44.47999969124794,
+        44.53200101852417
+      ]
+    },
+    {
+      "shape": [
+        1,
+        2,
+        16384
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          384,
+          192,
+          1
+        ],
+        "k_stride": [
+          384,
+          192,
+          1
+        ],
+        "v_stride": [
+          512,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            128,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        200.05999505519867,
+        201.29600167274475,
+        201.98799669742584,
+        202.2559940814972,
+        202.45599746704102,
+        202.6199996471405,
+        202.6360034942627
+      ]
+    },
+    {
+      "shape": [
+        16,
+        2,
+        6144
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          384,
+          192,
+          1
+        ],
+        "k_stride": [
+          384,
+          192,
+          1
+        ],
+        "v_stride": [
+          512,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            798,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        294.5080101490021,
+        294.9039936065674,
+        294.7080135345459,
+        294.871985912323,
+        294.89201307296753,
+        294.69600319862366,
+        295.19200325012207
+      ]
+    },
+    {
+      "shape": [
+        32,
+        4,
+        32
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          768,
+          192,
+          1
+        ],
+        "k_stride": [
+          768,
+          192,
+          1
+        ],
+        "v_stride": [
+          1024,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            128,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.552000064402819,
+        7.548000197857618,
+        7.319999858736992,
+        7.48400017619133,
+        7.631999906152487,
+        7.24400021135807,
+        7.348000071942806
+      ]
+    },
+    {
+      "shape": [
+        128,
+        4,
+        128
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          768,
+          192,
+          1
+        ],
+        "k_stride": [
+          768,
+          192,
+          1
+        ],
+        "v_stride": [
+          1024,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        19.468000158667564,
+        20.096000283956528,
+        20.09199932217598,
+        20.104000344872475,
+        19.98800039291382,
+        20.004000514745712,
+        20.179999992251396
+      ]
+    },
+    {
+      "shape": [
+        1,
+        4,
+        256
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          768,
+          192,
+          1
+        ],
+        "k_stride": [
+          768,
+          192,
+          1
+        ],
+        "v_stride": [
+          1024,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            4,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        9.22400038689375,
+        10.048000141978264,
+        10.04400011152029,
+        10.05600020289421,
+        10.107999667525291,
+        9.983999654650688,
+        10.16400009393692
+      ]
+    },
+    {
+      "shape": [
+        16,
+        4,
+        1024
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          768,
+          192,
+          1
+        ],
+        "k_stride": [
+          768,
+          192,
+          1
+        ],
+        "v_stride": [
+          1024,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            316,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        38.13200071454048,
+        39.01999816298485,
+        38.88799995183945,
+        38.548000156879425,
+        38.67200016975403,
+        38.55599835515022,
+        38.80799934267998
+      ]
+    },
+    {
+      "shape": [
+        1,
+        4,
+        4096
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          768,
+          192,
+          1
+        ],
+        "k_stride": [
+          768,
+          192,
+          1
+        ],
+        "v_stride": [
+          1024,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            64,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        56.32000043988228,
+        56.98800086975098,
+        57.00000002980232,
+        56.784000247716904,
+        56.728001683950424,
+        56.759998202323914,
+        56.62799999117851
+      ]
+    },
+    {
+      "shape": [
+        2,
+        4,
+        6144
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          768,
+          192,
+          1
+        ],
+        "k_stride": [
+          768,
+          192,
+          1
+        ],
+        "v_stride": [
+          1024,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            196,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        85.63199639320374,
+        87.04400062561035,
+        85.3239968419075,
+        84.49999988079071,
+        84.05599743127823,
+        83.57600122690201,
+        83.83999764919281
+      ]
+    },
+    {
+      "shape": [
+        16,
+        8,
+        16
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          1536,
+          192,
+          1
+        ],
+        "k_stride": [
+          1536,
+          192,
+          1
+        ],
+        "v_stride": [
+          2048,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            128,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.6200001165270805,
+        7.555999793112278,
+        7.404000032693148,
+        7.499999832361937,
+        7.499999832361937,
+        7.5079998932778835,
+        7.379999849945307
+      ]
+    },
+    {
+      "shape": [
+        32,
+        8,
+        32
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          1536,
+          192,
+          1
+        ],
+        "k_stride": [
+          1536,
+          192,
+          1
+        ],
+        "v_stride": [
+          2048,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        9.987999685108662,
+        10.78800018876791,
+        10.664000175893307,
+        10.97199972718954,
+        10.936000384390354,
+        11.036000214517117,
+        10.688000358641148
+      ]
+    },
+    {
+      "shape": [
+        1,
+        8,
+        2048
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          1536,
+          192,
+          1
+        ],
+        "k_stride": [
+          1536,
+          192,
+          1
+        ],
+        "v_stride": [
+          2048,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            64,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        32.54000097513199,
+        33.45600143074989,
+        33.03999826312065,
+        33.05999934673309,
+        32.979998737573624,
+        32.924000173807144,
+        33.004000782966614
+      ]
+    },
+    {
+      "shape": [
+        128,
+        8,
+        256
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          1536,
+          192,
+          1
+        ],
+        "k_stride": [
+          1536,
+          192,
+          1
+        ],
+        "v_stride": [
+          2048,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        70.14399766921997,
+        71.80800288915634,
+        70.91999799013138,
+        70.85999846458435,
+        70.8480030298233,
+        71.15600258111954,
+        70.92399895191193
+      ]
+    },
+    {
+      "shape": [
+        1,
+        8,
+        4096
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          1536,
+          192,
+          1
+        ],
+        "k_stride": [
+          1536,
+          192,
+          1
+        ],
+        "v_stride": [
+          2048,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            128,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        58.88799950480461,
+        59.09999832510948,
+        58.70800092816353,
+        58.343999087810516,
+        58.104000985622406,
+        58.46399813890457,
+        58.2440011203289
+      ]
+    },
+    {
+      "shape": [
+        4,
+        8,
+        3072
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          1536,
+          192,
+          1
+        ],
+        "k_stride": [
+          1536,
+          192,
+          1
+        ],
+        "v_stride": [
+          2048,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            408,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        87.54800260066986,
+        87.60400116443634,
+        86.7839977145195,
+        86.61600202322006,
+        86.5280032157898,
+        86.83999627828598,
+        86.69999986886978
+      ]
+    },
+    {
+      "shape": [
+        8,
+        16,
+        64
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          3072,
+          192,
+          1
+        ],
+        "k_stride": [
+          3072,
+          192,
+          1
+        ],
+        "v_stride": [
+          4096,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            128,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.940000224858522,
+        7.836000062525272,
+        7.751999888569117,
+        7.699999958276749,
+        7.780000101774931,
+        7.751999888569117,
+        7.7599999494850636
+      ]
+    },
+    {
+      "shape": [
+        16,
+        16,
+        16
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          3072,
+          192,
+          1
+        ],
+        "k_stride": [
+          3072,
+          192,
+          1
+        ],
+        "v_stride": [
+          4096,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        9.983999654650688,
+        11.16000022739172,
+        11.044000275433064,
+        11.044000275433064,
+        10.936000384390354,
+        10.6800002977252,
+        10.940000414848328
+      ]
+    },
+    {
+      "shape": [
+        1,
+        16,
+        1024
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          3072,
+          192,
+          1
+        ],
+        "k_stride": [
+          3072,
+          192,
+          1
+        ],
+        "v_stride": [
+          4096,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            64,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        20.479999482631683,
+        21.14799991250038,
+        21.164000034332275,
+        20.98800055682659,
+        20.959999412298203,
+        20.927999168634415,
+        20.899999886751175
+      ]
+    },
+    {
+      "shape": [
+        256,
+        16,
+        256
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          3072,
+          192,
+          1
+        ],
+        "k_stride": [
+          3072,
+          192,
+          1
+        ],
+        "v_stride": [
+          4096,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        238.9799952507019,
+        240.22400379180908,
+        240.2999997138977,
+        240.63600599765778,
+        240.59200286865234,
+        239.84800279140472,
+        240.78400433063507
+      ]
+    },
+    {
+      "shape": [
+        2,
+        16,
+        10240
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          3072,
+          192,
+          1
+        ],
+        "k_stride": [
+          3072,
+          192,
+          1
+        ],
+        "v_stride": [
+          4096,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            1296,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        713.2200002670288,
+        711.6320133209229,
+        711.2200260162354,
+        714.4960165023804,
+        725.6879806518555,
+        784.9519848823547,
+        802.7240037918091
+      ]
+    },
+    {
+      "shape": [
+        8,
+        16,
+        12288
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          3072,
+          192,
+          1
+        ],
+        "k_stride": [
+          3072,
+          192,
+          1
+        ],
+        "v_stride": [
+          4096,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            6256,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        4551.315784454346,
+        4454.604148864746,
+        4542.364120483398,
+        4521.580219268799,
+        4522.891998291016,
+        4558.879852294922,
+        4558.187961578369
+      ]
+    },
+    {
+      "shape": [
+        4,
+        32,
+        64
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          6144,
+          192,
+          1
+        ],
+        "k_stride": [
+          6144,
+          192,
+          1
+        ],
+        "v_stride": [
+          8192,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            128,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        9.456000290811062,
+        10.420000180602074,
+        10.192000307142735,
+        10.111999697983265,
+        10.347999632358551,
+        10.255999863147736,
+        10.16400009393692
+      ]
+    },
+    {
+      "shape": [
+        64,
+        32,
+        32
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          6144,
+          192,
+          1
+        ],
+        "k_stride": [
+          6144,
+          192,
+          1
+        ],
+        "v_stride": [
+          8192,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        76.38800144195557,
+        76.9679993391037,
+        76.79200172424316,
+        76.78800076246262,
+        77.38400250673294,
+        78.00400257110596,
+        78.21600139141083
+      ]
+    },
+    {
+      "shape": [
+        4,
+        32,
+        256
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          6144,
+          192,
+          1
+        ],
+        "k_stride": [
+          6144,
+          192,
+          1
+        ],
+        "v_stride": [
+          8192,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            128,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        12.787999585270882,
+        13.691999949514866,
+        13.547999784350395,
+        13.472000136971474,
+        13.500000350177288,
+        13.500000350177288,
+        13.512000441551208
+      ]
+    },
+    {
+      "shape": [
+        8,
+        32,
+        512
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          6144,
+          192,
+          1
+        ],
+        "k_stride": [
+          6144,
+          192,
+          1
+        ],
+        "v_stride": [
+          8192,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            736,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        60.6440007686615,
+        61.4439994096756,
+        61.28399819135666,
+        61.4360012114048,
+        61.423998326063156,
+        61.62799894809723,
+        61.28399819135666
+      ]
+    },
+    {
+      "shape": [
+        1,
+        32,
+        8192
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          6144,
+          192,
+          1
+        ],
+        "k_stride": [
+          6144,
+          192,
+          1
+        ],
+        "v_stride": [
+          8192,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            1024,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        472.9959964752197,
+        473.1079936027527,
+        473.04001450538635,
+        472.8440046310425,
+        473.45200181007385,
+        473.6360013484955,
+        474.7160077095032
+      ]
+    },
+    {
+      "shape": [
+        2,
+        32,
+        12288
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          6144,
+          192,
+          1
+        ],
+        "k_stride": [
+          6144,
+          192,
+          1
+        ],
+        "v_stride": [
+          8192,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            3104,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        2252.687931060791,
+        2297.611951828003,
+        2331.1240673065186,
+        2331.187963485718,
+        2295.828104019165,
+        2238.6159896850586,
+        2238.3320331573486
+      ]
+    },
+    {
+      "shape": [
+        1,
+        64,
+        128
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          12288,
+          192,
+          1
+        ],
+        "k_stride": [
+          12288,
+          192,
+          1
+        ],
+        "v_stride": [
+          16384,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            64,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        8.671999908983707,
+        9.643999859690666,
+        9.668000042438507,
+        9.436000138521194,
+        9.39599983394146,
+        9.415999986231327,
+        9.363999590277672
+      ]
+    },
+    {
+      "shape": [
+        4,
+        64,
+        32
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          12288,
+          192,
+          1
+        ],
+        "k_stride": [
+          12288,
+          192,
+          1
+        ],
+        "v_stride": [
+          16384,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        11.524000205099583,
+        12.144000269472599,
+        12.264000251889229,
+        12.323999777436256,
+        12.323999777436256,
+        12.31599971652031,
+        12.31599971652031
+      ]
+    },
+    {
+      "shape": [
+        1,
+        64,
+        512
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          12288,
+          192,
+          1
+        ],
+        "k_stride": [
+          12288,
+          192,
+          1
+        ],
+        "v_stride": [
+          16384,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            128,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        15.86800068616867,
+        16.720000654459,
+        16.607999801635742,
+        16.43200032413006,
+        16.61599986255169,
+        16.332000494003296,
+        16.575999557971954
+      ]
+    },
+    {
+      "shape": [
+        32,
+        64,
+        1024
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          12288,
+          192,
+          1
+        ],
+        "k_stride": [
+          12288,
+          192,
+          1
+        ],
+        "v_stride": [
+          16384,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            10176,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        862.7200126647949,
+        863.4039759635925,
+        863.4240031242371,
+        882.5560212135315,
+        941.3759708404541,
+        973.3840227127075,
+        979.5920252799988
+      ]
+    },
+    {
+      "shape": [
+        1,
+        64,
+        3072
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          12288,
+          192,
+          1
+        ],
+        "k_stride": [
+          12288,
+          192,
+          1
+        ],
+        "v_stride": [
+          16384,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            768,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        177.4040013551712,
+        178.8720041513443,
+        179.2519986629486,
+        178.58000099658966,
+        166.68400168418884,
+        166.27199947834015,
+        166.07199609279633
+      ]
+    },
+    {
+      "shape": [
+        2,
+        64,
+        10240
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          12288,
+          192,
+          1
+        ],
+        "k_stride": [
+          12288,
+          192,
+          1
+        ],
+        "v_stride": [
+          16384,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            5184,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        3238.908052444458,
+        3239.880084991455,
+        3234.5240116119385,
+        3208.372116088867,
+        3201.823949813843,
+        3216.563940048218,
+        3224.7159481048584
+      ]
+    },
+    {
+      "shape": [
+        1,
+        128,
+        128
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          24576,
+          192,
+          1
+        ],
+        "k_stride": [
+          24576,
+          192,
+          1
+        ],
+        "v_stride": [
+          32768,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            128,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        9.739999659359455,
+        10.432000271975994,
+        10.528000071644783,
+        10.731999762356281,
+        10.92000026255846,
+        10.916000232100487,
+        10.816000401973724
+      ]
+    },
+    {
+      "shape": [
+        32,
+        128,
+        16
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          24576,
+          192,
+          1
+        ],
+        "k_stride": [
+          24576,
+          192,
+          1
+        ],
+        "v_stride": [
+          32768,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        143.00000667572021,
+        143.32400262355804,
+        143.27600598335266,
+        142.31200516223907,
+        140.01600444316864,
+        140.52799344062805,
+        140.32399654388428
+      ]
+    },
+    {
+      "shape": [
+        1,
+        128,
+        256
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          24576,
+          192,
+          1
+        ],
+        "k_stride": [
+          24576,
+          192,
+          1
+        ],
+        "v_stride": [
+          32768,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            128,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        12.536000460386276,
+        13.551999814808369,
+        13.395999558269978,
+        13.295999728143215,
+        13.268000446259975,
+        13.368000276386738,
+        13.307999819517136
+      ]
+    },
+    {
+      "shape": [
+        16,
+        128,
+        1024
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          24576,
+          192,
+          1
+        ],
+        "k_stride": [
+          24576,
+          192,
+          1
+        ],
+        "v_stride": [
+          32768,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            10112,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        864.90797996521,
+        866.3560152053833,
+        914.027988910675,
+        930.616021156311,
+        950.6279826164246,
+        948.1440186500549,
+        949.1159915924072
+      ]
+    },
+    {
+      "shape": [
+        1,
+        128,
+        8192
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          24576,
+          192,
+          1
+        ],
+        "k_stride": [
+          24576,
+          192,
+          1
+        ],
+        "v_stride": [
+          32768,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            4096,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        2118.1440353393555,
+        2130.5079460144043,
+        2150.099992752075,
+        2150.3360271453857,
+        2109.8039150238037,
+        2120.163917541504,
+        2117.1159744262695
+      ]
+    },
+    {
+      "shape": [
+        2,
+        128,
+        4096
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          24576,
+          192,
+          1
+        ],
+        "k_stride": [
+          24576,
+          192,
+          1
+        ],
+        "v_stride": [
+          32768,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            4224,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        1187.716007232666,
+        1180.1680326461792,
+        1177.6080131530762,
+        1176.576018333435,
+        1177.772045135498,
+        1197.9800462722778,
+        1199.2839574813843
+      ]
+    }
+  ],
+  "id": "cdb6ca47e3ad2340dd20dfe7ee43e1324dc8bfd8e9e2986dde7c568eb48e1af8"
+}

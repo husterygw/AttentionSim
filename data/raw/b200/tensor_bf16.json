@@ -1,0 +1,63 @@
+{
+  "scope": "B200 BF16 library mainloop, grouped by CTA group size",
+  "sources": {
+    "by_cta_group": [
+      "data/raw/b200/calibration/tensor_samples.json",
+      "data/raw/b200/calibration/tensor_wide.json"
+    ],
+    "tmem_us": "data/raw/b200/calibration/tmem_samples.json"
+  },
+  "axes": "Instruction N width in elements; aggregate FLOP/us and dimensionless measured overlap.",
+  "by_cta_group": {
+    "1": {
+      "widths": [
+        8,
+        16,
+        32,
+        64,
+        128,
+        256
+      ],
+      "flops_per_us": [
+        66000529.250916414,
+        131888884.14685416,
+        262809905.71178642,
+        515670684.6748231,
+        988241727.3314344,
+        2018018554.7634807
+      ],
+      "overlap": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "2": {
+      "widths": [
+        16,
+        32,
+        64,
+        128,
+        256
+      ],
+      "flops_per_us": [
+        117389744.0133349,
+        230764681.56561735,
+        440186279.50665236,
+        931118808.7823173,
+        1896061414.0380108
+      ],
+      "overlap": [
+        0.8274750777643212,
+        0.8776188205866644,
+        0.8963611035788233,
+        0.8669642503772258,
+        0.8669642503772258
+      ]
+    }
+  },
+  "tmem_us": 0.24175000000000002
+}

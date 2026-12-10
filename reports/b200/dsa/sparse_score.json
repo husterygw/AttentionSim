@@ -1,0 +1,3784 @@
+{
+  "forecast_id": "46eab466830a3da92f985727f20bc26a21016f74d79a85df3d34b046f3cd415d",
+  "raw_id": "340d5d29329f198ce8d891db7449dcdf59ba62fbc75859a332c79d4e964d68ae",
+  "groups": {
+    "all": {
+      "core": {
+        "count": 73,
+        "p50": 1.8527636898071131,
+        "p90": 5.562872768055054
+      },
+      "gather": {
+        "count": 73,
+        "p50": 2.529948857255593,
+        "p90": 9.588560734422895
+      }
+    },
+    "FLASHINFER_MLA_SPARSE": {
+      "core": {
+        "count": 30,
+        "p50": 4.976222632379024,
+        "p90": 6.984116351391965
+      },
+      "gather": {
+        "count": 30,
+        "p50": 3.0417383858099334,
+        "p90": 10.610931619331163
+      }
+    },
+    "FLASHMLA_SPARSE": {
+      "core": {
+        "count": 43,
+        "p50": 1.518677275587521,
+        "p90": 2.9107460651403687
+      },
+      "gather": {
+        "count": 43,
+        "p50": 2.4469380548910458,
+        "p90": 8.831865254280066
+      }
+    }
+  },
+  "direction": {
+    "all": {
+      "correct": 0,
+      "significant": 0,
+      "tested": 64
+    },
+    "distribution": {
+      "correct": 0,
+      "significant": 0,
+      "tested": 30
+    },
+    "order": {
+      "correct": 0,
+      "significant": 0,
+      "tested": 17
+    },
+    "page_map": {
+      "correct": 0,
+      "significant": 0,
+      "tested": 17
+    }
+  },
+  "rows": [
+    {
+      "shape": [
+        1,
+        8,
+        512
+      ],
+      "variant": "recent",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "generation-1-1-1-64-1-511-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 13.064264008242006,
+        "gather": 2.6259402823448
+      },
+      "measured_us": {
+        "core": 12.203999795019627,
+        "gather": 2.6360000483691692
+      },
+      "ape": {
+        "core": 7.0490349694486865,
+        "gather": 0.38162996357276047
+      },
+      "geometry": {
+        "batch": 1,
+        "heads": 8,
+        "visible_per_request": 512,
+        "selected_per_request": 512,
+        "unique_pages": 8,
+        "selected_payload_bytes": 589824,
+        "adjacent_slot_fraction": 0.9863013698630136,
+        "output_shape": [
+          1,
+          8,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        1,
+        8,
+        512
+      ],
+      "variant": "shuffled",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "generation-1-1-1-64-1-511-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 13.148126786727843,
+        "gather": 2.544651274655487
+      },
+      "measured_us": {
+        "core": 12.360000051558018,
+        "gather": 2.6759998872876167
+      },
+      "ape": {
+        "core": 6.376429869597611,
+        "gather": 4.908393802858657
+      },
+      "geometry": {
+        "batch": 1,
+        "heads": 8,
+        "visible_per_request": 512,
+        "selected_per_request": 512,
+        "unique_pages": 8,
+        "selected_payload_bytes": 589824,
+        "adjacent_slot_fraction": 0.003913894324853229,
+        "output_shape": [
+          1,
+          8,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        1,
+        8,
+        512
+      ],
+      "variant": "remapped",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "generation-1-1-1-64-1-511-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 13.064019261201093,
+        "gather": 2.6266132055957874
+      },
+      "measured_us": {
+        "core": 12.211999855935574,
+        "gather": 2.572000026702881
+      },
+      "ape": {
+        "core": 6.976903171607884,
+        "gather": 2.12337396290454
+      },
+      "geometry": {
+        "batch": 1,
+        "heads": 8,
+        "visible_per_request": 512,
+        "selected_per_request": 512,
+        "unique_pages": 8,
+        "selected_payload_bytes": 589824,
+        "adjacent_slot_fraction": 1.0,
+        "output_shape": [
+          1,
+          8,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        2,
+        16,
+        512
+      ],
+      "variant": "recent",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "generation-2-1-1-64-1-511-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 12.306218630029711,
+        "gather": 2.3548042007636316
+      },
+      "measured_us": {
+        "core": 12.144000269472599,
+        "gather": 2.672000089660287
+      },
+      "ape": {
+        "core": 1.3357901593999078,
+        "gather": 11.871103228031066
+      },
+      "geometry": {
+        "batch": 2,
+        "heads": 16,
+        "visible_per_request": 512,
+        "selected_per_request": 512,
+        "unique_pages": 16,
+        "selected_payload_bytes": 1179648,
+        "adjacent_slot_fraction": 0.987279843444227,
+        "output_shape": [
+          2,
+          16,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        2,
+        16,
+        512
+      ],
+      "variant": "shuffled",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "generation-2-1-1-64-1-511-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 12.240100607738665,
+        "gather": 2.4205673172098283
+      },
+      "measured_us": {
+        "core": 12.18399964272976,
+        "gather": 2.6599999982863665
+      },
+      "ape": {
+        "core": 0.4604478550061408,
+        "gather": 9.00122861769873
+      },
+      "geometry": {
+        "batch": 2,
+        "heads": 16,
+        "visible_per_request": 512,
+        "selected_per_request": 512,
+        "unique_pages": 16,
+        "selected_payload_bytes": 1179648,
+        "adjacent_slot_fraction": 0.0019569471624266144,
+        "output_shape": [
+          2,
+          16,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        2,
+        16,
+        512
+      ],
+      "variant": "remapped",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "generation-2-1-1-64-1-511-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 12.307994374194637,
+        "gather": 2.3506814434993677
+      },
+      "measured_us": {
+        "core": 11.924000456929207,
+        "gather": 2.747999969869852
+      },
+      "ape": {
+        "core": 3.2203447043838818,
+        "gather": 14.458461816842805
+      },
+      "geometry": {
+        "batch": 2,
+        "heads": 16,
+        "visible_per_request": 512,
+        "selected_per_request": 512,
+        "unique_pages": 16,
+        "selected_payload_bytes": 1179648,
+        "adjacent_slot_fraction": 1.0,
+        "output_shape": [
+          2,
+          16,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        4,
+        32,
+        512
+      ],
+      "variant": "recent",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "generation-4-1-1-64-1-511-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 19.359625332626745,
+        "gather": 2.6646063663185036
+      },
+      "measured_us": {
+        "core": 19.432000815868378,
+        "gather": 2.9279999434947968
+      },
+      "ape": {
+        "core": 0.37245512661017166,
+        "gather": 8.995682454211806
+      },
+      "geometry": {
+        "batch": 4,
+        "heads": 32,
+        "visible_per_request": 512,
+        "selected_per_request": 512,
+        "unique_pages": 32,
+        "selected_payload_bytes": 2359296,
+        "adjacent_slot_fraction": 0.9863013698630136,
+        "output_shape": [
+          4,
+          32,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        4,
+        32,
+        512
+      ],
+      "variant": "shuffled",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "generation-4-1-1-64-1-511-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 19.419510469274226,
+        "gather": 2.6705196263707114
+      },
+      "measured_us": {
+        "core": 19.463999196887016,
+        "gather": 2.9039999935775995
+      },
+      "ape": {
+        "core": 0.22856930460574132,
+        "gather": 8.039957566227496
+      },
+      "geometry": {
+        "batch": 4,
+        "heads": 32,
+        "visible_per_request": 512,
+        "selected_per_request": 512,
+        "unique_pages": 32,
+        "selected_payload_bytes": 2359296,
+        "adjacent_slot_fraction": 0.004892367906066536,
+        "output_shape": [
+          4,
+          32,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        4,
+        32,
+        512
+      ],
+      "variant": "remapped",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "generation-4-1-1-64-1-511-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 19.34534257801146,
+        "gather": 2.6746599689086317
+      },
+      "measured_us": {
+        "core": 19.363999366760254,
+        "gather": 2.7920000720769167
+      },
+      "ape": {
+        "core": 0.09634780705900514,
+        "gather": 4.202725649680872
+      },
+      "geometry": {
+        "batch": 4,
+        "heads": 32,
+        "visible_per_request": 512,
+        "selected_per_request": 512,
+        "unique_pages": 32,
+        "selected_payload_bytes": 2359296,
+        "adjacent_slot_fraction": 1.0,
+        "output_shape": [
+          4,
+          32,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        8,
+        64,
+        512
+      ],
+      "variant": "recent",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "generation-8-1-1-64-1-511-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 17.383579297159933,
+        "gather": 3.104222217503997
+      },
+      "measured_us": {
+        "core": 17.27600023150444,
+        "gather": 3.272000001743436
+      },
+      "ape": {
+        "core": 0.6227081744263563,
+        "gather": 5.127682889671181
+      },
+      "geometry": {
+        "batch": 8,
+        "heads": 64,
+        "visible_per_request": 512,
+        "selected_per_request": 512,
+        "unique_pages": 64,
+        "selected_payload_bytes": 4718592,
+        "adjacent_slot_fraction": 0.9867906066536204,
+        "output_shape": [
+          8,
+          64,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        8,
+        64,
+        512
+      ],
+      "variant": "shuffled",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "generation-8-1-1-64-1-511-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 17.373674082460752,
+        "gather": 3.1528175406616388
+      },
+      "measured_us": {
+        "core": 17.155999317765236,
+        "gather": 3.152000019326806
+      },
+      "ape": {
+        "core": 1.2687967670301337,
+        "gather": 0.025936590413078164
+      },
+      "geometry": {
+        "batch": 8,
+        "heads": 64,
+        "visible_per_request": 512,
+        "selected_per_request": 512,
+        "unique_pages": 64,
+        "selected_payload_bytes": 4718592,
+        "adjacent_slot_fraction": 0.0041585127201565555,
+        "output_shape": [
+          8,
+          64,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        8,
+        64,
+        512
+      ],
+      "variant": "remapped",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "generation-8-1-1-64-1-511-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 17.43598247803901,
+        "gather": 3.122659449993723
+      },
+      "measured_us": {
+        "core": 17.335999757051468,
+        "gather": 3.1840000301599503
+      },
+      "ape": {
+        "core": 0.5767346699856235,
+        "gather": 1.9265257407408365
+      },
+      "geometry": {
+        "batch": 8,
+        "heads": 64,
+        "visible_per_request": 512,
+        "selected_per_request": 512,
+        "unique_pages": 64,
+        "selected_payload_bytes": 4718592,
+        "adjacent_slot_fraction": 1.0,
+        "output_shape": [
+          8,
+          64,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        2,
+        128,
+        512
+      ],
+      "variant": "recent",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "generation-2-1-1-64-1-511-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 14.304166835928388,
+        "gather": 2.3548042007636316
+      },
+      "measured_us": {
+        "core": 14.08000010997057,
+        "gather": 2.704000100493431
+      },
+      "ape": {
+        "core": 1.5920932116973319,
+        "gather": 12.914049066273247
+      },
+      "geometry": {
+        "batch": 2,
+        "heads": 128,
+        "visible_per_request": 512,
+        "selected_per_request": 512,
+        "unique_pages": 16,
+        "selected_payload_bytes": 1179648,
+        "adjacent_slot_fraction": 0.987279843444227,
+        "output_shape": [
+          2,
+          128,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        2,
+        128,
+        512
+      ],
+      "variant": "shuffled",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "generation-2-1-1-64-1-511-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 14.257282869939392,
+        "gather": 2.4205673172098283
+      },
+      "measured_us": {
+        "core": 14.043999835848808,
+        "gather": 2.6920000091195107
+      },
+      "ape": {
+        "core": 1.518677275587521,
+        "gather": 10.082938001120645
+      },
+      "geometry": {
+        "batch": 2,
+        "heads": 128,
+        "visible_per_request": 512,
+        "selected_per_request": 512,
+        "unique_pages": 16,
+        "selected_payload_bytes": 1179648,
+        "adjacent_slot_fraction": 0.0019569471624266144,
+        "output_shape": [
+          2,
+          128,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        2,
+        128,
+        512
+      ],
+      "variant": "remapped",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "generation-2-1-1-64-1-511-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 14.302670982932055,
+        "gather": 2.3506814434993677
+      },
+      "measured_us": {
+        "core": 14.01199959218502,
+        "gather": 2.647999906912446
+      },
+      "ape": {
+        "core": 2.074446183320977,
+        "gather": 11.228039043239624
+      },
+      "geometry": {
+        "batch": 2,
+        "heads": 128,
+        "visible_per_request": 512,
+        "selected_per_request": 512,
+        "unique_pages": 16,
+        "selected_payload_bytes": 1179648,
+        "adjacent_slot_fraction": 1.0,
+        "output_shape": [
+          2,
+          128,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        3,
+        16,
+        2048
+      ],
+      "variant": "recent",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "supplemental",
+      "predicted_us": {
+        "core": 15.09254496971425,
+        "gather": 3.4277752249691114
+      },
+      "measured_us": {
+        "core": 14.39599972218275,
+        "gather": 3.759999992325902
+      },
+      "ape": {
+        "core": 4.838463885618127,
+        "gather": 8.835765107310001
+      },
+      "geometry": {
+        "batch": 3,
+        "heads": 16,
+        "visible_per_request": 2048,
+        "selected_per_request": 2048,
+        "unique_pages": 96,
+        "selected_payload_bytes": 7077888,
+        "adjacent_slot_fraction": 0.9850187265917603,
+        "output_shape": [
+          3,
+          16,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        3,
+        16,
+        2048
+      ],
+      "variant": "shuffled",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "supplemental",
+      "predicted_us": {
+        "core": 15.052640784606377,
+        "gather": 3.480745687417172
+      },
+      "measured_us": {
+        "core": 14.324000105261803,
+        "gather": 3.7440001033246517
+      },
+      "ape": {
+        "core": 5.086851954691851,
+        "gather": 7.031367752199347
+      },
+      "geometry": {
+        "batch": 3,
+        "heads": 16,
+        "visible_per_request": 2048,
+        "selected_per_request": 2048,
+        "unique_pages": 96,
+        "selected_payload_bytes": 7077888,
+        "adjacent_slot_fraction": 0.0009770395701025891,
+        "output_shape": [
+          3,
+          16,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        3,
+        16,
+        2048
+      ],
+      "variant": "remapped",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "supplemental",
+      "predicted_us": {
+        "core": 15.09400885125255,
+        "gather": 3.3920488922251595
+      },
+      "measured_us": {
+        "core": 14.336000196635723,
+        "gather": 3.792000003159046
+      },
+      "ape": {
+        "core": 5.287448690149366,
+        "gather": 10.547233929343214
+      },
+      "geometry": {
+        "batch": 3,
+        "heads": 16,
+        "visible_per_request": 2048,
+        "selected_per_request": 2048,
+        "unique_pages": 96,
+        "selected_payload_bytes": 7077888,
+        "adjacent_slot_fraction": 1.0,
+        "output_shape": [
+          3,
+          16,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        6,
+        64,
+        2048
+      ],
+      "variant": "recent",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "supplemental",
+      "predicted_us": {
+        "core": 44.04493361037873,
+        "gather": 4.848680983238024
+      },
+      "measured_us": {
+        "core": 43.643999844789505,
+        "gather": 5.080000031739473
+      },
+      "ape": {
+        "core": 0.9186457863968878,
+        "gather": 4.553524548350085
+      },
+      "geometry": {
+        "batch": 6,
+        "heads": 64,
+        "visible_per_request": 2048,
+        "selected_per_request": 2048,
+        "unique_pages": 192,
+        "selected_payload_bytes": 14155776,
+        "adjacent_slot_fraction": 0.9848558866634098,
+        "output_shape": [
+          6,
+          64,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        6,
+        64,
+        2048
+      ],
+      "variant": "shuffled",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "supplemental",
+      "predicted_us": {
+        "core": 43.90394542119165,
+        "gather": 4.841788994070109
+      },
+      "measured_us": {
+        "core": 43.428000062704086,
+        "gather": 5.0479997880756855
+      },
+      "ape": {
+        "core": 1.0959412310038719,
+        "gather": 4.085000052747323
+      },
+      "geometry": {
+        "batch": 6,
+        "heads": 64,
+        "visible_per_request": 2048,
+        "selected_per_request": 2048,
+        "unique_pages": 192,
+        "selected_payload_bytes": 14155776,
+        "adjacent_slot_fraction": 0.0009770395701025891,
+        "output_shape": [
+          6,
+          64,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        6,
+        64,
+        2048
+      ],
+      "variant": "remapped",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "supplemental",
+      "predicted_us": {
+        "core": 44.073980412645426,
+        "gather": 4.844006927885195
+      },
+      "measured_us": {
+        "core": 43.57999935746193,
+        "gather": 5.0559998489916325
+      },
+      "ape": {
+        "core": 1.133504044209932,
+        "gather": 4.192898090151598
+      },
+      "geometry": {
+        "batch": 6,
+        "heads": 64,
+        "visible_per_request": 2048,
+        "selected_per_request": 2048,
+        "unique_pages": 192,
+        "selected_payload_bytes": 14155776,
+        "adjacent_slot_fraction": 1.0,
+        "output_shape": [
+          6,
+          64,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        1,
+        8,
+        16384
+      ],
+      "variant": "recent",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "generation-1-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 16.446414746149543,
+        "gather": 2.8491586819955192
+      },
+      "measured_us": {
+        "core": 15.359999611973763,
+        "gather": 2.8719999827444553
+      },
+      "ape": {
+        "core": 7.073015375136293,
+        "gather": 0.7953099194349278
+      },
+      "geometry": {
+        "batch": 1,
+        "heads": 8,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 32,
+        "selected_payload_bytes": 2359296,
+        "adjacent_slot_fraction": 0.9848558866634098,
+        "output_shape": [
+          1,
+          8,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        1,
+        8,
+        16384
+      ],
+      "variant": "cluster",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "generation-1-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 16.4877116099957,
+        "gather": 2.81717836641176
+      },
+      "measured_us": {
+        "core": 15.667999163269997,
+        "gather": 2.899999963119626
+      },
+      "ape": {
+        "core": 5.231762129827833,
+        "gather": 2.855917164177213
+      },
+      "geometry": {
+        "batch": 1,
+        "heads": 8,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 175,
+        "selected_payload_bytes": 2359296,
+        "adjacent_slot_fraction": 0.8871519296531509,
+        "output_shape": [
+          1,
+          8,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        1,
+        8,
+        16384
+      ],
+      "variant": "random",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "generation-1-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 16.311332853523734,
+        "gather": 2.868335118512358
+      },
+      "measured_us": {
+        "core": 15.4600003734231,
+        "gather": 2.9639999847859144
+      },
+      "ape": {
+        "core": 5.506678263502107,
+        "gather": 3.227559607442654
+      },
+      "geometry": {
+        "batch": 1,
+        "heads": 8,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 256,
+        "selected_payload_bytes": 2359296,
+        "adjacent_slot_fraction": 0.11529066927210552,
+        "output_shape": [
+          1,
+          8,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        1,
+        8,
+        16384
+      ],
+      "variant": "shuffled",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "generation-1-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 16.383809333155092,
+        "gather": 2.687603944696536
+      },
+      "measured_us": {
+        "core": 15.519999898970127,
+        "gather": 2.9120000544935465
+      },
+      "ape": {
+        "core": 5.565782472990133,
+        "gather": 7.705910219704215
+      },
+      "geometry": {
+        "batch": 1,
+        "heads": 8,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 256,
+        "selected_payload_bytes": 2359296,
+        "adjacent_slot_fraction": 0.0,
+        "output_shape": [
+          1,
+          8,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        1,
+        8,
+        16384
+      ],
+      "variant": "remapped",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "generation-1-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 16.32874483885229,
+        "gather": 2.8753571208705635
+      },
+      "measured_us": {
+        "core": 15.560000203549862,
+        "gather": 2.8959999326616526
+      },
+      "ape": {
+        "core": 4.940518157108031,
+        "gather": 0.7128042911284438
+      },
+      "geometry": {
+        "batch": 1,
+        "heads": 8,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 256,
+        "selected_payload_bytes": 2359296,
+        "adjacent_slot_fraction": 0.1172447484123107,
+        "output_shape": [
+          1,
+          8,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        2,
+        16,
+        16384
+      ],
+      "variant": "recent",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "generation-2-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 14.412877076468355,
+        "gather": 2.923815709517509
+      },
+      "measured_us": {
+        "core": 14.127999544143677,
+        "gather": 3.2919999212026596
+      },
+      "ape": {
+        "core": 2.016403889556795,
+        "gather": 11.184210829222696
+      },
+      "geometry": {
+        "batch": 2,
+        "heads": 16,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 64,
+        "selected_payload_bytes": 4718592,
+        "adjacent_slot_fraction": 0.9848558866634098,
+        "output_shape": [
+          2,
+          16,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        2,
+        16,
+        16384
+      ],
+      "variant": "cluster",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "generation-2-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 14.425295951434046,
+        "gather": 2.9526454111846556
+      },
+      "measured_us": {
+        "core": 14.08000010997057,
+        "gather": 3.2679999712854624
+      },
+      "ape": {
+        "core": 2.4523852185126094,
+        "gather": 9.649772425694437
+      },
+      "geometry": {
+        "batch": 2,
+        "heads": 16,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 329,
+        "selected_payload_bytes": 4718592,
+        "adjacent_slot_fraction": 0.8888617489008305,
+        "output_shape": [
+          2,
+          16,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        2,
+        16,
+        16384
+      ],
+      "variant": "random",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "generation-2-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 14.533321229578661,
+        "gather": 3.017735606695702
+      },
+      "measured_us": {
+        "core": 14.259999617934227,
+        "gather": 3.2560001127421856
+      },
+      "ape": {
+        "core": 1.9167013952839707,
+        "gather": 7.317705706275857
+      },
+      "geometry": {
+        "batch": 2,
+        "heads": 16,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 512,
+        "selected_payload_bytes": 4718592,
+        "adjacent_slot_fraction": 0.1213971665852467,
+        "output_shape": [
+          2,
+          16,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        2,
+        16,
+        16384
+      ],
+      "variant": "shuffled",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "generation-2-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 14.495338475123807,
+        "gather": 3.007218079587501
+      },
+      "measured_us": {
+        "core": 14.175999909639359,
+        "gather": 3.272000001743436
+      },
+      "ape": {
+        "core": 2.2526704819411325,
+        "gather": 8.092357029793696
+      },
+      "geometry": {
+        "batch": 2,
+        "heads": 16,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 512,
+        "selected_payload_bytes": 4718592,
+        "adjacent_slot_fraction": 0.0002442598925256473,
+        "output_shape": [
+          2,
+          16,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        2,
+        16,
+        16384
+      ],
+      "variant": "remapped",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "generation-2-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 14.46987182633055,
+        "gather": 3.0085939800402053
+      },
+      "measured_us": {
+        "core": 14.2000000923872,
+        "gather": 3.287999890744686
+      },
+      "ape": {
+        "core": 1.9005051562501984,
+        "gather": 8.497746958294428
+      },
+      "geometry": {
+        "batch": 2,
+        "heads": 16,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 512,
+        "selected_payload_bytes": 4718592,
+        "adjacent_slot_fraction": 0.12286272594040058,
+        "output_shape": [
+          2,
+          16,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        4,
+        32,
+        16384
+      ],
+      "variant": "recent",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "generation-4-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 46.040155387948104,
+        "gather": 3.93154906907637
+      },
+      "measured_us": {
+        "core": 45.86799815297127,
+        "gather": 4.108000081032515
+      },
+      "ape": {
+        "core": 0.37533191311878156,
+        "gather": 4.295302056366923
+      },
+      "geometry": {
+        "batch": 4,
+        "heads": 32,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 128,
+        "selected_payload_bytes": 9437184,
+        "adjacent_slot_fraction": 0.9848558866634098,
+        "output_shape": [
+          4,
+          32,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        4,
+        32,
+        16384
+      ],
+      "variant": "cluster",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "generation-4-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 45.78977411305093,
+        "gather": 3.9358445317713233
+      },
+      "measured_us": {
+        "core": 45.499999076128006,
+        "gather": 4.172000102698803
+      },
+      "ape": {
+        "core": 0.63686822594895,
+        "gather": 5.6604881379248795
+      },
+      "geometry": {
+        "batch": 4,
+        "heads": 32,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 676,
+        "selected_payload_bytes": 9437184,
+        "adjacent_slot_fraction": 0.8869076697606253,
+        "output_shape": [
+          4,
+          32,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        4,
+        32,
+        16384
+      ],
+      "variant": "random",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "generation-4-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 45.89231546625609,
+        "gather": 3.8676017037251964
+      },
+      "measured_us": {
+        "core": 45.70399969816208,
+        "gather": 4.21199994161725
+      },
+      "ape": {
+        "core": 0.4120334529531089,
+        "gather": 8.176596454553087
+      },
+      "geometry": {
+        "batch": 4,
+        "heads": 32,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 1024,
+        "selected_payload_bytes": 9437184,
+        "adjacent_slot_fraction": 0.126038104543234,
+        "output_shape": [
+          4,
+          32,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        4,
+        32,
+        16384
+      ],
+      "variant": "shuffled",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "generation-4-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 46.12105168530717,
+        "gather": 3.955564975553795
+      },
+      "measured_us": {
+        "core": 45.823998749256134,
+        "gather": 4.220000002533197
+      },
+      "ape": {
+        "core": 0.6482475212965966,
+        "gather": 6.2662328630489705
+      },
+      "geometry": {
+        "batch": 4,
+        "heads": 32,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 1024,
+        "selected_payload_bytes": 9437184,
+        "adjacent_slot_fraction": 0.00012212994626282364,
+        "output_shape": [
+          4,
+          32,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        4,
+        32,
+        16384
+      ],
+      "variant": "remapped",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "generation-4-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 46.010132860515114,
+        "gather": 3.858331362118911
+      },
+      "measured_us": {
+        "core": 45.763999223709106,
+        "gather": 4.255999810993671
+      },
+      "ape": {
+        "core": 0.537832446860298,
+        "gather": 9.343713969336731
+      },
+      "geometry": {
+        "batch": 4,
+        "heads": 32,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 1024,
+        "selected_payload_bytes": 9437184,
+        "adjacent_slot_fraction": 0.1276257938446507,
+        "output_shape": [
+          4,
+          32,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        8,
+        64,
+        16384
+      ],
+      "variant": "recent",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "generation-8-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 44.25439232527681,
+        "gather": 5.633674502142334
+      },
+      "measured_us": {
+        "core": 43.46400126814842,
+        "gather": 5.799999926239252
+      },
+      "ape": {
+        "core": 1.81849584499163,
+        "gather": 2.8676797622782746
+      },
+      "geometry": {
+        "batch": 8,
+        "heads": 64,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 256,
+        "selected_payload_bytes": 18874368,
+        "adjacent_slot_fraction": 0.9848558866634098,
+        "output_shape": [
+          8,
+          64,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        8,
+        64,
+        16384
+      ],
+      "variant": "cluster",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "generation-8-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 44.212447246115175,
+        "gather": 5.659548939906823
+      },
+      "measured_us": {
+        "core": 43.23999956250191,
+        "gather": 5.783999804407358
+      },
+      "ape": {
+        "core": 2.248953962655875,
+        "gather": 2.1516401920640638
+      },
+      "geometry": {
+        "batch": 8,
+        "heads": 64,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 1349,
+        "selected_payload_bytes": 18874368,
+        "adjacent_slot_fraction": 0.8893502686858817,
+        "output_shape": [
+          8,
+          64,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        8,
+        64,
+        16384
+      ],
+      "variant": "random",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "generation-8-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 44.048878883618634,
+        "gather": 5.6040203632537295
+      },
+      "measured_us": {
+        "core": 43.41999813914299,
+        "gather": 5.799999926239252
+      },
+      "ape": {
+        "core": 1.4483665855082428,
+        "gather": 3.378958025480472
+      },
+      "geometry": {
+        "batch": 8,
+        "heads": 64,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 2048,
+        "selected_payload_bytes": 18874368,
+        "adjacent_slot_fraction": 0.11858817782120176,
+        "output_shape": [
+          8,
+          64,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        8,
+        64,
+        16384
+      ],
+      "variant": "shuffled",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "generation-8-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 44.212510340186455,
+        "gather": 5.6137258523006635
+      },
+      "measured_us": {
+        "core": 43.480001389980316,
+        "gather": 5.787999834865332
+      },
+      "ape": {
+        "core": 1.6847031434891857,
+        "gather": 3.0109534819764416
+      },
+      "geometry": {
+        "batch": 8,
+        "heads": 64,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 2048,
+        "selected_payload_bytes": 18874368,
+        "adjacent_slot_fraction": 0.0002442598925256473,
+        "output_shape": [
+          8,
+          64,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        8,
+        64,
+        16384
+      ],
+      "variant": "remapped",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "generation-8-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 44.12782638488641,
+        "gather": 5.607846925158552
+      },
+      "measured_us": {
+        "core": 43.404001742601395,
+        "gather": 5.760000087320805
+      },
+      "ape": {
+        "core": 1.6676449479877675,
+        "gather": 2.6415479141602694
+      },
+      "geometry": {
+        "batch": 8,
+        "heads": 64,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 2048,
+        "selected_payload_bytes": 18874368,
+        "adjacent_slot_fraction": 0.12109184171958964,
+        "output_shape": [
+          8,
+          64,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        16,
+        128,
+        16384
+      ],
+      "variant": "recent",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "generation-16-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 30.59311254888446,
+        "gather": 9.129792809879733
+      },
+      "measured_us": {
+        "core": 30.263999477028847,
+        "gather": 9.243999607861042
+      },
+      "ape": {
+        "core": 1.0874738221741564,
+        "gather": 1.235469524297561
+      },
+      "geometry": {
+        "batch": 16,
+        "heads": 128,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 512,
+        "selected_payload_bytes": 37748736,
+        "adjacent_slot_fraction": 0.9848558866634098,
+        "output_shape": [
+          16,
+          128,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        16,
+        128,
+        16384
+      ],
+      "variant": "cluster",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "generation-16-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 30.764750625039323,
+        "gather": 9.171337990942698
+      },
+      "measured_us": {
+        "core": 29.820000752806664,
+        "gather": 9.220000356435776
+      },
+      "ape": {
+        "core": 3.1681752125500617,
+        "gather": 0.5277913623843888
+      },
+      "geometry": {
+        "batch": 16,
+        "heads": 128,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 2702,
+        "selected_payload_bytes": 37748736,
+        "adjacent_slot_fraction": 0.8892281387396189,
+        "output_shape": [
+          16,
+          128,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        16,
+        128,
+        16384
+      ],
+      "variant": "random",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "generation-16-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 30.61985771268614,
+        "gather": 9.171444141426006
+      },
+      "measured_us": {
+        "core": 30.30800074338913,
+        "gather": 9.196000173687935
+      },
+      "ape": {
+        "core": 1.0289592241251144,
+        "gather": 0.26702948888789324
+      },
+      "geometry": {
+        "batch": 16,
+        "heads": 128,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 4095,
+        "selected_payload_bytes": 37748736,
+        "adjacent_slot_fraction": 0.12377870053737176,
+        "output_shape": [
+          16,
+          128,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        16,
+        128,
+        16384
+      ],
+      "variant": "shuffled",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "generation-16-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 30.580890549909878,
+        "gather": 9.191049652591856
+      },
+      "measured_us": {
+        "core": 30.055999755859375,
+        "gather": 9.208000265061855
+      },
+      "ape": {
+        "core": 1.7463760923413396,
+        "gather": 0.18408570788508438
+      },
+      "geometry": {
+        "batch": 16,
+        "heads": 128,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 4095,
+        "selected_payload_bytes": 37748736,
+        "adjacent_slot_fraction": 6.106497313141182e-05,
+        "output_shape": [
+          16,
+          128,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        16,
+        128,
+        16384
+      ],
+      "variant": "remapped",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "generation-16-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 30.634162306278416,
+        "gather": 9.195200938656681
+      },
+      "measured_us": {
+        "core": 30.187999829649925,
+        "gather": 9.216000325977802
+      },
+      "ape": {
+        "core": 1.4779464659671948,
+        "gather": 0.22568778847036342
+      },
+      "geometry": {
+        "batch": 16,
+        "heads": 128,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 4095,
+        "selected_payload_bytes": 37748736,
+        "adjacent_slot_fraction": 0.12570224719101122,
+        "output_shape": [
+          16,
+          128,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        32,
+        16,
+        16384
+      ],
+      "variant": "recent",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "generation-32-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 24.94400212734019,
+        "gather": 16.429769701904274
+      },
+      "measured_us": {
+        "core": 24.243999272584915,
+        "gather": 16.55600033700466
+      },
+      "ape": {
+        "core": 2.8873241864300736,
+        "gather": 0.7624464395440178
+      },
+      "geometry": {
+        "batch": 32,
+        "heads": 16,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 1024,
+        "selected_payload_bytes": 75497472,
+        "adjacent_slot_fraction": 0.9848558866634098,
+        "output_shape": [
+          32,
+          16,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        32,
+        16,
+        16384
+      ],
+      "variant": "cluster",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "generation-32-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 24.983738985768728,
+        "gather": 16.545784519445657
+      },
+      "measured_us": {
+        "core": 24.372000247240067,
+        "gather": 16.55600033700466
+      },
+      "ape": {
+        "core": 2.510006287226818,
+        "gather": 0.06170462280173927
+      },
+      "geometry": {
+        "batch": 32,
+        "heads": 16,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 5383,
+        "selected_payload_bytes": 75497472,
+        "adjacent_slot_fraction": 0.8888159501709819,
+        "output_shape": [
+          32,
+          16,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        32,
+        16,
+        16384
+      ],
+      "variant": "random",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "generation-32-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 24.992241224187193,
+        "gather": 16.585165401103225
+      },
+      "measured_us": {
+        "core": 24.59999918937683,
+        "gather": 16.720000654459
+      },
+      "ape": {
+        "core": 1.5944798688438455,
+        "gather": 0.8064309095575095
+      },
+      "geometry": {
+        "batch": 32,
+        "heads": 16,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 8190,
+        "selected_payload_bytes": 75497472,
+        "adjacent_slot_fraction": 0.12242000488519784,
+        "output_shape": [
+          32,
+          16,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        32,
+        16,
+        16384
+      ],
+      "variant": "shuffled",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "generation-32-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 25.38807160867924,
+        "gather": 16.55634111909084
+      },
+      "measured_us": {
+        "core": 24.620000272989273,
+        "gather": 16.683999449014664
+      },
+      "ape": {
+        "core": 3.119704821988245,
+        "gather": 0.7651542444240822
+      },
+      "geometry": {
+        "batch": 32,
+        "heads": 16,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 8190,
+        "selected_payload_bytes": 75497472,
+        "adjacent_slot_fraction": 0.00010686370297997069,
+        "output_shape": [
+          32,
+          16,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        32,
+        16,
+        16384
+      ],
+      "variant": "remapped",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "generation-32-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 25.013821081739604,
+        "gather": 16.624577310980897
+      },
+      "measured_us": {
+        "core": 24.639999493956566,
+        "gather": 16.680000349879265
+      },
+      "ape": {
+        "core": 1.5171330984593778,
+        "gather": 0.3322724084881101
+      },
+      "geometry": {
+        "batch": 32,
+        "heads": 16,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 8190,
+        "selected_payload_bytes": 75497472,
+        "adjacent_slot_fraction": 0.12454201270151441,
+        "output_shape": [
+          32,
+          16,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        12,
+        32,
+        8192
+      ],
+      "variant": "recent",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "supplemental",
+      "predicted_us": {
+        "core": 46.5098913089319,
+        "gather": 7.397307508381269
+      },
+      "measured_us": {
+        "core": 45.62000185251236,
+        "gather": 7.4800001457333565
+      },
+      "ape": {
+        "core": 1.9506563355620177,
+        "gather": 1.1055165206013462
+      },
+      "geometry": {
+        "batch": 12,
+        "heads": 32,
+        "visible_per_request": 8192,
+        "selected_per_request": 2048,
+        "unique_pages": 384,
+        "selected_payload_bytes": 28311552,
+        "adjacent_slot_fraction": 0.9848558866634098,
+        "output_shape": [
+          12,
+          32,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        12,
+        32,
+        8192
+      ],
+      "variant": "cluster",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "supplemental",
+      "predicted_us": {
+        "core": 46.422840595728616,
+        "gather": 7.428744393465733
+      },
+      "measured_us": {
+        "core": 45.6559993326664,
+        "gather": 7.544000167399645
+      },
+      "ape": {
+        "core": 1.6796067861196695,
+        "gather": 1.5277806386056803
+      },
+      "geometry": {
+        "batch": 12,
+        "heads": 32,
+        "visible_per_request": 8192,
+        "selected_per_request": 2048,
+        "unique_pages": 1386,
+        "selected_payload_bytes": 28311552,
+        "adjacent_slot_fraction": 0.9015225533300766,
+        "output_shape": [
+          12,
+          32,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        12,
+        32,
+        8192
+      ],
+      "variant": "random",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "supplemental",
+      "predicted_us": {
+        "core": 46.431677487516495,
+        "gather": 7.393305167536965
+      },
+      "measured_us": {
+        "core": 45.69600149989128,
+        "gather": 7.536000106483698
+      },
+      "ape": {
+        "core": 1.6099351441656529,
+        "gather": 1.8935103095866879
+      },
+      "geometry": {
+        "batch": 12,
+        "heads": 32,
+        "visible_per_request": 8192,
+        "selected_per_request": 2048,
+        "unique_pages": 1536,
+        "selected_payload_bytes": 28311552,
+        "adjacent_slot_fraction": 0.2453590620420127,
+        "output_shape": [
+          12,
+          32,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        12,
+        32,
+        8192
+      ],
+      "variant": "shuffled",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "supplemental",
+      "predicted_us": {
+        "core": 46.44486102569786,
+        "gather": 7.391020156146386
+      },
+      "measured_us": {
+        "core": 45.60000076889992,
+        "gather": 7.555999793112278
+      },
+      "ape": {
+        "core": 1.8527636898071131,
+        "gather": 2.1834256416507603
+      },
+      "geometry": {
+        "batch": 12,
+        "heads": 32,
+        "visible_per_request": 8192,
+        "selected_per_request": 2048,
+        "unique_pages": 1536,
+        "selected_payload_bytes": 28311552,
+        "adjacent_slot_fraction": 0.00012212994626282364,
+        "output_shape": [
+          12,
+          32,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        12,
+        32,
+        8192
+      ],
+      "variant": "remapped",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "supplemental",
+      "predicted_us": {
+        "core": 46.53182309206903,
+        "gather": 7.410929911741734
+      },
+      "measured_us": {
+        "core": 45.66799849271774,
+        "gather": 7.555999793112278
+      },
+      "ape": {
+        "core": 1.8915315491416562,
+        "gather": 1.9199296630842078
+      },
+      "geometry": {
+        "batch": 12,
+        "heads": 32,
+        "visible_per_request": 8192,
+        "selected_per_request": 2048,
+        "unique_pages": 1536,
+        "selected_payload_bytes": 28311552,
+        "adjacent_slot_fraction": 0.24963361016121152,
+        "output_shape": [
+          12,
+          32,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        24,
+        64,
+        32768
+      ],
+      "variant": "recent",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "supplemental",
+      "predicted_us": {
+        "core": 44.95826174643984,
+        "gather": 12.778453366743094
+      },
+      "measured_us": {
+        "core": 44.64000090956688,
+        "gather": 12.927999719977379
+      },
+      "ape": {
+        "core": 0.7129498888624575,
+        "gather": 1.1567632771773195
+      },
+      "geometry": {
+        "batch": 24,
+        "heads": 64,
+        "visible_per_request": 32768,
+        "selected_per_request": 2048,
+        "unique_pages": 768,
+        "selected_payload_bytes": 56623104,
+        "adjacent_slot_fraction": 0.9848558866634098,
+        "output_shape": [
+          24,
+          64,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        24,
+        64,
+        32768
+      ],
+      "variant": "cluster",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "supplemental",
+      "predicted_us": {
+        "core": 45.050611692380386,
+        "gather": 12.844316098710193
+      },
+      "measured_us": {
+        "core": 44.36400160193443,
+        "gather": 12.852000072598457
+      },
+      "ape": {
+        "core": 1.547673937546734,
+        "gather": 0.059788156278084426
+      },
+      "geometry": {
+        "batch": 24,
+        "heads": 64,
+        "visible_per_request": 32768,
+        "selected_per_request": 2048,
+        "unique_pages": 4930,
+        "selected_payload_bytes": 56623104,
+        "adjacent_slot_fraction": 0.8826941866145579,
+        "output_shape": [
+          24,
+          64,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        24,
+        64,
+        32768
+      ],
+      "variant": "random",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "supplemental",
+      "predicted_us": {
+        "core": 45.26127937575829,
+        "gather": 13.005343327257773
+      },
+      "measured_us": {
+        "core": 44.440001249313354,
+        "gather": 12.984000146389008
+      },
+      "ape": {
+        "core": 1.8480605386068216,
+        "gather": 0.16438062714210222
+      },
+      "geometry": {
+        "batch": 24,
+        "heads": 64,
+        "visible_per_request": 32768,
+        "selected_per_request": 2048,
+        "unique_pages": 12134,
+        "selected_payload_bytes": 56623104,
+        "adjacent_slot_fraction": 0.06137029799706888,
+        "output_shape": [
+          24,
+          64,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        24,
+        64,
+        32768
+      ],
+      "variant": "shuffled",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "supplemental",
+      "predicted_us": {
+        "core": 45.12559741819626,
+        "gather": 12.902061365488116
+      },
+      "measured_us": {
+        "core": 44.50400173664093,
+        "gather": 12.968000024557114
+      },
+      "ape": {
+        "core": 1.3967186259647324,
+        "gather": 0.5084720769905293
+      },
+      "geometry": {
+        "batch": 24,
+        "heads": 64,
+        "visible_per_request": 32768,
+        "selected_per_request": 2048,
+        "unique_pages": 12134,
+        "selected_payload_bytes": 56623104,
+        "adjacent_slot_fraction": 0.00012212994626282364,
+        "output_shape": [
+          24,
+          64,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        24,
+        64,
+        32768
+      ],
+      "variant": "remapped",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "supplemental",
+      "predicted_us": {
+        "core": 45.07398250449555,
+        "gather": 12.94198712703744
+      },
+      "measured_us": {
+        "core": 44.36400160193443,
+        "gather": 12.95199990272522
+      },
+      "ape": {
+        "core": 1.600353613119876,
+        "gather": 0.07730679248749706
+      },
+      "geometry": {
+        "batch": 24,
+        "heads": 64,
+        "visible_per_request": 32768,
+        "selected_per_request": 2048,
+        "unique_pages": 12134,
+        "selected_payload_bytes": 56623104,
+        "adjacent_slot_fraction": 0.062204852629864846,
+        "output_shape": [
+          24,
+          64,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        4,
+        8,
+        12288
+      ],
+      "variant": "recent",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "supplemental",
+      "predicted_us": {
+        "core": 17.209581025734565,
+        "gather": 3.943525089108906
+      },
+      "measured_us": {
+        "core": 16.26400090754032,
+        "gather": 4.023999907076359
+      },
+      "ape": {
+        "core": 5.813945311303148,
+        "gather": 1.9998712680369235
+      },
+      "geometry": {
+        "batch": 4,
+        "heads": 8,
+        "visible_per_request": 12288,
+        "selected_per_request": 2048,
+        "unique_pages": 128,
+        "selected_payload_bytes": 9437184,
+        "adjacent_slot_fraction": 0.9848558866634098,
+        "output_shape": [
+          4,
+          8,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        4,
+        8,
+        12288
+      ],
+      "variant": "cluster",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "supplemental",
+      "predicted_us": {
+        "core": 17.1942471031818,
+        "gather": 3.9423361686728207
+      },
+      "measured_us": {
+        "core": 16.287999227643013,
+        "gather": 3.9960001595318317
+      },
+      "ape": {
+        "core": 5.563899303241371,
+        "gather": 1.3429426605753303
+      },
+      "geometry": {
+        "batch": 4,
+        "heads": 8,
+        "visible_per_request": 12288,
+        "selected_per_request": 2048,
+        "unique_pages": 595,
+        "selected_payload_bytes": 9437184,
+        "adjacent_slot_fraction": 0.8948461162677088,
+        "output_shape": [
+          4,
+          8,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        4,
+        8,
+        12288
+      ],
+      "variant": "random",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "supplemental",
+      "predicted_us": {
+        "core": 17.20515409387854,
+        "gather": 3.8682360560617592
+      },
+      "measured_us": {
+        "core": 16.383999958634377,
+        "gather": 3.920000046491623
+      },
+      "ape": {
+        "core": 5.011927107650016,
+        "gather": 1.3205099442841095
+      },
+      "geometry": {
+        "batch": 4,
+        "heads": 8,
+        "visible_per_request": 12288,
+        "selected_per_request": 2048,
+        "unique_pages": 768,
+        "selected_payload_bytes": 9437184,
+        "adjacent_slot_fraction": 0.15705911089399122,
+        "output_shape": [
+          4,
+          8,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        4,
+        8,
+        12288
+      ],
+      "variant": "shuffled",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "supplemental",
+      "predicted_us": {
+        "core": 17.294748280553392,
+        "gather": 3.9614494656396957
+      },
+      "measured_us": {
+        "core": 16.383999958634377,
+        "gather": 4.011999815702438
+      },
+      "ape": {
+        "core": 5.558766627309786,
+        "gather": 1.259978873002321
+      },
+      "geometry": {
+        "batch": 4,
+        "heads": 8,
+        "visible_per_request": 12288,
+        "selected_per_request": 2048,
+        "unique_pages": 768,
+        "selected_payload_bytes": 9437184,
+        "adjacent_slot_fraction": 0.00012212994626282364,
+        "output_shape": [
+          4,
+          8,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        4,
+        8,
+        12288
+      ],
+      "variant": "remapped",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "supplemental",
+      "predicted_us": {
+        "core": 17.193958054807624,
+        "gather": 3.886010552613091
+      },
+      "measured_us": {
+        "core": 16.29599928855896,
+        "gather": 3.963999915868044
+      },
+      "ape": {
+        "core": 5.510301948031504,
+        "gather": 1.9674410925882846
+      },
+      "geometry": {
+        "batch": 4,
+        "heads": 8,
+        "visible_per_request": 12288,
+        "selected_per_request": 2048,
+        "unique_pages": 768,
+        "selected_payload_bytes": 9437184,
+        "adjacent_slot_fraction": 0.15925744992672203,
+        "output_shape": [
+          4,
+          8,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        8,
+        128,
+        24576
+      ],
+      "variant": "recent",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "supplemental",
+      "predicted_us": {
+        "core": 30.24190837419252,
+        "gather": 5.622072694399935
+      },
+      "measured_us": {
+        "core": 29.30399961769581,
+        "gather": 5.768000148236752
+      },
+      "ape": {
+        "core": 3.200616873917572,
+        "gather": 2.529948857255593
+      },
+      "geometry": {
+        "batch": 8,
+        "heads": 128,
+        "visible_per_request": 24576,
+        "selected_per_request": 2048,
+        "unique_pages": 256,
+        "selected_payload_bytes": 18874368,
+        "adjacent_slot_fraction": 0.9849169516365412,
+        "output_shape": [
+          8,
+          128,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        8,
+        128,
+        24576
+      ],
+      "variant": "cluster",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "supplemental",
+      "predicted_us": {
+        "core": 30.17304157143792,
+        "gather": 5.633108280190711
+      },
+      "measured_us": {
+        "core": 29.311999678611755,
+        "gather": 5.71200018748641
+      },
+      "ape": {
+        "core": 2.9375064897208203,
+        "gather": 1.381160796677361
+      },
+      "geometry": {
+        "batch": 8,
+        "heads": 128,
+        "visible_per_request": 24576,
+        "selected_per_request": 2048,
+        "unique_pages": 1527,
+        "selected_payload_bytes": 18874368,
+        "adjacent_slot_fraction": 0.8840986809965804,
+        "output_shape": [
+          8,
+          128,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        8,
+        128,
+        24576
+      ],
+      "variant": "random",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "supplemental",
+      "predicted_us": {
+        "core": 30.265411237173964,
+        "gather": 5.610207662820609
+      },
+      "measured_us": {
+        "core": 29.440000653266907,
+        "gather": 5.768000148236752
+      },
+      "ape": {
+        "core": 2.80370436681856,
+        "gather": 2.735653282955941
+      },
+      "geometry": {
+        "batch": 8,
+        "heads": 128,
+        "visible_per_request": 24576,
+        "selected_per_request": 2048,
+        "unique_pages": 3064,
+        "selected_payload_bytes": 18874368,
+        "adjacent_slot_fraction": 0.07883488031265266,
+        "output_shape": [
+          8,
+          128,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        8,
+        128,
+        24576
+      ],
+      "variant": "shuffled",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "supplemental",
+      "predicted_us": {
+        "core": 30.112799371225865,
+        "gather": 5.648802258788179
+      },
+      "measured_us": {
+        "core": 29.680000618100166,
+        "gather": 5.743999965488911
+      },
+      "ape": {
+        "core": 1.4582167928317347,
+        "gather": 1.6573417004299817
+      },
+      "geometry": {
+        "batch": 8,
+        "heads": 128,
+        "visible_per_request": 24576,
+        "selected_per_request": 2048,
+        "unique_pages": 3064,
+        "selected_payload_bytes": 18874368,
+        "adjacent_slot_fraction": 6.106497313141182e-05,
+        "output_shape": [
+          8,
+          128,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        8,
+        128,
+        24576
+      ],
+      "variant": "remapped",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "supplemental",
+      "predicted_us": {
+        "core": 30.361382581232395,
+        "gather": 5.611252148841414
+      },
+      "measured_us": {
+        "core": 29.335999861359596,
+        "gather": 5.752000026404858
+      },
+      "ape": {
+        "core": 3.495305170161922,
+        "gather": 2.4469380548910458
+      },
+      "geometry": {
+        "batch": 8,
+        "heads": 128,
+        "visible_per_request": 24576,
+        "selected_per_request": 2048,
+        "unique_pages": 3064,
+        "selected_payload_bytes": 18874368,
+        "adjacent_slot_fraction": 0.08017830972154372,
+        "output_shape": [
+          8,
+          128,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        1,
+        16,
+        16384
+      ],
+      "variant": "indexer",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "source": "generation-1-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 16.6197528193808,
+        "gather": 2.776203510449237
+      },
+      "measured_us": {
+        "core": 15.035999938845634,
+        "gather": 2.687999978661537
+      },
+      "ape": {
+        "core": 10.53307320415402,
+        "gather": 3.281381416960416
+      },
+      "geometry": {
+        "batch": 1,
+        "heads": 16,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 256,
+        "selected_payload_bytes": 2359296,
+        "adjacent_slot_fraction": 0.0,
+        "output_shape": [
+          1,
+          16,
+          512
+        ]
+      }
+    },
+    {
+      "shape": [
+        1,
+        64,
+        16384
+      ],
+      "variant": "indexer",
+      "backend": "FLASHMLA_SPARSE",
+      "source": "generation-1-1-1-64-1-16383-0-bfloat16-bfloat16",
+      "predicted_us": {
+        "core": 43.916601157508,
+        "gather": 2.776203510449237
+      },
+      "measured_us": {
+        "core": 42.61999949812889,
+        "gather": 2.7119999285787344
+      },
+      "ape": {
+        "core": 3.0422376223538716,
+        "gather": 2.367388774385004
+      },
+      "geometry": {
+        "batch": 1,
+        "heads": 64,
+        "visible_per_request": 16384,
+        "selected_per_request": 2048,
+        "unique_pages": 256,
+        "selected_payload_bytes": 2359296,
+        "adjacent_slot_fraction": 0.0,
+        "output_shape": [
+          1,
+          64,
+          512
+        ]
+      }
+    }
+  ],
+  "interventions": [
+    {
+      "shape": [
+        1,
+        8,
+        512
+      ],
+      "change": [
+        "recent",
+        "shuffled"
+      ],
+      "kind": "order",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "delta_us": 0.17600040882825851,
+      "forecast_delta_us": 0.08386277848583745,
+      "threshold_us": 0.6101999897509813,
+      "correct": null
+    },
+    {
+      "shape": [
+        1,
+        8,
+        512
+      ],
+      "change": [
+        "recent",
+        "remapped"
+      ],
+      "kind": "page_map",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "delta_us": 0.00800006091594696,
+      "forecast_delta_us": -0.00024474704091304034,
+      "threshold_us": 0.6101999897509813,
+      "correct": null
+    },
+    {
+      "shape": [
+        2,
+        16,
+        512
+      ],
+      "change": [
+        "recent",
+        "shuffled"
+      ],
+      "kind": "order",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "delta_us": 0.03200024366378784,
+      "forecast_delta_us": -0.06611802229104669,
+      "threshold_us": 0.60720001347363,
+      "correct": null
+    },
+    {
+      "shape": [
+        2,
+        16,
+        512
+      ],
+      "change": [
+        "recent",
+        "remapped"
+      ],
+      "kind": "page_map",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "delta_us": -0.15199929475784302,
+      "forecast_delta_us": 0.0017757441649255412,
+      "threshold_us": 0.5962000228464603,
+      "correct": null
+    },
+    {
+      "shape": [
+        4,
+        32,
+        512
+      ],
+      "change": [
+        "recent",
+        "shuffled"
+      ],
+      "kind": "order",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": 0.04800036549568176,
+      "forecast_delta_us": 0.05988513664748041,
+      "threshold_us": 0.9716000407934189,
+      "correct": null
+    },
+    {
+      "shape": [
+        4,
+        32,
+        512
+      ],
+      "change": [
+        "recent",
+        "remapped"
+      ],
+      "kind": "page_map",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": -0.019999220967292786,
+      "forecast_delta_us": -0.014282754615283721,
+      "threshold_us": 0.9681999683380127,
+      "correct": null
+    },
+    {
+      "shape": [
+        8,
+        64,
+        512
+      ],
+      "change": [
+        "recent",
+        "shuffled"
+      ],
+      "kind": "order",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": -0.07599964737892151,
+      "forecast_delta_us": -0.009905214699180931,
+      "threshold_us": 0.8577999658882618,
+      "correct": null
+    },
+    {
+      "shape": [
+        8,
+        64,
+        512
+      ],
+      "change": [
+        "recent",
+        "remapped"
+      ],
+      "kind": "page_map",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": 0.07599964737892151,
+      "forecast_delta_us": 0.05240318087907525,
+      "threshold_us": 0.863800011575222,
+      "correct": null
+    },
+    {
+      "shape": [
+        2,
+        128,
+        512
+      ],
+      "change": [
+        "recent",
+        "shuffled"
+      ],
+      "kind": "order",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": -0.07200054824352264,
+      "forecast_delta_us": -0.04688396598899658,
+      "threshold_us": 0.7021999917924404,
+      "correct": null
+    },
+    {
+      "shape": [
+        2,
+        128,
+        512
+      ],
+      "change": [
+        "recent",
+        "remapped"
+      ],
+      "kind": "page_map",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": -0.08800067007541656,
+      "forecast_delta_us": -0.0014958529963333689,
+      "threshold_us": 0.700599979609251,
+      "correct": null
+    },
+    {
+      "shape": [
+        3,
+        16,
+        2048
+      ],
+      "change": [
+        "recent",
+        "shuffled"
+      ],
+      "kind": "order",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "delta_us": -0.06400048732757568,
+      "forecast_delta_us": -0.03990418510787386,
+      "threshold_us": 0.7162000052630901,
+      "correct": null
+    },
+    {
+      "shape": [
+        3,
+        16,
+        2048
+      ],
+      "change": [
+        "recent",
+        "remapped"
+      ],
+      "kind": "page_map",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "delta_us": -0.10399986058473587,
+      "forecast_delta_us": 0.0014638815382994608,
+      "threshold_us": 0.7168000098317862,
+      "correct": null
+    },
+    {
+      "shape": [
+        6,
+        64,
+        2048
+      ],
+      "change": [
+        "recent",
+        "shuffled"
+      ],
+      "kind": "order",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": -0.0840015709400177,
+      "forecast_delta_us": -0.14098818918707678,
+      "threshold_us": 2.1714000031352043,
+      "correct": null
+    },
+    {
+      "shape": [
+        6,
+        64,
+        2048
+      ],
+      "change": [
+        "recent",
+        "remapped"
+      ],
+      "kind": "page_map",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": -0.019997358322143555,
+      "forecast_delta_us": 0.029046802266698535,
+      "threshold_us": 2.1789999678730965,
+      "correct": null
+    },
+    {
+      "shape": [
+        1,
+        8,
+        16384
+      ],
+      "change": [
+        "recent",
+        "cluster"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "delta_us": 0.339999794960022,
+      "forecast_delta_us": 0.041296863846156384,
+      "threshold_us": 0.7679999805986881,
+      "correct": null
+    },
+    {
+      "shape": [
+        1,
+        8,
+        16384
+      ],
+      "change": [
+        "cluster",
+        "random"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "delta_us": -0.19999872893095016,
+      "forecast_delta_us": -0.17637875647196566,
+      "threshold_us": 0.773000018671155,
+      "correct": null
+    },
+    {
+      "shape": [
+        1,
+        8,
+        16384
+      ],
+      "change": [
+        "recent",
+        "random"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "delta_us": 0.00800006091594696,
+      "forecast_delta_us": -0.13508189262580927,
+      "threshold_us": 0.7679999805986881,
+      "correct": null
+    },
+    {
+      "shape": [
+        1,
+        8,
+        16384
+      ],
+      "change": [
+        "random",
+        "shuffled"
+      ],
+      "kind": "order",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "delta_us": 0.07599964737892151,
+      "forecast_delta_us": 0.07247647963135861,
+      "threshold_us": 0.773000018671155,
+      "correct": null
+    },
+    {
+      "shape": [
+        1,
+        8,
+        16384
+      ],
+      "change": [
+        "random",
+        "remapped"
+      ],
+      "kind": "page_map",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "delta_us": 0.04399940371513367,
+      "forecast_delta_us": 0.017411985328557478,
+      "threshold_us": 0.773000018671155,
+      "correct": null
+    },
+    {
+      "shape": [
+        2,
+        16,
+        16384
+      ],
+      "change": [
+        "recent",
+        "cluster"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "delta_us": -0.0200001522898674,
+      "forecast_delta_us": 0.012418874965691273,
+      "threshold_us": 0.7040000054985285,
+      "correct": null
+    },
+    {
+      "shape": [
+        2,
+        16,
+        16384
+      ],
+      "change": [
+        "cluster",
+        "random"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "delta_us": 0.15200022608041763,
+      "forecast_delta_us": 0.10802527814461449,
+      "threshold_us": 0.7040000054985285,
+      "correct": null
+    },
+    {
+      "shape": [
+        2,
+        16,
+        16384
+      ],
+      "change": [
+        "recent",
+        "random"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "delta_us": 0.2000005915760994,
+      "forecast_delta_us": 0.12044415311030576,
+      "threshold_us": 0.7063999772071838,
+      "correct": null
+    },
+    {
+      "shape": [
+        2,
+        16,
+        16384
+      ],
+      "change": [
+        "random",
+        "shuffled"
+      ],
+      "kind": "order",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "delta_us": -0.027999281883239746,
+      "forecast_delta_us": -0.03798275445485366,
+      "threshold_us": 0.7087999954819679,
+      "correct": null
+    },
+    {
+      "shape": [
+        2,
+        16,
+        16384
+      ],
+      "change": [
+        "random",
+        "remapped"
+      ],
+      "kind": "page_map",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "delta_us": -0.007999129593372345,
+      "forecast_delta_us": -0.06344940324811077,
+      "threshold_us": 0.71000000461936,
+      "correct": null
+    },
+    {
+      "shape": [
+        4,
+        32,
+        16384
+      ],
+      "change": [
+        "recent",
+        "cluster"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": -0.3559999167919159,
+      "forecast_delta_us": -0.25038127489717255,
+      "threshold_us": 2.2749999538064003,
+      "correct": null
+    },
+    {
+      "shape": [
+        4,
+        32,
+        16384
+      ],
+      "change": [
+        "cluster",
+        "random"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": 0.1560002565383911,
+      "forecast_delta_us": 0.10254135320516156,
+      "threshold_us": 2.2749999538064003,
+      "correct": null
+    },
+    {
+      "shape": [
+        4,
+        32,
+        16384
+      ],
+      "change": [
+        "recent",
+        "random"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": -0.1440010964870453,
+      "forecast_delta_us": -0.147839921692011,
+      "threshold_us": 2.285199984908104,
+      "correct": null
+    },
+    {
+      "shape": [
+        4,
+        32,
+        16384
+      ],
+      "change": [
+        "random",
+        "shuffled"
+      ],
+      "kind": "order",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": 0.09999796748161316,
+      "forecast_delta_us": 0.2287362190510791,
+      "threshold_us": 2.285199984908104,
+      "correct": null
+    },
+    {
+      "shape": [
+        4,
+        32,
+        16384
+      ],
+      "change": [
+        "random",
+        "remapped"
+      ],
+      "kind": "page_map",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": 0.09599700570106506,
+      "forecast_delta_us": 0.1178173942590206,
+      "threshold_us": 2.285199984908104,
+      "correct": null
+    },
+    {
+      "shape": [
+        8,
+        64,
+        16384
+      ],
+      "change": [
+        "recent",
+        "cluster"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": -0.23600086569786072,
+      "forecast_delta_us": -0.04194507916163559,
+      "threshold_us": 2.1619999781250954,
+      "correct": null
+    },
+    {
+      "shape": [
+        8,
+        64,
+        16384
+      ],
+      "change": [
+        "cluster",
+        "random"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": 0.1919977366924286,
+      "forecast_delta_us": -0.16356836249654094,
+      "threshold_us": 2.1619999781250954,
+      "correct": null
+    },
+    {
+      "shape": [
+        8,
+        64,
+        16384
+      ],
+      "change": [
+        "recent",
+        "random"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": -0.04400312900543213,
+      "forecast_delta_us": -0.20551344165817653,
+      "threshold_us": 2.1709999069571495,
+      "correct": null
+    },
+    {
+      "shape": [
+        8,
+        64,
+        16384
+      ],
+      "change": [
+        "random",
+        "shuffled"
+      ],
+      "kind": "order",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": 0.08799880743026733,
+      "forecast_delta_us": 0.16363145656782052,
+      "threshold_us": 2.1709999069571495,
+      "correct": null
+    },
+    {
+      "shape": [
+        8,
+        64,
+        16384
+      ],
+      "change": [
+        "random",
+        "remapped"
+      ],
+      "kind": "page_map",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": 0.012002885341644287,
+      "forecast_delta_us": 0.07894750126777694,
+      "threshold_us": 2.1702000871300697,
+      "correct": null
+    },
+    {
+      "shape": [
+        16,
+        128,
+        16384
+      ],
+      "change": [
+        "recent",
+        "cluster"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": -0.43999962508678436,
+      "forecast_delta_us": 0.17163807615486348,
+      "threshold_us": 1.4910000376403332,
+      "correct": null
+    },
+    {
+      "shape": [
+        16,
+        128,
+        16384
+      ],
+      "change": [
+        "cluster",
+        "random"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": 0.491999089717865,
+      "forecast_delta_us": -0.1448929123531819,
+      "threshold_us": 1.4910000376403332,
+      "correct": null
+    },
+    {
+      "shape": [
+        16,
+        128,
+        16384
+      ],
+      "change": [
+        "recent",
+        "random"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": 0.03200024366378784,
+      "forecast_delta_us": 0.02674516380168157,
+      "threshold_us": 1.5131999738514423,
+      "correct": null
+    },
+    {
+      "shape": [
+        16,
+        128,
+        16384
+      ],
+      "change": [
+        "random",
+        "shuffled"
+      ],
+      "kind": "order",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": -0.24800002574920654,
+      "forecast_delta_us": -0.03896716277626311,
+      "threshold_us": 1.5027999877929688,
+      "correct": null
+    },
+    {
+      "shape": [
+        16,
+        128,
+        16384
+      ],
+      "change": [
+        "random",
+        "remapped"
+      ],
+      "kind": "page_map",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": -0.19600056111812592,
+      "forecast_delta_us": 0.014304593592274983,
+      "threshold_us": 1.5093999914824963,
+      "correct": null
+    },
+    {
+      "shape": [
+        32,
+        16,
+        16384
+      ],
+      "change": [
+        "recent",
+        "cluster"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "delta_us": 0.10400079190731049,
+      "forecast_delta_us": 0.03973685842853669,
+      "threshold_us": 1.2121999636292458,
+      "correct": null
+    },
+    {
+      "shape": [
+        32,
+        16,
+        16384
+      ],
+      "change": [
+        "cluster",
+        "random"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "delta_us": 0.22800080478191376,
+      "forecast_delta_us": 0.008502238418465424,
+      "threshold_us": 1.2186000123620033,
+      "correct": null
+    },
+    {
+      "shape": [
+        32,
+        16,
+        16384
+      ],
+      "change": [
+        "recent",
+        "random"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "delta_us": 0.36399997770786285,
+      "forecast_delta_us": 0.048239096847002116,
+      "threshold_us": 1.2121999636292458,
+      "correct": null
+    },
+    {
+      "shape": [
+        32,
+        16,
+        16384
+      ],
+      "change": [
+        "random",
+        "shuffled"
+      ],
+      "kind": "order",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "delta_us": 0.0,
+      "forecast_delta_us": 0.3958303844920472,
+      "threshold_us": 1.2299999594688416,
+      "correct": null
+    },
+    {
+      "shape": [
+        32,
+        16,
+        16384
+      ],
+      "change": [
+        "random",
+        "remapped"
+      ],
+      "kind": "page_map",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "delta_us": 0.05199946463108063,
+      "forecast_delta_us": 0.02157985755241043,
+      "threshold_us": 1.2299999594688416,
+      "correct": null
+    },
+    {
+      "shape": [
+        12,
+        32,
+        8192
+      ],
+      "change": [
+        "recent",
+        "cluster"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": 0.07199868559837341,
+      "forecast_delta_us": -0.08705071320328273,
+      "threshold_us": 2.281000092625618,
+      "correct": null
+    },
+    {
+      "shape": [
+        12,
+        32,
+        8192
+      ],
+      "change": [
+        "cluster",
+        "random"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": 0.027999281883239746,
+      "forecast_delta_us": 0.008836891787879608,
+      "threshold_us": 2.28279996663332,
+      "correct": null
+    },
+    {
+      "shape": [
+        12,
+        32,
+        8192
+      ],
+      "change": [
+        "recent",
+        "random"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": 0.09199976921081543,
+      "forecast_delta_us": -0.07821382141540312,
+      "threshold_us": 2.281000092625618,
+      "correct": null
+    },
+    {
+      "shape": [
+        12,
+        32,
+        8192
+      ],
+      "change": [
+        "random",
+        "shuffled"
+      ],
+      "kind": "order",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": -0.056002289056777954,
+      "forecast_delta_us": 0.013183538181365861,
+      "threshold_us": 2.280000038444996,
+      "correct": null
+    },
+    {
+      "shape": [
+        12,
+        32,
+        8192
+      ],
+      "change": [
+        "random",
+        "remapped"
+      ],
+      "kind": "page_map",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": 0.0,
+      "forecast_delta_us": 0.10014560455253729,
+      "threshold_us": 2.283399924635887,
+      "correct": null
+    },
+    {
+      "shape": [
+        24,
+        64,
+        32768
+      ],
+      "change": [
+        "recent",
+        "cluster"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": -0.2800002694129944,
+      "forecast_delta_us": 0.09234994594054768,
+      "threshold_us": 2.2182000800967216,
+      "correct": null
+    },
+    {
+      "shape": [
+        24,
+        64,
+        32768
+      ],
+      "change": [
+        "cluster",
+        "random"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": 0.11599808931350708,
+      "forecast_delta_us": 0.2106676833779062,
+      "threshold_us": 2.2182000800967216,
+      "correct": null
+    },
+    {
+      "shape": [
+        24,
+        64,
+        32768
+      ],
+      "change": [
+        "recent",
+        "random"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": -0.22399798035621643,
+      "forecast_delta_us": 0.3030176293184539,
+      "threshold_us": 2.2220000624656677,
+      "correct": null
+    },
+    {
+      "shape": [
+        24,
+        64,
+        32768
+      ],
+      "change": [
+        "random",
+        "shuffled"
+      ],
+      "kind": "order",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": 0.0800006091594696,
+      "forecast_delta_us": -0.13568195756203494,
+      "threshold_us": 2.2220000624656677,
+      "correct": null
+    },
+    {
+      "shape": [
+        24,
+        64,
+        32768
+      ],
+      "change": [
+        "random",
+        "remapped"
+      ],
+      "kind": "page_map",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": -0.04399940371513367,
+      "forecast_delta_us": -0.1872968712627454,
+      "threshold_us": 2.2182000800967216,
+      "correct": null
+    },
+    {
+      "shape": [
+        4,
+        8,
+        12288
+      ],
+      "change": [
+        "recent",
+        "cluster"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "delta_us": 0.028001144528388977,
+      "forecast_delta_us": -0.015333922552763113,
+      "threshold_us": 0.8132000453770161,
+      "correct": null
+    },
+    {
+      "shape": [
+        4,
+        8,
+        12288
+      ],
+      "change": [
+        "cluster",
+        "random"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "delta_us": 0.08800067007541656,
+      "forecast_delta_us": 0.010906990696739172,
+      "threshold_us": 0.8143999613821507,
+      "correct": null
+    },
+    {
+      "shape": [
+        4,
+        8,
+        12288
+      ],
+      "change": [
+        "recent",
+        "random"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "delta_us": 0.07200054824352264,
+      "forecast_delta_us": -0.004426931856023941,
+      "threshold_us": 0.8132000453770161,
+      "correct": null
+    },
+    {
+      "shape": [
+        4,
+        8,
+        12288
+      ],
+      "change": [
+        "random",
+        "shuffled"
+      ],
+      "kind": "order",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "delta_us": -0.04800036549568176,
+      "forecast_delta_us": 0.08959418667485153,
+      "threshold_us": 0.8191999979317188,
+      "correct": null
+    },
+    {
+      "shape": [
+        4,
+        8,
+        12288
+      ],
+      "change": [
+        "random",
+        "remapped"
+      ],
+      "kind": "page_map",
+      "backend": "FLASHINFER_MLA_SPARSE",
+      "delta_us": -0.09999983012676239,
+      "forecast_delta_us": -0.011196039070917152,
+      "threshold_us": 0.814799964427948,
+      "correct": null
+    },
+    {
+      "shape": [
+        8,
+        128,
+        24576
+      ],
+      "change": [
+        "recent",
+        "cluster"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": -0.03600120544433594,
+      "forecast_delta_us": -0.06886680275459867,
+      "threshold_us": 1.4651999808847904,
+      "correct": null
+    },
+    {
+      "shape": [
+        8,
+        128,
+        24576
+      ],
+      "change": [
+        "cluster",
+        "random"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": 0.16800127923488617,
+      "forecast_delta_us": 0.09236966573604377,
+      "threshold_us": 1.4655999839305878,
+      "correct": null
+    },
+    {
+      "shape": [
+        8,
+        128,
+        24576
+      ],
+      "change": [
+        "recent",
+        "random"
+      ],
+      "kind": "distribution",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": 0.1560002565383911,
+      "forecast_delta_us": 0.023502862981445105,
+      "threshold_us": 1.4651999808847904,
+      "correct": null
+    },
+    {
+      "shape": [
+        8,
+        128,
+        24576
+      ],
+      "change": [
+        "random",
+        "shuffled"
+      ],
+      "kind": "order",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": 0.23199990391731262,
+      "forecast_delta_us": -0.15261186594809928,
+      "threshold_us": 1.4720000326633453,
+      "correct": null
+    },
+    {
+      "shape": [
+        8,
+        128,
+        24576
+      ],
+      "change": [
+        "random",
+        "remapped"
+      ],
+      "kind": "page_map",
+      "backend": "FLASHMLA_SPARSE",
+      "delta_us": -0.12400001287460327,
+      "forecast_delta_us": 0.09597134405843022,
+      "threshold_us": 1.4667999930679798,
+      "correct": null
+    }
+  ]
+}

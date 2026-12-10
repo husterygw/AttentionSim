@@ -1,0 +1,3720 @@
+{
+  "profile_id": "c86575051a51db31114b9df19b01193cce1f604384b21e4acb45621b0f5c9516",
+  "base_id": "e8e6682c7284322efbdce66b1d2c47fb2950b9c9aebe23820042f0bd1d31fb65",
+  "solver_sha256": "92e1bd7e1ff5bb09079c2abc8d15022df01e3bfdf0ef2d18ff764fdd9e71e207",
+  "suite_sha256": "150585103f7f70f2d3cd8cd140241abbc1d7faefce10cb5b552441447ca3d4fd",
+  "rows": [
+    {
+      "id": "context-2-32-2-128-32-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 9.60893096537071,
+      "update_us": 2.4377318095572833,
+      "combined_us": 12.046662774927993,
+      "grid": [
+        1,
+        32,
+        2
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 1048576,
+      "kv_unique_bytes": 65536,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 6.258938011494252,
+        "tile_pipeline": 1.9514374592385058,
+        "wave_admission": 0.0,
+        "data_access": 0.5690922878592553,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-2-8-2-128-512-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 16.337255494637958,
+      "update_us": 3.442370367270929,
+      "combined_us": 19.779625861908887,
+      "grid": [
+        2,
+        8,
+        2
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 6291456,
+      "kv_unique_bytes": 1048576,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 9.263700000000004,
+        "tile_pipeline": 5.290533339583332,
+        "wave_admission": 0.0,
+        "data_access": 5.675,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-1-32-4-128-1024-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 21.428156859853473,
+      "update_us": 4.7146665553251905,
+      "combined_us": 26.142823415178665,
+      "grid": [
+        4,
+        32,
+        1
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 41943040,
+      "kv_unique_bytes": 2097152,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.630693333333333,
+        "tile_pipeline": 11.398908031882184,
+        "wave_admission": 0.0,
+        "data_access": 7.978485021073012,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-1-8-2-128-3072-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 50.40954307353163,
+      "update_us": 5.807851786138835,
+      "combined_us": 56.21739485967046,
+      "grid": [
+        12,
+        8,
+        1
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 81788928,
+      "kv_unique_bytes": 3145728,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.391093333333332,
+        "tile_pipeline": 40.619894245560346,
+        "wave_admission": 0.0,
+        "data_access": 17.088751138548727,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-2-32-2-128-256-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 14.284080464178667,
+      "update_us": 2.842666684753365,
+      "combined_us": 17.126747148932033,
+      "grid": [
+        1,
+        32,
+        2
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 8388608,
+      "kv_unique_bytes": 524288,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.33278666666667,
+        "tile_pipeline": 3.150423792571839,
+        "wave_admission": 0.0,
+        "data_access": 4.552738302874042,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-2-8-4-128-1024-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 15.131049845719199,
+      "update_us": 7.31733317176501,
+      "combined_us": 22.448383017484208,
+      "grid": [
+        4,
+        8,
+        2
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 11509760,
+      "kv_unique_bytes": 4194304,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.33278666666667,
+        "tile_pipeline": 4.323928792571839,
+        "wave_admission": 0.0,
+        "data_access": 5.399707684414574,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-1-4-2-128-6144-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 15.429900912740983,
+      "update_us": 9.306073947637168,
+      "combined_us": 24.73597486037815,
+      "grid": [
+        24,
+        4,
+        1
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 18565120,
+      "kv_unique_bytes": 6291456,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.391093333333332,
+        "tile_pipeline": 4.478744245560344,
+        "wave_admission": 0.0,
+        "data_access": 5.640252084769696,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-128-8-4-128-64-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 29.496842766306198,
+      "update_us": 21.65599912405014,
+      "combined_us": 51.15284189035634,
+      "grid": [
+        1,
+        8,
+        128
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 33554432,
+      "kv_unique_bytes": 16777216,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.2719999843587477,
+        "startup": 6.037796444444445,
+        "tile_pipeline": 15.011224858138139,
+        "wave_admission": 7.175821479364865,
+        "data_access": 3.685477477477477,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-4-32-4-128-512-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 24.90874464712593,
+      "update_us": 7.31733317176501,
+      "combined_us": 32.226077818890936,
+      "grid": [
+        2,
+        32,
+        4
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 50331648,
+      "kv_unique_bytes": 4194304,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.76446,
+        "tile_pipeline": 10.507243211531533,
+        "wave_admission": 4.238485940956442,
+        "data_access": 6.962846529627461,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-2-32-8-128-2048-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 80.50997056547541,
+      "update_us": 14.764147638170806,
+      "combined_us": 95.27411820364622,
+      "grid": [
+        8,
+        32,
+        2
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 301989888,
+      "kv_unique_bytes": 16777216,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.76446,
+        "tile_pipeline": 59.992093630270276,
+        "wave_admission": 10.354861440567197,
+        "data_access": 20.270126126126122,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-1-48-2-128-6144-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 421.18971971053884,
+      "update_us": 9.306073947637168,
+      "combined_us": 430.495793658176,
+      "grid": [
+        24,
+        48,
+        1
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 1887436800,
+      "kv_unique_bytes": 6291456,
+      "memory_tier": "hbm+l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.76446,
+        "tile_pipeline": 387.74596201945945,
+        "wave_admission": 23.28074219644144,
+        "data_access": 111.94637837837837,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-64-12-4-128-256-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 46.761598423068,
+      "update_us": 40.77422039376364,
+      "combined_us": 87.53581881683164,
+      "grid": [
+        1,
+        12,
+        64
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 100663296,
+      "kv_unique_bytes": 33554432,
+      "memory_tier": "hbm+l2",
+      "service_us": {
+        "counter_clear": 1.3146666395995352,
+        "startup": 8.76446,
+        "tile_pipeline": 22.407264769729732,
+        "wave_admission": 14.275207013738735,
+        "data_access": 18.0794467981495,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-4-16-2-128-1024-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 24.149205908387188,
+      "update_us": 6.9739258399716135,
+      "combined_us": 31.1231317483588,
+      "grid": [
+        4,
+        16,
+        4
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 46039040,
+      "kv_unique_bytes": 4194304,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.76446,
+        "tile_pipeline": 9.747704472792794,
+        "wave_admission": 4.238485940956442,
+        "data_access": 6.606544617369181,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-1-16-2-128-10240-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 47.514600791619934,
+      "update_us": 13.970370162968281,
+      "combined_us": 61.48497095458821,
+      "grid": [
+        40,
+        16,
+        1
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 124461056,
+      "kv_unique_bytes": 10485760,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.76446,
+        "tile_pipeline": 26.078223344144146,
+        "wave_admission": 11.273361952837833,
+        "data_access": 11.441985923423422,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-2-1-1-128-16-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 9.606412908360431,
+      "update_us": 2.346666684995095,
+      "combined_us": 11.953079593355525,
+      "grid": [
+        1,
+        1,
+        2
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 16384,
+      "kv_unique_bytes": 16384,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 6.280446153801844,
+        "tile_pipeline": 1.927411259920635,
+        "wave_admission": 0.0,
+        "data_access": 0.28662188281930895,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-1-4-4-128-512-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 16.188204092494253,
+      "update_us": 3.4133332471052804,
+      "combined_us": 19.601537339599535,
+      "grid": [
+        2,
+        4,
+        1
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 1572864,
+      "kv_unique_bytes": 1048576,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 9.103253333333333,
+        "tile_pipeline": 5.262033309999999,
+        "wave_admission": 0.0,
+        "data_access": 5.686395264522966,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-16-1-1-128-1024-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 19.92279595387646,
+      "update_us": 11.063111532065601,
+      "combined_us": 30.98590748594206,
+      "grid": [
+        4,
+        1,
+        16
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 20971520,
+      "kv_unique_bytes": 8388608,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.33278666666667,
+        "tile_pipeline": 10.191453792571837,
+        "wave_admission": 0.0,
+        "data_access": 7.967292030029573,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-2-1-1-128-10240-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 152.1546528470374,
+      "update_us": 13.280000537633894,
+      "combined_us": 165.4346533846713,
+      "grid": [
+        40,
+        1,
+        2
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 214958080,
+      "kv_unique_bytes": 10485760,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.36194,
+        "tile_pipeline": 142.39415735239945,
+        "wave_admission": 0.0,
+        "data_access": 48.96941637075479,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-1-32-32-128-256-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 15.202255494637956,
+      "update_us": 3.830319900470484,
+      "combined_us": 19.03257539510844,
+      "grid": [
+        1,
+        32,
+        1
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 4194304,
+      "kv_unique_bytes": 4194304,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 9.263700000000004,
+        "tile_pipeline": 3.046633339583333,
+        "wave_admission": 0.0,
+        "data_access": 4.54,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-4-2-2-128-1024-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 16.046855104012955,
+      "update_us": 6.9739258399716135,
+      "combined_us": 23.02078094398457,
+      "grid": [
+        4,
+        2,
+        4
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 5754880,
+      "kv_unique_bytes": 4194304,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 9.263700000000004,
+        "tile_pipeline": 4.168583339583332,
+        "wave_admission": 0.0,
+        "data_access": 5.384599609375,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-1-8-8-128-4096-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 15.64858220253701,
+      "update_us": 14.764147638170806,
+      "combined_us": 30.41272984070782,
+      "grid": [
+        16,
+        8,
+        1
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 24580096,
+      "kv_unique_bytes": 16777216,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.630693333333333,
+        "tile_pipeline": 4.777574698548851,
+        "wave_admission": 0.0,
+        "data_access": 5.619333374565723,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-32-32-32-128-32-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 25.846382637424064,
+      "update_us": 9.080296175347435,
+      "combined_us": 34.9266788127715,
+      "grid": [
+        1,
+        32,
+        32
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 16777216,
+      "kv_unique_bytes": 16777216,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.2719999843587477,
+        "startup": 5.277404000000001,
+        "tile_pipeline": 14.305003116396398,
+        "wave_admission": 4.991975536668919,
+        "data_access": 1.8427387387387384,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-2-40-40-128-512-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 22.233886755813316,
+      "update_us": 10.80044431404935,
+      "combined_us": 33.03433106986267,
+      "grid": [
+        2,
+        40,
+        2
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 31457280,
+      "kv_unique_bytes": 20971520,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.76446,
+        "tile_pipeline": 7.830933315000001,
+        "wave_admission": 4.239937946175362,
+        "data_access": 5.889910926461791,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-1-32-32-128-2048-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 45.64040141726107,
+      "update_us": 17.08088856604364,
+      "combined_us": 62.72128998330471,
+      "grid": [
+        8,
+        32,
+        1
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 150994944,
+      "kv_unique_bytes": 33554432,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.76446,
+        "tile_pipeline": 31.23889998166667,
+        "wave_admission": 4.238485940956442,
+        "data_access": 15.318262365180415,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-8-1-1-128-6144-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 111.39600980607938,
+      "update_us": 28.79822357661194,
+      "combined_us": 140.19423338269132,
+      "grid": [
+        24,
+        1,
+        8
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 314572800,
+      "kv_unique_bytes": 25165824,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.76446,
+        "tile_pipeline": 96.76783331499999,
+        "wave_admission": 4.465160996441441,
+        "data_access": 34.14391253416634,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-64-40-40-128-256-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 140.3896260950655,
+      "update_us": 158.22399531801543,
+      "combined_us": 298.6136214130809,
+      "grid": [
+        1,
+        40,
+        64
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 335544320,
+      "kv_unique_bytes": 335544320,
+      "memory_tier": "hbm+l2",
+      "service_us": {
+        "counter_clear": 1.3120000173027315,
+        "startup": 8.76446,
+        "tile_pipeline": 74.69088256576578,
+        "wave_admission": 55.62228351199698,
+        "data_access": 90.3972339907475,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-2-64-64-128-1536-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 54.44087466549381,
+      "update_us": 47.56133216950629,
+      "combined_us": 102.0022068350001,
+      "grid": [
+        6,
+        64,
+        2
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 142278656,
+      "kv_unique_bytes": 100663296,
+      "memory_tier": "hbm+l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.76446,
+        "tile_pipeline": 30.00265215711712,
+        "wave_admission": 14.275207013738735,
+        "data_access": 27.11917019722425,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-2-16-16-128-10240-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 88.55469448531363,
+      "update_us": 110.46666031082471,
+      "combined_us": 199.02135479613833,
+      "grid": [
+        40,
+        16,
+        2
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 248922112,
+      "kv_unique_bytes": 167772160,
+      "memory_tier": "hbm+l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.76446,
+        "tile_pipeline": 52.15644668828829,
+        "wave_admission": 26.235232302387388,
+        "data_access": 45.19861699537375,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-2-6-1-128-16-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 9.669168033134817,
+      "update_us": 2.346666684995095,
+      "combined_us": 12.015834718129911,
+      "grid": [
+        1,
+        6,
+        2
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 98304,
+      "kv_unique_bytes": 16384,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 6.340479279121864,
+        "tile_pipeline": 1.9301332593750002,
+        "wave_admission": 0.0,
+        "data_access": 0.2840662528908579,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-2-32-1-128-512-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 16.131090193186804,
+      "update_us": 2.8062222732437982,
+      "combined_us": 18.9373124664306,
+      "grid": [
+        2,
+        32,
+        2
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 25165824,
+      "kv_unique_bytes": 524288,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.630693333333333,
+        "tile_pipeline": 6.101841365215518,
+        "wave_admission": 0.0,
+        "data_access": 5.6989178721950084,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-8-4-1-128-1024-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 21.428156859853473,
+      "update_us": 6.629333520929018,
+      "combined_us": 28.05749038078249,
+      "grid": [
+        4,
+        4,
+        8
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 41943040,
+      "kv_unique_bytes": 4194304,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.630693333333333,
+        "tile_pipeline": 11.398908031882184,
+        "wave_admission": 0.0,
+        "data_access": 7.978485021073012,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-1-4-1-128-8192-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 132.17119019318682,
+      "update_us": 6.629333520929018,
+      "combined_us": 138.80052371411583,
+      "grid": [
+        32,
+        4,
+        1
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 276824064,
+      "kv_unique_bytes": 4194304,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.630693333333333,
+        "tile_pipeline": 122.14194136521553,
+        "wave_admission": 0.0,
+        "data_access": 39.89242510536506,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-2-40-1-128-256-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 14.315790040754678,
+      "update_us": 2.5573334035774073,
+      "combined_us": 16.873123444332084,
+      "grid": [
+        1,
+        40,
+        2
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 10485760,
+      "kv_unique_bytes": 262144,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.36194,
+        "tile_pipeline": 3.202142352399425,
+        "wave_admission": 0.0,
+        "data_access": 4.555294546116724,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-2-8-1-128-2048-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 15.57790226408303,
+      "update_us": 4.412444515360726,
+      "combined_us": 19.990346779443755,
+      "grid": [
+        8,
+        8,
+        2
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 24059904,
+      "kv_unique_bytes": 2097152,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.630693333333333,
+        "tile_pipeline": 4.777574698548851,
+        "wave_admission": 0.0,
+        "data_access": 5.548653436111741,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-2-2-1-128-4096-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 15.342792191104332,
+      "update_us": 6.629333520929018,
+      "combined_us": 21.97212571203335,
+      "grid": [
+        16,
+        2,
+        2
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 12290048,
+      "kv_unique_bytes": 4194304,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.33278666666667,
+        "tile_pipeline": 4.323928792571839,
+        "wave_admission": 0.0,
+        "data_access": 5.611450029799707,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-64-64-1-128-64-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 98.56438180312583,
+      "update_us": 4.412444515360726,
+      "combined_us": 102.97682631848656,
+      "grid": [
+        1,
+        64,
+        64
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 134217728,
+      "kv_unique_bytes": 2097152,
+      "memory_tier": "hbm+l2",
+      "service_us": {
+        "counter_clear": 1.3520000502467155,
+        "startup": 6.037796444444445,
+        "tile_pipeline": 60.044899432552555,
+        "wave_admission": 31.12968587588212,
+        "data_access": 18.361938154370584,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-256-6-1-128-256-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 86.97696541244218,
+      "update_us": 37.66577959888511,
+      "combined_us": 124.64274501132729,
+      "grid": [
+        1,
+        6,
+        256
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 201326592,
+      "kv_unique_bytes": 33554432,
+      "memory_tier": "hbm+l2",
+      "service_us": {
+        "counter_clear": 1.285333328673409,
+        "startup": 8.76446,
+        "tile_pipeline": 44.814529539459464,
+        "wave_admission": 32.11264254430931,
+        "data_access": 31.639031896761626,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-128-4-1-128-1024-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 186.657681294525,
+      "update_us": 73.13600368797779,
+      "combined_us": 259.7936849825028,
+      "grid": [
+        4,
+        4,
+        128
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 671088640,
+      "kv_unique_bytes": 67108864,
+      "memory_tier": "hbm+l2",
+      "service_us": {
+        "counter_clear": 1.3573332948403225,
+        "startup": 8.76446,
+        "tile_pipeline": 132.66842497153152,
+        "wave_admission": 43.86746302815314,
+        "data_access": 51.596684684684675,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-4-6-1-128-4096-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 104.88043255763253,
+      "update_us": 11.063111532065601,
+      "combined_us": 115.94354408969814,
+      "grid": [
+        16,
+        6,
+        4
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 427819008,
+      "kv_unique_bytes": 8388608,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.76446,
+        "tile_pipeline": 86.93238103351351,
+        "wave_admission": 7.7850360294810566,
+        "data_access": 29.438026843853816,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-128-8-1-128-256-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 60.1917101462056,
+      "update_us": 19.93066755433877,
+      "combined_us": 80.12237770054438,
+      "grid": [
+        1,
+        8,
+        128
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 134217728,
+      "kv_unique_bytes": 16777216,
+      "memory_tier": "hbm+l2",
+      "service_us": {
+        "counter_clear": 1.2719999843587477,
+        "startup": 8.76446,
+        "tile_pipeline": 29.876353026306308,
+        "wave_admission": 20.27889713554054,
+        "data_access": 20.339377647918187,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-8-4-1-128-2048-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 24.528975277756558,
+      "update_us": 11.063111532065601,
+      "combined_us": 35.59208680982216,
+      "grid": [
+        8,
+        4,
+        8
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 48119808,
+      "kv_unique_bytes": 8388608,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.76446,
+        "tile_pipeline": 10.127473842162164,
+        "wave_admission": 4.238485940956442,
+        "data_access": 6.77925584964705,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-16-4-1-128-6144-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 104.55957856939773,
+      "update_us": 55.40089164343144,
+      "combined_us": 159.96047021282916,
+      "grid": [
+        24,
+        4,
+        16
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 297041920,
+      "kv_unique_bytes": 50331648,
+      "memory_tier": "hbm+l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.76446,
+        "tile_pipeline": 62.28392053045046,
+        "wave_admission": 32.11264254430931,
+        "data_access": 33.89896274653031,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-2-32-4-128-64-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 10.091152011347722,
+      "update_us": 2.5595401884752444,
+      "combined_us": 12.650692199822966,
+      "grid": [
+        1,
+        32,
+        2
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 2097152,
+      "kv_unique_bytes": 262144,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 6.7355652796934855,
+        "tile_pipeline": 1.9570312370162832,
+        "wave_admission": 0.0,
+        "data_access": 1.1381845757185105,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-1-16-4-128-512-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 16.337255494637958,
+      "update_us": 3.4133332471052804,
+      "combined_us": 19.75058874174324,
+      "grid": [
+        2,
+        16,
+        1
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 6291456,
+      "kv_unique_bytes": 1048576,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 9.263700000000004,
+        "tile_pipeline": 5.290533339583332,
+        "wave_admission": 0.0,
+        "data_access": 5.675,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-1-16-4-128-1024-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 19.92279595387646,
+      "update_us": 4.7146665553251905,
+      "combined_us": 24.63746250920165,
+      "grid": [
+        4,
+        16,
+        1
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 20971520,
+      "kv_unique_bytes": 2097152,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.33278666666667,
+        "tile_pipeline": 10.191453792571837,
+        "wave_admission": 0.0,
+        "data_access": 7.967292030029573,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-1-8-2-128-4096-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 68.88945685985348,
+      "update_us": 6.9739258399716135,
+      "combined_us": 75.8633826998251,
+      "grid": [
+        16,
+        8,
+        1
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 142606336,
+      "kv_unique_bytes": 4194304,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.630693333333333,
+        "tile_pipeline": 58.86020803188219,
+        "wave_admission": 0.0,
+        "data_access": 21.655887914341033,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-2-64-4-128-256-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 14.588383125727294,
+      "update_us": 3.4133332471052804,
+      "combined_us": 18.001716372832576,
+      "grid": [
+        1,
+        64,
+        2
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 16777216,
+      "kv_unique_bytes": 1048576,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.630693333333333,
+        "tile_pipeline": 3.453308031882184,
+        "wave_admission": 0.0,
+        "data_access": 4.559134297756007,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-4-8-4-128-1024-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 15.436542387175066,
+      "update_us": 12.096888489193386,
+      "combined_us": 27.533430876368453,
+      "grid": [
+        4,
+        8,
+        4
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 23019520,
+      "kv_unique_bytes": 8388608,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.630693333333333,
+        "tile_pipeline": 4.777574698548851,
+        "wave_admission": 0.0,
+        "data_access": 5.407293559203779,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-1-8-4-128-3072-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 15.38280300921243,
+      "update_us": 9.707110830479198,
+      "combined_us": 25.08991383969163,
+      "grid": [
+        12,
+        8,
+        1
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 18305024,
+      "kv_unique_bytes": 6291456,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.391093333333332,
+        "tile_pipeline": 4.478744245560344,
+        "wave_admission": 0.0,
+        "data_access": 5.593154181241144,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-8-64-2-128-16-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 15.065802529760347,
+      "update_us": 2.479417579626786,
+      "combined_us": 17.545220109387134,
+      "grid": [
+        1,
+        64,
+        8
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 4194304,
+      "kv_unique_bytes": 131072,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.3573332948403225,
+        "startup": 4.904965944444445,
+        "tile_pipeline": 6.975946122762764,
+        "wave_admission": 1.8275571677128144,
+        "data_access": 0.4606846846846846,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-16-64-8-128-512-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 137.96186870476416,
+      "update_us": 28.667554259300232,
+      "combined_us": 166.6294229640644,
+      "grid": [
+        2,
+        64,
+        16
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 402653184,
+      "kv_unique_bytes": 33554432,
+      "memory_tier": "hbm+l2",
+      "service_us": {
+        "counter_clear": 1.2719999843587477,
+        "startup": 8.76446,
+        "tile_pipeline": 84.05794569225226,
+        "wave_admission": 43.86746302815314,
+        "data_access": 40.678755295836375,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-16-10-2-128-2048-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 186.37859298465818,
+      "update_us": 39.6239993472894,
+      "combined_us": 226.0025923319476,
+      "grid": [
+        8,
+        10,
+        16
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 754974720,
+      "kv_unique_bytes": 33554432,
+      "memory_tier": "hbm+l2",
+      "service_us": {
+        "counter_clear": 1.398666606595119,
+        "startup": 8.76446,
+        "tile_pipeline": 149.9802340756757,
+        "wave_admission": 26.235232302387388,
+        "data_access": 50.67531531531531,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-2-12-4-128-4096-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 104.88043255763253,
+      "update_us": 21.65599912405014,
+      "combined_us": 126.53643168168267,
+      "grid": [
+        16,
+        12,
+        2
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 427819008,
+      "kv_unique_bytes": 16777216,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.76446,
+        "tile_pipeline": 86.93238103351351,
+        "wave_admission": 7.7850360294810566,
+        "data_access": 29.438026843853816,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-16-16-2-128-512-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 38.495652858756415,
+      "update_us": 11.638222055302727,
+      "combined_us": 50.13387491405914,
+      "grid": [
+        2,
+        16,
+        16
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 83755008,
+      "kv_unique_bytes": 8388608,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.39999995008111,
+        "startup": 8.76446,
+        "tile_pipeline": 17.97633146810811,
+        "wave_admission": 10.354861440567197,
+        "data_access": 8.285126126126125,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-16-24-2-128-1536-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 149.89595636388714,
+      "update_us": 30.295406916627172,
+      "combined_us": 180.1913632805143,
+      "grid": [
+        6,
+        24,
+        16
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 426835968,
+      "kv_unique_bytes": 25165824,
+      "memory_tier": "hbm+l2",
+      "service_us": {
+        "counter_clear": 1.3786666224607163,
+        "startup": 8.76446,
+        "tile_pipeline": 90.00795647135135,
+        "wave_admission": 49.74487327007506,
+        "data_access": 44.06865157048941,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-2-8-4-128-3072-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 22.31872421504336,
+      "update_us": 16.87644380662176,
+      "combined_us": 39.195168021665125,
+      "grid": [
+        12,
+        8,
+        2
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 36610048,
+      "kv_unique_bytes": 12582912,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.76446,
+        "tile_pipeline": 7.690547723963966,
+        "wave_admission": 4.465160996441441,
+        "data_access": 6.208508015532127,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-16-2-2-128-16-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 9.828956778665729,
+      "update_us": 2.5963564943499473,
+      "combined_us": 12.425313273015677,
+      "grid": [
+        1,
+        2,
+        16
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 262144,
+      "kv_unique_bytes": 262144,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 6.487622166666665,
+        "tile_pipeline": 1.9427791173611113,
+        "wave_admission": 0.0,
+        "data_access": 0.28375,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-1-2-2-128-512-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 16.321136775309505,
+      "update_us": 2.842666684753365,
+      "combined_us": 19.16380346006287,
+      "grid": [
+        2,
+        2,
+        1
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 786432,
+      "kv_unique_bytes": 524288,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 9.220920952380954,
+        "tile_pipeline": 5.261976186666665,
+        "wave_admission": 0.0,
+        "data_access": 5.701660328290596,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-4-2-2-128-2048-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 34.24706262054313,
+      "update_us": 11.638222055302727,
+      "combined_us": 45.88528467584586,
+      "grid": [
+        8,
+        2,
+        4
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 37748736,
+      "kv_unique_bytes": 8388608,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.33278666666667,
+        "tile_pipeline": 24.515720459238505,
+        "wave_admission": 0.0,
+        "data_access": 12.520030332903616,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-2-2-2-128-4096-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 62.895595953876466,
+      "update_us": 11.638222055302727,
+      "combined_us": 74.53381800917919,
+      "grid": [
+        16,
+        2,
+        2
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 71303168,
+      "kv_unique_bytes": 8388608,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.33278666666667,
+        "tile_pipeline": 53.16425379257184,
+        "wave_admission": 0.0,
+        "data_access": 21.6255069386517,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-4-8-8-128-512-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 14.848726718539021,
+      "update_us": 7.812444327606095,
+      "combined_us": 22.661171046145117,
+      "grid": [
+        2,
+        8,
+        4
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 10469376,
+      "kv_unique_bytes": 8388608,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.33278666666667,
+        "tile_pipeline": 4.323928792571839,
+        "wave_admission": 0.0,
+        "data_access": 5.117384557234397,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-2-1-1-128-1536-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 16.013099936303288,
+      "update_us": 3.858222263968653,
+      "combined_us": 19.87132220027194,
+      "grid": [
+        6,
+        1,
+        2
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 2223104,
+      "kv_unique_bytes": 1572864,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 9.129994444444446,
+        "tile_pipeline": 4.148534703819444,
+        "wave_admission": 0.0,
+        "data_access": 5.4845499972208875,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-8-64-64-128-16-0-128-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 15.065802529760347,
+      "update_us": 4.497287248999908,
+      "combined_us": 19.563089778760254,
+      "grid": [
+        1,
+        64,
+        8
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 4194304,
+      "kv_unique_bytes": 4194304,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.3573332948403225,
+        "startup": 4.904965944444445,
+        "tile_pipeline": 6.975946122762764,
+        "wave_admission": 1.8275571677128144,
+        "data_access": 0.4606846846846846,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "context-32-4-4-128-512-0-0-bfloat16-bfloat16",
+      "route": "trtllm_prefill",
+      "backend": "FLASHINFER",
+      "core_us": 24.90874464712593,
+      "update_us": 40.77422039376364,
+      "combined_us": 65.68296504088957,
+      "grid": [
+        2,
+        4,
+        32
+      ],
+      "q_tile": 256,
+      "kv_tile": 128,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 50331648,
+      "kv_unique_bytes": 33554432,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 8.76446,
+        "tile_pipeline": 10.507243211531533,
+        "wave_admission": 4.238485940956442,
+        "data_access": 6.962846529627461,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-2-48-4-128-1-1-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 6.642512331402315,
+      "update_us": 2.2838094626509005,
+      "combined_us": 8.926321794053216,
+      "grid": [
+        1,
+        4,
+        2
+      ],
+      "q_tile": 16,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 8192,
+      "kv_unique_bytes": 8192,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 5.238125238095238,
+        "tile_pipeline": 0.001201590537547956,
+        "wave_admission": 0.0,
+        "data_access": 0.005831598669124225,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-16-40-4-128-1-511-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 11.814657056682478,
+      "update_us": 2.4115555505785675,
+      "combined_us": 14.226212607261045,
+      "grid": [
+        1,
+        4,
+        16
+      ],
+      "q_tile": 16,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 16777216,
+      "kv_unique_bytes": 16777216,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.3359999672199288,
+        "startup": 5.941397348111655,
+        "tile_pipeline": 0.6275828292720046,
+        "wave_admission": 0.0,
+        "data_access": 4.537259741350893,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-4-32-2-128-1-1023-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 12.621361533582169,
+      "update_us": 2.1659682563964338,
+      "combined_us": 14.787329789978603,
+      "grid": [
+        2,
+        2,
+        4
+      ],
+      "q_tile": 16,
+      "kv_tile": 256,
+      "splits": 2,
+      "merge": "cluster",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 4194304,
+      "kv_unique_bytes": 4194304,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 5.224007063492063,
+        "tile_pipeline": 0.6186052791145832,
+        "wave_admission": 0.0,
+        "data_access": 4.438265695452154,
+        "reduction": 1.5605332799999996
+      }
+    },
+    {
+      "id": "generation-16-12-2-128-1-32767-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 111.50805228167009,
+      "update_us": 2.2794074309920824,
+      "combined_us": 113.78745971266217,
+      "grid": [
+        4,
+        2,
+        16
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 4,
+      "merge": "cluster",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 536870912,
+      "kv_unique_bytes": 536870912,
+      "memory_tier": "hbm+l2",
+      "service_us": {
+        "counter_clear": 1.3991110544237826,
+        "startup": 6.89188490147783,
+        "tile_pipeline": 21.03744782774999,
+        "wave_admission": 0.0,
+        "data_access": 94.47572331576848,
+        "reduction": 8.741333010000002
+      }
+    },
+    {
+      "id": "generation-64-16-2-128-1-255-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 9.14115735649472,
+      "update_us": 2.4377318095572833,
+      "combined_us": 11.578889166052003,
+      "grid": [
+        1,
+        2,
+        64
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 8388608,
+      "kv_unique_bytes": 8388608,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.2719999843587477,
+        "startup": 6.834602044334973,
+        "tile_pipeline": 0.03845089720153459,
+        "wave_admission": 0.0,
+        "data_access": 1.034555327800999,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-4-4-2-128-1-2047-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 7.8743242362739965,
+      "update_us": 2.1659682563964338,
+      "combined_us": 10.04029249267043,
+      "grid": [
+        1,
+        2,
+        4
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 524288,
+      "kv_unique_bytes": 524288,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 5.603318888888889,
+        "tile_pipeline": 0.03845089720153459,
+        "wave_admission": 0.0,
+        "data_access": 0.8724498527471546,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-8-4-2-128-1-4095-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 7.969332858451116,
+      "update_us": 2.210666684226857,
+      "combined_us": 10.179999542677972,
+      "grid": [
+        1,
+        2,
+        8
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 1048576,
+      "kv_unique_bytes": 1048576,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 5.682470185185184,
+        "tile_pipeline": 0.03845089720153459,
+        "wave_admission": 0.0,
+        "data_access": 0.8883071786279793,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-512-64-8-128-1-3-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 59.01859714729559,
+      "update_us": 3.6284443404939437,
+      "combined_us": 62.64704148778953,
+      "grid": [
+        1,
+        8,
+        512
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 8388608,
+      "kv_unique_bytes": 8388608,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.5582221870621045,
+        "startup": 7.095827619047615,
+        "tile_pipeline": 0.033254830012138026,
+        "wave_admission": 50.33129251117373,
+        "data_access": 1.3820540540540538,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-128-16-2-128-1-255-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 11.114410921931952,
+      "update_us": 2.479417579626786,
+      "combined_us": 13.593828501558738,
+      "grid": [
+        1,
+        2,
+        128
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 33554432,
+      "kv_unique_bytes": 33554432,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.2986666729880703,
+        "startup": 7.095827619047615,
+        "tile_pipeline": 0.1330193200485521,
+        "wave_admission": 1.4258200316799026,
+        "data_access": 2.719916629896268,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-256-4-2-128-1-1023-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 44.85739753082413,
+      "update_us": 2.5963564943499473,
+      "combined_us": 47.45375402517408,
+      "grid": [
+        1,
+        2,
+        256
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 268435456,
+      "kv_unique_bytes": 268435456,
+      "memory_tier": "hbm+l2",
+      "service_us": {
+        "counter_clear": 1.2719999843587477,
+        "startup": 7.355881111111109,
+        "tile_pipeline": 7.418686929409071,
+        "wave_admission": 4.287778980493009,
+        "data_access": 36.22951643535427,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-64-12-4-128-1-4095-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 87.07736037582586,
+      "update_us": 2.558068998543353,
+      "combined_us": 89.63542937436921,
+      "grid": [
+        1,
+        4,
+        64
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 536870912,
+      "kv_unique_bytes": 536870912,
+      "memory_tier": "hbm+l2",
+      "service_us": {
+        "counter_clear": 1.3146666395995352,
+        "startup": 7.283137222222219,
+        "tile_pipeline": 18.658903444372456,
+        "wave_admission": 1.4334995310840872,
+        "data_access": 78.4795565140041,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-128-64-8-128-1-255-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 19.644600349892315,
+      "update_us": 2.602390787953161,
+      "combined_us": 22.246991137845477,
+      "grid": [
+        1,
+        8,
+        128
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 67108864,
+      "kv_unique_bytes": 67108864,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.4151111245155334,
+        "startup": 7.095827619047615,
+        "tile_pipeline": 0.2660386400971042,
+        "wave_admission": 10.867622966232064,
+        "data_access": 3.915819819819819,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-256-16-4-128-1-1023-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 19.673434121065256,
+      "update_us": 2.8131867421197367,
+      "combined_us": 22.486620863184992,
+      "grid": [
+        1,
+        4,
+        256
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 67108864,
+      "kv_unique_bytes": 67108864,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.3520000502467155,
+        "startup": 7.210393333333329,
+        "tile_pipeline": 0.2660386400971042,
+        "wave_admission": 10.84500209738811,
+        "data_access": 3.800648648648648,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-32-32-8-128-1-4095-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 9.980866608919603,
+      "update_us": 2.584000014596515,
+      "combined_us": 12.564866623516119,
+      "grid": [
+        1,
+        8,
+        32
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 16777216,
+      "kv_unique_bytes": 16777216,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.2719999843587477,
+        "startup": 7.210393333333329,
+        "tile_pipeline": 0.06650966002427605,
+        "wave_admission": 1.4319636312032507,
+        "data_access": 1.1454972310405536,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-4-12-12-128-1-31-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 7.64266941071687,
+      "update_us": 2.359999972026026,
+      "combined_us": 10.002669382742896,
+      "grid": [
+        1,
+        12,
+        4
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 786432,
+      "kv_unique_bytes": 786432,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 6.122497126436783,
+        "tile_pipeline": 0.009612724300383648,
+        "wave_admission": 0.0,
+        "data_access": 0.12161678964213464,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-1-48-48-128-1-511-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 12.010034297008623,
+      "update_us": 3.5582222044467926,
+      "combined_us": 15.568256501455416,
+      "grid": [
+        1,
+        48,
+        1
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 12582912,
+      "kv_unique_bytes": 12582912,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 6.122497126436783,
+        "tile_pipeline": 0.5722931028526753,
+        "wave_admission": 0.0,
+        "data_access": 4.488981675933888,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-32-2-2-128-1-1023-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 13.403674937268967,
+      "update_us": 2.4168889245225325,
+      "combined_us": 15.820563861791499,
+      "grid": [
+        2,
+        2,
+        32
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 2,
+      "merge": "cluster",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 33554432,
+      "kv_unique_bytes": 33554432,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 7.167399425287356,
+        "tile_pipeline": 0.5782585839129263,
+        "wave_admission": 0.0,
+        "data_access": 4.563586577343659,
+        "reduction": 0.27413343999999995
+      }
+    },
+    {
+      "id": "generation-1-8-8-128-1-16383-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 18.298912038270885,
+      "update_us": 2.3013332651721106,
+      "combined_us": 20.600245303442996,
+      "grid": [
+        18,
+        8,
+        1
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 18,
+      "merge": "global",
+      "partial_state_bytes_upper_bound": 74880,
+      "kv_requested_bytes": 67108864,
+      "kv_unique_bytes": 67108864,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 7.376379885057471,
+        "tile_pipeline": 1.8188403718966688,
+        "wave_admission": 0.0,
+        "data_access": 8.10688779425602,
+        "reduction": 1.4170888643194404
+      }
+    },
+    {
+      "id": "generation-32-1-1-128-1-511-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 8.231194216919475,
+      "update_us": 2.346666684995095,
+      "combined_us": 10.577860901914569,
+      "grid": [
+        1,
+        1,
+        32
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 2097152,
+      "kv_unique_bytes": 2097152,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 5.913516666666668,
+        "tile_pipeline": 0.03845089720153459,
+        "wave_admission": 0.0,
+        "data_access": 0.9191220556148538,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-4-2-2-128-1-2047-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 7.9043770703580805,
+      "update_us": 2.1659682563964338,
+      "combined_us": 10.070345326754515,
+      "grid": [
+        1,
+        2,
+        4
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 524288,
+      "kv_unique_bytes": 524288,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 5.633596666666667,
+        "tile_pipeline": 0.03845089720153459,
+        "wave_admission": 0.0,
+        "data_access": 0.872224909053461,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-4-1-1-128-1-16383-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 7.8651573580291,
+      "update_us": 2.097904793031159,
+      "combined_us": 9.963062151060258,
+      "grid": [
+        1,
+        1,
+        4
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 262144,
+      "kv_unique_bytes": 262144,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 5.62141,
+        "tile_pipeline": 0.03845089720153459,
+        "wave_admission": 0.0,
+        "data_access": 0.8451918633911473,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-16-12-12-128-1-7-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 10.121139413827187,
+      "update_us": 2.4720000068622605,
+      "combined_us": 12.593139420689447,
+      "grid": [
+        1,
+        12,
+        16
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 786432,
+      "kv_unique_bytes": 786432,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.3991110544237826,
+        "startup": 7.428624999999999,
+        "tile_pipeline": 0.0031176403136379404,
+        "wave_admission": 1.2902857190897672,
+        "data_access": 0.04858783783783783,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-64-96-96-128-1-255-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 117.71259841060974,
+      "update_us": 4.450206773291374,
+      "combined_us": 122.16280518390111,
+      "grid": [
+        1,
+        96,
+        64
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 805306368,
+      "kv_unique_bytes": 805306368,
+      "memory_tier": "hbm+l2",
+      "service_us": {
+        "counter_clear": 1.3835555873811245,
+        "startup": 7.428624999999999,
+        "tile_pipeline": 3.192463681165251,
+        "wave_admission": 76.23488731212446,
+        "data_access": 108.90041782322862,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-4-48-48-128-1-1023-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 18.954330483683187,
+      "update_us": 3.574984170319069,
+      "combined_us": 22.529314654002256,
+      "grid": [
+        1,
+        48,
+        4
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 100663296,
+      "kv_unique_bytes": 100663296,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.3991110544237826,
+        "startup": 7.428624999999999,
+        "tile_pipeline": 2.722973413916142,
+        "wave_admission": 1.2902857190897672,
+        "data_access": 10.126594429259402,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-32-12-12-128-1-4095-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 120.07459894190738,
+      "update_us": 2.6106666256156235,
+      "combined_us": 122.685265567523,
+      "grid": [
+        1,
+        12,
+        32
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 805306368,
+      "kv_unique_bytes": 805306368,
+      "memory_tier": "hbm+l2",
+      "service_us": {
+        "counter_clear": 1.3786666224607163,
+        "startup": 7.428624999999999,
+        "tile_pipeline": 28.812663570029777,
+        "wave_admission": 2.65218008745898,
+        "data_access": 111.26730731944667,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-512-1-1-128-1-255-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 13.206328974007087,
+      "update_us": 2.5573334035774073,
+      "combined_us": 15.763662377584495,
+      "grid": [
+        1,
+        1,
+        512
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 33554432,
+      "kv_unique_bytes": 33554432,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.3573332948403225,
+        "startup": 7.428624999999999,
+        "tile_pipeline": 0.1330193200485521,
+        "wave_admission": 4.2873513591182135,
+        "data_access": 1.8571351351351348,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-64-8-8-128-1-1023-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 13.206328974007087,
+      "update_us": 2.590130272382064,
+      "combined_us": 15.796459246389151,
+      "grid": [
+        1,
+        8,
+        64
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 33554432,
+      "kv_unique_bytes": 33554432,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.3573332948403225,
+        "startup": 7.428624999999999,
+        "tile_pipeline": 0.1330193200485521,
+        "wave_admission": 4.2873513591182135,
+        "data_access": 1.8571351351351348,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-128-2-2-128-1-4095-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 10.331705940951148,
+      "update_us": 2.479417579626786,
+      "combined_us": 12.811123520577933,
+      "grid": [
+        1,
+        2,
+        128
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 16777216,
+      "kv_unique_bytes": 16777216,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.39999995008111,
+        "startup": 7.428624999999999,
+        "tile_pipeline": 0.06650966002427605,
+        "wave_admission": 1.4365713308457613,
+        "data_access": 1.1239026364459588,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-8-4-1-128-1-15-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 6.98920271791806,
+      "update_us": 2.146666714300712,
+      "combined_us": 9.135869432218772,
+      "grid": [
+        1,
+        1,
+        8
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 65536,
+      "kv_unique_bytes": 65536,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 5.542763333333332,
+        "tile_pipeline": 0.004806362150191824,
+        "wave_admission": 0.0,
+        "data_access": 0.04788388994677485,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-2-16-1-128-1-511-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 10.918112408174041,
+      "update_us": 2.0735238323963827,
+      "combined_us": 12.991636240570424,
+      "grid": [
+        1,
+        1,
+        2
+      ],
+      "q_tile": 16,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 524288,
+      "kv_unique_bytes": 524288,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 5.122085782312925,
+        "tile_pipeline": 0.6176728677604167,
+        "wave_admission": 0.0,
+        "data_access": 4.397471131223163,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-8-64-1-128-1-2047-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 11.252674993456907,
+      "update_us": 2.146666714300712,
+      "combined_us": 13.39934170775762,
+      "grid": [
+        4,
+        1,
+        8
+      ],
+      "q_tile": 64,
+      "kv_tile": 256,
+      "splits": 4,
+      "merge": "global",
+      "partial_state_bytes_upper_bound": 1064960,
+      "kv_requested_bytes": 8388608,
+      "kv_unique_bytes": 8388608,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.3573332948403225,
+        "startup": 5.382575000000001,
+        "tile_pipeline": 1.230428710449107,
+        "wave_admission": 0.0,
+        "data_access": 4.470396178084451,
+        "reduction": 0.04237052053213164
+      }
+    },
+    {
+      "id": "generation-1-5-1-128-1-131071-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 24.556531370392683,
+      "update_us": 2.0613333520789943,
+      "combined_us": 26.617864722471676,
+      "grid": [
+        148,
+        1,
+        1
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 148,
+      "merge": "global",
+      "partial_state_bytes_upper_bound": 384800,
+      "kv_requested_bytes": 67108864,
+      "kv_unique_bytes": 67108864,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 7.1817519047619,
+        "tile_pipeline": 1.8141307846354169,
+        "wave_admission": 0.0,
+        "data_access": 7.88786845439189,
+        "reduction": 8.08835551660094
+      }
+    },
+    {
+      "id": "generation-1-64-1-128-1-255-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 7.313247338703535,
+      "update_us": 2.0613333520789943,
+      "combined_us": 9.37458069078253,
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "q_tile": 64,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 65536,
+      "kv_unique_bytes": 65536,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 5.088003333333333,
+        "tile_pipeline": 0.30760717761227674,
+        "wave_admission": 0.0,
+        "data_access": 0.8266885107322495,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-32-12-1-128-1-1023-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 7.773839772026664,
+      "update_us": 2.346666684995095,
+      "combined_us": 10.120506457021758,
+      "grid": [
+        1,
+        1,
+        32
+      ],
+      "q_tile": 16,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 2097152,
+      "kv_unique_bytes": 2097152,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.3786666224607163,
+        "startup": 5.466153571428571,
+        "tile_pipeline": 0.07690179440306918,
+        "wave_admission": 0.0,
+        "data_access": 0.9290195781373763,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-64-8-1-128-1-8191-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 8.31781226205402,
+      "update_us": 2.3775632150642485,
+      "combined_us": 10.695375477118269,
+      "grid": [
+        1,
+        1,
+        64
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 4194304,
+      "kv_unique_bytes": 4194304,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.3573332948403225,
+        "startup": 5.998680205254512,
+        "tile_pipeline": 0.03845089720153459,
+        "wave_admission": 0.0,
+        "data_access": 0.9617987619591843,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-1024-24-1-128-1-127-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 22.073298653457236,
+      "update_us": 2.8062222732437982,
+      "combined_us": 24.879520926701034,
+      "grid": [
+        1,
+        1,
+        1024
+      ],
+      "q_tile": 32,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 67108864,
+      "kv_unique_bytes": 67108864,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.549777730057637,
+        "startup": 6.637564761904759,
+        "tile_pipeline": 1.0641545603884168,
+        "wave_admission": 12.821801601106426,
+        "data_access": 4.376504504504504,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-256-48-1-128-1-511-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 13.445810840557584,
+      "update_us": 2.4879413704650526,
+      "combined_us": 15.933752211022636,
+      "grid": [
+        1,
+        1,
+        256
+      ],
+      "q_tile": 64,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 67108864,
+      "kv_unique_bytes": 67108864,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.4782221987843513,
+        "startup": 6.408433333333331,
+        "tile_pipeline": 2.1283091207768337,
+        "wave_admission": 1.968102851348985,
+        "data_access": 5.559155308439902,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-256-12-1-128-1-1023-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 28.14187717623737,
+      "update_us": 2.4879413704650526,
+      "combined_us": 30.62981854670242,
+      "grid": [
+        1,
+        1,
+        256
+      ],
+      "q_tile": 16,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 134217728,
+      "kv_unique_bytes": 134217728,
+      "memory_tier": "hbm+l2",
+      "service_us": {
+        "counter_clear": 1.325333361617393,
+        "startup": 6.981261904761901,
+        "tile_pipeline": 4.581000379707516,
+        "wave_admission": 1.419676432156554,
+        "data_access": 19.835281909858075,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-256-5-1-128-1-4095-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 86.9782671253011,
+      "update_us": 2.4879413704650526,
+      "combined_us": 89.46620849576615,
+      "grid": [
+        1,
+        1,
+        256
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 536870912,
+      "kv_unique_bytes": 536870912,
+      "memory_tier": "hbm+l2",
+      "service_us": {
+        "counter_clear": 1.2786666565160785,
+        "startup": 7.1817519047619,
+        "tile_pipeline": 18.660296886153276,
+        "wave_admission": 1.4304277313224132,
+        "data_access": 78.51784856402313,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-512-4-1-128-1-255-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 12.930713549612552,
+      "update_us": 2.5573334035774073,
+      "combined_us": 15.48804695318996,
+      "grid": [
+        1,
+        1,
+        512
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 33554432,
+      "kv_unique_bytes": 33554432,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.2986666729880703,
+        "startup": 7.210393333333329,
+        "tile_pipeline": 0.1330193200485521,
+        "wave_admission": 4.288634223242601,
+        "data_access": 1.900324324324324,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-256-2-1-128-1-4095-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 10.214759496940632,
+      "update_us": 2.4879413704650526,
+      "combined_us": 12.702700867405685,
+      "grid": [
+        1,
+        1,
+        256
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 16777216,
+      "kv_unique_bytes": 16777216,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.3573332948403225,
+        "startup": 7.355881111111109,
+        "tile_pipeline": 0.06650966002427605,
+        "wave_admission": 1.4350354309649247,
+        "data_access": 1.1311008346441571,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-2-4-2-128-1-15-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 7.028689034251802,
+      "update_us": 2.143619042481222,
+      "combined_us": 9.172308076733025,
+      "grid": [
+        1,
+        2,
+        2
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 32768,
+      "kv_unique_bytes": 32768,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 5.58945507936508,
+        "tile_pipeline": 0.004806362150191824,
+        "wave_admission": 0.0,
+        "data_access": 0.040678460248769366,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-8-10-2-128-1-511-8192-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 11.394141766023182,
+      "update_us": 2.210666684226857,
+      "combined_us": 13.60480845025004,
+      "grid": [
+        1,
+        2,
+        8
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 4194304,
+      "kv_unique_bytes": 4194304,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 5.558670238095236,
+        "tile_pipeline": 0.5625664458767361,
+        "wave_admission": 0.0,
+        "data_access": 4.436916033289992,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-1-40-2-128-1-1023-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 11.057979261831143,
+      "update_us": 2.132444435523616,
+      "combined_us": 13.19042369735476,
+      "grid": [
+        2,
+        2,
+        1
+      ],
+      "q_tile": 32,
+      "kv_tile": 256,
+      "splits": 2,
+      "merge": "cluster",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 1048576,
+      "kv_unique_bytes": 1048576,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 5.116584659863945,
+        "tile_pipeline": 0.7303024717410714,
+        "wave_admission": 0.0,
+        "data_access": 4.406838957329246,
+        "reduction": 0.1360001500000001
+      }
+    },
+    {
+      "id": "generation-2-32-8-128-1-255-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 7.881366336929593,
+      "update_us": 2.311238035973575,
+      "combined_us": 10.192604372903169,
+      "grid": [
+        1,
+        8,
+        2
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 1048576,
+      "kv_unique_bytes": 1048576,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 5.593603888888887,
+        "tile_pipeline": 0.03845089720153459,
+        "wave_admission": 0.0,
+        "data_access": 0.889206953402754,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-4-16-2-128-1-1023-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 7.6627992952615545,
+      "update_us": 2.1659682563964338,
+      "combined_us": 9.828767551657988,
+      "grid": [
+        1,
+        2,
+        4
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 524288,
+      "kv_unique_bytes": 524288,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 5.390444285714285,
+        "tile_pipeline": 0.03845089720153459,
+        "wave_admission": 0.0,
+        "data_access": 0.8737995149093167,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-2-4-2-128-1-131071-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 7.833314909241027,
+      "update_us": 2.143619042481222,
+      "combined_us": 9.976933951722248,
+      "grid": [
+        1,
+        2,
+        2
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 262144,
+      "kv_unique_bytes": 262144,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 5.58945507936508,
+        "tile_pipeline": 0.03845089720153459,
+        "wave_admission": 0.0,
+        "data_access": 0.8453043352379942,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-256-24-4-128-1-15-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 19.426233425393825,
+      "update_us": 2.8131867421197367,
+      "combined_us": 22.23942016751356,
+      "grid": [
+        1,
+        4,
+        256
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 8388608,
+      "kv_unique_bytes": 8388608,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.3835555873811245,
+        "startup": 7.153110476190472,
+        "tile_pipeline": 0.033254830012138026,
+        "wave_admission": 10.856312531810088,
+        "data_access": 0.6334414414414413,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-512-48-8-128-1-255-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 82.71562353617261,
+      "update_us": 3.6284443404939437,
+      "combined_us": 86.34406787666656,
+      "grid": [
+        1,
+        8,
+        512
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 536870912,
+      "kv_unique_bytes": 536870912,
+      "memory_tier": "hbm+l2",
+      "service_us": {
+        "counter_clear": 1.549777730057637,
+        "startup": 7.153110476190472,
+        "tile_pipeline": 2.1283091207768337,
+        "wave_admission": 50.257250926717454,
+        "data_access": 74.01273532992451,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-64-40-8-128-1-2047-8192-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 80.9880962123008,
+      "update_us": 2.590130272382064,
+      "combined_us": 83.57822648468287,
+      "grid": [
+        1,
+        8,
+        64
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 536870912,
+      "kv_unique_bytes": 536870912,
+      "memory_tier": "hbm+l2",
+      "service_us": {
+        "counter_clear": 1.3120000173027315,
+        "startup": 7.1817519047619,
+        "tile_pipeline": 17.189629530203085,
+        "wave_admission": 4.2890618446173985,
+        "data_access": 72.49434429023617,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-64-24-4-128-1-4095-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 86.97543839389652,
+      "update_us": 2.558068998543353,
+      "combined_us": 89.53350739243987,
+      "grid": [
+        1,
+        4,
+        64
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 536870912,
+      "kv_unique_bytes": 536870912,
+      "memory_tier": "hbm+l2",
+      "service_us": {
+        "counter_clear": 1.285333328673409,
+        "startup": 7.153110476190472,
+        "tile_pipeline": 18.66099360704369,
+        "wave_admission": 1.4288918314415766,
+        "data_access": 78.53699458903264,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-256-40-8-128-1-511-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 33.13434410116855,
+      "update_us": 2.909518878392975,
+      "combined_us": 36.043862979561524,
+      "grid": [
+        1,
+        8,
+        256
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 134217728,
+      "kv_unique_bytes": 134217728,
+      "memory_tier": "hbm+l2",
+      "service_us": {
+        "counter_clear": 1.4466666616499424,
+        "startup": 7.1817519047619,
+        "tile_pipeline": 0.5320772801942084,
+        "wave_admission": 23.973848254562498,
+        "data_access": 18.785675188702214,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-128-8-2-128-1-1023-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 9.980866608919603,
+      "update_us": 2.479417579626786,
+      "combined_us": 12.460284188546389,
+      "grid": [
+        1,
+        2,
+        128
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 16777216,
+      "kv_unique_bytes": 16777216,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.2719999843587477,
+        "startup": 7.210393333333329,
+        "tile_pipeline": 0.06650966002427605,
+        "wave_admission": 1.4319636312032507,
+        "data_access": 1.1454972310405536,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-128-16-2-128-1-4095-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 9.886823983739863,
+      "update_us": 2.479417579626786,
+      "combined_us": 12.366241563366648,
+      "grid": [
+        1,
+        2,
+        128
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 16777216,
+      "kv_unique_bytes": 16777216,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.2986666729880703,
+        "startup": 7.095827619047615,
+        "tile_pipeline": 0.06650966002427605,
+        "wave_admission": 1.4258200316799026,
+        "data_access": 1.1742900238333462,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-16-2-2-128-1-63-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 7.5423053082451545,
+      "update_us": 2.2794074309920824,
+      "combined_us": 9.821712739237237,
+      "grid": [
+        1,
+        2,
+        16
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 1048576,
+      "kv_unique_bytes": 1048576,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 5.913516666666668,
+        "tile_pipeline": 0.019225448600767296,
+        "wave_admission": 0.0,
+        "data_access": 0.2302331469405341,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-2-24-24-128-1-511-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 12.010034297008623,
+      "update_us": 2.6655237685652478,
+      "combined_us": 14.67555806557387,
+      "grid": [
+        1,
+        24,
+        2
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 12582912,
+      "kv_unique_bytes": 12582912,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 6.122497126436783,
+        "tile_pipeline": 0.5722931028526753,
+        "wave_admission": 0.0,
+        "data_access": 4.488981675933888,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-16-2-2-128-1-2047-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 14.045004360808475,
+      "update_us": 2.2794074309920824,
+      "combined_us": 16.324411791800557,
+      "grid": [
+        4,
+        2,
+        16
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 4,
+      "merge": "cluster",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 33554432,
+      "kv_unique_bytes": 33554432,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 7.167399425287356,
+        "tile_pipeline": 0.5782585839129263,
+        "wave_admission": 0.0,
+        "data_access": 4.561360437549833,
+        "reduction": 0.9176890033333334
+      }
+    },
+    {
+      "id": "generation-4-4-4-128-1-8191-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 17.15531795159945,
+      "update_us": 2.302095183126983,
+      "combined_us": 19.457413134726433,
+      "grid": [
+        9,
+        4,
+        4
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 9,
+      "merge": "global",
+      "partial_state_bytes_upper_bound": 74880,
+      "kv_requested_bytes": 67108864,
+      "kv_unique_bytes": 67108864,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 7.376379885057471,
+        "tile_pipeline": 1.8188403718966688,
+        "wave_admission": 0.0,
+        "data_access": 8.107382569220576,
+        "reduction": 0.2730000026834507
+      }
+    },
+    {
+      "id": "generation-2-4-4-128-1-511-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 7.9043770703580805,
+      "update_us": 2.2838094626509005,
+      "combined_us": 10.188186533008981,
+      "grid": [
+        1,
+        4,
+        2
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 524288,
+      "kv_unique_bytes": 524288,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 5.633596666666667,
+        "tile_pipeline": 0.03845089720153459,
+        "wave_admission": 0.0,
+        "data_access": 0.872224909053461,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-1-8-8-128-1-2047-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 7.9043770703580805,
+      "update_us": 2.3013332651721106,
+      "combined_us": 10.205710335530192,
+      "grid": [
+        1,
+        8,
+        1
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 524288,
+      "kv_unique_bytes": 524288,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 5.633596666666667,
+        "tile_pipeline": 0.03845089720153459,
+        "wave_admission": 0.0,
+        "data_access": 0.872224909053461,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-8-2-2-128-1-32767-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 8.013316119211877,
+      "update_us": 2.210666684226857,
+      "combined_us": 10.223982803438734,
+      "grid": [
+        1,
+        2,
+        8
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 1048576,
+      "kv_unique_bytes": 1048576,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.398555494637953,
+        "startup": 5.7269033333333335,
+        "tile_pipeline": 0.03845089720153459,
+        "wave_admission": 0.0,
+        "data_access": 0.8878572912405919,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-2048-2-2-128-1-3-128-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 58.88602684583559,
+      "update_us": 4.641777732306057,
+      "combined_us": 63.52780457814164,
+      "grid": [
+        1,
+        2,
+        2048
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 8388608,
+      "kv_unique_bytes": 8388608,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.3520000502467155,
+        "startup": 7.428624999999999,
+        "tile_pipeline": 0.033254830012138026,
+        "wave_admission": 50.072146965576735,
+        "data_access": 0.5758558558558557,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-4-96-96-128-1-255-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 11.918135742062043,
+      "update_us": 4.1680000722408295,
+      "combined_us": 16.08613581430287,
+      "grid": [
+        1,
+        96,
+        4
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 50331648,
+      "kv_unique_bytes": 50331648,
+      "memory_tier": "l2",
+      "service_us": {
+        "counter_clear": 1.3786666224607163,
+        "startup": 7.428624999999999,
+        "tile_pipeline": 0.19952898007282818,
+        "wave_admission": 2.65218008745898,
+        "data_access": 3.1108441196013286,
+        "reduction": 0.0
+      }
+    },
+    {
+      "id": "generation-16-48-48-128-1-1023-0-bfloat16-bfloat16",
+      "route": "trtllm_gen_decode",
+      "backend": "FLASHINFER",
+      "core_us": 63.034599163339486,
+      "update_us": 3.674963006266841,
+      "combined_us": 66.70956216960633,
+      "grid": [
+        1,
+        48,
+        16
+      ],
+      "q_tile": 8,
+      "kv_tile": 256,
+      "splits": 1,
+      "merge": "none",
+      "partial_state_bytes_upper_bound": 0,
+      "kv_requested_bytes": 402653184,
+      "kv_unique_bytes": 402653184,
+      "memory_tier": "hbm+l2",
+      "service_us": {
+        "counter_clear": 1.3146666395995352,
+        "startup": 7.428624999999999,
+        "tile_pipeline": 10.472120055130553,
+        "wave_admission": 7.557693902436679,
+        "data_access": 54.29130752373995,
+        "reduction": 0.0
+      }
+    }
+  ]
+}

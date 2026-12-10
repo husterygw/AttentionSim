@@ -1,0 +1,1654 @@
+{
+  "rows": [
+    {
+      "shape": [
+        1,
+        12,
+        16
+      ],
+      "source": "generation-1-12-12-128-1-15-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 36.75717699693158,
+        "service_us": {
+          "norm": 1.5920000150799751,
+          "q_absorb": 2.3159999400377274,
+          "pack_cache": 1.5879999846220016,
+          "v_up": 2.831999910995364,
+          "gate_mul": 1.5800000401213765,
+          "core": 6.900899548269317,
+          "q_proj": 4.3259225022543975,
+          "output_proj": 7.007370277885261,
+          "input_proj": 8.614984777666153,
+          "gate_proj": 7.621509213417322
+        },
+        "boundary_us": {
+          "projected_body": 13.63689938392441,
+          "gated_module": 36.75717699693158
+        },
+        "projection_mode": "parallel",
+        "core_backend": "trtllm-gen",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 1,
+          "heads": 12,
+          "kv_tokens": 16,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            1,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        1,
+        12,
+        4096
+      ],
+      "source": "generation-1-12-12-128-1-4095-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 40.87638531914399,
+        "service_us": {
+          "norm": 1.5920000150799751,
+          "q_absorb": 2.3159999400377274,
+          "pack_cache": 1.5879999846220016,
+          "v_up": 2.831999910995364,
+          "gate_mul": 1.5800000401213765,
+          "core": 11.02010787048173,
+          "q_proj": 4.3259225022543975,
+          "output_proj": 7.007370277885261,
+          "input_proj": 8.614984777666153,
+          "gate_proj": 7.621509213417322
+        },
+        "boundary_us": {
+          "projected_body": 17.756107706136824,
+          "gated_module": 40.87638531914399
+        },
+        "projection_mode": "parallel",
+        "core_backend": "trtllm-gen",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 1,
+          "heads": 12,
+          "kv_tokens": 4096,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            1,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        4,
+        12,
+        64
+      ],
+      "source": "generation-4-12-12-128-1-63-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 37.66223858716803,
+        "service_us": {
+          "norm": 1.678000029642135,
+          "q_absorb": 2.274000085890293,
+          "pack_cache": 1.7919999663718045,
+          "v_up": 2.8460000175982714,
+          "gate_mul": 1.8600000184960663,
+          "core": 7.015128882200659,
+          "q_proj": 4.458474867867099,
+          "output_proj": 7.008453036357148,
+          "input_proj": 8.730181682744549,
+          "gate_proj": 7.749447391311564
+        },
+        "boundary_us": {
+          "projected_body": 13.927128952061029,
+          "gated_module": 37.66223858716803
+        },
+        "projection_mode": "parallel",
+        "core_backend": "trtllm-gen",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 4,
+          "heads": 12,
+          "kv_tokens": 64,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            4,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        4,
+        12,
+        8192
+      ],
+      "source": "generation-4-12-12-128-1-8191-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 46.84548822295006,
+        "service_us": {
+          "norm": 1.678000029642135,
+          "q_absorb": 2.274000085890293,
+          "pack_cache": 1.7919999663718045,
+          "v_up": 2.8460000175982714,
+          "gate_mul": 1.8600000184960663,
+          "core": 16.198378517982697,
+          "q_proj": 4.458474867867099,
+          "output_proj": 7.008453036357148,
+          "input_proj": 8.730181682744549,
+          "gate_proj": 7.749447391311564
+        },
+        "boundary_us": {
+          "projected_body": 23.110378587843066,
+          "gated_module": 46.84548822295006
+        },
+        "projection_mode": "parallel",
+        "core_backend": "trtllm-gen",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 4,
+          "heads": 12,
+          "kv_tokens": 8192,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            4,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        16,
+        12,
+        512
+      ],
+      "source": "generation-16-12-12-128-1-511-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 42.23844945765076,
+        "service_us": {
+          "norm": 1.921999966725707,
+          "q_absorb": 2.4259999627247453,
+          "pack_cache": 1.93800003034994,
+          "v_up": 2.765999990515411,
+          "gate_mul": 1.9620000384747982,
+          "core": 10.021043994196893,
+          "q_proj": 4.541401500883596,
+          "output_proj": 7.030643190212856,
+          "input_proj": 9.631360783566809,
+          "gate_proj": 7.798283432897696
+        },
+        "boundary_us": {
+          "projected_body": 17.15104397778699,
+          "gated_module": 42.23844945765076
+        },
+        "projection_mode": "parallel",
+        "core_backend": "trtllm-gen",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 16,
+          "heads": 12,
+          "kv_tokens": 512,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            16,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        64,
+        12,
+        64
+      ],
+      "source": "generation-64-12-12-128-1-63-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 43.18490205336639,
+        "service_us": {
+          "norm": 1.967111085024145,
+          "q_absorb": 2.591111076374849,
+          "pack_cache": 2.27555554981033,
+          "v_up": 2.7626666188653974,
+          "gate_mul": 2.0022222047878637,
+          "core": 8.864819923491932,
+          "q_proj": 4.977182150083818,
+          "output_proj": 7.436401848577624,
+          "input_proj": 10.307831596350432,
+          "gate_proj": 8.517430951249297
+        },
+        "boundary_us": {
+          "projected_body": 16.49415316854251,
+          "gated_module": 43.18490205336639
+        },
+        "projection_mode": "parallel",
+        "core_backend": "trtllm-gen",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 64,
+          "heads": 12,
+          "kv_tokens": 64,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            64,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        128,
+        12,
+        128
+      ],
+      "source": "generation-128-12-12-128-1-127-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 47.96041894893713,
+        "service_us": {
+          "norm": 2.020888910111454,
+          "q_absorb": 2.74177770026856,
+          "pack_cache": 2.5791110367410712,
+          "v_up": 2.8155554448150926,
+          "gate_mul": 2.0644443575292826,
+          "core": 10.770449223237206,
+          "q_proj": 5.70088983597057,
+          "output_proj": 8.429689120692743,
+          "input_proj": 10.837613319571151,
+          "gate_proj": 9.491673747067242
+        },
+        "boundary_us": {
+          "projected_body": 18.90689340506193,
+          "gated_module": 47.96041894893713
+        },
+        "projection_mode": "parallel",
+        "core_backend": "trtllm-gen",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 128,
+          "heads": 12,
+          "kv_tokens": 128,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            128,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        512,
+        12,
+        32
+      ],
+      "source": "generation-512-12-12-128-1-31-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 84.23474874333616,
+        "service_us": {
+          "norm": 2.7000000700354576,
+          "q_absorb": 3.792000003159046,
+          "pack_cache": 3.5039999056607485,
+          "v_up": 3.4799999557435513,
+          "gate_mul": 2.7840000111609697,
+          "core": 25.831729250339876,
+          "q_proj": 6.929617317605448,
+          "output_proj": 10.148538309644675,
+          "input_gate_proj": 25.06486391998638
+        },
+        "boundary_us": {
+          "projected_body": 36.60772911490322,
+          "gated_module": 84.23474874333616
+        },
+        "projection_mode": "fused",
+        "core_backend": "trtllm-gen",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 512,
+          "heads": 12,
+          "kv_tokens": 32,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            512,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        512,
+        12,
+        64
+      ],
+      "source": "generation-512-12-12-128-1-63-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 85.46817172399172,
+        "service_us": {
+          "norm": 2.7000000700354576,
+          "q_absorb": 3.792000003159046,
+          "pack_cache": 3.5039999056607485,
+          "v_up": 3.4799999557435513,
+          "gate_mul": 2.7840000111609697,
+          "core": 27.065152230995444,
+          "q_proj": 6.929617317605448,
+          "output_proj": 10.148538309644675,
+          "input_gate_proj": 25.06486391998638
+        },
+        "boundary_us": {
+          "projected_body": 37.84115209555879,
+          "gated_module": 85.46817172399172
+        },
+        "projection_mode": "fused",
+        "core_backend": "trtllm-gen",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 512,
+          "heads": 12,
+          "kv_tokens": 64,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            512,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        1,
+        24,
+        16
+      ],
+      "source": "generation-1-24-24-128-1-15-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 43.05088285220346,
+        "service_us": {
+          "norm": 1.5999999595806003,
+          "q_absorb": 2.4160000029951334,
+          "pack_cache": 1.787999994121492,
+          "v_up": 3.0559999868273735,
+          "gate_mul": 1.8520000157877803,
+          "core": 7.136593889299547,
+          "q_proj": 5.0361930455060975,
+          "output_proj": 11.551111180419278,
+          "input_proj": 8.614984777666153,
+          "gate_proj": 10.913348698222087
+        },
+        "boundary_us": {
+          "projected_body": 14.396593873243546,
+          "gated_module": 43.05088285220346
+        },
+        "projection_mode": "parallel",
+        "core_backend": "cute-dsl",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 1,
+          "heads": 24,
+          "kv_tokens": 16,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            1,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        1,
+        24,
+        4096
+      ],
+      "source": "generation-1-24-24-128-1-4095-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 46.965819928288305,
+        "service_us": {
+          "norm": 1.5999999595806003,
+          "q_absorb": 2.4160000029951334,
+          "pack_cache": 1.787999994121492,
+          "v_up": 3.0559999868273735,
+          "gate_mul": 1.8520000157877803,
+          "core": 11.051530965384396,
+          "q_proj": 5.0361930455060975,
+          "output_proj": 11.551111180419278,
+          "input_proj": 8.614984777666153,
+          "gate_proj": 10.913348698222087
+        },
+        "boundary_us": {
+          "projected_body": 18.311530949328393,
+          "gated_module": 46.965819928288305
+        },
+        "projection_mode": "parallel",
+        "core_backend": "cute-dsl",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 1,
+          "heads": 24,
+          "kv_tokens": 4096,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            1,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        4,
+        24,
+        64
+      ],
+      "source": "generation-4-24-24-128-1-63-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 44.71555635536482,
+        "service_us": {
+          "norm": 1.7719999887049198,
+          "q_absorb": 2.48599995393306,
+          "pack_cache": 2.0240000449121,
+          "v_up": 3.117999993264675,
+          "gate_mul": 2.055999939329922,
+          "core": 7.912000062788138,
+          "q_proj": 5.06623208446536,
+          "output_proj": 11.551142605222092,
+          "input_proj": 8.730181682744549,
+          "gate_proj": 10.983549966176508
+        },
+        "boundary_us": {
+          "projected_body": 15.540000054897973,
+          "gated_module": 44.71555635536482
+        },
+        "projection_mode": "parallel",
+        "core_backend": "cute-dsl",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 4,
+          "heads": 24,
+          "kv_tokens": 64,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            4,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        4,
+        24,
+        8192
+      ],
+      "source": "generation-4-24-24-128-1-8191-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 53.618824695631666,
+        "service_us": {
+          "norm": 1.7719999887049198,
+          "q_absorb": 2.48599995393306,
+          "pack_cache": 2.0240000449121,
+          "v_up": 3.117999993264675,
+          "gate_mul": 2.055999939329922,
+          "core": 16.81526840305499,
+          "q_proj": 5.06623208446536,
+          "output_proj": 11.551142605222092,
+          "input_proj": 8.730181682744549,
+          "gate_proj": 10.983549966176508
+        },
+        "boundary_us": {
+          "projected_body": 24.443268395164825,
+          "gated_module": 53.618824695631666
+        },
+        "projection_mode": "parallel",
+        "core_backend": "cute-dsl",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 4,
+          "heads": 24,
+          "kv_tokens": 8192,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            4,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        16,
+        24,
+        512
+      ],
+      "source": "generation-16-24-24-128-1-511-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 49.35307141641718,
+        "service_us": {
+          "norm": 1.871999993454665,
+          "q_absorb": 2.6699999580159783,
+          "pack_cache": 2.081999904476106,
+          "v_up": 2.959999954327941,
+          "gate_mul": 2.0759999752044678,
+          "core": 11.26338553391785,
+          "q_proj": 5.237530359524968,
+          "output_proj": 11.560794953928392,
+          "input_proj": 9.631360783566809,
+          "gate_proj": 11.0791896097084
+        },
+        "boundary_us": {
+          "projected_body": 18.975385350737874,
+          "gated_module": 49.35307141641718
+        },
+        "projection_mode": "parallel",
+        "core_backend": "cute-dsl",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 16,
+          "heads": 24,
+          "kv_tokens": 512,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            16,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        64,
+        24,
+        64
+      ],
+      "source": "generation-64-24-24-128-1-63-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 50.66052988081911,
+        "service_us": {
+          "norm": 1.9488889310095046,
+          "q_absorb": 3.0720000310490527,
+          "pack_cache": 2.3813332275797925,
+          "v_up": 2.9195555123604007,
+          "gate_mul": 2.4328888135237827,
+          "core": 9.035906237841118,
+          "q_proj": 6.209254897534824,
+          "output_proj": 12.352870633570205,
+          "input_proj": 10.307831596350432,
+          "gate_proj": 11.462907763247333
+        },
+        "boundary_us": {
+          "projected_body": 17.408795008830364,
+          "gated_module": 50.66052988081911
+        },
+        "projection_mode": "parallel",
+        "core_backend": "cute-dsl",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 64,
+          "heads": 24,
+          "kv_tokens": 64,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            64,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        128,
+        24,
+        128
+      ],
+      "source": "generation-128-24-24-128-1-127-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 63.90933914294493,
+        "service_us": {
+          "norm": 2.041777880448434,
+          "q_absorb": 3.4075556322932243,
+          "pack_cache": 2.726222129745616,
+          "v_up": 3.03911109868851,
+          "gate_mul": 3.0448887911107807,
+          "core": 18.318592839932535,
+          "q_proj": 6.4143789742388595,
+          "output_proj": 14.079198476915819,
+          "input_proj": 10.837613319571151,
+          "gate_proj": 11.942505570361615
+        },
+        "boundary_us": {
+          "projected_body": 27.491481700659886,
+          "gated_module": 63.90933914294493
+        },
+        "projection_mode": "parallel",
+        "core_backend": "cute-dsl",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 128,
+          "heads": 24,
+          "kv_tokens": 128,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            128,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        512,
+        24,
+        32
+      ],
+      "source": "generation-512-24-24-128-1-31-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 137.37519478491726,
+        "service_us": {
+          "norm": 2.7840000111609697,
+          "q_absorb": 5.46000013127923,
+          "pack_cache": 4.631999880075455,
+          "v_up": 4.323999863117933,
+          "gate_mul": 6.1160000041127205,
+          "core": 52.14340740349144,
+          "q_proj": 7.378406328746236,
+          "output_proj": 17.74831784757032,
+          "input_gate_proj": 36.78906331536295
+        },
+        "boundary_us": {
+          "projected_body": 66.55940727796406,
+          "gated_module": 137.37519478491726
+        },
+        "projection_mode": "fused",
+        "core_backend": "cute-dsl",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 512,
+          "heads": 24,
+          "kv_tokens": 32,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            512,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        512,
+        24,
+        64
+      ],
+      "source": "generation-512-24-24-128-1-63-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 141.9701950817484,
+        "service_us": {
+          "norm": 2.7840000111609697,
+          "q_absorb": 5.46000013127923,
+          "pack_cache": 4.631999880075455,
+          "v_up": 4.323999863117933,
+          "gate_mul": 6.1160000041127205,
+          "core": 56.73840770032257,
+          "q_proj": 7.378406328746236,
+          "output_proj": 17.74831784757032,
+          "input_gate_proj": 36.78906331536295
+        },
+        "boundary_us": {
+          "projected_body": 71.15440757479519,
+          "gated_module": 141.9701950817484
+        },
+        "projection_mode": "fused",
+        "core_backend": "cute-dsl",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 512,
+          "heads": 24,
+          "kv_tokens": 64,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            512,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        1,
+        48,
+        16
+      ],
+      "source": "generation-1-48-48-128-1-15-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 53.219608062879246,
+        "service_us": {
+          "norm": 1.7079999670386314,
+          "q_absorb": 2.8200000524520874,
+          "pack_cache": 2.015999983996153,
+          "v_up": 2.8200000524520874,
+          "gate_mul": 1.8840000266209245,
+          "core": 6.957829184362379,
+          "q_proj": 7.38149321153141,
+          "output_proj": 19.017300806759426,
+          "input_proj": 8.614984777666153,
+          "gate_proj": 17.974123998107366
+        },
+        "boundary_us": {
+          "projected_body": 14.613829273262706,
+          "gated_module": 53.219608062879246
+        },
+        "projection_mode": "parallel",
+        "core_backend": "trtllm-gen",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 1,
+          "heads": 48,
+          "kv_tokens": 16,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            1,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        1,
+        48,
+        4096
+      ],
+      "source": "generation-1-48-48-128-1-4095-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 59.508873903133946,
+        "service_us": {
+          "norm": 1.7079999670386314,
+          "q_absorb": 2.8200000524520874,
+          "pack_cache": 2.015999983996153,
+          "v_up": 2.8200000524520874,
+          "gate_mul": 1.8840000266209245,
+          "core": 13.24709502461707,
+          "q_proj": 7.38149321153141,
+          "output_proj": 19.017300806759426,
+          "input_proj": 8.614984777666153,
+          "gate_proj": 17.974123998107366
+        },
+        "boundary_us": {
+          "projected_body": 20.903095113517395,
+          "gated_module": 59.508873903133946
+        },
+        "projection_mode": "parallel",
+        "core_backend": "trtllm-gen",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 1,
+          "heads": 48,
+          "kv_tokens": 4096,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            1,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        4,
+        48,
+        64
+      ],
+      "source": "generation-4-48-48-128-1-63-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 54.02550362137672,
+        "service_us": {
+          "norm": 1.7340000486001372,
+          "q_absorb": 2.8699999675154686,
+          "pack_cache": 1.990000018849969,
+          "v_up": 2.756000030785799,
+          "gate_mul": 2.0779999904334545,
+          "core": 7.373854526128213,
+          "q_proj": 7.381618592839121,
+          "output_proj": 19.111848763480012,
+          "input_proj": 8.730181682744549,
+          "gate_proj": 18.029011928170846
+        },
+        "boundary_us": {
+          "projected_body": 14.98985454327945,
+          "gated_module": 54.02550362137672
+        },
+        "projection_mode": "parallel",
+        "core_backend": "trtllm-gen",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 4,
+          "heads": 48,
+          "kv_tokens": 64,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            4,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        4,
+        48,
+        8192
+      ],
+      "source": "generation-4-48-48-128-1-8191-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 70.84364107117881,
+        "service_us": {
+          "norm": 1.7340000486001372,
+          "q_absorb": 2.8699999675154686,
+          "pack_cache": 1.990000018849969,
+          "v_up": 2.756000030785799,
+          "gate_mul": 2.0779999904334545,
+          "core": 24.1919919759303,
+          "q_proj": 7.381618592839121,
+          "output_proj": 19.111848763480012,
+          "input_proj": 8.730181682744549,
+          "gate_proj": 18.029011928170846
+        },
+        "boundary_us": {
+          "projected_body": 31.807991993081536,
+          "gated_module": 70.84364107117881
+        },
+        "projection_mode": "parallel",
+        "core_backend": "trtllm-gen",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 4,
+          "heads": 48,
+          "kv_tokens": 8192,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            4,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        16,
+        48,
+        512
+      ],
+      "source": "generation-16-48-48-128-1-511-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 59.67023784670395,
+        "service_us": {
+          "norm": 1.9779999856837094,
+          "q_absorb": 2.943999948911369,
+          "pack_cache": 2.2960000205785036,
+          "v_up": 2.8779999120160937,
+          "gate_mul": 2.181999967433512,
+          "core": 10.975370169609887,
+          "q_proj": 7.407572453556162,
+          "output_proj": 19.377934605347903,
+          "input_proj": 9.631360783566809,
+          "gate_proj": 18.25923488332282
+        },
+        "boundary_us": {
+          "projected_body": 19.093370051115855,
+          "gated_module": 59.67023784670395
+        },
+        "projection_mode": "parallel",
+        "core_backend": "trtllm-gen",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 16,
+          "heads": 48,
+          "kv_tokens": 512,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            16,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        64,
+        48,
+        64
+      ],
+      "source": "generation-64-48-48-128-1-63-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 62.35524024547126,
+        "service_us": {
+          "norm": 2.0679999918987355,
+          "q_absorb": 3.503555613052514,
+          "pack_cache": 2.857777781577574,
+          "v_up": 3.5297778021130295,
+          "gate_mul": 3.2199999421007104,
+          "core": 8.896267170291113,
+          "q_proj": 7.437249286232296,
+          "output_proj": 20.53478106185485,
+          "input_proj": 10.307831596350432,
+          "gate_proj": 19.26625001085292
+        },
+        "boundary_us": {
+          "projected_body": 18.78737836703423,
+          "gated_module": 62.35524024547126
+        },
+        "projection_mode": "parallel",
+        "core_backend": "trtllm-gen",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 64,
+          "heads": 48,
+          "kv_tokens": 64,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            64,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        128,
+        48,
+        128
+      ],
+      "source": "generation-128-48-48-128-1-127-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 72.46643732597654,
+        "service_us": {
+          "norm": 2.173333377059963,
+          "q_absorb": 4.089777875277731,
+          "pack_cache": 3.500888848470317,
+          "v_up": 4.117333433694309,
+          "gate_mul": 4.74355545722776,
+          "core": 12.399829122317662,
+          "q_proj": 8.43074793480103,
+          "output_proj": 22.173357957556615,
+          "input_proj": 10.837613319571151,
+          "gate_proj": 20.6987457344221
+        },
+        "boundary_us": {
+          "projected_body": 24.10782927976002,
+          "gated_module": 72.46643732597654
+        },
+        "projection_mode": "parallel",
+        "core_backend": "trtllm-gen",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 128,
+          "heads": 48,
+          "kv_tokens": 128,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            128,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        512,
+        48,
+        32
+      ],
+      "source": "generation-512-48-48-128-1-31-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 141.2811773966363,
+        "service_us": {
+          "norm": 2.767999889329076,
+          "q_absorb": 7.7760000713169575,
+          "pack_cache": 7.532000076025724,
+          "v_up": 5.71999978274107,
+          "gate_mul": 10.088000446557999,
+          "core": 27.148807293642662,
+          "q_proj": 10.351903657841781,
+          "output_proj": 32.929860537992965,
+          "input_gate_proj": 36.96660564118807
+        },
+        "boundary_us": {
+          "projected_body": 48.176807223726414,
+          "gated_module": 141.2811773966363
+        },
+        "projection_mode": "fused",
+        "core_backend": "trtllm-gen",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 512,
+          "heads": 48,
+          "kv_tokens": 32,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            512,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        512,
+        48,
+        64
+      ],
+      "source": "generation-512-48-48-128-1-63-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 142.6991085508853,
+        "service_us": {
+          "norm": 2.767999889329076,
+          "q_absorb": 7.7760000713169575,
+          "pack_cache": 7.532000076025724,
+          "v_up": 5.71999978274107,
+          "gate_mul": 10.088000446557999,
+          "core": 28.56673844789168,
+          "q_proj": 10.351903657841781,
+          "output_proj": 32.929860537992965,
+          "input_gate_proj": 36.96660564118807
+        },
+        "boundary_us": {
+          "projected_body": 49.59473837797543,
+          "gated_module": 142.6991085508853
+        },
+        "projection_mode": "fused",
+        "core_backend": "trtllm-gen",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 512,
+          "heads": 48,
+          "kv_tokens": 64,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            512,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        1,
+        96,
+        16
+      ],
+      "source": "generation-1-96-96-128-1-15-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 72.6174149835784,
+        "service_us": {
+          "norm": 1.7600000137463212,
+          "q_absorb": 3.5639998968690634,
+          "pack_cache": 2.0039998926222324,
+          "v_up": 3.295999951660633,
+          "gate_mul": 2.0119999535381794,
+          "core": 8.524218908860348,
+          "q_proj": 11.434587655290189,
+          "output_proj": 31.407623933325286,
+          "input_proj": 8.614984777666153,
+          "gate_proj": 31.049872839111995
+        },
+        "boundary_us": {
+          "projected_body": 17.388218650012277,
+          "gated_module": 72.6174149835784
+        },
+        "projection_mode": "parallel",
+        "core_backend": "cute-dsl",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 1,
+          "heads": 96,
+          "kv_tokens": 16,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            1,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        1,
+        96,
+        4096
+      ],
+      "source": "generation-1-96-96-128-1-4095-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 77.08885256259198,
+        "service_us": {
+          "norm": 1.7600000137463212,
+          "q_absorb": 3.5639998968690634,
+          "pack_cache": 2.0039998926222324,
+          "v_up": 3.295999951660633,
+          "gate_mul": 2.0119999535381794,
+          "core": 12.99565648787393,
+          "q_proj": 11.434587655290189,
+          "output_proj": 31.407623933325286,
+          "input_proj": 8.614984777666153,
+          "gate_proj": 31.049872839111995
+        },
+        "boundary_us": {
+          "projected_body": 21.85965622902586,
+          "gated_module": 77.08885256259198
+        },
+        "projection_mode": "parallel",
+        "core_backend": "cute-dsl",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 1,
+          "heads": 96,
+          "kv_tokens": 4096,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            1,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        4,
+        96,
+        64
+      ],
+      "source": "generation-4-96-96-128-1-63-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 73.9009110197111,
+        "service_us": {
+          "norm": 1.7679999582469463,
+          "q_absorb": 3.5359999164938927,
+          "pack_cache": 2.1020000567659736,
+          "v_up": 3.3180000027641654,
+          "gate_mul": 2.0700000459328294,
+          "core": 9.266156142984983,
+          "q_proj": 11.434596041715736,
+          "output_proj": 31.675977172062026,
+          "input_proj": 8.730181682744549,
+          "gate_proj": 31.197336457470254
+        },
+        "boundary_us": {
+          "projected_body": 18.222156119009014,
+          "gated_module": 73.9009110197111
+        },
+        "projection_mode": "parallel",
+        "core_backend": "cute-dsl",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 4,
+          "heads": 96,
+          "kv_tokens": 64,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            4,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        4,
+        96,
+        8192
+      ],
+      "source": "generation-4-96-96-128-1-8191-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 83.25001157746728,
+        "service_us": {
+          "norm": 1.7679999582469463,
+          "q_absorb": 3.5359999164938927,
+          "pack_cache": 2.1020000567659736,
+          "v_up": 3.3180000027641654,
+          "gate_mul": 2.0700000459328294,
+          "core": 18.615256700741156,
+          "q_proj": 11.434596041715736,
+          "output_proj": 31.675977172062026,
+          "input_proj": 8.730181682744549,
+          "gate_proj": 31.197336457470254
+        },
+        "boundary_us": {
+          "projected_body": 27.571256676765188,
+          "gated_module": 83.25001157746728
+        },
+        "projection_mode": "parallel",
+        "core_backend": "cute-dsl",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 4,
+          "heads": 96,
+          "kv_tokens": 8192,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            4,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        16,
+        96,
+        512
+      ],
+      "source": "generation-16-96-96-128-1-511-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 81.73747141183841,
+        "service_us": {
+          "norm": 2.0019999938085675,
+          "q_absorb": 3.7219999358057976,
+          "pack_cache": 2.572000026702881,
+          "v_up": 3.4500000765547156,
+          "gate_mul": 2.410000073723495,
+          "core": 13.82285422005225,
+          "q_proj": 11.43463120913228,
+          "output_proj": 32.69262509249161,
+          "input_proj": 9.631360783566809,
+          "gate_proj": 31.8233813597535
+        },
+        "boundary_us": {
+          "projected_body": 23.566854259115644,
+          "gated_module": 81.73747141183841
+        },
+        "projection_mode": "parallel",
+        "core_backend": "cute-dsl",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 16,
+          "heads": 96,
+          "kv_tokens": 512,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            16,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        64,
+        96,
+        64
+      ],
+      "source": "generation-64-96-96-128-1-63-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 85.6268370746657,
+        "service_us": {
+          "norm": 2.00400002197259,
+          "q_absorb": 4.3773331886364355,
+          "pack_cache": 3.431111082641615,
+          "v_up": 4.263999923649761,
+          "gate_mul": 4.698222192625204,
+          "core": 10.51681260287296,
+          "q_proj": 11.434797826228278,
+          "output_proj": 34.59272863968842,
+          "input_proj": 10.307831596350432,
+          "gate_proj": 33.86561623752876
+        },
+        "boundary_us": {
+          "projected_body": 22.589256797800772,
+          "gated_module": 85.6268370746657
+        },
+        "projection_mode": "parallel",
+        "core_backend": "cute-dsl",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 64,
+          "heads": 96,
+          "kv_tokens": 64,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            64,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        128,
+        96,
+        128
+      ],
+      "source": "generation-128-96-96-128-1-127-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 105.59660881490905,
+        "service_us": {
+          "norm": 2.0688888875560627,
+          "q_absorb": 5.344444264968236,
+          "pack_cache": 4.746222144199742,
+          "v_up": 5.097777634445164,
+          "gate_mul": 7.9191109786431,
+          "core": 21.33459344622679,
+          "q_proj": 11.437083934180308,
+          "output_proj": 36.81087420511849,
+          "input_proj": 10.837613319571151,
+          "gate_proj": 34.261816514894726
+        },
+        "boundary_us": {
+          "projected_body": 36.523037489839936,
+          "gated_module": 105.59660881490905
+        },
+        "projection_mode": "parallel",
+        "core_backend": "cute-dsl",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 128,
+          "heads": 96,
+          "kv_tokens": 128,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            128,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        512,
+        96,
+        32
+      ],
+      "source": "generation-512-96-96-128-1-31-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 284.34817406498667,
+        "service_us": {
+          "norm": 2.7520000003278255,
+          "q_absorb": 14.631999656558037,
+          "pack_cache": 21.908000111579895,
+          "v_up": 8.13200045377016,
+          "gate_mul": 18.200000748038292,
+          "core": 69.65825043153018,
+          "q_proj": 18.832348031638425,
+          "output_proj": 63.292945918838264,
+          "input_gate_proj": 66.94062871270559
+        },
+        "boundary_us": {
+          "projected_body": 114.33025065343827,
+          "gated_module": 284.34817406498667
+        },
+        "projection_mode": "fused",
+        "core_backend": "cute-dsl",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 512,
+          "heads": 96,
+          "kv_tokens": 32,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            512,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    },
+    {
+      "shape": [
+        512,
+        96,
+        64
+      ],
+      "source": "generation-512-96-96-128-1-63-0-bfloat16-bfloat16",
+      "prediction": {
+        "status": "estimated",
+        "family": "mla",
+        "boundary": "gated_module",
+        "route": "vllm_kimi_k3_nvidia",
+        "latency_us": 287.86017286741014,
+        "service_us": {
+          "norm": 2.7520000003278255,
+          "q_absorb": 14.631999656558037,
+          "pack_cache": 21.908000111579895,
+          "v_up": 8.13200045377016,
+          "gate_mul": 18.200000748038292,
+          "core": 73.17024923395365,
+          "q_proj": 18.832348031638425,
+          "output_proj": 63.292945918838264,
+          "input_gate_proj": 66.94062871270559
+        },
+        "boundary_us": {
+          "projected_body": 117.84224945586175,
+          "gated_module": 287.86017286741014
+        },
+        "projection_mode": "fused",
+        "core_backend": "cute-dsl",
+        "position_encoding": "none",
+        "geometry": {
+          "batch": 512,
+          "heads": 96,
+          "kv_tokens": 64,
+          "latent_cache_dim": 576,
+          "output_shape": [
+            512,
+            7168
+          ]
+        },
+        "profile_id": "75a8d0be7f86c935a36cfcba7203e7bdf4226db75f35aa864473d5ee742d9941",
+        "gemm_profile_id": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+      }
+    }
+  ],
+  "protocol": "BF16 B200 single rank, native K3 NoPE, synthetic weights, warm standard CUDA Graph",
+  "id": "77a1325f4e031b0163a35bd5806e2f9616569bcc70da6d8a37eda48503b92e6a"
+}

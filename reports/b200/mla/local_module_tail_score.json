@@ -1,0 +1,1864 @@
+{
+  "trace_id": "adac9da1955840a6ddbd779367690139e411992c2089b039bbd2b7bbf67c86b4",
+  "rows": [
+    {
+      "index": 28,
+      "case": {
+        "split": "local_holdout",
+        "phase": "context",
+        "b": 2,
+        "h": 2,
+        "q": 32,
+        "p": 0,
+        "compute": "bf16",
+        "cache": "bf16",
+        "gemm": "fp8_block"
+      },
+      "event_us": 109.31199789047241,
+      "local_us": 78.10856521354411,
+      "stages": {
+        "core": {
+          "baseline_us": 6.8272657101888115,
+          "local_us": 6.8272657101888115,
+          "trace_us": 5.504,
+          "baseline_residual_us": -1.323265710188812,
+          "local_residual_us": -1.323265710188812
+        },
+        "current_concat": {
+          "baseline_us": 4.42775907375625,
+          "local_us": 4.42775907375625,
+          "trace_us": 5.184,
+          "baseline_residual_us": 0.7562409262437502,
+          "local_residual_us": 0.7562409262437502
+        },
+        "current_kv_proj": {
+          "baseline_us": 0.49174616436923557,
+          "local_us": 0.49174616436923557,
+          "trace_us": 6.496,
+          "baseline_residual_us": 6.004253835630765,
+          "local_residual_us": 6.004253835630765
+        },
+        "idle": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 2.204999999999983,
+          "baseline_residual_us": 2.204999999999983,
+          "local_residual_us": 2.204999999999983
+        },
+        "input_proj": {
+          "baseline_us": 7.782441024577254,
+          "local_us": 7.782441024577254,
+          "trace_us": 11.52,
+          "baseline_residual_us": 3.737558975422745,
+          "local_residual_us": 3.737558975422745
+        },
+        "kv_a_layernorm": {
+          "baseline_us": 2.6222808803612803,
+          "local_us": 15.465243795238885,
+          "trace_us": 17.699999999999996,
+          "baseline_residual_us": 15.077719119638715,
+          "local_residual_us": 2.2347562047611103
+        },
+        "kv_update": {
+          "baseline_us": 2.5679999962449074,
+          "local_us": 2.5679999962449074,
+          "trace_us": 1.984,
+          "baseline_residual_us": -0.5839999962449074,
+          "local_residual_us": -0.5839999962449074
+        },
+        "output_proj": {
+          "baseline_us": 0.6044138267014976,
+          "local_us": 0.6044138267014976,
+          "trace_us": 7.072000000000001,
+          "baseline_residual_us": 6.467586173298503,
+          "local_residual_us": 6.467586173298503
+        },
+        "overlap": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -3.5529999999999795,
+          "baseline_residual_us": -3.5529999999999795,
+          "local_residual_us": -3.5529999999999795
+        },
+        "profile_to_event": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -8.032002109527582,
+          "baseline_residual_us": -8.032002109527582,
+          "local_residual_us": -8.032002109527582
+        },
+        "q_a_layernorm": {
+          "baseline_us": 2.6822581752937307,
+          "local_us": 15.999916958325375,
+          "trace_us": 22.303,
+          "baseline_residual_us": 19.620741824706272,
+          "local_residual_us": 6.3030830416746255
+        },
+        "q_proj": {
+          "baseline_us": 1.3573892067757711,
+          "local_us": 1.3573892067757711,
+          "trace_us": 6.785,
+          "baseline_residual_us": 5.427610793224229,
+          "local_residual_us": 5.427610793224229
+        },
+        "qkv_convert": {
+          "baseline_us": 0.0,
+          "local_us": 0.0,
+          "trace_us": 0,
+          "baseline_residual_us": 0.0,
+          "local_residual_us": 0.0
+        },
+        "rotary_emb": {
+          "baseline_us": 2.0793668975548467,
+          "local_us": 22.58438945736613,
+          "trace_us": 29.856,
+          "baseline_residual_us": 27.776633102445153,
+          "local_residual_us": 7.271610542633873
+        },
+        "unmatched": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 4.288,
+          "baseline_residual_us": 4.288,
+          "local_residual_us": 4.288
+        }
+      }
+    },
+    {
+      "index": 31,
+      "case": {
+        "split": "local_holdout",
+        "phase": "context",
+        "b": 2,
+        "h": 2,
+        "q": 32,
+        "p": 0,
+        "compute": "bf16",
+        "cache": "fp8",
+        "gemm": "fp8_block"
+      },
+      "event_us": 110.07999628782272,
+      "local_us": 78.10856521354411,
+      "stages": {
+        "core": {
+          "baseline_us": 6.8272657101888115,
+          "local_us": 6.8272657101888115,
+          "trace_us": 5.504,
+          "baseline_residual_us": -1.323265710188812,
+          "local_residual_us": -1.323265710188812
+        },
+        "current_concat": {
+          "baseline_us": 4.42775907375625,
+          "local_us": 4.42775907375625,
+          "trace_us": 5.152,
+          "baseline_residual_us": 0.7242409262437501,
+          "local_residual_us": 0.7242409262437501
+        },
+        "current_kv_proj": {
+          "baseline_us": 0.49174616436923557,
+          "local_us": 0.49174616436923557,
+          "trace_us": 6.5280000000000005,
+          "baseline_residual_us": 6.036253835630765,
+          "local_residual_us": 6.036253835630765
+        },
+        "idle": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 2.1740000000000017,
+          "baseline_residual_us": 2.1740000000000017,
+          "local_residual_us": 2.1740000000000017
+        },
+        "input_proj": {
+          "baseline_us": 7.782441024577254,
+          "local_us": 7.782441024577254,
+          "trace_us": 11.520000000000001,
+          "baseline_residual_us": 3.737558975422747,
+          "local_residual_us": 3.737558975422747
+        },
+        "kv_a_layernorm": {
+          "baseline_us": 2.6222808803612803,
+          "local_us": 15.465243795238885,
+          "trace_us": 17.791999999999998,
+          "baseline_residual_us": 15.169719119638717,
+          "local_residual_us": 2.3267562047611126
+        },
+        "kv_update": {
+          "baseline_us": 2.5679999962449074,
+          "local_us": 2.5679999962449074,
+          "trace_us": 2.432,
+          "baseline_residual_us": -0.13599999624490744,
+          "local_residual_us": -0.13599999624490744
+        },
+        "output_proj": {
+          "baseline_us": 0.6044138267014976,
+          "local_us": 0.6044138267014976,
+          "trace_us": 7.072000000000001,
+          "baseline_residual_us": 6.467586173298503,
+          "local_residual_us": 6.467586173298503
+        },
+        "overlap": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -3.422000000000015,
+          "baseline_residual_us": -3.422000000000015,
+          "local_residual_us": -3.422000000000015
+        },
+        "profile_to_event": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -7.872003712177275,
+          "baseline_residual_us": -7.872003712177275,
+          "local_residual_us": -7.872003712177275
+        },
+        "q_a_layernorm": {
+          "baseline_us": 2.6822581752937307,
+          "local_us": 15.999916958325375,
+          "trace_us": 22.368,
+          "baseline_residual_us": 19.68574182470627,
+          "local_residual_us": 6.368083041674623
+        },
+        "q_proj": {
+          "baseline_us": 1.3573892067757711,
+          "local_us": 1.3573892067757711,
+          "trace_us": 6.72,
+          "baseline_residual_us": 5.362610793224229,
+          "local_residual_us": 5.362610793224229
+        },
+        "qkv_convert": {
+          "baseline_us": 0.0,
+          "local_us": 0.0,
+          "trace_us": 0,
+          "baseline_residual_us": 0.0,
+          "local_residual_us": 0.0
+        },
+        "rotary_emb": {
+          "baseline_us": 2.0793668975548467,
+          "local_us": 22.58438945736613,
+          "trace_us": 29.760000000000005,
+          "baseline_residual_us": 27.680633102445157,
+          "local_residual_us": 7.175610542633876
+        },
+        "unmatched": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 4.352,
+          "baseline_residual_us": 4.352,
+          "local_residual_us": 4.352
+        }
+      }
+    },
+    {
+      "index": 34,
+      "case": {
+        "split": "local_holdout",
+        "phase": "context",
+        "b": 2,
+        "h": 2,
+        "q": 32,
+        "p": 0,
+        "compute": "fp8",
+        "cache": "fp8",
+        "gemm": "fp8_block"
+      },
+      "event_us": 115.84799736738205,
+      "local_us": 83.66135772894425,
+      "stages": {
+        "core": {
+          "baseline_us": 7.060058229016214,
+          "local_us": 7.060058229016214,
+          "trace_us": 5.984,
+          "baseline_residual_us": -1.0760582290162137,
+          "local_residual_us": -1.0760582290162137
+        },
+        "current_concat": {
+          "baseline_us": 4.42775907375625,
+          "local_us": 4.42775907375625,
+          "trace_us": 5.536,
+          "baseline_residual_us": 1.1082409262437496,
+          "local_residual_us": 1.1082409262437496
+        },
+        "current_kv_proj": {
+          "baseline_us": 0.49174616436923557,
+          "local_us": 0.49174616436923557,
+          "trace_us": 6.432,
+          "baseline_residual_us": 5.940253835630765,
+          "local_residual_us": 5.940253835630765
+        },
+        "idle": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 2.687999999999963,
+          "baseline_residual_us": 2.687999999999963,
+          "local_residual_us": 2.687999999999963
+        },
+        "input_proj": {
+          "baseline_us": 7.782441024577254,
+          "local_us": 7.782441024577254,
+          "trace_us": 11.328000000000001,
+          "baseline_residual_us": 3.545558975422747,
+          "local_residual_us": 3.545558975422747
+        },
+        "kv_a_layernorm": {
+          "baseline_us": 2.6222808803612803,
+          "local_us": 15.465243795238885,
+          "trace_us": 18.878,
+          "baseline_residual_us": 16.25571911963872,
+          "local_residual_us": 3.4127562047611146
+        },
+        "kv_update": {
+          "baseline_us": 2.5679999962449074,
+          "local_us": 2.5679999962449074,
+          "trace_us": 2.24,
+          "baseline_residual_us": -0.32799999624490717,
+          "local_residual_us": -0.32799999624490717
+        },
+        "output_proj": {
+          "baseline_us": 0.6044138267014976,
+          "local_us": 0.6044138267014976,
+          "trace_us": 6.975,
+          "baseline_residual_us": 6.370586173298502,
+          "local_residual_us": 6.370586173298502
+        },
+        "overlap": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -3.5169999999999995,
+          "baseline_residual_us": -3.5169999999999995,
+          "local_residual_us": -3.5169999999999995
+        },
+        "profile_to_event": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -8.598002632617948,
+          "baseline_residual_us": -8.598002632617948,
+          "local_residual_us": -8.598002632617948
+        },
+        "q_a_layernorm": {
+          "baseline_us": 2.6822581752937307,
+          "local_us": 15.999916958325375,
+          "trace_us": 21.983999999999998,
+          "baseline_residual_us": 19.30174182470627,
+          "local_residual_us": 5.984083041674623
+        },
+        "q_proj": {
+          "baseline_us": 1.3573892067757711,
+          "local_us": 1.3573892067757711,
+          "trace_us": 7.038,
+          "baseline_residual_us": 5.680610793224229,
+          "local_residual_us": 5.680610793224229
+        },
+        "qkv_convert": {
+          "baseline_us": 5.319999996572733,
+          "local_us": 5.319999996572733,
+          "trace_us": 0,
+          "baseline_residual_us": -5.319999996572733,
+          "local_residual_us": -5.319999996572733
+        },
+        "rotary_emb": {
+          "baseline_us": 2.0793668975548467,
+          "local_us": 22.58438945736613,
+          "trace_us": 28.256,
+          "baseline_residual_us": 26.17663310244515,
+          "local_residual_us": 5.671610542633871
+        },
+        "unmatched": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 10.624,
+          "baseline_residual_us": 10.624,
+          "local_residual_us": 10.624
+        }
+      }
+    },
+    {
+      "index": 189,
+      "case": {
+        "split": "local_holdout",
+        "phase": "context",
+        "b": 2,
+        "h": 128,
+        "q": 32,
+        "p": 0,
+        "compute": "bf16",
+        "cache": "bf16",
+        "gemm": "bf16"
+      },
+      "event_us": 175.13200640678406,
+      "local_us": 153.5175081990039,
+      "stages": {
+        "core": {
+          "baseline_us": 10.443127688805541,
+          "local_us": 10.443127688805541,
+          "trace_us": 9.6,
+          "baseline_residual_us": -0.8431276888055415,
+          "local_residual_us": -0.8431276888055415
+        },
+        "current_concat": {
+          "baseline_us": 4.59709917740625,
+          "local_us": 4.59709917740625,
+          "trace_us": 5.984,
+          "baseline_residual_us": 1.3869008225937502,
+          "local_residual_us": 1.3869008225937502
+        },
+        "current_kv_proj": {
+          "baseline_us": 7.904453043343482,
+          "local_us": 7.904453043343482,
+          "trace_us": 8.768,
+          "baseline_residual_us": 0.8635469566565188,
+          "local_residual_us": 0.8635469566565188
+        },
+        "idle": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 1.054000000000027,
+          "baseline_residual_us": 1.054000000000027,
+          "local_residual_us": 1.054000000000027
+        },
+        "input_proj": {
+          "baseline_us": 10.307831596350432,
+          "local_us": 10.307831596350432,
+          "trace_us": 12.511999999999999,
+          "baseline_residual_us": 2.2041684036495663,
+          "local_residual_us": 2.2041684036495663
+        },
+        "kv_a_layernorm": {
+          "baseline_us": 2.6222808803612803,
+          "local_us": 15.465243795238885,
+          "trace_us": 18.208,
+          "baseline_residual_us": 15.585719119638718,
+          "local_residual_us": 2.742756204761113
+        },
+        "kv_update": {
+          "baseline_us": 2.5679999962449074,
+          "local_us": 2.5679999962449074,
+          "trace_us": 2.144,
+          "baseline_residual_us": -0.42399999624490725,
+          "local_residual_us": -0.42399999624490725
+        },
+        "output_proj": {
+          "baseline_us": 43.22180960286281,
+          "local_us": 43.22180960286281,
+          "trace_us": 48.608000000000004,
+          "baseline_residual_us": 5.386190397137192,
+          "local_residual_us": 5.386190397137192
+        },
+        "overlap": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -5.150000000000016,
+          "baseline_residual_us": -5.150000000000016,
+          "local_residual_us": -5.150000000000016
+        },
+        "profile_to_event": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -6.723993593215965,
+          "baseline_residual_us": -6.723993593215965,
+          "local_residual_us": -6.723993593215965
+        },
+        "q_a_layernorm": {
+          "baseline_us": 2.6822581752937307,
+          "local_us": 15.999916958325375,
+          "trace_us": 22.528000000000002,
+          "baseline_residual_us": 19.845741824706273,
+          "local_residual_us": 6.528083041674627
+        },
+        "q_proj": {
+          "baseline_us": 14.240656890183118,
+          "local_us": 14.240656890183118,
+          "trace_us": 16.576,
+          "baseline_residual_us": 2.3353431098168826,
+          "local_residual_us": 2.3353431098168826
+        },
+        "qkv_convert": {
+          "baseline_us": 0.0,
+          "local_us": 0.0,
+          "trace_us": 0,
+          "baseline_residual_us": 0.0,
+          "local_residual_us": 0.0
+        },
+        "rotary_emb": {
+          "baseline_us": 2.3474897269460127,
+          "local_us": 28.7693694502431,
+          "trace_us": 36.128,
+          "baseline_residual_us": 33.780510273053984,
+          "local_residual_us": 7.358630549756899
+        },
+        "unmatched": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 4.896,
+          "baseline_residual_us": 4.896,
+          "local_residual_us": 4.896
+        }
+      }
+    },
+    {
+      "index": 191,
+      "case": {
+        "split": "local_holdout",
+        "phase": "context",
+        "b": 2,
+        "h": 128,
+        "q": 32,
+        "p": 0,
+        "compute": "bf16",
+        "cache": "bf16",
+        "gemm": "nvfp4"
+      },
+      "event_us": 132.35199451446533,
+      "local_us": 117.71905829512062,
+      "stages": {
+        "core": {
+          "baseline_us": 10.443127688805541,
+          "local_us": 10.443127688805541,
+          "trace_us": 9.728,
+          "baseline_residual_us": -0.7151276888055413,
+          "local_residual_us": -0.7151276888055413
+        },
+        "current_concat": {
+          "baseline_us": 4.59709917740625,
+          "local_us": 4.59709917740625,
+          "trace_us": 6.144,
+          "baseline_residual_us": 1.5469008225937504,
+          "local_residual_us": 1.5469008225937504
+        },
+        "current_kv_proj": {
+          "baseline_us": 6.725810962094679,
+          "local_us": 6.725810962094679,
+          "trace_us": 7.52,
+          "baseline_residual_us": 0.7941890379053209,
+          "local_residual_us": 0.7941890379053209
+        },
+        "idle": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 2.3670000000000067,
+          "baseline_residual_us": 2.3670000000000067,
+          "local_residual_us": 2.3670000000000067
+        },
+        "input_proj": {
+          "baseline_us": 9.212503230652537,
+          "local_us": 9.212503230652537,
+          "trace_us": 10.912,
+          "baseline_residual_us": 1.6994967693474639,
+          "local_residual_us": 1.6994967693474639
+        },
+        "kv_a_layernorm": {
+          "baseline_us": 2.6222808803612803,
+          "local_us": 15.465243795238885,
+          "trace_us": 17.151999999999997,
+          "baseline_residual_us": 14.529719119638717,
+          "local_residual_us": 1.686756204761112
+        },
+        "kv_update": {
+          "baseline_us": 2.5679999962449074,
+          "local_us": 2.5679999962449074,
+          "trace_us": 2.304,
+          "baseline_residual_us": -0.26399999624490755,
+          "local_residual_us": -0.26399999624490755
+        },
+        "output_proj": {
+          "baseline_us": 16.38422937908374,
+          "local_us": 16.38422937908374,
+          "trace_us": 19.808,
+          "baseline_residual_us": 3.423770620916258,
+          "local_residual_us": 3.423770620916258
+        },
+        "overlap": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -4.224000000000016,
+          "baseline_residual_us": -4.224000000000016,
+          "local_residual_us": -4.224000000000016
+        },
+        "profile_to_event": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -8.222005485534652,
+          "baseline_residual_us": -8.222005485534652,
+          "local_residual_us": -8.222005485534652
+        },
+        "q_a_layernorm": {
+          "baseline_us": 2.6822581752937307,
+          "local_us": 15.999916958325375,
+          "trace_us": 22.206999999999997,
+          "baseline_residual_us": 19.52474182470627,
+          "local_residual_us": 6.207083041674622
+        },
+        "q_proj": {
+          "baseline_us": 7.553757657025605,
+          "local_us": 7.553757657025605,
+          "trace_us": 9.856,
+          "baseline_residual_us": 2.3022423429743952,
+          "local_residual_us": 2.3022423429743952
+        },
+        "qkv_convert": {
+          "baseline_us": 0.0,
+          "local_us": 0.0,
+          "trace_us": 0,
+          "baseline_residual_us": 0.0,
+          "local_residual_us": 0.0
+        },
+        "rotary_emb": {
+          "baseline_us": 2.3474897269460127,
+          "local_us": 28.7693694502431,
+          "trace_us": 31.552000000000003,
+          "baseline_residual_us": 29.20451027305399,
+          "local_residual_us": 2.7826305497569024
+        },
+        "unmatched": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 5.247999999999999,
+          "baseline_residual_us": 5.247999999999999,
+          "local_residual_us": 5.247999999999999
+        }
+      }
+    },
+    {
+      "index": 192,
+      "case": {
+        "split": "local_holdout",
+        "phase": "context",
+        "b": 2,
+        "h": 128,
+        "q": 32,
+        "p": 0,
+        "compute": "bf16",
+        "cache": "fp8",
+        "gemm": "bf16"
+      },
+      "event_us": 173.23599755764008,
+      "local_us": 153.5175081990039,
+      "stages": {
+        "core": {
+          "baseline_us": 10.443127688805541,
+          "local_us": 10.443127688805541,
+          "trace_us": 9.696,
+          "baseline_residual_us": -0.7471276888055414,
+          "local_residual_us": -0.7471276888055414
+        },
+        "current_concat": {
+          "baseline_us": 4.59709917740625,
+          "local_us": 4.59709917740625,
+          "trace_us": 5.952,
+          "baseline_residual_us": 1.3549008225937502,
+          "local_residual_us": 1.3549008225937502
+        },
+        "current_kv_proj": {
+          "baseline_us": 7.904453043343482,
+          "local_us": 7.904453043343482,
+          "trace_us": 8.8,
+          "baseline_residual_us": 0.8955469566565188,
+          "local_residual_us": 0.8955469566565188
+        },
+        "idle": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 1.536999999999999,
+          "baseline_residual_us": 1.536999999999999,
+          "local_residual_us": 1.536999999999999
+        },
+        "input_proj": {
+          "baseline_us": 10.307831596350432,
+          "local_us": 10.307831596350432,
+          "trace_us": 13.023,
+          "baseline_residual_us": 2.7151684036495674,
+          "local_residual_us": 2.7151684036495674
+        },
+        "kv_a_layernorm": {
+          "baseline_us": 2.6222808803612803,
+          "local_us": 15.465243795238885,
+          "trace_us": 17.472,
+          "baseline_residual_us": 14.84971911963872,
+          "local_residual_us": 2.006756204761116
+        },
+        "kv_update": {
+          "baseline_us": 2.5679999962449074,
+          "local_us": 2.5679999962449074,
+          "trace_us": 2.816,
+          "baseline_residual_us": 0.24800000375509246,
+          "local_residual_us": 0.24800000375509246
+        },
+        "output_proj": {
+          "baseline_us": 43.22180960286281,
+          "local_us": 43.22180960286281,
+          "trace_us": 48.416000000000004,
+          "baseline_residual_us": 5.194190397137191,
+          "local_residual_us": 5.194190397137191
+        },
+        "overlap": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -4.643000000000033,
+          "baseline_residual_us": -4.643000000000033,
+          "local_residual_us": -4.643000000000033
+        },
+        "profile_to_event": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -6.8270024423599125,
+          "baseline_residual_us": -6.8270024423599125,
+          "local_residual_us": -6.8270024423599125
+        },
+        "q_a_layernorm": {
+          "baseline_us": 2.6822581752937307,
+          "local_us": 15.999916958325375,
+          "trace_us": 21.41,
+          "baseline_residual_us": 18.72774182470627,
+          "local_residual_us": 5.410083041674625
+        },
+        "q_proj": {
+          "baseline_us": 14.240656890183118,
+          "local_us": 14.240656890183118,
+          "trace_us": 16.704,
+          "baseline_residual_us": 2.4633431098168828,
+          "local_residual_us": 2.4633431098168828
+        },
+        "qkv_convert": {
+          "baseline_us": 0.0,
+          "local_us": 0.0,
+          "trace_us": 0,
+          "baseline_residual_us": 0.0,
+          "local_residual_us": 0.0
+        },
+        "rotary_emb": {
+          "baseline_us": 2.3474897269460127,
+          "local_us": 28.7693694502431,
+          "trace_us": 34.08,
+          "baseline_residual_us": 31.732510273053986,
+          "local_residual_us": 5.3106305497568975
+        },
+        "unmatched": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 4.8,
+          "baseline_residual_us": 4.8,
+          "local_residual_us": 4.8
+        }
+      }
+    },
+    {
+      "index": 194,
+      "case": {
+        "split": "local_holdout",
+        "phase": "context",
+        "b": 2,
+        "h": 128,
+        "q": 32,
+        "p": 0,
+        "compute": "bf16",
+        "cache": "fp8",
+        "gemm": "nvfp4"
+      },
+      "event_us": 133.37600231170654,
+      "local_us": 117.71905829512062,
+      "stages": {
+        "core": {
+          "baseline_us": 10.443127688805541,
+          "local_us": 10.443127688805541,
+          "trace_us": 10.048,
+          "baseline_residual_us": -0.39512768880554106,
+          "local_residual_us": -0.39512768880554106
+        },
+        "current_concat": {
+          "baseline_us": 4.59709917740625,
+          "local_us": 4.59709917740625,
+          "trace_us": 6.272,
+          "baseline_residual_us": 1.6749008225937505,
+          "local_residual_us": 1.6749008225937505
+        },
+        "current_kv_proj": {
+          "baseline_us": 6.725810962094679,
+          "local_us": 6.725810962094679,
+          "trace_us": 7.584,
+          "baseline_residual_us": 0.858189037905321,
+          "local_residual_us": 0.858189037905321
+        },
+        "idle": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 2.337999999999985,
+          "baseline_residual_us": 2.337999999999985,
+          "local_residual_us": 2.337999999999985
+        },
+        "input_proj": {
+          "baseline_us": 9.212503230652537,
+          "local_us": 9.212503230652537,
+          "trace_us": 10.624,
+          "baseline_residual_us": 1.4114967693474636,
+          "local_residual_us": 1.4114967693474636
+        },
+        "kv_a_layernorm": {
+          "baseline_us": 2.6222808803612803,
+          "local_us": 15.465243795238885,
+          "trace_us": 17.344,
+          "baseline_residual_us": 14.72171911963872,
+          "local_residual_us": 1.8787562047611157
+        },
+        "kv_update": {
+          "baseline_us": 2.5679999962449074,
+          "local_us": 2.5679999962449074,
+          "trace_us": 2.88,
+          "baseline_residual_us": 0.3120000037550925,
+          "local_residual_us": 0.3120000037550925
+        },
+        "output_proj": {
+          "baseline_us": 16.38422937908374,
+          "local_us": 16.38422937908374,
+          "trace_us": 20.096,
+          "baseline_residual_us": 3.7117706209162584,
+          "local_residual_us": 3.7117706209162584
+        },
+        "overlap": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -4.447999999999993,
+          "baseline_residual_us": -4.447999999999993,
+          "local_residual_us": -4.447999999999993
+        },
+        "profile_to_event": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -8.448997688293446,
+          "baseline_residual_us": -8.448997688293446,
+          "local_residual_us": -8.448997688293446
+        },
+        "q_a_layernorm": {
+          "baseline_us": 2.6822581752937307,
+          "local_us": 15.999916958325375,
+          "trace_us": 21.984,
+          "baseline_residual_us": 19.30174182470627,
+          "local_residual_us": 5.9840830416746265
+        },
+        "q_proj": {
+          "baseline_us": 7.553757657025605,
+          "local_us": 7.553757657025605,
+          "trace_us": 9.728,
+          "baseline_residual_us": 2.174242342974395,
+          "local_residual_us": 2.174242342974395
+        },
+        "qkv_convert": {
+          "baseline_us": 0.0,
+          "local_us": 0.0,
+          "trace_us": 0,
+          "baseline_residual_us": 0.0,
+          "local_residual_us": 0.0
+        },
+        "rotary_emb": {
+          "baseline_us": 2.3474897269460127,
+          "local_us": 28.7693694502431,
+          "trace_us": 32.062999999999995,
+          "baseline_residual_us": 29.715510273053983,
+          "local_residual_us": 3.2936305497568945
+        },
+        "unmatched": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 5.311999999999999,
+          "baseline_residual_us": 5.311999999999999,
+          "local_residual_us": 5.311999999999999
+        }
+      }
+    },
+    {
+      "index": 195,
+      "case": {
+        "split": "local_holdout",
+        "phase": "context",
+        "b": 2,
+        "h": 128,
+        "q": 32,
+        "p": 0,
+        "compute": "fp8",
+        "cache": "fp8",
+        "gemm": "bf16"
+      },
+      "event_us": 184.6799999475479,
+      "local_us": 160.95263720136163,
+      "stages": {
+        "core": {
+          "baseline_us": 10.474256658470104,
+          "local_us": 10.474256658470104,
+          "trace_us": 9.6,
+          "baseline_residual_us": -0.8742566584701041,
+          "local_residual_us": -0.8742566584701041
+        },
+        "current_concat": {
+          "baseline_us": 4.59709917740625,
+          "local_us": 4.59709917740625,
+          "trace_us": 6.24,
+          "baseline_residual_us": 1.6429008225937505,
+          "local_residual_us": 1.6429008225937505
+        },
+        "current_kv_proj": {
+          "baseline_us": 7.904453043343482,
+          "local_us": 7.904453043343482,
+          "trace_us": 9.087,
+          "baseline_residual_us": 1.1825469566565179,
+          "local_residual_us": 1.1825469566565179
+        },
+        "idle": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 1.2800000000000011,
+          "baseline_residual_us": 1.2800000000000011,
+          "local_residual_us": 1.2800000000000011
+        },
+        "input_proj": {
+          "baseline_us": 10.307831596350432,
+          "local_us": 10.307831596350432,
+          "trace_us": 12.703999999999999,
+          "baseline_residual_us": 2.3961684036495665,
+          "local_residual_us": 2.3961684036495665
+        },
+        "kv_a_layernorm": {
+          "baseline_us": 2.6222808803612803,
+          "local_us": 15.465243795238885,
+          "trace_us": 17.918999999999997,
+          "baseline_residual_us": 15.296719119638716,
+          "local_residual_us": 2.4537562047611114
+        },
+        "kv_update": {
+          "baseline_us": 2.5679999962449074,
+          "local_us": 2.5679999962449074,
+          "trace_us": 2.688,
+          "baseline_residual_us": 0.12000000375509279,
+          "local_residual_us": 0.12000000375509279
+        },
+        "output_proj": {
+          "baseline_us": 43.22180960286281,
+          "local_us": 43.22180960286281,
+          "trace_us": 49.568000000000005,
+          "baseline_residual_us": 6.3461903971371925,
+          "local_residual_us": 6.3461903971371925
+        },
+        "overlap": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -5.472000000000056,
+          "baseline_residual_us": -5.472000000000056,
+          "local_residual_us": -5.472000000000056
+        },
+        "profile_to_event": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -6.77300005245209,
+          "baseline_residual_us": -6.77300005245209,
+          "local_residual_us": -6.77300005245209
+        },
+        "q_a_layernorm": {
+          "baseline_us": 2.6822581752937307,
+          "local_us": 15.999916958325375,
+          "trace_us": 22.75,
+          "baseline_residual_us": 20.067741824706268,
+          "local_residual_us": 6.750083041674625
+        },
+        "q_proj": {
+          "baseline_us": 14.240656890183118,
+          "local_us": 14.240656890183118,
+          "trace_us": 16.576,
+          "baseline_residual_us": 2.3353431098168826,
+          "local_residual_us": 2.3353431098168826
+        },
+        "qkv_convert": {
+          "baseline_us": 7.404000032693148,
+          "local_us": 7.404000032693148,
+          "trace_us": 0,
+          "baseline_residual_us": -7.404000032693148,
+          "local_residual_us": -7.404000032693148
+        },
+        "rotary_emb": {
+          "baseline_us": 2.3474897269460127,
+          "local_us": 28.7693694502431,
+          "trace_us": 35.36,
+          "baseline_residual_us": 33.012510273053984,
+          "local_residual_us": 6.590630549756899
+        },
+        "unmatched": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 13.152999999999999,
+          "baseline_residual_us": 13.152999999999999,
+          "local_residual_us": 13.152999999999999
+        }
+      }
+    },
+    {
+      "index": 197,
+      "case": {
+        "split": "local_holdout",
+        "phase": "context",
+        "b": 2,
+        "h": 128,
+        "q": 32,
+        "p": 0,
+        "compute": "fp8",
+        "cache": "fp8",
+        "gemm": "nvfp4"
+      },
+      "event_us": 141.19599759578705,
+      "local_us": 125.15418729747833,
+      "stages": {
+        "core": {
+          "baseline_us": 10.474256658470104,
+          "local_us": 10.474256658470104,
+          "trace_us": 9.568,
+          "baseline_residual_us": -0.9062566584701042,
+          "local_residual_us": -0.9062566584701042
+        },
+        "current_concat": {
+          "baseline_us": 4.59709917740625,
+          "local_us": 4.59709917740625,
+          "trace_us": 5.824,
+          "baseline_residual_us": 1.22690082259375,
+          "local_residual_us": 1.22690082259375
+        },
+        "current_kv_proj": {
+          "baseline_us": 6.725810962094679,
+          "local_us": 6.725810962094679,
+          "trace_us": 7.072,
+          "baseline_residual_us": 0.3461890379053214,
+          "local_residual_us": 0.3461890379053214
+        },
+        "idle": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 2.3699999999999966,
+          "baseline_residual_us": 2.3699999999999966,
+          "local_residual_us": 2.3699999999999966
+        },
+        "input_proj": {
+          "baseline_us": 9.212503230652537,
+          "local_us": 9.212503230652537,
+          "trace_us": 11.104000000000001,
+          "baseline_residual_us": 1.891496769347464,
+          "local_residual_us": 1.891496769347464
+        },
+        "kv_a_layernorm": {
+          "baseline_us": 2.6222808803612803,
+          "local_us": 15.465243795238885,
+          "trace_us": 16.571,
+          "baseline_residual_us": 13.94871911963872,
+          "local_residual_us": 1.105756204761116
+        },
+        "kv_update": {
+          "baseline_us": 2.5679999962449074,
+          "local_us": 2.5679999962449074,
+          "trace_us": 3.135,
+          "baseline_residual_us": 0.5670000037550924,
+          "local_residual_us": 0.5670000037550924
+        },
+        "output_proj": {
+          "baseline_us": 16.38422937908374,
+          "local_us": 16.38422937908374,
+          "trace_us": 19.968000000000004,
+          "baseline_residual_us": 3.583770620916262,
+          "local_residual_us": 3.583770620916262
+        },
+        "overlap": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -3.8050000000000104,
+          "baseline_residual_us": -3.8050000000000104,
+          "local_residual_us": -3.8050000000000104
+        },
+        "profile_to_event": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -7.922002404212947,
+          "baseline_residual_us": -7.922002404212947,
+          "local_residual_us": -7.922002404212947
+        },
+        "q_a_layernorm": {
+          "baseline_us": 2.6822581752937307,
+          "local_us": 15.999916958325375,
+          "trace_us": 21.567999999999998,
+          "baseline_residual_us": 18.885741824706265,
+          "local_residual_us": 5.5680830416746225
+        },
+        "q_proj": {
+          "baseline_us": 7.553757657025605,
+          "local_us": 7.553757657025605,
+          "trace_us": 9.695,
+          "baseline_residual_us": 2.1412423429743956,
+          "local_residual_us": 2.1412423429743956
+        },
+        "qkv_convert": {
+          "baseline_us": 7.404000032693148,
+          "local_us": 7.404000032693148,
+          "trace_us": 0,
+          "baseline_residual_us": -7.404000032693148,
+          "local_residual_us": -7.404000032693148
+        },
+        "rotary_emb": {
+          "baseline_us": 2.3474897269460127,
+          "local_us": 28.7693694502431,
+          "trace_us": 33.44,
+          "baseline_residual_us": 31.092510273053986,
+          "local_residual_us": 4.670630549756897
+        },
+        "unmatched": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 12.608,
+          "baseline_residual_us": 12.608,
+          "local_residual_us": 12.608
+        }
+      }
+    },
+    {
+      "index": 216,
+      "case": {
+        "split": "local_holdout",
+        "phase": "generation",
+        "b": 1,
+        "h": 1,
+        "q": 1,
+        "p": 15,
+        "compute": "bf16",
+        "cache": "bf16",
+        "gemm": "bf16"
+      },
+      "event_us": 63.652001321315765,
+      "local_us": 83.18514317749542,
+      "stages": {
+        "core": {
+          "baseline_us": 6.6843283110869836,
+          "local_us": 6.6843283110869836,
+          "trace_us": 5.92,
+          "baseline_residual_us": -0.7643283110869836,
+          "local_residual_us": -0.7643283110869836
+        },
+        "idle": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 1.3440000000000047,
+          "baseline_residual_us": 1.3440000000000047,
+          "local_residual_us": 1.3440000000000047
+        },
+        "input_proj": {
+          "baseline_us": 8.614984777666153,
+          "local_us": 8.614984777666153,
+          "trace_us": 5.663,
+          "baseline_residual_us": -2.951984777666153,
+          "local_residual_us": -2.951984777666153
+        },
+        "kv_a_layernorm": {
+          "baseline_us": 2.592760805511715,
+          "local_us": 15.202084347782254,
+          "trace_us": 12.383999999999997,
+          "baseline_residual_us": 9.791239194488282,
+          "local_residual_us": -2.818084347782257
+        },
+        "kv_update": {
+          "baseline_us": 2.0280000753700733,
+          "local_us": 2.0280000753700733,
+          "trace_us": 1.728,
+          "baseline_residual_us": -0.30000007537007334,
+          "local_residual_us": -0.30000007537007334
+        },
+        "output_proj": {
+          "baseline_us": 2.4478236825487736,
+          "local_us": 2.4478236825487736,
+          "trace_us": 2.88,
+          "baseline_residual_us": 0.4321763174512263,
+          "local_residual_us": 0.4321763174512263
+        },
+        "overlap": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -2.6579999999999764,
+          "baseline_residual_us": -2.6579999999999764,
+          "local_residual_us": -2.6579999999999764
+        },
+        "profile_to_event": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -5.913998678684237,
+          "baseline_residual_us": -5.913998678684237,
+          "local_residual_us": -5.913998678684237
+        },
+        "q_a_layernorm": {
+          "baseline_us": 2.5936979507450344,
+          "local_us": 15.21043861595548,
+          "trace_us": 12.799999999999997,
+          "baseline_residual_us": 10.206302049254962,
+          "local_residual_us": -2.410438615955483
+        },
+        "q_absorb": {
+          "baseline_us": 2.2960000205785036,
+          "local_us": 2.2960000205785036,
+          "trace_us": 2.336,
+          "baseline_residual_us": 0.039999979421496246,
+          "local_residual_us": 0.039999979421496246
+        },
+        "q_prepare": {
+          "baseline_us": 1.820000004954636,
+          "local_us": 1.820000004954636,
+          "trace_us": 1.504,
+          "baseline_residual_us": -0.3160000049546361,
+          "local_residual_us": -0.3160000049546361
+        },
+        "q_proj": {
+          "baseline_us": 3.8548214236716207,
+          "local_us": 3.8548214236716207,
+          "trace_us": 3.968,
+          "baseline_residual_us": 0.11317857632837924,
+          "local_residual_us": 0.11317857632837924
+        },
+        "rotary_emb": {
+          "baseline_us": 2.073049519382188,
+          "local_us": 22.438662002176816,
+          "trace_us": 18.176,
+          "baseline_residual_us": 16.10295048061781,
+          "local_residual_us": -4.262662002176818
+        },
+        "unmatched": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 0.992,
+          "baseline_residual_us": 0.992,
+          "local_residual_us": 0.992
+        },
+        "v_up": {
+          "baseline_us": 2.587999915704131,
+          "local_us": 2.587999915704131,
+          "trace_us": 2.529,
+          "baseline_residual_us": -0.05899991570413121,
+          "local_residual_us": -0.05899991570413121
+        }
+      }
+    },
+    {
+      "index": 218,
+      "case": {
+        "split": "local_holdout",
+        "phase": "generation",
+        "b": 1,
+        "h": 1,
+        "q": 1,
+        "p": 15,
+        "compute": "bf16",
+        "cache": "bf16",
+        "gemm": "nvfp4"
+      },
+      "event_us": 64.53599780797958,
+      "local_us": 88.61199945395991,
+      "stages": {
+        "core": {
+          "baseline_us": 6.6843283110869836,
+          "local_us": 6.6843283110869836,
+          "trace_us": 5.632,
+          "baseline_residual_us": -1.0523283110869839,
+          "local_residual_us": -1.0523283110869839
+        },
+        "idle": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 4.064999999999996,
+          "baseline_residual_us": 4.064999999999996,
+          "local_residual_us": 4.064999999999996
+        },
+        "input_proj": {
+          "baseline_us": 8.993586249199575,
+          "local_us": 8.993586249199575,
+          "trace_us": 7.104,
+          "baseline_residual_us": -1.8895862491995752,
+          "local_residual_us": -1.8895862491995752
+        },
+        "kv_a_layernorm": {
+          "baseline_us": 2.592760805511715,
+          "local_us": 15.202084347782254,
+          "trace_us": 12.543999999999997,
+          "baseline_residual_us": 9.951239194488283,
+          "local_residual_us": -2.658084347782257
+        },
+        "kv_update": {
+          "baseline_us": 2.0280000753700733,
+          "local_us": 2.0280000753700733,
+          "trace_us": 1.696,
+          "baseline_residual_us": -0.33200007537007337,
+          "local_residual_us": -0.33200007537007337
+        },
+        "output_proj": {
+          "baseline_us": 5.35574093740871,
+          "local_us": 5.35574093740871,
+          "trace_us": 5.024,
+          "baseline_residual_us": -0.3317409374087097,
+          "local_residual_us": -0.3317409374087097
+        },
+        "overlap": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -4.448999999999998,
+          "baseline_residual_us": -4.448999999999998,
+          "local_residual_us": -4.448999999999998
+        },
+        "profile_to_event": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -9.160002192020414,
+          "baseline_residual_us": -9.160002192020414,
+          "local_residual_us": -9.160002192020414
+        },
+        "q_a_layernorm": {
+          "baseline_us": 2.5936979507450344,
+          "local_us": 15.21043861595548,
+          "trace_us": 13.024,
+          "baseline_residual_us": 10.430302049254966,
+          "local_residual_us": -2.186438615955481
+        },
+        "q_absorb": {
+          "baseline_us": 2.2960000205785036,
+          "local_us": 2.2960000205785036,
+          "trace_us": 2.4,
+          "baseline_residual_us": 0.1039999794214963,
+          "local_residual_us": 0.1039999794214963
+        },
+        "q_prepare": {
+          "baseline_us": 1.820000004954636,
+          "local_us": 1.820000004954636,
+          "trace_us": 1.28,
+          "baseline_residual_us": -0.5400000049546361,
+          "local_residual_us": -0.5400000049546361
+        },
+        "q_proj": {
+          "baseline_us": 5.9951589737427415,
+          "local_us": 5.9951589737427415,
+          "trace_us": 4.672000000000001,
+          "baseline_residual_us": -1.323158973742741,
+          "local_residual_us": -1.323158973742741
+        },
+        "rotary_emb": {
+          "baseline_us": 2.073049519382188,
+          "local_us": 22.438662002176816,
+          "trace_us": 17.024,
+          "baseline_residual_us": 14.950950480617813,
+          "local_residual_us": -5.414662002176815
+        },
+        "unmatched": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 1.12,
+          "baseline_residual_us": 1.12,
+          "local_residual_us": 1.12
+        },
+        "v_up": {
+          "baseline_us": 2.587999915704131,
+          "local_us": 2.587999915704131,
+          "trace_us": 2.56,
+          "baseline_residual_us": -0.027999915704131073,
+          "local_residual_us": -0.027999915704131073
+        }
+      }
+    },
+    {
+      "index": 221,
+      "case": {
+        "split": "local_holdout",
+        "phase": "generation",
+        "b": 1,
+        "h": 1,
+        "q": 1,
+        "p": 15,
+        "compute": "bf16",
+        "cache": "fp8",
+        "gemm": "nvfp4"
+      },
+      "event_us": 64.71999734640121,
+      "local_us": 87.92524170954681,
+      "stages": {
+        "core": {
+          "baseline_us": 5.777570637715171,
+          "local_us": 5.777570637715171,
+          "trace_us": 5.152,
+          "baseline_residual_us": -0.6255706377151711,
+          "local_residual_us": -0.6255706377151711
+        },
+        "idle": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 4.288,
+          "baseline_residual_us": 4.288,
+          "local_residual_us": 4.288
+        },
+        "input_proj": {
+          "baseline_us": 8.993586249199575,
+          "local_us": 8.993586249199575,
+          "trace_us": 7.168,
+          "baseline_residual_us": -1.8255862491995751,
+          "local_residual_us": -1.8255862491995751
+        },
+        "kv_a_layernorm": {
+          "baseline_us": 2.592760805511715,
+          "local_us": 15.202084347782254,
+          "trace_us": 12.764,
+          "baseline_residual_us": 10.171239194488285,
+          "local_residual_us": -2.4380843477822545
+        },
+        "kv_update": {
+          "baseline_us": 2.259999979287386,
+          "local_us": 2.259999979287386,
+          "trace_us": 1.984,
+          "baseline_residual_us": -0.27599997928738595,
+          "local_residual_us": -0.27599997928738595
+        },
+        "output_proj": {
+          "baseline_us": 5.35574093740871,
+          "local_us": 5.35574093740871,
+          "trace_us": 5.312,
+          "baseline_residual_us": -0.043740937408709435,
+          "local_residual_us": -0.043740937408709435
+        },
+        "overlap": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -4.251999999999995,
+          "baseline_residual_us": -4.251999999999995,
+          "local_residual_us": -4.251999999999995
+        },
+        "profile_to_event": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -9.551002653598786,
+          "baseline_residual_us": -9.551002653598786,
+          "local_residual_us": -9.551002653598786
+        },
+        "q_a_layernorm": {
+          "baseline_us": 2.5936979507450344,
+          "local_us": 15.21043861595548,
+          "trace_us": 13.184000000000001,
+          "baseline_residual_us": 10.590302049254966,
+          "local_residual_us": -2.0264386159554792
+        },
+        "q_absorb": {
+          "baseline_us": 2.2960000205785036,
+          "local_us": 2.2960000205785036,
+          "trace_us": 2.208,
+          "baseline_residual_us": -0.08800002057850342,
+          "local_residual_us": -0.08800002057850342
+        },
+        "q_prepare": {
+          "baseline_us": 1.8080000299960375,
+          "local_us": 1.8080000299960375,
+          "trace_us": 1.024,
+          "baseline_residual_us": -0.7840000299960375,
+          "local_residual_us": -0.7840000299960375
+        },
+        "q_proj": {
+          "baseline_us": 5.9951589737427415,
+          "local_us": 5.9951589737427415,
+          "trace_us": 4.640000000000001,
+          "baseline_residual_us": -1.355158973742741,
+          "local_residual_us": -1.355158973742741
+        },
+        "rotary_emb": {
+          "baseline_us": 2.073049519382188,
+          "local_us": 22.438662002176816,
+          "trace_us": 17.023,
+          "baseline_residual_us": 14.949950480617812,
+          "local_residual_us": -5.415662002176816
+        },
+        "unmatched": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 0.992,
+          "baseline_residual_us": 0.992,
+          "local_residual_us": 0.992
+        },
+        "v_up": {
+          "baseline_us": 2.587999915704131,
+          "local_us": 2.587999915704131,
+          "trace_us": 2.784,
+          "baseline_residual_us": 0.19600008429586868,
+          "local_residual_us": 0.19600008429586868
+        }
+      }
+    },
+    {
+      "index": 307,
+      "case": {
+        "split": "local_holdout",
+        "phase": "generation",
+        "b": 32,
+        "h": 32,
+        "q": 1,
+        "p": 15,
+        "compute": "bf16",
+        "cache": "bf16",
+        "gemm": "fp8_block"
+      },
+      "event_us": 119.8199987411499,
+      "local_us": 106.71653947609398,
+      "stages": {
+        "core": {
+          "baseline_us": 8.593517448383096,
+          "local_us": 8.593517448383096,
+          "trace_us": 9.184,
+          "baseline_residual_us": 0.590482551616903,
+          "local_residual_us": 0.590482551616903
+        },
+        "idle": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 2.01699999999999,
+          "baseline_residual_us": 2.01699999999999,
+          "local_residual_us": 2.01699999999999
+        },
+        "input_proj": {
+          "baseline_us": 11.342673741709131,
+          "local_us": 11.342673741709131,
+          "trace_us": 12.032,
+          "baseline_residual_us": 0.689326258290869,
+          "local_residual_us": 0.689326258290869
+        },
+        "kv_a_layernorm": {
+          "baseline_us": 2.6072865566281678,
+          "local_us": 15.331575504467263,
+          "trace_us": 18.398999999999997,
+          "baseline_residual_us": 15.79171344337183,
+          "local_residual_us": 3.067424495532734
+        },
+        "kv_update": {
+          "baseline_us": 2.5488125429546926,
+          "local_us": 2.5488125429546926,
+          "trace_us": 1.824,
+          "baseline_residual_us": -0.7248125429546926,
+          "local_residual_us": -0.7248125429546926
+        },
+        "output_proj": {
+          "baseline_us": 9.89027892485181,
+          "local_us": 9.89027892485181,
+          "trace_us": 12.351,
+          "baseline_residual_us": 2.460721075148191,
+          "local_residual_us": 2.460721075148191
+        },
+        "overlap": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -5.217000000000029,
+          "baseline_residual_us": -5.217000000000029,
+          "local_residual_us": -5.217000000000029
+        },
+        "profile_to_event": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -7.666001258850102,
+          "baseline_residual_us": -7.666001258850102,
+          "local_residual_us": -7.666001258850102
+        },
+        "q_a_layernorm": {
+          "baseline_us": 2.6372752040943928,
+          "local_us": 15.598912086010507,
+          "trace_us": 22.976,
+          "baseline_residual_us": 20.338724795905605,
+          "local_residual_us": 7.377087913989492
+        },
+        "q_absorb": {
+          "baseline_us": 3.334302469824527,
+          "local_us": 3.334302469824527,
+          "trace_us": 3.328,
+          "baseline_residual_us": -0.0063024698245270905,
+          "local_residual_us": -0.0063024698245270905
+        },
+        "q_prepare": {
+          "baseline_us": 5.582874822721351,
+          "local_us": 5.582874822721351,
+          "trace_us": 5.504,
+          "baseline_residual_us": -0.07887482272135138,
+          "local_residual_us": -0.07887482272135138
+        },
+        "q_proj": {
+          "baseline_us": 7.611097462815535,
+          "local_us": 7.611097462815535,
+          "trace_us": 8.288,
+          "baseline_residual_us": 0.676902537184465,
+          "local_residual_us": 0.676902537184465
+        },
+        "rotary_emb": {
+          "baseline_us": 2.108094343561043,
+          "local_us": 23.247065885174376,
+          "trace_us": 30.080000000000005,
+          "baseline_residual_us": 27.971905656438963,
+          "local_residual_us": 6.83293411482563
+        },
+        "unmatched": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 3.04,
+          "baseline_residual_us": 3.04,
+          "local_residual_us": 3.04
+        },
+        "v_up": {
+          "baseline_us": 3.6354285871817007,
+          "local_us": 3.6354285871817007,
+          "trace_us": 3.68,
+          "baseline_residual_us": 0.04457141281829946,
+          "local_residual_us": 0.04457141281829946
+        }
+      }
+    },
+    {
+      "index": 309,
+      "case": {
+        "split": "local_holdout",
+        "phase": "generation",
+        "b": 32,
+        "h": 32,
+        "q": 1,
+        "p": 15,
+        "compute": "bf16",
+        "cache": "fp8",
+        "gemm": "bf16"
+      },
+      "event_us": 113.75200003385544,
+      "local_us": 105.38159530832793,
+      "stages": {
+        "core": {
+          "baseline_us": 7.002885459949478,
+          "local_us": 7.002885459949478,
+          "trace_us": 7.168,
+          "baseline_residual_us": 0.1651145400505225,
+          "local_residual_us": 0.1651145400505225
+        },
+        "idle": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 0.6399999999999935,
+          "baseline_residual_us": 0.6399999999999935,
+          "local_residual_us": 0.6399999999999935
+        },
+        "input_proj": {
+          "baseline_us": 9.706678788413052,
+          "local_us": 9.706678788413052,
+          "trace_us": 12.416,
+          "baseline_residual_us": 2.709321211586948,
+          "local_residual_us": 2.709321211586948
+        },
+        "kv_a_layernorm": {
+          "baseline_us": 2.6072865566281678,
+          "local_us": 15.331575504467263,
+          "trace_us": 17.279999999999998,
+          "baseline_residual_us": 14.67271344337183,
+          "local_residual_us": 1.9484244955327341
+        },
+        "kv_update": {
+          "baseline_us": 2.655687578226207,
+          "local_us": 2.655687578226207,
+          "trace_us": 2.432,
+          "baseline_residual_us": -0.22368757822620688,
+          "local_residual_us": -0.22368757822620688
+        },
+        "output_proj": {
+          "baseline_us": 15.046842730273237,
+          "local_us": 15.046842730273237,
+          "trace_us": 13.056,
+          "baseline_residual_us": -1.990842730273238,
+          "local_residual_us": -1.990842730273238
+        },
+        "overlap": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -6.178000000000014,
+          "baseline_residual_us": -6.178000000000014,
+          "local_residual_us": -6.178000000000014
+        },
+        "profile_to_event": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -6.500999966144562,
+          "baseline_residual_us": -6.500999966144562,
+          "local_residual_us": -6.500999966144562
+        },
+        "q_a_layernorm": {
+          "baseline_us": 2.6372752040943928,
+          "local_us": 15.598912086010507,
+          "trace_us": 21.854,
+          "baseline_residual_us": 19.216724795905606,
+          "local_residual_us": 6.255087913989492
+        },
+        "q_absorb": {
+          "baseline_us": 3.334302469824527,
+          "local_us": 3.334302469824527,
+          "trace_us": 3.584,
+          "baseline_residual_us": 0.24969753017547314,
+          "local_residual_us": 0.24969753017547314
+        },
+        "q_prepare": {
+          "baseline_us": 3.1775000716152135,
+          "local_us": 3.1775000716152135,
+          "trace_us": 2.944,
+          "baseline_residual_us": -0.23350007161521358,
+          "local_residual_us": -0.23350007161521358
+        },
+        "q_proj": {
+          "baseline_us": 6.6447161471923675,
+          "local_us": 6.6447161471923675,
+          "trace_us": 6.752,
+          "baseline_residual_us": 0.10728385280763231,
+          "local_residual_us": 0.10728385280763231
+        },
+        "rotary_emb": {
+          "baseline_us": 2.108094343561043,
+          "local_us": 23.247065885174376,
+          "trace_us": 31.137000000000004,
+          "baseline_residual_us": 29.028905656438962,
+          "local_residual_us": 7.889934114825628
+        },
+        "unmatched": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 3.296,
+          "baseline_residual_us": 3.296,
+          "local_residual_us": 3.296
+        },
+        "v_up": {
+          "baseline_us": 3.6354285871817007,
+          "local_us": 3.6354285871817007,
+          "trace_us": 3.872,
+          "baseline_residual_us": 0.2365714128182992,
+          "local_residual_us": 0.2365714128182992
+        }
+      }
+    },
+    {
+      "index": 310,
+      "case": {
+        "split": "local_holdout",
+        "phase": "generation",
+        "b": 32,
+        "h": 32,
+        "q": 1,
+        "p": 15,
+        "compute": "bf16",
+        "cache": "fp8",
+        "gemm": "fp8_block"
+      },
+      "event_us": 116.72800034284592,
+      "local_us": 102.82740777182575,
+      "stages": {
+        "core": {
+          "baseline_us": 7.002885459949478,
+          "local_us": 7.002885459949478,
+          "trace_us": 7.488,
+          "baseline_residual_us": 0.4851145400505228,
+          "local_residual_us": 0.4851145400505228
+        },
+        "idle": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 2.499000000000006,
+          "baseline_residual_us": 2.499000000000006,
+          "local_residual_us": 2.499000000000006
+        },
+        "input_proj": {
+          "baseline_us": 11.342673741709131,
+          "local_us": 11.342673741709131,
+          "trace_us": 12.384,
+          "baseline_residual_us": 1.0413262582908693,
+          "local_residual_us": 1.0413262582908693
+        },
+        "kv_a_layernorm": {
+          "baseline_us": 2.6072865566281678,
+          "local_us": 15.331575504467263,
+          "trace_us": 18.624,
+          "baseline_residual_us": 16.01671344337183,
+          "local_residual_us": 3.2924244955327353
+        },
+        "kv_update": {
+          "baseline_us": 2.655687578226207,
+          "local_us": 2.655687578226207,
+          "trace_us": 2.432,
+          "baseline_residual_us": -0.22368757822620688,
+          "local_residual_us": -0.22368757822620688
+        },
+        "output_proj": {
+          "baseline_us": 9.89027892485181,
+          "local_us": 9.89027892485181,
+          "trace_us": 12.704,
+          "baseline_residual_us": 2.813721075148191,
+          "local_residual_us": 2.813721075148191
+        },
+        "overlap": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -4.800000000000008,
+          "baseline_residual_us": -4.800000000000008,
+          "local_residual_us": -4.800000000000008
+        },
+        "profile_to_event": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": -6.725999657154091,
+          "baseline_residual_us": -6.725999657154091,
+          "local_residual_us": -6.725999657154091
+        },
+        "q_a_layernorm": {
+          "baseline_us": 2.6372752040943928,
+          "local_us": 15.598912086010507,
+          "trace_us": 21.407999999999998,
+          "baseline_residual_us": 18.770724795905604,
+          "local_residual_us": 5.80908791398949
+        },
+        "q_absorb": {
+          "baseline_us": 3.334302469824527,
+          "local_us": 3.334302469824527,
+          "trace_us": 3.424,
+          "baseline_residual_us": 0.089697530175473,
+          "local_residual_us": 0.089697530175473
+        },
+        "q_prepare": {
+          "baseline_us": 3.1775000716152135,
+          "local_us": 3.1775000716152135,
+          "trace_us": 2.912,
+          "baseline_residual_us": -0.2655000716152136,
+          "local_residual_us": -0.2655000716152136
+        },
+        "q_proj": {
+          "baseline_us": 7.611097462815535,
+          "local_us": 7.611097462815535,
+          "trace_us": 7.872,
+          "baseline_residual_us": 0.26090253718446466,
+          "local_residual_us": 0.26090253718446466
+        },
+        "rotary_emb": {
+          "baseline_us": 2.108094343561043,
+          "local_us": 23.247065885174376,
+          "trace_us": 29.531000000000002,
+          "baseline_residual_us": 27.42290565643896,
+          "local_residual_us": 6.283934114825627
+        },
+        "unmatched": {
+          "baseline_us": 0,
+          "local_us": 0,
+          "trace_us": 3.104,
+          "baseline_residual_us": 3.104,
+          "local_residual_us": 3.104
+        },
+        "v_up": {
+          "baseline_us": 3.6354285871817007,
+          "local_us": 3.6354285871817007,
+          "trace_us": 3.872,
+          "baseline_residual_us": 0.2365714128182992,
+          "local_residual_us": 0.2365714128182992
+        }
+      }
+    }
+  ],
+  "mean_baseline_residual_us": {
+    "context": {
+      "q_a_layernorm": 19.440186269150715,
+      "kv_a_layernorm": 15.048385786305383,
+      "rotary_emb": 30.019106771739928,
+      "total": 73.58283172632069
+    },
+    "generation": {
+      "q_a_layernorm": 14.925513422580286,
+      "kv_a_layernorm": 12.732476318930056,
+      "rotary_emb": 21.737928068528387,
+      "total": 40.96829848020508
+    }
+  }
+}

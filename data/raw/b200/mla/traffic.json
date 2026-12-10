@@ -1,0 +1,57 @@
+{
+  "collect": "warm eager core after 8 identical warmups; 32 bytes/L2 sector",
+  "rows": [
+    {
+      "shape": [
+        1,
+        32,
+        131072
+      ],
+      "launches": [
+        {
+          "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvVarSeqQ16Kv256StaticSwapsAbForGen",
+          "dram_read_bytes": 150705152,
+          "l2_read_sectors": 31040717
+        }
+      ]
+    },
+    {
+      "shape": [
+        8,
+        128,
+        131072
+      ],
+      "launches": [
+        {
+          "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvGmemSepVarSeqQ64Kv128Static2CtaKeepsAbForGen",
+          "dram_read_bytes": 1209518336,
+          "l2_read_sectors": 93986444
+        },
+        {
+          "kernel": "void tensorrt_llm::fmhaReductionKernel<64, 512, 0, __nv_bfloat16, __nv_bfloat16, 0>(KernelParams, bool, bool, bool, int, int, int, int)",
+          "dram_read_bytes": 11520,
+          "l2_read_sectors": 449174
+        }
+      ]
+    },
+    {
+      "shape": [
+        32,
+        128,
+        8192
+      ],
+      "launches": [
+        {
+          "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvGmemSepVarSeqQ64Kv128Static2CtaKeepsAbForGen",
+          "dram_read_bytes": 306770176,
+          "l2_read_sectors": 23801453
+        },
+        {
+          "kernel": "void tensorrt_llm::fmhaReductionKernel<64, 512, 0, __nv_bfloat16, __nv_bfloat16, 0>(KernelParams, bool, bool, bool, int, int, int, int)",
+          "dram_read_bytes": 11520,
+          "l2_read_sectors": 400300
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "forecast_id": "94705396dcc51e2820cf79b8df00fdd0aebb8679865f83625ae44d07a9006136",
+  "boundary": "prepared_mla_core",
+  "catalog_default_routes": {
+    "FLASHINFER_MLA/FLASHINFER_MLA": 72,
+    "FLASH_ATTN/FLASH_ATTN": 904
+  },
+  "device": "NVIDIA B200",
+  "uuid": "6c73cf23-7823-89b2-6935-606cdcacd19a",
+  "torch": "2.13.0+cu130",
+  "cuda": "13.0",
+  "vllm": "0.32.0",
+  "flashinfer": "0.7.0.post1",
+  "collector_sha256": "56648c6dd680184b72fd335b5e35c2558afd3d23911ead10da2f58c8c5e41d91",
+  "bench_sha256": "ce8ea66d28306b9fdab373d7f51d18b522c6316db59b37a24f805894d4d6c147",
+  "fa4_sha256": "827fc6a2d4ef8d1cc3ac991d33cab5cbe5a66ec7a82c9636ebf64b61ad780773",
+  "rows": [
+    {
+      "shape": [
+        2,
+        32,
+        32
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          6144,
+          192,
+          1
+        ],
+        "k_stride": [
+          6144,
+          192,
+          1
+        ],
+        "v_stride": [
+          8192,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            64,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.4039998687803745,
+        6.920000072568655,
+        6.98000006377697,
+        6.9160000421106815,
+        6.940000224858522,
+        7.000000216066837,
+        6.868000142276287
+      ]
+    },
+    {
+      "shape": [
+        2,
+        1,
+        1024
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          192,
+          192,
+          1
+        ],
+        "k_stride": [
+          192,
+          192,
+          1
+        ],
+        "v_stride": [
+          256,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            9,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        19.45200003683567,
+        20.452000200748444,
+        20.212000235915184,
+        20.155999809503555,
+        20.155999809503555,
+        20.179999992251396,
+        20.163999870419502
+      ]
+    },
+    {
+      "shape": [
+        1,
+        1,
+        12288
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          192,
+          192,
+          1
+        ],
+        "k_stride": [
+          192,
+          192,
+          1
+        ],
+        "v_stride": [
+          256,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteprepare_schedulerFlashPrepareScheduler_object_at_____tensorptri32_gmem_o_1_tensorptri32_gmem_o_1_None_None_None_None__148__FastDivmodDivisordi_0",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            32,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrf32gmemalign16oi64div41i64div_0",
+          "grid": [
+            144,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_combineFlashAttentionForwardCombine_object_at__tensorptrf32gmemalign16o128i64div41i64div4i64div4_tensorptrf32gmemo1i64i64_tensorptrb_0",
+          "grid": [
+            1536,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        141.10399782657623,
+        143.0640071630478,
+        143.00799369812012,
+        143.01200211048126,
+        143.34000647068024,
+        143.13599467277527,
+        143.10799539089203
+      ]
+    }
+  ],
+  "id": "ae53512a861474ff6811d3100c52280b6a838882a3434da5b9ddc3de9cc7a7ba"
+}

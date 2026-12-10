@@ -1,0 +1,640 @@
+{
+  "suite_id": "9547e772972819be368cd059a0490580a29295914e3b2209ea37be0682653fae",
+  "profile_id": "b517a122e398fbe71ce6dd6dfa9c79d807a437939d83552b04d8b7e44bfbfa23",
+  "baseline_profile_id": "f2ff7aa4527ed2f69f16497a1c2a65fffdd2524037a5a7e5243544b49e67a539",
+  "solver_sha256": "2b8c742eda41a760e1fa87b9aee8f848418e9d6cbf85f24ae705f0acf4707055",
+  "boundary": "prepared_mla_core",
+  "rows": [
+    {
+      "shape": [
+        1,
+        1,
+        16384
+      ],
+      "group": "archive",
+      "baseline_us": 145.58543425154727,
+      "core_us": 343.16210220836854,
+      "service_us": {
+        "scheduler_prepare": 2.5319999549537897,
+        "split_forward": 329.5641649527321,
+        "split_merge": 11.065937300682686
+      },
+      "schedule": {
+        "status": "source_derived",
+        "q_tile": 128,
+        "q_stages": 2,
+        "token_tile": 64,
+        "splits": 2,
+        "workers": 128,
+        "grid": [
+          128,
+          1,
+          1
+        ],
+        "mode": "dynamic_persistent",
+        "prepare_grid": [
+          1,
+          1,
+          1
+        ],
+        "combine_grid": [
+          2048,
+          1,
+          1
+        ],
+        "causal_k_tiles": 8320,
+        "max_serial_tiles": 256,
+        "query_blocks_per_head": 64,
+        "reserved_splits": 2,
+        "active_splits": 1,
+        "active_workers": 64
+      }
+    },
+    {
+      "shape": [
+        2,
+        1,
+        8192
+      ],
+      "group": "archive",
+      "baseline_us": 80.89014227014212,
+      "core_us": 186.67851052836858,
+      "service_us": {
+        "scheduler_prepare": 2.5319999549537897,
+        "split_forward": 173.0805732727321,
+        "split_merge": 11.065937300682686
+      },
+      "schedule": {
+        "status": "source_derived",
+        "q_tile": 128,
+        "q_stages": 2,
+        "token_tile": 64,
+        "splits": 2,
+        "workers": 128,
+        "grid": [
+          130,
+          1,
+          1
+        ],
+        "mode": "dynamic_persistent",
+        "prepare_grid": [
+          1,
+          1,
+          1
+        ],
+        "combine_grid": [
+          2049,
+          1,
+          1
+        ],
+        "causal_k_tiles": 4224,
+        "max_serial_tiles": 128,
+        "query_blocks_per_head": 32,
+        "reserved_splits": 2,
+        "active_splits": 1,
+        "active_workers": 64
+      }
+    },
+    {
+      "shape": [
+        1,
+        1,
+        14337
+      ],
+      "group": "synthetic",
+      "baseline_us": 128.34024170001342,
+      "core_us": 170.83237309268756,
+      "service_us": {
+        "scheduler_prepare": 2.5319999549537897,
+        "split_forward": 157.50302056159487,
+        "split_merge": 10.797352576138897
+      },
+      "schedule": {
+        "status": "source_derived",
+        "q_tile": 128,
+        "q_stages": 2,
+        "token_tile": 64,
+        "splits": 2,
+        "workers": 114,
+        "grid": [
+          114,
+          1,
+          1
+        ],
+        "mode": "dynamic_persistent",
+        "prepare_grid": [
+          1,
+          1,
+          1
+        ],
+        "combine_grid": [
+          1793,
+          1,
+          1
+        ],
+        "causal_k_tiles": 6609,
+        "max_serial_tiles": 113,
+        "query_blocks_per_head": 57,
+        "reserved_splits": 2,
+        "active_splits": 2,
+        "active_workers": 114
+      }
+    },
+    {
+      "shape": [
+        1,
+        1,
+        17409
+      ],
+      "group": "synthetic",
+      "baseline_us": 156.14589353862902,
+      "core_us": 364.5877922809564,
+      "service_us": {
+        "scheduler_prepare": 2.5319999549537897,
+        "split_forward": 350.57735982412214,
+        "split_merge": 11.478432501880487
+      },
+      "schedule": {
+        "status": "source_derived",
+        "q_tile": 128,
+        "q_stages": 2,
+        "token_tile": 64,
+        "splits": 2,
+        "workers": 138,
+        "grid": [
+          138,
+          1,
+          1
+        ],
+        "mode": "dynamic_persistent",
+        "prepare_grid": [
+          1,
+          1,
+          1
+        ],
+        "combine_grid": [
+          2177,
+          1,
+          1
+        ],
+        "causal_k_tiles": 9657,
+        "max_serial_tiles": 273,
+        "query_blocks_per_head": 69,
+        "reserved_splits": 2,
+        "active_splits": 1,
+        "active_workers": 69
+      }
+    },
+    {
+      "shape": [
+        1,
+        2,
+        8449
+      ],
+      "group": "synthetic",
+      "baseline_us": 84.57669096887865,
+      "core_us": 193.11344791034924,
+      "service_us": {
+        "scheduler_prepare": 2.5319999549537897,
+        "split_forward": 179.30865940259991,
+        "split_merge": 11.272788552795536
+      },
+      "schedule": {
+        "status": "source_derived",
+        "q_tile": 128,
+        "q_stages": 2,
+        "token_tile": 64,
+        "splits": 2,
+        "workers": 136,
+        "grid": [
+          136,
+          1,
+          1
+        ],
+        "mode": "dynamic_persistent",
+        "prepare_grid": [
+          1,
+          1,
+          1
+        ],
+        "combine_grid": [
+          2113,
+          1,
+          1
+        ],
+        "causal_k_tiles": 4754,
+        "max_serial_tiles": 133,
+        "query_blocks_per_head": 34,
+        "reserved_splits": 2,
+        "active_splits": 1,
+        "active_workers": 68
+      }
+    },
+    {
+      "shape": [
+        2,
+        1,
+        8961
+      ],
+      "group": "synthetic",
+      "baseline_us": 89.5386022841703,
+      "core_us": 203.53575840581266,
+      "service_us": {
+        "scheduler_prepare": 2.5319999549537897,
+        "split_forward": 189.31887713120815,
+        "split_merge": 11.684881319650703
+      },
+      "schedule": {
+        "status": "source_derived",
+        "q_tile": 128,
+        "q_stages": 2,
+        "token_tile": 64,
+        "splits": 2,
+        "workers": 144,
+        "grid": [
+          144,
+          1,
+          1
+        ],
+        "mode": "dynamic_persistent",
+        "prepare_grid": [
+          1,
+          1,
+          1
+        ],
+        "combine_grid": [
+          2242,
+          1,
+          1
+        ],
+        "causal_k_tiles": 5322,
+        "max_serial_tiles": 141,
+        "query_blocks_per_head": 36,
+        "reserved_splits": 2,
+        "active_splits": 1,
+        "active_workers": 72
+      }
+    },
+    {
+      "shape": [
+        1,
+        1,
+        9729
+      ],
+      "group": "synthetic",
+      "baseline_us": 64.66193924841801,
+      "core_us": 122.71856207116356,
+      "service_us": {
+        "scheduler_prepare": 2.5319999549537897,
+        "split_forward": 111.42207116412054,
+        "split_merge": 8.764490952089233
+      },
+      "schedule": {
+        "status": "source_derived",
+        "q_tile": 128,
+        "q_stages": 2,
+        "token_tile": 64,
+        "splits": 3,
+        "workers": 117,
+        "grid": [
+          117,
+          1,
+          1
+        ],
+        "mode": "dynamic_persistent",
+        "prepare_grid": [
+          1,
+          1,
+          1
+        ],
+        "combine_grid": [
+          1217,
+          1,
+          1
+        ],
+        "causal_k_tiles": 3117,
+        "max_serial_tiles": 77,
+        "query_blocks_per_head": 39,
+        "reserved_splits": 3,
+        "active_splits": 2,
+        "active_workers": 78
+      }
+    },
+    {
+      "shape": [
+        1,
+        1,
+        10513
+      ],
+      "group": "synthetic",
+      "baseline_us": 69.45189811569468,
+      "core_us": 130.7517764110756,
+      "service_us": {
+        "scheduler_prepare": 2.5319999549537897,
+        "split_forward": 119.10941668605193,
+        "split_merge": 9.110359770069904
+      },
+      "schedule": {
+        "status": "source_derived",
+        "q_tile": 128,
+        "q_stages": 2,
+        "token_tile": 64,
+        "splits": 3,
+        "workers": 126,
+        "grid": [
+          126,
+          1,
+          1
+        ],
+        "mode": "dynamic_persistent",
+        "prepare_grid": [
+          1,
+          1,
+          1
+        ],
+        "combine_grid": [
+          1315,
+          1,
+          1
+        ],
+        "causal_k_tiles": 3609,
+        "max_serial_tiles": 83,
+        "query_blocks_per_head": 42,
+        "reserved_splits": 3,
+        "active_splits": 2,
+        "active_workers": 84
+      }
+    },
+    {
+      "shape": [
+        1,
+        1,
+        11393
+      ],
+      "group": "synthetic",
+      "baseline_us": 75.3515763892346,
+      "core_us": 140.0929938289361,
+      "service_us": {
+        "scheduler_prepare": 2.5319999549537897,
+        "split_forward": 128.06241400209737,
+        "split_merge": 9.498579871884944
+      },
+      "schedule": {
+        "status": "source_derived",
+        "q_tile": 128,
+        "q_stages": 2,
+        "token_tile": 64,
+        "splits": 3,
+        "workers": 135,
+        "grid": [
+          135,
+          1,
+          1
+        ],
+        "mode": "dynamic_persistent",
+        "prepare_grid": [
+          1,
+          1,
+          1
+        ],
+        "combine_grid": [
+          1425,
+          1,
+          1
+        ],
+        "causal_k_tiles": 4139,
+        "max_serial_tiles": 90,
+        "query_blocks_per_head": 45,
+        "reserved_splits": 3,
+        "active_splits": 2,
+        "active_workers": 90
+      }
+    },
+    {
+      "shape": [
+        1,
+        1,
+        12289
+      ],
+      "group": "synthetic",
+      "baseline_us": 81.47812476083564,
+      "core_us": 149.44845708312133,
+      "service_us": {
+        "scheduler_prepare": 2.5319999549537897,
+        "split_forward": 137.02259860716183,
+        "split_merge": 9.893858521005711
+      },
+      "schedule": {
+        "status": "source_derived",
+        "q_tile": 128,
+        "q_stages": 2,
+        "token_tile": 64,
+        "splits": 3,
+        "workers": 147,
+        "grid": [
+          147,
+          1,
+          1
+        ],
+        "mode": "dynamic_persistent",
+        "prepare_grid": [
+          1,
+          1,
+          1
+        ],
+        "combine_grid": [
+          1537,
+          1,
+          1
+        ],
+        "causal_k_tiles": 4897,
+        "max_serial_tiles": 97,
+        "query_blocks_per_head": 49,
+        "reserved_splits": 3,
+        "active_splits": 2,
+        "active_workers": 98
+      }
+    },
+    {
+      "shape": [
+        1,
+        1,
+        8065
+      ],
+      "group": "synthetic",
+      "baseline_us": 45.362642100376526,
+      "core_us": 81.79477851692931,
+      "service_us": {
+        "scheduler_prepare": 2.5319999549537897,
+        "split_forward": 70.92006050171557,
+        "split_merge": 8.34271806025996
+      },
+      "schedule": {
+        "status": "source_derived",
+        "q_tile": 128,
+        "q_stages": 2,
+        "token_tile": 64,
+        "splits": 4,
+        "workers": 128,
+        "grid": [
+          128,
+          1,
+          1
+        ],
+        "mode": "dynamic_persistent",
+        "prepare_grid": [
+          1,
+          1,
+          1
+        ],
+        "combine_grid": [
+          1009,
+          1,
+          1
+        ],
+        "causal_k_tiles": 2111,
+        "max_serial_tiles": 43,
+        "query_blocks_per_head": 32,
+        "reserved_splits": 4,
+        "active_splits": 3,
+        "active_workers": 96
+      }
+    },
+    {
+      "shape": [
+        1,
+        1,
+        8321
+      ],
+      "group": "synthetic",
+      "baseline_us": 46.62429841410506,
+      "core_us": 108.01711981458679,
+      "service_us": {
+        "scheduler_prepare": 2.5319999549537897,
+        "split_forward": 97.34178107044784,
+        "split_merge": 8.143338789185169
+      },
+      "schedule": {
+        "status": "source_derived",
+        "q_tile": 128,
+        "q_stages": 2,
+        "token_tile": 64,
+        "splits": 4,
+        "workers": 132,
+        "grid": [
+          132,
+          1,
+          1
+        ],
+        "mode": "dynamic_persistent",
+        "prepare_grid": [
+          1,
+          1,
+          1
+        ],
+        "combine_grid": [
+          1041,
+          1,
+          1
+        ],
+        "causal_k_tiles": 2243,
+        "max_serial_tiles": 66,
+        "query_blocks_per_head": 33,
+        "reserved_splits": 4,
+        "active_splits": 2,
+        "active_workers": 66
+      }
+    },
+    {
+      "shape": [
+        1,
+        1,
+        8705
+      ],
+      "group": "synthetic",
+      "baseline_us": 49.09920774731077,
+      "core_us": 112.02660406638046,
+      "service_us": {
+        "scheduler_prepare": 2.5319999549537897,
+        "split_forward": 101.18186018690403,
+        "split_merge": 8.312743924522639
+      },
+      "schedule": {
+        "status": "source_derived",
+        "q_tile": 128,
+        "q_stages": 2,
+        "token_tile": 64,
+        "splits": 4,
+        "workers": 140,
+        "grid": [
+          140,
+          1,
+          1
+        ],
+        "mode": "dynamic_persistent",
+        "prepare_grid": [
+          1,
+          1,
+          1
+        ],
+        "combine_grid": [
+          1089,
+          1,
+          1
+        ],
+        "causal_k_tiles": 2517,
+        "max_serial_tiles": 69,
+        "query_blocks_per_head": 35,
+        "reserved_splits": 4,
+        "active_splits": 2,
+        "active_workers": 70
+      }
+    },
+    {
+      "shape": [
+        1,
+        1,
+        9217
+      ],
+      "group": "synthetic",
+      "baseline_us": 51.65990321073163,
+      "core_us": 117.37258306877202,
+      "service_us": {
+        "scheduler_prepare": 2.5319999549537897,
+        "split_forward": 106.30196567551229,
+        "split_merge": 8.538617438305936
+      },
+      "schedule": {
+        "status": "source_derived",
+        "q_tile": 128,
+        "q_stages": 2,
+        "token_tile": 64,
+        "splits": 4,
+        "workers": 148,
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "mode": "dynamic_persistent",
+        "prepare_grid": [
+          1,
+          1,
+          1
+        ],
+        "combine_grid": [
+          1153,
+          1,
+          1
+        ],
+        "causal_k_tiles": 2809,
+        "max_serial_tiles": 73,
+        "query_blocks_per_head": 37,
+        "reserved_splits": 4,
+        "active_splits": 2,
+        "active_workers": 74
+      }
+    }
+  ],
+  "id": "776137a2db209e27f3e141c39e7d174e5be9fc4a71715d75a91c5f85a45678ba"
+}

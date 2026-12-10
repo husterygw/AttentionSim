@@ -1,0 +1,107 @@
+{
+  "protocol": "warm CUDA graph device time, allocations prepared",
+  "suite_sha256": "657fbff3cad5c1d858589c3108ad8c7cfe793e15ceaaf3ed593844772092cc52",
+  "torch": "2.13.0+cu130",
+  "flashinfer": "0.7.0.post1",
+  "device": "_CudaDeviceProperties(name='NVIDIA B200', major=10, minor=0, total_memory=182624MB, multi_processor_count=148, uuid=9dd60cf4-71b0-6341-d053-338daf8ea7d6, pci_bus_id=112, pci_device_id=0, pci_domain_id=0, L2_cache_size=126MB)",
+  "rows": [
+    {
+      "shape": [
+        1,
+        32,
+        8,
+        1,
+        2047
+      ],
+      "entry": "single_decode_with_kv_cache",
+      "kernels": [
+        "void flashinfer::MergeStatesLargeNumIndexSetsKernel<8u, 16u, 8u, 4u, __nv_bfloat16, __nv_bfloat16>(__nv_bfloat16*, float*, __nv_bfloat16*, float*, unsigned int, unsigned int)",
+        "void flashinfer::SingleDecodeWithKVCacheKernel<(flashinfer::PosEncodingMode)0, 2u, 1u, 8u, 16u, 4u, 2u, flashinfer::DefaultAttention<false, false, false, false>, Params>(Params)"
+      ],
+      "us": 15.653333067893982,
+      "samples_us": [
+        13.965866963068644,
+        15.914666652679443,
+        15.808000167210897,
+        15.774933497111002,
+        15.653333067893982,
+        15.383467078208923,
+        15.379200379053751
+      ],
+      "verified": true
+    },
+    {
+      "shape": [
+        1,
+        32,
+        8,
+        1,
+        8191
+      ],
+      "entry": "single_decode_with_kv_cache",
+      "kernels": [
+        "void flashinfer::MergeStatesLargeNumIndexSetsKernel<8u, 16u, 8u, 4u, __nv_bfloat16, __nv_bfloat16>(__nv_bfloat16*, float*, __nv_bfloat16*, float*, unsigned int, unsigned int)",
+        "void flashinfer::SingleDecodeWithKVCacheKernel<(flashinfer::PosEncodingMode)0, 2u, 1u, 8u, 16u, 4u, 2u, flashinfer::DefaultAttention<false, false, false, false>, Params>(Params)"
+      ],
+      "us": 19.254400332768757,
+      "samples_us": [
+        17.85386602083842,
+        19.23946738243103,
+        19.254400332768757,
+        19.26506757736206,
+        19.226666291554768,
+        19.332265853881836,
+        19.29173270861308
+      ],
+      "verified": true
+    },
+    {
+      "shape": [
+        1,
+        32,
+        8,
+        256,
+        0
+      ],
+      "entry": "single_prefill_with_kv_cache",
+      "kernels": [
+        "void flashinfer::SinglePrefillWithKVCacheKernel<flashinfer::KernelTraits<(flashinfer::MaskMode)1, 128u, 2u, 4u, 8u, 8u, 4u, 1u, (flashinfer::PosEncodingMode)0, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, int, flashinfer::DefaultAttention<false, false, false, false>, true>, Params>(Params)"
+      ],
+      "us": 11.794132987658182,
+      "samples_us": [
+        11.095466216405233,
+        11.796266833941141,
+        11.804800232251486,
+        12.019200126330057,
+        11.777066191037497,
+        11.782399813334147,
+        11.794132987658182
+      ],
+      "verified": true
+    },
+    {
+      "shape": [
+        1,
+        32,
+        8,
+        1024,
+        0
+      ],
+      "entry": "single_prefill_with_kv_cache",
+      "kernels": [
+        "void flashinfer::SinglePrefillWithKVCacheKernel<flashinfer::KernelTraits<(flashinfer::MaskMode)1, 128u, 2u, 4u, 8u, 8u, 4u, 1u, (flashinfer::PosEncodingMode)0, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, int, flashinfer::DefaultAttention<false, false, false, false>, true>, Params>(Params)"
+      ],
+      "us": 52.60800123214722,
+      "samples_us": [
+        51.95839802424113,
+        52.72106726964315,
+        52.54506667455038,
+        52.61653264363607,
+        52.60800123214722,
+        52.67519950866699,
+        52.57173379262289
+      ],
+      "verified": true
+    }
+  ]
+}

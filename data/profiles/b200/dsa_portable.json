@@ -1,0 +1,73 @@
+{
+  "kind": "dsa_sm100_portable",
+  "device": "b200",
+  "base_id": "e8e6682c7284322efbdce66b1d2c47fb2950b9c9aebe23820042f0bd1d31fb65",
+  "parameters": {
+    "launch_us": 1.6746666903297105,
+    "shell_us": 3.4853331744670872,
+    "first_sync_us": 0.7453337311744694,
+    "gather_issue_us": 1.0933332766095796,
+    "mma_efficiency": 0.9569159155800327,
+    "softmax_scores_us": 2845525.121677427,
+    "map_start_us": 3.5280000884085894,
+    "map_rows_us": 211.082480667525,
+    "fill_low_us": 0.5306660508116074,
+    "fill_high_us": 0.8106663202246036,
+    "tail_fill_us": 2.4906670053799953,
+    "l2_bytes_us": 18209001.251564458,
+    "dram_efficiency": 0.9641265001547438,
+    "shuffle_factor": 1.0082207352608177,
+    "private_miss_fraction": 0.7308373763318112
+  },
+  "targets": {
+    "b200": {
+      "sm": 148,
+      "l2_bytes": 132644864,
+      "dense_bf16_flops_s": 2250000000000000,
+      "dram_bytes_s": 7700000000000,
+      "memory": "HBM",
+      "scalar_flops_s": 75000000000000.0,
+      "scalar_source": "B200 inventory"
+    },
+    "b300": {
+      "sm": 148,
+      "l2_bytes": 132644864,
+      "dense_bf16_flops_s": 2250000000000000,
+      "dram_bytes_s": 7750000000000,
+      "memory": "HBM",
+      "scalar_flops_s": 75000000000000.0,
+      "scalar_source": "B200 proxy"
+    },
+    "dv100p": {
+      "sm": 80,
+      "l2_bytes": 67108864,
+      "memory": "LPDDR6",
+      "dense_bf16_flops_s": 600000000000000.0,
+      "dram_bytes_s": 1826000000000.0,
+      "scalar_flops_s": 33000000000000.0,
+      "scalar_source": "DV planning assumption"
+    },
+    "dv105": {
+      "sm": 80,
+      "l2_bytes": 67108864,
+      "memory": "LPDDR5X",
+      "dense_bf16_flops_s": 300000000000000.0,
+      "dram_bytes_s": 614400000000,
+      "scalar_flops_s": 33000000000000.0,
+      "scalar_source": "DV planning assumption"
+    }
+  },
+  "sources": {
+    "inventories": {
+      "b200_to_b300.json": "65f73ca0a82efa98d9ac88216d06238553df90fd60cdfa8520e45ad60ef8077f",
+      "b200.json": "f7a8662cecdca77522fda5c8acdd1931db959a719e1d3f4f78fb4f78fa2d0c02",
+      "dv100p.json": "ed5eff289133c8a105cc96e952a9060c7f162cd4348492a79193b7dbcaeae4cc",
+      "dv105.json": "7974b2ac2c3b8a1c21923479d6c1c7b1f1d531c17fd673be0fa3f0c72e5e2791"
+    },
+    "cluster": "0515290cfcf9ab410bda86cc32de3326a2fdc0a54be6fe84d8de152e2228a7c4",
+    "counters": "e1948410b4b462607780cbaff1b76868dec5200db6ae800786e546bd87a115ce",
+    "primitive": "1b8f6149f702efb85315d145cd33f00fc0ba37f960b259e5b624e61eee072dc8",
+    "fill": "9c14054d674a848fe073d0a85a65f31049fe9bf8484cebafb07a7df669166a18"
+  },
+  "id": "23345ea8204f77884ba3998cee10160fef06b13d6054ebfb0ffd2feb2fc2039d"
+}

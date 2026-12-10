@@ -1,0 +1,776 @@
+{
+  "shape": [
+    32,
+    128,
+    8192
+  ],
+  "unit": "individual numeric service ordinates or coefficients; fixed chip inventory, routing geometry and interpolation axes excluded",
+  "cases": {
+    "bf16/core/bf16": {
+      "us": 106.5337438464585,
+      "total_active": 12,
+      "by_profile": {
+        "mla_worker.json": {
+          "stock": 212,
+          "active": 12,
+          "leaves": [
+            "worker/64/256/2/service/32/first_us",
+            "worker/64/256/2/service/32/next_us",
+            "worker/64/256/2/service/148/first_us",
+            "worker/64/256/2/service/148/next_us",
+            "worker/64/256/2/tail_delta_us/128",
+            "partial_us/publish/64/2/4096",
+            "partial_us/reduce/64/2/4096",
+            "page_bytes_per_us/hbm/32",
+            "page_bytes_per_us/hbm/148",
+            "private_page_increment/hbm/148",
+            "private_page_increment/hbm/32",
+            "launch_us"
+          ]
+        }
+      }
+    },
+    "bf16/compact_core/bf16": {
+      "us": 93.2081739774521,
+      "total_active": 14,
+      "by_profile": {
+        "mla_compact.json": {
+          "stock": 58,
+          "active": 4,
+          "leaves": [
+            "partial/publish/0",
+            "partial/publish/1",
+            "partial/reduce/0",
+            "partial/reduce/1"
+          ]
+        },
+        "mla_fp8_worker.json": {
+          "stock": 319,
+          "active": 0,
+          "leaves": []
+        },
+        "mla_worker.json": {
+          "stock": 212,
+          "active": 10,
+          "leaves": [
+            "worker/64/256/2/service/32/first_us",
+            "worker/64/256/2/service/32/next_us",
+            "worker/64/256/2/service/148/first_us",
+            "worker/64/256/2/service/148/next_us",
+            "worker/64/256/2/tail_delta_us/128",
+            "page_bytes_per_us/hbm/32",
+            "page_bytes_per_us/hbm/148",
+            "private_page_increment/hbm/148",
+            "private_page_increment/hbm/32",
+            "launch_us"
+          ]
+        }
+      }
+    },
+    "bf16/projected_decode/bf16": {
+      "us": 134.02567444430665,
+      "total_active": 19,
+      "by_profile": {
+        "mla_worker.json": {
+          "stock": 212,
+          "active": 12,
+          "leaves": [
+            "worker/64/256/2/service/32/first_us",
+            "worker/64/256/2/service/32/next_us",
+            "worker/64/256/2/service/148/first_us",
+            "worker/64/256/2/service/148/next_us",
+            "worker/64/256/2/tail_delta_us/128",
+            "partial_us/publish/64/2/4096",
+            "partial_us/reduce/64/2/4096",
+            "page_bytes_per_us/hbm/32",
+            "page_bytes_per_us/hbm/148",
+            "private_page_increment/hbm/148",
+            "private_page_increment/hbm/32",
+            "launch_us"
+          ]
+        },
+        "mla_projected.json": {
+          "stock": 104,
+          "active": 3,
+          "leaves": [
+            "projection_us/q_absorb/128/32",
+            "projection_us/v_up/128/12",
+            "projection_us/v_up/128/128"
+          ]
+        },
+        "mla_fp8_worker.json": {
+          "stock": 319,
+          "active": 4,
+          "leaves": [
+            "preparation_us/bf16/kv_update/0/21",
+            "preparation_us/bf16/kv_update/0/85",
+            "preparation_us/bf16/q_prepare/128/21",
+            "preparation_us/bf16/q_prepare/128/85"
+          ]
+        }
+      }
+    },
+    "bf16/compact_projected/bf16": {
+      "us": 120.98335956312613,
+      "total_active": 22,
+      "by_profile": {
+        "mla_compact.json": {
+          "stock": 58,
+          "active": 8,
+          "leaves": [
+            "projection_us/q_absorb/128/1",
+            "projection_us/q_absorb/128/48",
+            "projection_us/v_up/128/1",
+            "projection_us/v_up/128/384",
+            "partial/publish/0",
+            "partial/publish/1",
+            "partial/reduce/0",
+            "partial/reduce/1"
+          ]
+        },
+        "mla_fp8_worker.json": {
+          "stock": 319,
+          "active": 4,
+          "leaves": [
+            "preparation_us/bf16/kv_update/0/21",
+            "preparation_us/bf16/kv_update/0/85",
+            "preparation_us/bf16/q_prepare/128/21",
+            "preparation_us/bf16/q_prepare/128/85"
+          ]
+        },
+        "mla_worker.json": {
+          "stock": 212,
+          "active": 10,
+          "leaves": [
+            "worker/64/256/2/service/32/first_us",
+            "worker/64/256/2/service/32/next_us",
+            "worker/64/256/2/service/148/first_us",
+            "worker/64/256/2/service/148/next_us",
+            "worker/64/256/2/tail_delta_us/128",
+            "page_bytes_per_us/hbm/32",
+            "page_bytes_per_us/hbm/148",
+            "private_page_increment/hbm/148",
+            "private_page_increment/hbm/32",
+            "launch_us"
+          ]
+        }
+      }
+    },
+    "bf16/module/bf16": {
+      "us": 207.0995407469365,
+      "total_active": 48,
+      "by_profile": {
+        "mla_module.json": {
+          "stock": 4,
+          "active": 4,
+          "leaves": [
+            "services/rope/0",
+            "services/rope/1",
+            "services/rmsnorm/0",
+            "services/rmsnorm/1"
+          ]
+        },
+        "mla_worker.json": {
+          "stock": 212,
+          "active": 12,
+          "leaves": [
+            "worker/64/256/2/service/32/first_us",
+            "worker/64/256/2/service/32/next_us",
+            "worker/64/256/2/service/148/first_us",
+            "worker/64/256/2/service/148/next_us",
+            "worker/64/256/2/tail_delta_us/128",
+            "partial_us/publish/64/2/4096",
+            "partial_us/reduce/64/2/4096",
+            "page_bytes_per_us/hbm/32",
+            "page_bytes_per_us/hbm/148",
+            "private_page_increment/hbm/148",
+            "private_page_increment/hbm/32",
+            "launch_us"
+          ]
+        },
+        "mla_projected.json": {
+          "stock": 104,
+          "active": 3,
+          "leaves": [
+            "projection_us/q_absorb/128/32",
+            "projection_us/v_up/128/12",
+            "projection_us/v_up/128/128"
+          ]
+        },
+        "mla_fp8_worker.json": {
+          "stock": 319,
+          "active": 4,
+          "leaves": [
+            "preparation_us/bf16/kv_update/0/21",
+            "preparation_us/bf16/kv_update/0/85",
+            "preparation_us/bf16/q_prepare/128/21",
+            "preparation_us/bf16/q_prepare/128/85"
+          ]
+        },
+        "gemm/bf16": {
+          "stock": 87,
+          "active": 25,
+          "leaves": [
+            "tensor/1/overlap/4",
+            "tensor/1/overlap/5",
+            "tensor/2/flops_per_us/3",
+            "tensor/2/flops_per_us/4",
+            "tensor/2/overlap/3",
+            "tensor/2/overlap/4",
+            "memory/hbm/bytes_per_us/2",
+            "memory/hbm/bytes_per_us/3",
+            "memory/hbm/bytes_per_us/4",
+            "cache/fractions/0",
+            "cache/fractions/1",
+            "cache/fractions/2",
+            "cache/fractions/3",
+            "cache/fractions/5",
+            "cache/fractions/6",
+            "cache/fractions/7",
+            "tma_ready_us/l2",
+            "tma_ready_us/hbm",
+            "tmem_us",
+            "launch_us",
+            "epilogue_us",
+            "reduction/4/65536",
+            "reduction/4/262144",
+            "reduction/8/65536",
+            "reduction/8/262144"
+          ]
+        }
+      }
+    },
+    "bf16/module/fp8_block": {
+      "us": 192.11325611319003,
+      "total_active": 47,
+      "by_profile": {
+        "mla_module.json": {
+          "stock": 4,
+          "active": 4,
+          "leaves": [
+            "services/rope/0",
+            "services/rope/1",
+            "services/rmsnorm/0",
+            "services/rmsnorm/1"
+          ]
+        },
+        "mla_worker.json": {
+          "stock": 212,
+          "active": 12,
+          "leaves": [
+            "worker/64/256/2/service/32/first_us",
+            "worker/64/256/2/service/32/next_us",
+            "worker/64/256/2/service/148/first_us",
+            "worker/64/256/2/service/148/next_us",
+            "worker/64/256/2/tail_delta_us/128",
+            "partial_us/publish/64/2/4096",
+            "partial_us/reduce/64/2/4096",
+            "page_bytes_per_us/hbm/32",
+            "page_bytes_per_us/hbm/148",
+            "private_page_increment/hbm/148",
+            "private_page_increment/hbm/32",
+            "launch_us"
+          ]
+        },
+        "mla_projected.json": {
+          "stock": 104,
+          "active": 3,
+          "leaves": [
+            "projection_us/q_absorb/128/32",
+            "projection_us/v_up/128/12",
+            "projection_us/v_up/128/128"
+          ]
+        },
+        "mla_fp8_worker.json": {
+          "stock": 319,
+          "active": 4,
+          "leaves": [
+            "preparation_us/bf16/kv_update/0/21",
+            "preparation_us/bf16/kv_update/0/85",
+            "preparation_us/bf16/q_prepare/128/21",
+            "preparation_us/bf16/q_prepare/128/85"
+          ]
+        },
+        "mla_resident.json": {
+          "stock": 2,
+          "active": 1,
+          "leaves": [
+            "resident_saving_us/fp8_block"
+          ]
+        },
+        "mla_deepgemm.json": {
+          "stock": 4,
+          "active": 3,
+          "leaves": [
+            "coefficients/0",
+            "coefficients/1",
+            "coefficients/2"
+          ]
+        },
+        "gemm/fp8_block": {
+          "stock": 171,
+          "active": 20,
+          "leaves": [
+            "cache/fractions/1",
+            "cache/fractions/2",
+            "cache/fractions/3",
+            "cache/fractions/4",
+            "cache/fractions/5",
+            "cache/fractions/6",
+            "cache/fractions/7",
+            "stages/deep/quant/us/2/2",
+            "stages/deep/quant/us/3/2",
+            "stages/deep/pack/aligned/setup_us",
+            "stages/deep/pack/aligned/us_per_million_scales",
+            "core/deep/coefficients/0",
+            "core/deep/coefficients/1",
+            "core/deep/coefficients/2",
+            "core/deep/coefficients/3",
+            "core/deep/coefficients/4",
+            "core/deep/coefficients/5",
+            "core/deep/coefficients/6",
+            "core/deep/coefficients/7",
+            "core/deep/cold_us_per_mb"
+          ]
+        }
+      }
+    },
+    "bf16/module/nvfp4": {
+      "us": 173.92309554246782,
+      "total_active": 33,
+      "by_profile": {
+        "mla_module.json": {
+          "stock": 4,
+          "active": 4,
+          "leaves": [
+            "services/rope/0",
+            "services/rope/1",
+            "services/rmsnorm/0",
+            "services/rmsnorm/1"
+          ]
+        },
+        "mla_worker.json": {
+          "stock": 212,
+          "active": 12,
+          "leaves": [
+            "worker/64/256/2/service/32/first_us",
+            "worker/64/256/2/service/32/next_us",
+            "worker/64/256/2/service/148/first_us",
+            "worker/64/256/2/service/148/next_us",
+            "worker/64/256/2/tail_delta_us/128",
+            "partial_us/publish/64/2/4096",
+            "partial_us/reduce/64/2/4096",
+            "page_bytes_per_us/hbm/32",
+            "page_bytes_per_us/hbm/148",
+            "private_page_increment/hbm/148",
+            "private_page_increment/hbm/32",
+            "launch_us"
+          ]
+        },
+        "mla_projected.json": {
+          "stock": 104,
+          "active": 3,
+          "leaves": [
+            "projection_us/q_absorb/128/32",
+            "projection_us/v_up/128/12",
+            "projection_us/v_up/128/128"
+          ]
+        },
+        "mla_fp8_worker.json": {
+          "stock": 319,
+          "active": 4,
+          "leaves": [
+            "preparation_us/bf16/kv_update/0/21",
+            "preparation_us/bf16/kv_update/0/85",
+            "preparation_us/bf16/q_prepare/128/21",
+            "preparation_us/bf16/q_prepare/128/85"
+          ]
+        },
+        "mla_resident.json": {
+          "stock": 2,
+          "active": 1,
+          "leaves": [
+            "resident_saving_us/nvfp4"
+          ]
+        },
+        "gemm/nvfp4": {
+          "stock": 15,
+          "active": 9,
+          "leaves": [
+            "services/core/0",
+            "services/core/1",
+            "services/core/3",
+            "services/core/4",
+            "services/core/5",
+            "services/quant/0",
+            "services/quant/1",
+            "services/quant/2",
+            "services/single_graph_overhead_us"
+          ]
+        }
+      }
+    },
+    "fp8/core/bf16": {
+      "us": 73.60485819874904,
+      "total_active": 11,
+      "by_profile": {
+        "mla_fp8_worker.json": {
+          "stock": 319,
+          "active": 11,
+          "leaves": [
+            "worker/64/256/2/service/32/first_us",
+            "worker/64/256/2/service/32/next_us",
+            "worker/64/256/2/service/148/first_us",
+            "worker/64/256/2/service/148/next_us",
+            "worker/64/256/2/tail_delta_us/128",
+            "partial_us/publish/64/2/4096",
+            "partial_us/reduce/64/2/4096",
+            "page_bytes_per_us/hbm/32",
+            "page_bytes_per_us/hbm/148",
+            "private_page_increment/hbm/148",
+            "launch_us"
+          ]
+        }
+      }
+    },
+    "fp8/compact_core/bf16": {
+      "us": 59.251288185454705,
+      "total_active": 13,
+      "by_profile": {
+        "mla_compact.json": {
+          "stock": 58,
+          "active": 4,
+          "leaves": [
+            "partial/publish/0",
+            "partial/publish/1",
+            "partial/reduce/0",
+            "partial/reduce/1"
+          ]
+        },
+        "mla_fp8_worker.json": {
+          "stock": 319,
+          "active": 9,
+          "leaves": [
+            "worker/64/256/2/service/32/first_us",
+            "worker/64/256/2/service/32/next_us",
+            "worker/64/256/2/service/148/first_us",
+            "worker/64/256/2/service/148/next_us",
+            "worker/64/256/2/tail_delta_us/128",
+            "page_bytes_per_us/hbm/32",
+            "page_bytes_per_us/hbm/148",
+            "private_page_increment/hbm/148",
+            "launch_us"
+          ]
+        }
+      }
+    },
+    "fp8/projected_decode/bf16": {
+      "us": 91.7529766199305,
+      "total_active": 18,
+      "by_profile": {
+        "mla_fp8_worker.json": {
+          "stock": 319,
+          "active": 15,
+          "leaves": [
+            "worker/64/256/2/service/32/first_us",
+            "worker/64/256/2/service/32/next_us",
+            "worker/64/256/2/service/148/first_us",
+            "worker/64/256/2/service/148/next_us",
+            "worker/64/256/2/tail_delta_us/128",
+            "partial_us/publish/64/2/4096",
+            "partial_us/reduce/64/2/4096",
+            "page_bytes_per_us/hbm/32",
+            "page_bytes_per_us/hbm/148",
+            "private_page_increment/hbm/148",
+            "launch_us",
+            "preparation_us/fp8/kv_update/0/21",
+            "preparation_us/fp8/kv_update/0/85",
+            "preparation_us/fp8/q_prepare/128/21",
+            "preparation_us/fp8/q_prepare/128/85"
+          ]
+        },
+        "mla_projected.json": {
+          "stock": 104,
+          "active": 3,
+          "leaves": [
+            "projection_us/q_absorb/128/32",
+            "projection_us/v_up/128/12",
+            "projection_us/v_up/128/128"
+          ]
+        }
+      }
+    },
+    "fp8/compact_projected/bf16": {
+      "us": 77.68266159446205,
+      "total_active": 21,
+      "by_profile": {
+        "mla_compact.json": {
+          "stock": 58,
+          "active": 8,
+          "leaves": [
+            "projection_us/q_absorb/128/1",
+            "projection_us/q_absorb/128/48",
+            "projection_us/v_up/128/1",
+            "projection_us/v_up/128/384",
+            "partial/publish/0",
+            "partial/publish/1",
+            "partial/reduce/0",
+            "partial/reduce/1"
+          ]
+        },
+        "mla_fp8_worker.json": {
+          "stock": 319,
+          "active": 13,
+          "leaves": [
+            "worker/64/256/2/service/32/first_us",
+            "worker/64/256/2/service/32/next_us",
+            "worker/64/256/2/service/148/first_us",
+            "worker/64/256/2/service/148/next_us",
+            "worker/64/256/2/tail_delta_us/128",
+            "page_bytes_per_us/hbm/32",
+            "page_bytes_per_us/hbm/148",
+            "private_page_increment/hbm/148",
+            "launch_us",
+            "preparation_us/fp8/kv_update/0/21",
+            "preparation_us/fp8/kv_update/0/85",
+            "preparation_us/fp8/q_prepare/128/21",
+            "preparation_us/fp8/q_prepare/128/85"
+          ]
+        }
+      }
+    },
+    "fp8/module/bf16": {
+      "us": 164.82684292256036,
+      "total_active": 47,
+      "by_profile": {
+        "mla_module.json": {
+          "stock": 4,
+          "active": 4,
+          "leaves": [
+            "services/rope/0",
+            "services/rope/1",
+            "services/rmsnorm/0",
+            "services/rmsnorm/1"
+          ]
+        },
+        "mla_fp8_worker.json": {
+          "stock": 319,
+          "active": 15,
+          "leaves": [
+            "worker/64/256/2/service/32/first_us",
+            "worker/64/256/2/service/32/next_us",
+            "worker/64/256/2/service/148/first_us",
+            "worker/64/256/2/service/148/next_us",
+            "worker/64/256/2/tail_delta_us/128",
+            "partial_us/publish/64/2/4096",
+            "partial_us/reduce/64/2/4096",
+            "page_bytes_per_us/hbm/32",
+            "page_bytes_per_us/hbm/148",
+            "private_page_increment/hbm/148",
+            "launch_us",
+            "preparation_us/fp8/kv_update/0/21",
+            "preparation_us/fp8/kv_update/0/85",
+            "preparation_us/fp8/q_prepare/128/21",
+            "preparation_us/fp8/q_prepare/128/85"
+          ]
+        },
+        "mla_projected.json": {
+          "stock": 104,
+          "active": 3,
+          "leaves": [
+            "projection_us/q_absorb/128/32",
+            "projection_us/v_up/128/12",
+            "projection_us/v_up/128/128"
+          ]
+        },
+        "gemm/bf16": {
+          "stock": 87,
+          "active": 25,
+          "leaves": [
+            "tensor/1/overlap/4",
+            "tensor/1/overlap/5",
+            "tensor/2/flops_per_us/3",
+            "tensor/2/flops_per_us/4",
+            "tensor/2/overlap/3",
+            "tensor/2/overlap/4",
+            "memory/hbm/bytes_per_us/2",
+            "memory/hbm/bytes_per_us/3",
+            "memory/hbm/bytes_per_us/4",
+            "cache/fractions/0",
+            "cache/fractions/1",
+            "cache/fractions/2",
+            "cache/fractions/3",
+            "cache/fractions/5",
+            "cache/fractions/6",
+            "cache/fractions/7",
+            "tma_ready_us/l2",
+            "tma_ready_us/hbm",
+            "tmem_us",
+            "launch_us",
+            "epilogue_us",
+            "reduction/4/65536",
+            "reduction/4/262144",
+            "reduction/8/65536",
+            "reduction/8/262144"
+          ]
+        }
+      }
+    },
+    "fp8/module/fp8_block": {
+      "us": 149.8405582888139,
+      "total_active": 46,
+      "by_profile": {
+        "mla_module.json": {
+          "stock": 4,
+          "active": 4,
+          "leaves": [
+            "services/rope/0",
+            "services/rope/1",
+            "services/rmsnorm/0",
+            "services/rmsnorm/1"
+          ]
+        },
+        "mla_fp8_worker.json": {
+          "stock": 319,
+          "active": 15,
+          "leaves": [
+            "worker/64/256/2/service/32/first_us",
+            "worker/64/256/2/service/32/next_us",
+            "worker/64/256/2/service/148/first_us",
+            "worker/64/256/2/service/148/next_us",
+            "worker/64/256/2/tail_delta_us/128",
+            "partial_us/publish/64/2/4096",
+            "partial_us/reduce/64/2/4096",
+            "page_bytes_per_us/hbm/32",
+            "page_bytes_per_us/hbm/148",
+            "private_page_increment/hbm/148",
+            "launch_us",
+            "preparation_us/fp8/kv_update/0/21",
+            "preparation_us/fp8/kv_update/0/85",
+            "preparation_us/fp8/q_prepare/128/21",
+            "preparation_us/fp8/q_prepare/128/85"
+          ]
+        },
+        "mla_projected.json": {
+          "stock": 104,
+          "active": 3,
+          "leaves": [
+            "projection_us/q_absorb/128/32",
+            "projection_us/v_up/128/12",
+            "projection_us/v_up/128/128"
+          ]
+        },
+        "mla_resident.json": {
+          "stock": 2,
+          "active": 1,
+          "leaves": [
+            "resident_saving_us/fp8_block"
+          ]
+        },
+        "mla_deepgemm.json": {
+          "stock": 4,
+          "active": 3,
+          "leaves": [
+            "coefficients/0",
+            "coefficients/1",
+            "coefficients/2"
+          ]
+        },
+        "gemm/fp8_block": {
+          "stock": 171,
+          "active": 20,
+          "leaves": [
+            "cache/fractions/1",
+            "cache/fractions/2",
+            "cache/fractions/3",
+            "cache/fractions/4",
+            "cache/fractions/5",
+            "cache/fractions/6",
+            "cache/fractions/7",
+            "stages/deep/quant/us/2/2",
+            "stages/deep/quant/us/3/2",
+            "stages/deep/pack/aligned/setup_us",
+            "stages/deep/pack/aligned/us_per_million_scales",
+            "core/deep/coefficients/0",
+            "core/deep/coefficients/1",
+            "core/deep/coefficients/2",
+            "core/deep/coefficients/3",
+            "core/deep/coefficients/4",
+            "core/deep/coefficients/5",
+            "core/deep/coefficients/6",
+            "core/deep/coefficients/7",
+            "core/deep/cold_us_per_mb"
+          ]
+        }
+      }
+    },
+    "fp8/module/nvfp4": {
+      "us": 131.65039771809165,
+      "total_active": 32,
+      "by_profile": {
+        "mla_module.json": {
+          "stock": 4,
+          "active": 4,
+          "leaves": [
+            "services/rope/0",
+            "services/rope/1",
+            "services/rmsnorm/0",
+            "services/rmsnorm/1"
+          ]
+        },
+        "mla_fp8_worker.json": {
+          "stock": 319,
+          "active": 15,
+          "leaves": [
+            "worker/64/256/2/service/32/first_us",
+            "worker/64/256/2/service/32/next_us",
+            "worker/64/256/2/service/148/first_us",
+            "worker/64/256/2/service/148/next_us",
+            "worker/64/256/2/tail_delta_us/128",
+            "partial_us/publish/64/2/4096",
+            "partial_us/reduce/64/2/4096",
+            "page_bytes_per_us/hbm/32",
+            "page_bytes_per_us/hbm/148",
+            "private_page_increment/hbm/148",
+            "launch_us",
+            "preparation_us/fp8/kv_update/0/21",
+            "preparation_us/fp8/kv_update/0/85",
+            "preparation_us/fp8/q_prepare/128/21",
+            "preparation_us/fp8/q_prepare/128/85"
+          ]
+        },
+        "mla_projected.json": {
+          "stock": 104,
+          "active": 3,
+          "leaves": [
+            "projection_us/q_absorb/128/32",
+            "projection_us/v_up/128/12",
+            "projection_us/v_up/128/128"
+          ]
+        },
+        "mla_resident.json": {
+          "stock": 2,
+          "active": 1,
+          "leaves": [
+            "resident_saving_us/nvfp4"
+          ]
+        },
+        "gemm/nvfp4": {
+          "stock": 15,
+          "active": 9,
+          "leaves": [
+            "services/core/0",
+            "services/core/1",
+            "services/core/3",
+            "services/core/4",
+            "services/core/5",
+            "services/quant/0",
+            "services/quant/1",
+            "services/quant/2",
+            "services/single_graph_overhead_us"
+          ]
+        }
+      }
+    }
+  }
+}

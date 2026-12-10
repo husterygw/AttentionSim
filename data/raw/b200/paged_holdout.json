@@ -1,0 +1,110 @@
+{
+  "suite_sha256": "d2c3bce8326a479d2d0b69002535ebbec3967eca355689d36c96778f340d1931",
+  "device": "_CudaDeviceProperties(name='NVIDIA B200', major=10, minor=0, total_memory=182624MB, multi_processor_count=148, uuid=87a22e4a-d294-2d56-323d-081fb62dd255, pci_bus_id=61, pci_device_id=0, pci_domain_id=0, L2_cache_size=126MB)",
+  "triton": "3.7.1",
+  "rows": [
+    {
+      "problem": {
+        "q_heads": 8,
+        "kv_heads": 2,
+        "qk_dim": 128,
+        "layout": "paged",
+        "page_size": 16,
+        "split_kv": 2,
+        "window": 97,
+        "requests": [
+          {
+            "id": "a",
+            "query_tokens": 1,
+            "past_tokens": 143
+          },
+          {
+            "id": "b",
+            "query_tokens": 4,
+            "past_tokens": 178
+          }
+        ]
+      },
+      "verified": true,
+      "us": 8.14933329820633,
+      "samples_us": [
+        8.054399987061819,
+        8.16000004609426,
+        8.182399968306223,
+        8.14933329820633,
+        8.18453331788381,
+        8.131200075149536,
+        8.147199948628744
+      ]
+    },
+    {
+      "problem": {
+        "q_heads": 16,
+        "kv_heads": 1,
+        "qk_dim": 128,
+        "layout": "paged",
+        "split_kv": 4,
+        "requests": [
+          {
+            "id": "a",
+            "query_tokens": 1,
+            "past_tokens": 254
+          }
+        ]
+      },
+      "verified": true,
+      "us": 8.25386643409729,
+      "samples_us": [
+        8.191999793052673,
+        8.26453318198522,
+        8.250666658083597,
+        8.26879988114039,
+        8.247466882069906,
+        8.25386643409729,
+        8.314666648705801
+      ]
+    },
+    {
+      "problem": {
+        "q_heads": 4,
+        "kv_heads": 4,
+        "qk_dim": 128,
+        "layout": "paged",
+        "page_size": 16,
+        "split_kv": 1,
+        "requests": [
+          {
+            "id": "a",
+            "query_tokens": 16,
+            "past_tokens": 24,
+            "pages": [
+              "shared",
+              "a1",
+              "a2"
+            ]
+          },
+          {
+            "id": "b",
+            "query_tokens": 4,
+            "past_tokens": 28,
+            "pages": [
+              "shared",
+              "b1"
+            ]
+          }
+        ]
+      },
+      "verified": true,
+      "us": 6.898133456707001,
+      "samples_us": [
+        6.826666494210561,
+        6.9333334763844805,
+        6.893866757551829,
+        6.894933183987935,
+        6.899199883143107,
+        6.909866631031036,
+        6.898133456707001
+      ]
+    }
+  ]
+}

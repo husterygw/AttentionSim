@@ -1,0 +1,71 @@
+{
+  "catalog_sha256": "b09489bb4247577b93c96a8f03cd3d094b9f0e50b203826cc3c6490dbf1f5df4",
+  "selection": "B200 length, batch and head-count extremes plus a genuinely truncated 8192-token window; untuned profile",
+  "cases": [
+    {
+      "id": "context-1-1-1-128-16384-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "route": "cutlass_prefill",
+      "shape": [
+        1,
+        1,
+        1,
+        16384,
+        0
+      ],
+      "window": 0
+    },
+    {
+      "id": "context-1-96-8-128-128-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "route": "cutlass_prefill",
+      "shape": [
+        1,
+        96,
+        8,
+        128,
+        0
+      ],
+      "window": 0
+    },
+    {
+      "id": "generation-1-1-1-128-1-131071-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "route": "cutlass_decode",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        131071
+      ],
+      "window": 0
+    },
+    {
+      "id": "generation-1-5-1-128-1-16383-8192-bfloat16-bfloat16",
+      "phase": "generation",
+      "route": "simt_paged",
+      "shape": [
+        1,
+        5,
+        1,
+        1,
+        16383
+      ],
+      "window": 8192
+    },
+    {
+      "id": "generation-2048-1-1-128-1-1-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "route": "cutlass_decode",
+      "shape": [
+        2048,
+        1,
+        1,
+        1,
+        1
+      ],
+      "window": 0
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "device": {
+    "source": "gemm-sim/data/profiles/b200/v1/device.json",
+    "sha256": "31bd35602d4031b10e3bdb0766b4d9c606793fb9204d1bbd8930635b9fb13a02",
+    "inventory": {
+      "sku": "b200",
+      "sources": {
+        "nominal_hbm_and_bf16": "B200/B300 transfer specification (b300_specs.json)",
+        "dense_fp8": [
+          "aiconfigurator/src/aiconfigurator/systems/b200_sxm.yaml",
+          "aiconfigurator/src/aiconfigurator/systems/b300_sxm.yaml"
+        ],
+        "dense_nvfp4": "https://resources.nvidia.com/en-us-gpu-resources/blackwell-ultra-datasheet",
+        "inventory": "device.json / hardware in the calibration input directory (default: data/raw/b200/calibration)",
+        "tmem_columns_per_sm": "fixed kernel SM100 capacity model"
+      },
+      "compute": {
+        "dense_flops_per_s": {
+          "bf16": 2250000000000000,
+          "fp8": 4500000000000000,
+          "nvfp4": 9000000000000000
+        },
+        "sm_count": 148,
+        "limits": {
+          "compute_major": 10,
+          "compute_minor": 0,
+          "max_blocks_per_sm": 32,
+          "max_threads_per_sm": 2048
+        }
+      },
+      "on_chip": {
+        "l2_bytes": 132644864,
+        "tmem_columns_per_sm": 512,
+        "limits": {
+          "registers_per_sm": 65536,
+          "smem_per_block": 232448,
+          "smem_per_sm": 233472
+        }
+      },
+      "hbm": {
+        "nominal_bytes_per_s": 7700000000000,
+        "capacity_bytes": 191495471104
+      },
+      "name": "NVIDIA B200",
+      "inventory": {
+        "role": "inventory",
+        "driver": 13020,
+        "runtime": 13000
+      }
+    }
+  },
+  "toolkit": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:58:59_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0",
+  "cutlass_commit": "098de2a652cf8f00fd70b2df54051c7eccbb855a",
+  "cutlass_diff_sha256": "d0481d951254bcbaf9c48569aa373680a2f8df53b5bfef27dc3cf4547c0f44cd",
+  "kernels": {
+    "prefill": {
+      "binary_sha256": "8718317bbfc8a1e2d344eb1c5cf3f0701d387c2190abcc2ace7f8e5473d7c68d",
+      "symbol": "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJiiiNS5_IJNS5_IJiiEEEiEEEEEENS1_10collective38Sm100FmhaFwdMainloopTmaWarpspecializedINS_10bfloat16_tEffNS5_IJNS4_1CILi256EEENSC_ILi128EEESE_EEENS5_IJiNSC_ILi1EEES7_EEENS5_IJiSG_NS5_IJNS5_IJNSC_ILi0EEEiEEEiEEEEEESL_NS9_10CausalMaskILb0EEENS5_IJNSC_ILi2EEESG_SG_EEENSC_ILb0EEEEENS9_38Sm100FmhaFwdEpilogueTmaWarpspecializedISB_fNS5_IJSE_SE_SE_EEESH_NS5_IJSG_S7_EEESQ_EENS2_23IndividualTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE",
+      "sass_sha256": "cf6f040ff606471e85f5b2ccaf22def630fc745f84ec3dd5bf8b834743423cbe",
+      "registers": 128,
+      "instructions": {
+        "matrix": 64,
+        "async_copy": 0,
+        "tensor_copy": 98,
+        "exp2": 260
+      }
+    },
+    "decode": {
+      "binary_sha256": "33e736c0df2eec9420cfcd681a0fd3e8726309fe9468ba0503d27535a5d99a24",
+      "symbol": "_ZN7cutlass13device_kernelINS_4fmha6kernel33Sm100FmhaGenKernelWarpspecializedIN4cute5tupleIJNS4_1CILi1EEEiiNS5_IJNS5_IJiiEEEiEEEEEENS1_10collective35Sm100FmhaGenMainloopWarpspecializedINS_10bfloat16_tEffSD_NS5_IJNS6_ILi128EEENS6_ILi64EEESE_EEENS5_IJNS6_ILi0EEES7_S9_EEENS5_IJSH_S7_NS5_IJNS5_IJSH_iEEEiEEEEEESL_NS5_IJiS7_SK_EEESM_SI_NSB_12ResidualMaskENS5_IJS7_NS6_ILi2EEES7_EEEEENSB_35Sm100FmhaGenEpilogueWarpspecializedISD_SI_EENS2_23IndividualTileSchedulerENS2_41Sm100FmhaGenKernelWarpspecializedScheduleEEEEEvNT_6ParamsE",
+      "sass_sha256": "8b55850a4d64a6fe5c055a43ef3197381331c4a201c290e8f12f9b94ddd53ead",
+      "registers": 168,
+      "instructions": {
+        "matrix": 40,
+        "async_copy": 105,
+        "tensor_copy": 0,
+        "exp2": 70
+      }
+    },
+    "prefill_pipe": {
+      "binary_sha256": "71c595071bfc93dac6781e943d8820340ec74318d5227627463fe153c3fc67aa",
+      "symbol": "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJiiiNS5_IJNS5_IJiiEEEiEEEEEENS1_10collective38Sm100FmhaFwdMainloopTmaWarpspecializedINS_10bfloat16_tEffNS5_IJNS4_1CILi256EEENSC_ILi128EEESE_EEENS5_IJiNSC_ILi1EEES7_EEENS5_IJiSG_NS5_IJNS5_IJNSC_ILi0EEEiEEEiEEEEEESL_NS9_10CausalMaskILb0EEENS5_IJNSC_ILi2EEESG_SG_EEENSC_ILb0EEEEENS9_38Sm100FmhaFwdEpilogueTmaWarpspecializedISB_fNS5_IJSE_SE_SE_EEESH_NS5_IJSG_S7_EEESQ_EENS2_23IndividualTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE",
+      "sass_sha256": "376deaaa7e82a11a81cefdc1bfe6d3bc6ab0725a251e49bcebac0cbc6dd025e3",
+      "registers": 128,
+      "instructions": {
+        "matrix": 64,
+        "async_copy": 0,
+        "tensor_copy": 98,
+        "exp2": 2
+      }
+    },
+    "decode_pipe": {
+      "binary_sha256": "b023c950a9b24ed423ad73d33ee344fe6227d3b5f7e1848f04130e0c277c1831",
+      "symbol": "_ZN7cutlass13device_kernelINS_4fmha6kernel33Sm100FmhaGenKernelWarpspecializedIN4cute5tupleIJNS4_1CILi1EEEiiNS5_IJNS5_IJiiEEEiEEEEEENS1_10collective35Sm100FmhaGenMainloopWarpspecializedINS_10bfloat16_tEffSD_NS5_IJNS6_ILi128EEENS6_ILi64EEESE_EEENS5_IJNS6_ILi0EEES7_S9_EEENS5_IJSH_S7_NS5_IJNS5_IJSH_iEEEiEEEEEESL_NS5_IJiS7_SK_EEESM_SI_NSB_12ResidualMaskENS5_IJS7_NS6_ILi2EEES7_EEEEENSB_35Sm100FmhaGenEpilogueWarpspecializedISD_SI_EENS2_23IndividualTileSchedulerENS2_41Sm100FmhaGenKernelWarpspecializedScheduleEEEEEvNT_6ParamsE",
+      "sass_sha256": "61e4da7cd1cfdd33f3b99bfbc97bed630bed767aba77a8f406c26183d9f4350e",
+      "registers": 168,
+      "instructions": {
+        "matrix": 40,
+        "async_copy": 105,
+        "tensor_copy": 0,
+        "exp2": 4
+      }
+    }
+  }
+}

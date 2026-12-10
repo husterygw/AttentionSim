@@ -1,0 +1,3269 @@
+{
+  "cases": [
+    {
+      "spec": {
+        "family": "kda",
+        "route": "native_fused",
+        "heads": 12,
+        "hidden_size": 7168,
+        "requests": [
+          {
+            "id": "0",
+            "past_tokens": 127
+          },
+          {
+            "id": "1",
+            "past_tokens": 127
+          }
+        ]
+      },
+      "predictions": {
+        "core": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "core",
+          "route": "native_fused",
+          "latency_us": 4.603116245822722,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 4.603116245822722
+          },
+          "state_bytes": 1572864,
+          "conv_state_bytes": 55296,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        },
+        "module": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "module",
+          "route": "native_fused",
+          "latency_us": 32.81119089581127,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 4.603116245822722,
+            "qkvgfab_projection": 18.807051775656234,
+            "decay_projection": 2.393291676956427,
+            "output_projection": 7.00773119737589
+          },
+          "state_bytes": 1572864,
+          "conv_state_bytes": 55296,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890",
+            "gemm": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        }
+      }
+    },
+    {
+      "spec": {
+        "family": "kda",
+        "route": "native_fused",
+        "heads": 24,
+        "hidden_size": 7168,
+        "requests": [
+          {
+            "id": "0",
+            "past_tokens": 127
+          },
+          {
+            "id": "1",
+            "past_tokens": 127
+          }
+        ]
+      },
+      "predictions": {
+        "core": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "core",
+          "route": "native_fused",
+          "latency_us": 5.005339289053998,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 5.005339289053998
+          },
+          "state_bytes": 3145728,
+          "conv_state_bytes": 110592,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        },
+        "module": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "module",
+          "route": "native_fused",
+          "latency_us": 50.31214947340458,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 5.005339289053998,
+            "qkvgfab_projection": 31.362396852628645,
+            "decay_projection": 2.393291676956427,
+            "output_projection": 11.551121654765513
+          },
+          "state_bytes": 3145728,
+          "conv_state_bytes": 110592,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890",
+            "gemm": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        }
+      }
+    },
+    {
+      "spec": {
+        "family": "kda",
+        "route": "native_fused",
+        "heads": 48,
+        "hidden_size": 7168,
+        "requests": [
+          {
+            "id": "0",
+            "past_tokens": 127
+          },
+          {
+            "id": "1",
+            "past_tokens": 127
+          }
+        ]
+      },
+      "predictions": {
+        "core": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "core",
+          "route": "native_fused",
+          "latency_us": 5.809785375516551,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 5.809785375516551
+          },
+          "state_bytes": 6291456,
+          "conv_state_bytes": 221184,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        },
+        "module": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "module",
+          "route": "native_fused",
+          "latency_us": 82.30955299793445,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 5.809785375516551,
+            "qkvgfab_projection": 54.99780639491022,
+            "decay_projection": 2.4478236825487736,
+            "output_projection": 19.0541375449589
+          },
+          "state_bytes": 6291456,
+          "conv_state_bytes": 221184,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890",
+            "gemm": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        }
+      }
+    },
+    {
+      "spec": {
+        "family": "kda",
+        "route": "native_fused",
+        "heads": 96,
+        "hidden_size": 7168,
+        "requests": [
+          {
+            "id": "0",
+            "past_tokens": 127
+          },
+          {
+            "id": "1",
+            "past_tokens": 127
+          }
+        ]
+      },
+      "predictions": {
+        "core": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "core",
+          "route": "native_fused",
+          "latency_us": 7.418677548441655,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 7.418677548441655
+          },
+          "state_bytes": 12582912,
+          "conv_state_bytes": 442368,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        },
+        "module": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "module",
+          "route": "native_fused",
+          "latency_us": 142.36350711765868,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 7.418677548441655,
+            "qkvgfab_projection": 100.99993228786865,
+            "decay_projection": 2.4478236825487736,
+            "output_projection": 31.497073598799613
+          },
+          "state_bytes": 12582912,
+          "conv_state_bytes": 442368,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890",
+            "gemm": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        }
+      }
+    },
+    {
+      "spec": {
+        "family": "kda",
+        "route": "native_fused",
+        "heads": 12,
+        "hidden_size": 7168,
+        "requests": [
+          {
+            "id": "0",
+            "past_tokens": 127
+          },
+          {
+            "id": "1",
+            "past_tokens": 127
+          },
+          {
+            "id": "2",
+            "past_tokens": 127
+          },
+          {
+            "id": "3",
+            "past_tokens": 127
+          }
+        ]
+      },
+      "predictions": {
+        "core": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "core",
+          "route": "native_fused",
+          "latency_us": 5.005339289053998,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 5.005339289053998
+          },
+          "state_bytes": 3145728,
+          "conv_state_bytes": 110592,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        },
+        "module": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "module",
+          "route": "native_fused",
+          "latency_us": 33.256941037841656,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 5.005339289053998,
+            "qkvgfab_projection": 18.84985703547408,
+            "decay_projection": 2.393291676956427,
+            "output_projection": 7.008453036357148
+          },
+          "state_bytes": 3145728,
+          "conv_state_bytes": 110592,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890",
+            "gemm": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        }
+      }
+    },
+    {
+      "spec": {
+        "family": "kda",
+        "route": "native_fused",
+        "heads": 24,
+        "hidden_size": 7168,
+        "requests": [
+          {
+            "id": "0",
+            "past_tokens": 127
+          },
+          {
+            "id": "1",
+            "past_tokens": 127
+          },
+          {
+            "id": "2",
+            "past_tokens": 127
+          },
+          {
+            "id": "3",
+            "past_tokens": 127
+          }
+        ]
+      },
+      "predictions": {
+        "core": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "core",
+          "route": "native_fused",
+          "latency_us": 5.809785375516551,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 5.809785375516551
+          },
+          "state_bytes": 6291456,
+          "conv_state_bytes": 221184,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        },
+        "module": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "module",
+          "route": "native_fused",
+          "latency_us": 51.22032246703725,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 5.809785375516551,
+            "qkvgfab_projection": 31.461834586907802,
+            "decay_projection": 2.397559899390802,
+            "output_projection": 11.551142605222092
+          },
+          "state_bytes": 6291456,
+          "conv_state_bytes": 221184,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890",
+            "gemm": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        }
+      }
+    },
+    {
+      "spec": {
+        "family": "kda",
+        "route": "native_fused",
+        "heads": 48,
+        "hidden_size": 7168,
+        "requests": [
+          {
+            "id": "0",
+            "past_tokens": 127
+          },
+          {
+            "id": "1",
+            "past_tokens": 127
+          },
+          {
+            "id": "2",
+            "past_tokens": 127
+          },
+          {
+            "id": "3",
+            "past_tokens": 127
+          }
+        ]
+      },
+      "predictions": {
+        "core": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "core",
+          "route": "native_fused",
+          "latency_us": 7.418677548441655,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 7.418677548441655
+          },
+          "state_bytes": 12582912,
+          "conv_state_bytes": 442368,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        },
+        "module": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "module",
+          "route": "native_fused",
+          "latency_us": 83.97615638938066,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 7.418677548441655,
+            "qkvgfab_projection": 54.99780639491022,
+            "decay_projection": 2.4478236825487736,
+            "output_projection": 19.111848763480012
+          },
+          "state_bytes": 12582912,
+          "conv_state_bytes": 442368,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890",
+            "gemm": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        }
+      }
+    },
+    {
+      "spec": {
+        "family": "kda",
+        "route": "native_fused",
+        "heads": 96,
+        "hidden_size": 7168,
+        "requests": [
+          {
+            "id": "0",
+            "past_tokens": 127
+          },
+          {
+            "id": "1",
+            "past_tokens": 127
+          },
+          {
+            "id": "2",
+            "past_tokens": 127
+          },
+          {
+            "id": "3",
+            "past_tokens": 127
+          }
+        ]
+      },
+      "predictions": {
+        "core": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "core",
+          "route": "native_fused",
+          "latency_us": 10.636461894291866,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 10.636461894291866
+          },
+          "state_bytes": 25165824,
+          "conv_state_bytes": 884736,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        },
+        "module": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "module",
+          "route": "native_fused",
+          "latency_us": 145.79066148125634,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 10.636461894291866,
+            "qkvgfab_projection": 101.03039873235367,
+            "decay_projection": 2.4478236825487736,
+            "output_projection": 31.675977172062026
+          },
+          "state_bytes": 25165824,
+          "conv_state_bytes": 884736,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890",
+            "gemm": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        }
+      }
+    },
+    {
+      "spec": {
+        "family": "kda",
+        "route": "native_fused",
+        "heads": 12,
+        "hidden_size": 7168,
+        "requests": [
+          {
+            "id": "0",
+            "past_tokens": 127
+          },
+          {
+            "id": "1",
+            "past_tokens": 127
+          },
+          {
+            "id": "2",
+            "past_tokens": 127
+          },
+          {
+            "id": "3",
+            "past_tokens": 127
+          },
+          {
+            "id": "4",
+            "past_tokens": 127
+          },
+          {
+            "id": "5",
+            "past_tokens": 127
+          },
+          {
+            "id": "6",
+            "past_tokens": 127
+          },
+          {
+            "id": "7",
+            "past_tokens": 127
+          }
+        ]
+      },
+      "predictions": {
+        "core": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "core",
+          "route": "native_fused",
+          "latency_us": 5.809785375516551,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 5.809785375516551
+          },
+          "state_bytes": 6291456,
+          "conv_state_bytes": 221184,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        },
+        "module": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "module",
+          "route": "native_fused",
+          "latency_us": 34.187832665377975,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 5.809785375516551,
+            "qkvgfab_projection": 18.974858898585328,
+            "decay_projection": 2.393291676956427,
+            "output_projection": 7.009896714319666
+          },
+          "state_bytes": 6291456,
+          "conv_state_bytes": 221184,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890",
+            "gemm": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        }
+      }
+    },
+    {
+      "spec": {
+        "family": "kda",
+        "route": "native_fused",
+        "heads": 24,
+        "hidden_size": 7168,
+        "requests": [
+          {
+            "id": "0",
+            "past_tokens": 127
+          },
+          {
+            "id": "1",
+            "past_tokens": 127
+          },
+          {
+            "id": "2",
+            "past_tokens": 127
+          },
+          {
+            "id": "3",
+            "past_tokens": 127
+          },
+          {
+            "id": "4",
+            "past_tokens": 127
+          },
+          {
+            "id": "5",
+            "past_tokens": 127
+          },
+          {
+            "id": "6",
+            "past_tokens": 127
+          },
+          {
+            "id": "7",
+            "past_tokens": 127
+          }
+        ]
+      },
+      "predictions": {
+        "core": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "core",
+          "route": "native_fused",
+          "latency_us": 7.418677548441655,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 7.418677548441655
+          },
+          "state_bytes": 12582912,
+          "conv_state_bytes": 442368,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        },
+        "module": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "module",
+          "route": "native_fused",
+          "latency_us": 53.05087752977036,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 7.418677548441655,
+            "qkvgfab_projection": 31.67010400624622,
+            "decay_projection": 2.410911461890802,
+            "output_projection": 11.551184513191684
+          },
+          "state_bytes": 12582912,
+          "conv_state_bytes": 442368,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890",
+            "gemm": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        }
+      }
+    },
+    {
+      "spec": {
+        "family": "kda",
+        "route": "native_fused",
+        "heads": 48,
+        "hidden_size": 7168,
+        "requests": [
+          {
+            "id": "0",
+            "past_tokens": 127
+          },
+          {
+            "id": "1",
+            "past_tokens": 127
+          },
+          {
+            "id": "2",
+            "past_tokens": 127
+          },
+          {
+            "id": "3",
+            "past_tokens": 127
+          },
+          {
+            "id": "4",
+            "past_tokens": 127
+          },
+          {
+            "id": "5",
+            "past_tokens": 127
+          },
+          {
+            "id": "6",
+            "past_tokens": 127
+          },
+          {
+            "id": "7",
+            "past_tokens": 127
+          }
+        ]
+      },
+      "predictions": {
+        "core": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "core",
+          "route": "native_fused",
+          "latency_us": 10.636461894291866,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 10.636461894291866
+          },
+          "state_bytes": 25165824,
+          "conv_state_bytes": 884736,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        },
+        "module": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "module",
+          "route": "native_fused",
+          "latency_us": 87.27778904457922,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 10.636461894291866,
+            "qkvgfab_projection": 54.99780639491022,
+            "decay_projection": 2.4478236825487736,
+            "output_projection": 19.19569707282836
+          },
+          "state_bytes": 25165824,
+          "conv_state_bytes": 884736,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890",
+            "gemm": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        }
+      }
+    },
+    {
+      "spec": {
+        "family": "kda",
+        "route": "native_fused",
+        "heads": 96,
+        "hidden_size": 7168,
+        "requests": [
+          {
+            "id": "0",
+            "past_tokens": 127
+          },
+          {
+            "id": "1",
+            "past_tokens": 127
+          },
+          {
+            "id": "2",
+            "past_tokens": 127
+          },
+          {
+            "id": "3",
+            "past_tokens": 127
+          },
+          {
+            "id": "4",
+            "past_tokens": 127
+          },
+          {
+            "id": "5",
+            "past_tokens": 127
+          },
+          {
+            "id": "6",
+            "past_tokens": 127
+          },
+          {
+            "id": "7",
+            "past_tokens": 127
+          }
+        ]
+      },
+      "predictions": {
+        "core": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "core",
+          "route": "native_fused",
+          "latency_us": 17.072030585992284,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 17.072030585992284
+          },
+          "state_bytes": 50331648,
+          "conv_state_bytes": 1769472,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        },
+        "module": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "module",
+          "route": "native_fused",
+          "latency_us": 152.58585835228334,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 17.072030585992284,
+            "qkvgfab_projection": 101.09133162132373,
+            "decay_projection": 2.4478236825487736,
+            "output_projection": 31.974672462418553
+          },
+          "state_bytes": 50331648,
+          "conv_state_bytes": 1769472,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890",
+            "gemm": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        }
+      }
+    },
+    {
+      "spec": {
+        "family": "kda",
+        "route": "native_fused",
+        "heads": 12,
+        "hidden_size": 7168,
+        "requests": [
+          {
+            "id": "0",
+            "past_tokens": 127
+          },
+          {
+            "id": "1",
+            "past_tokens": 127
+          },
+          {
+            "id": "2",
+            "past_tokens": 127
+          },
+          {
+            "id": "3",
+            "past_tokens": 127
+          },
+          {
+            "id": "4",
+            "past_tokens": 127
+          },
+          {
+            "id": "5",
+            "past_tokens": 127
+          },
+          {
+            "id": "6",
+            "past_tokens": 127
+          },
+          {
+            "id": "7",
+            "past_tokens": 127
+          },
+          {
+            "id": "8",
+            "past_tokens": 127
+          },
+          {
+            "id": "9",
+            "past_tokens": 127
+          },
+          {
+            "id": "10",
+            "past_tokens": 127
+          },
+          {
+            "id": "11",
+            "past_tokens": 127
+          },
+          {
+            "id": "12",
+            "past_tokens": 127
+          },
+          {
+            "id": "13",
+            "past_tokens": 127
+          },
+          {
+            "id": "14",
+            "past_tokens": 127
+          },
+          {
+            "id": "15",
+            "past_tokens": 127
+          }
+        ]
+      },
+      "predictions": {
+        "core": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "core",
+          "route": "native_fused",
+          "latency_us": 7.418677548441655,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 7.418677548441655
+          },
+          "state_bytes": 12582912,
+          "conv_state_bytes": 442368,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        },
+        "module": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "module",
+          "route": "native_fused",
+          "latency_us": 36.13010740221809,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 7.418677548441655,
+            "qkvgfab_projection": 19.287494986607147,
+            "decay_projection": 2.393291676956427,
+            "output_projection": 7.030643190212856
+          },
+          "state_bytes": 12582912,
+          "conv_state_bytes": 442368,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890",
+            "gemm": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        }
+      }
+    },
+    {
+      "spec": {
+        "family": "kda",
+        "route": "native_fused",
+        "heads": 24,
+        "hidden_size": 7168,
+        "requests": [
+          {
+            "id": "0",
+            "past_tokens": 127
+          },
+          {
+            "id": "1",
+            "past_tokens": 127
+          },
+          {
+            "id": "2",
+            "past_tokens": 127
+          },
+          {
+            "id": "3",
+            "past_tokens": 127
+          },
+          {
+            "id": "4",
+            "past_tokens": 127
+          },
+          {
+            "id": "5",
+            "past_tokens": 127
+          },
+          {
+            "id": "6",
+            "past_tokens": 127
+          },
+          {
+            "id": "7",
+            "past_tokens": 127
+          },
+          {
+            "id": "8",
+            "past_tokens": 127
+          },
+          {
+            "id": "9",
+            "past_tokens": 127
+          },
+          {
+            "id": "10",
+            "past_tokens": 127
+          },
+          {
+            "id": "11",
+            "past_tokens": 127
+          },
+          {
+            "id": "12",
+            "past_tokens": 127
+          },
+          {
+            "id": "13",
+            "past_tokens": 127
+          },
+          {
+            "id": "14",
+            "past_tokens": 127
+          },
+          {
+            "id": "15",
+            "past_tokens": 127
+          }
+        ]
+      },
+      "predictions": {
+        "core": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "core",
+          "route": "native_fused",
+          "latency_us": 10.636461894291866,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 10.636461894291866
+          },
+          "state_bytes": 25165824,
+          "conv_state_bytes": 884736,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        },
+        "module": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "module",
+          "route": "native_fused",
+          "latency_us": 56.73022580703856,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 10.636461894291866,
+            "qkvgfab_projection": 32.0953543719275,
+            "decay_projection": 2.437614586890802,
+            "output_projection": 11.560794953928392
+          },
+          "state_bytes": 25165824,
+          "conv_state_bytes": 884736,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890",
+            "gemm": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        }
+      }
+    },
+    {
+      "spec": {
+        "family": "kda",
+        "route": "native_fused",
+        "heads": 48,
+        "hidden_size": 7168,
+        "requests": [
+          {
+            "id": "0",
+            "past_tokens": 127
+          },
+          {
+            "id": "1",
+            "past_tokens": 127
+          },
+          {
+            "id": "2",
+            "past_tokens": 127
+          },
+          {
+            "id": "3",
+            "past_tokens": 127
+          },
+          {
+            "id": "4",
+            "past_tokens": 127
+          },
+          {
+            "id": "5",
+            "past_tokens": 127
+          },
+          {
+            "id": "6",
+            "past_tokens": 127
+          },
+          {
+            "id": "7",
+            "past_tokens": 127
+          },
+          {
+            "id": "8",
+            "past_tokens": 127
+          },
+          {
+            "id": "9",
+            "past_tokens": 127
+          },
+          {
+            "id": "10",
+            "past_tokens": 127
+          },
+          {
+            "id": "11",
+            "past_tokens": 127
+          },
+          {
+            "id": "12",
+            "past_tokens": 127
+          },
+          {
+            "id": "13",
+            "past_tokens": 127
+          },
+          {
+            "id": "14",
+            "past_tokens": 127
+          },
+          {
+            "id": "15",
+            "past_tokens": 127
+          }
+        ]
+      },
+      "predictions": {
+        "core": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "core",
+          "route": "native_fused",
+          "latency_us": 17.072030585992284,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 17.072030585992284
+          },
+          "state_bytes": 50331648,
+          "conv_state_bytes": 1769472,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        },
+        "module": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "module",
+          "route": "native_fused",
+          "latency_us": 93.93759232914917,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 17.072030585992284,
+            "qkvgfab_projection": 55.03980345526021,
+            "decay_projection": 2.4478236825487736,
+            "output_projection": 19.377934605347903
+          },
+          "state_bytes": 50331648,
+          "conv_state_bytes": 1769472,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890",
+            "gemm": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        }
+      }
+    },
+    {
+      "spec": {
+        "family": "kda",
+        "route": "native_fused",
+        "heads": 96,
+        "hidden_size": 7168,
+        "requests": [
+          {
+            "id": "0",
+            "past_tokens": 127
+          },
+          {
+            "id": "1",
+            "past_tokens": 127
+          },
+          {
+            "id": "2",
+            "past_tokens": 127
+          },
+          {
+            "id": "3",
+            "past_tokens": 127
+          },
+          {
+            "id": "4",
+            "past_tokens": 127
+          },
+          {
+            "id": "5",
+            "past_tokens": 127
+          },
+          {
+            "id": "6",
+            "past_tokens": 127
+          },
+          {
+            "id": "7",
+            "past_tokens": 127
+          },
+          {
+            "id": "8",
+            "past_tokens": 127
+          },
+          {
+            "id": "9",
+            "past_tokens": 127
+          },
+          {
+            "id": "10",
+            "past_tokens": 127
+          },
+          {
+            "id": "11",
+            "past_tokens": 127
+          },
+          {
+            "id": "12",
+            "past_tokens": 127
+          },
+          {
+            "id": "13",
+            "past_tokens": 127
+          },
+          {
+            "id": "14",
+            "past_tokens": 127
+          },
+          {
+            "id": "15",
+            "past_tokens": 127
+          }
+        ]
+      },
+      "predictions": {
+        "core": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "core",
+          "route": "native_fused",
+          "latency_us": 29.943167969393123,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 29.943167969393123
+          },
+          "state_bytes": 100663296,
+          "conv_state_bytes": 3538944,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        },
+        "module": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "module",
+          "route": "native_fused",
+          "latency_us": 166.29681414369733,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 29.943167969393123,
+            "qkvgfab_projection": 101.21319739926383,
+            "decay_projection": 2.4478236825487736,
+            "output_projection": 32.69262509249161
+          },
+          "state_bytes": 100663296,
+          "conv_state_bytes": 3538944,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890",
+            "gemm": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        }
+      }
+    },
+    {
+      "spec": {
+        "family": "kda",
+        "route": "native_fused",
+        "heads": 12,
+        "hidden_size": 7168,
+        "requests": [
+          {
+            "id": "0",
+            "past_tokens": 127
+          },
+          {
+            "id": "1",
+            "past_tokens": 127
+          },
+          {
+            "id": "2",
+            "past_tokens": 127
+          },
+          {
+            "id": "3",
+            "past_tokens": 127
+          },
+          {
+            "id": "4",
+            "past_tokens": 127
+          },
+          {
+            "id": "5",
+            "past_tokens": 127
+          },
+          {
+            "id": "6",
+            "past_tokens": 127
+          },
+          {
+            "id": "7",
+            "past_tokens": 127
+          },
+          {
+            "id": "8",
+            "past_tokens": 127
+          },
+          {
+            "id": "9",
+            "past_tokens": 127
+          },
+          {
+            "id": "10",
+            "past_tokens": 127
+          },
+          {
+            "id": "11",
+            "past_tokens": 127
+          },
+          {
+            "id": "12",
+            "past_tokens": 127
+          },
+          {
+            "id": "13",
+            "past_tokens": 127
+          },
+          {
+            "id": "14",
+            "past_tokens": 127
+          },
+          {
+            "id": "15",
+            "past_tokens": 127
+          },
+          {
+            "id": "16",
+            "past_tokens": 127
+          },
+          {
+            "id": "17",
+            "past_tokens": 127
+          },
+          {
+            "id": "18",
+            "past_tokens": 127
+          },
+          {
+            "id": "19",
+            "past_tokens": 127
+          },
+          {
+            "id": "20",
+            "past_tokens": 127
+          },
+          {
+            "id": "21",
+            "past_tokens": 127
+          },
+          {
+            "id": "22",
+            "past_tokens": 127
+          },
+          {
+            "id": "23",
+            "past_tokens": 127
+          },
+          {
+            "id": "24",
+            "past_tokens": 127
+          },
+          {
+            "id": "25",
+            "past_tokens": 127
+          },
+          {
+            "id": "26",
+            "past_tokens": 127
+          },
+          {
+            "id": "27",
+            "past_tokens": 127
+          },
+          {
+            "id": "28",
+            "past_tokens": 127
+          },
+          {
+            "id": "29",
+            "past_tokens": 127
+          },
+          {
+            "id": "30",
+            "past_tokens": 127
+          },
+          {
+            "id": "31",
+            "past_tokens": 127
+          }
+        ]
+      },
+      "predictions": {
+        "core": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "core",
+          "route": "native_fused",
+          "latency_us": 10.636461894291866,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 10.636461894291866
+          },
+          "state_bytes": 25165824,
+          "conv_state_bytes": 884736,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        },
+        "module": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "module",
+          "route": "native_fused",
+          "latency_us": 40.282217836315354,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 10.636461894291866,
+            "qkvgfab_projection": 19.9243673004331,
+            "decay_projection": 2.393291676956427,
+            "output_projection": 7.328096964633962
+          },
+          "state_bytes": 25165824,
+          "conv_state_bytes": 884736,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890",
+            "gemm": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        }
+      }
+    },
+    {
+      "spec": {
+        "family": "kda",
+        "route": "native_fused",
+        "heads": 24,
+        "hidden_size": 7168,
+        "requests": [
+          {
+            "id": "0",
+            "past_tokens": 127
+          },
+          {
+            "id": "1",
+            "past_tokens": 127
+          },
+          {
+            "id": "2",
+            "past_tokens": 127
+          },
+          {
+            "id": "3",
+            "past_tokens": 127
+          },
+          {
+            "id": "4",
+            "past_tokens": 127
+          },
+          {
+            "id": "5",
+            "past_tokens": 127
+          },
+          {
+            "id": "6",
+            "past_tokens": 127
+          },
+          {
+            "id": "7",
+            "past_tokens": 127
+          },
+          {
+            "id": "8",
+            "past_tokens": 127
+          },
+          {
+            "id": "9",
+            "past_tokens": 127
+          },
+          {
+            "id": "10",
+            "past_tokens": 127
+          },
+          {
+            "id": "11",
+            "past_tokens": 127
+          },
+          {
+            "id": "12",
+            "past_tokens": 127
+          },
+          {
+            "id": "13",
+            "past_tokens": 127
+          },
+          {
+            "id": "14",
+            "past_tokens": 127
+          },
+          {
+            "id": "15",
+            "past_tokens": 127
+          },
+          {
+            "id": "16",
+            "past_tokens": 127
+          },
+          {
+            "id": "17",
+            "past_tokens": 127
+          },
+          {
+            "id": "18",
+            "past_tokens": 127
+          },
+          {
+            "id": "19",
+            "past_tokens": 127
+          },
+          {
+            "id": "20",
+            "past_tokens": 127
+          },
+          {
+            "id": "21",
+            "past_tokens": 127
+          },
+          {
+            "id": "22",
+            "past_tokens": 127
+          },
+          {
+            "id": "23",
+            "past_tokens": 127
+          },
+          {
+            "id": "24",
+            "past_tokens": 127
+          },
+          {
+            "id": "25",
+            "past_tokens": 127
+          },
+          {
+            "id": "26",
+            "past_tokens": 127
+          },
+          {
+            "id": "27",
+            "past_tokens": 127
+          },
+          {
+            "id": "28",
+            "past_tokens": 127
+          },
+          {
+            "id": "29",
+            "past_tokens": 127
+          },
+          {
+            "id": "30",
+            "past_tokens": 127
+          },
+          {
+            "id": "31",
+            "past_tokens": 127
+          }
+        ]
+      },
+      "predictions": {
+        "core": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "core",
+          "route": "native_fused",
+          "latency_us": 17.072030585992284,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 17.072030585992284
+          },
+          "state_bytes": 50331648,
+          "conv_state_bytes": 1769472,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        },
+        "module": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "module",
+          "route": "native_fused",
+          "latency_us": 64.82712299059287,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 17.072030585992284,
+            "qkvgfab_projection": 32.96130562070119,
+            "decay_projection": 2.4409507337669183,
+            "output_projection": 12.35283605013247
+          },
+          "state_bytes": 50331648,
+          "conv_state_bytes": 1769472,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890",
+            "gemm": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        }
+      }
+    },
+    {
+      "spec": {
+        "family": "kda",
+        "route": "native_fused",
+        "heads": 48,
+        "hidden_size": 7168,
+        "requests": [
+          {
+            "id": "0",
+            "past_tokens": 127
+          },
+          {
+            "id": "1",
+            "past_tokens": 127
+          },
+          {
+            "id": "2",
+            "past_tokens": 127
+          },
+          {
+            "id": "3",
+            "past_tokens": 127
+          },
+          {
+            "id": "4",
+            "past_tokens": 127
+          },
+          {
+            "id": "5",
+            "past_tokens": 127
+          },
+          {
+            "id": "6",
+            "past_tokens": 127
+          },
+          {
+            "id": "7",
+            "past_tokens": 127
+          },
+          {
+            "id": "8",
+            "past_tokens": 127
+          },
+          {
+            "id": "9",
+            "past_tokens": 127
+          },
+          {
+            "id": "10",
+            "past_tokens": 127
+          },
+          {
+            "id": "11",
+            "past_tokens": 127
+          },
+          {
+            "id": "12",
+            "past_tokens": 127
+          },
+          {
+            "id": "13",
+            "past_tokens": 127
+          },
+          {
+            "id": "14",
+            "past_tokens": 127
+          },
+          {
+            "id": "15",
+            "past_tokens": 127
+          },
+          {
+            "id": "16",
+            "past_tokens": 127
+          },
+          {
+            "id": "17",
+            "past_tokens": 127
+          },
+          {
+            "id": "18",
+            "past_tokens": 127
+          },
+          {
+            "id": "19",
+            "past_tokens": 127
+          },
+          {
+            "id": "20",
+            "past_tokens": 127
+          },
+          {
+            "id": "21",
+            "past_tokens": 127
+          },
+          {
+            "id": "22",
+            "past_tokens": 127
+          },
+          {
+            "id": "23",
+            "past_tokens": 127
+          },
+          {
+            "id": "24",
+            "past_tokens": 127
+          },
+          {
+            "id": "25",
+            "past_tokens": 127
+          },
+          {
+            "id": "26",
+            "past_tokens": 127
+          },
+          {
+            "id": "27",
+            "past_tokens": 127
+          },
+          {
+            "id": "28",
+            "past_tokens": 127
+          },
+          {
+            "id": "29",
+            "past_tokens": 127
+          },
+          {
+            "id": "30",
+            "past_tokens": 127
+          },
+          {
+            "id": "31",
+            "past_tokens": 127
+          }
+        ]
+      },
+      "predictions": {
+        "core": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "core",
+          "route": "native_fused",
+          "latency_us": 29.943167969393123,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 29.943167969393123
+          },
+          "state_bytes": 100663296,
+          "conv_state_bytes": 3538944,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        },
+        "module": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "module",
+          "route": "native_fused",
+          "latency_us": 108.02799374037315,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 29.943167969393123,
+            "qkvgfab_projection": 55.85572762205,
+            "decay_projection": 2.4782080760283254,
+            "output_projection": 19.750890072901708
+          },
+          "state_bytes": 100663296,
+          "conv_state_bytes": 3538944,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890",
+            "gemm": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        }
+      }
+    },
+    {
+      "spec": {
+        "family": "kda",
+        "route": "native_fused",
+        "heads": 96,
+        "hidden_size": 7168,
+        "requests": [
+          {
+            "id": "0",
+            "past_tokens": 127
+          },
+          {
+            "id": "1",
+            "past_tokens": 127
+          },
+          {
+            "id": "2",
+            "past_tokens": 127
+          },
+          {
+            "id": "3",
+            "past_tokens": 127
+          },
+          {
+            "id": "4",
+            "past_tokens": 127
+          },
+          {
+            "id": "5",
+            "past_tokens": 127
+          },
+          {
+            "id": "6",
+            "past_tokens": 127
+          },
+          {
+            "id": "7",
+            "past_tokens": 127
+          },
+          {
+            "id": "8",
+            "past_tokens": 127
+          },
+          {
+            "id": "9",
+            "past_tokens": 127
+          },
+          {
+            "id": "10",
+            "past_tokens": 127
+          },
+          {
+            "id": "11",
+            "past_tokens": 127
+          },
+          {
+            "id": "12",
+            "past_tokens": 127
+          },
+          {
+            "id": "13",
+            "past_tokens": 127
+          },
+          {
+            "id": "14",
+            "past_tokens": 127
+          },
+          {
+            "id": "15",
+            "past_tokens": 127
+          },
+          {
+            "id": "16",
+            "past_tokens": 127
+          },
+          {
+            "id": "17",
+            "past_tokens": 127
+          },
+          {
+            "id": "18",
+            "past_tokens": 127
+          },
+          {
+            "id": "19",
+            "past_tokens": 127
+          },
+          {
+            "id": "20",
+            "past_tokens": 127
+          },
+          {
+            "id": "21",
+            "past_tokens": 127
+          },
+          {
+            "id": "22",
+            "past_tokens": 127
+          },
+          {
+            "id": "23",
+            "past_tokens": 127
+          },
+          {
+            "id": "24",
+            "past_tokens": 127
+          },
+          {
+            "id": "25",
+            "past_tokens": 127
+          },
+          {
+            "id": "26",
+            "past_tokens": 127
+          },
+          {
+            "id": "27",
+            "past_tokens": 127
+          },
+          {
+            "id": "28",
+            "past_tokens": 127
+          },
+          {
+            "id": "29",
+            "past_tokens": 127
+          },
+          {
+            "id": "30",
+            "past_tokens": 127
+          },
+          {
+            "id": "31",
+            "past_tokens": 127
+          }
+        ]
+      },
+      "predictions": {
+        "core": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "core",
+          "route": "native_fused",
+          "latency_us": 55.6854427361948,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 55.6854427361948
+          },
+          "state_bytes": 201326592,
+          "conv_state_bytes": 7077888,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        },
+        "module": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "module",
+          "route": "native_fused",
+          "latency_us": 193.04632671513158,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 55.6854427361948,
+            "qkvgfab_projection": 101.45692895514404,
+            "decay_projection": 2.4782080760283254,
+            "output_projection": 33.42574694776443
+          },
+          "state_bytes": 201326592,
+          "conv_state_bytes": 7077888,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890",
+            "gemm": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        }
+      }
+    },
+    {
+      "spec": {
+        "family": "kda",
+        "route": "native_fused",
+        "heads": 12,
+        "hidden_size": 7168,
+        "requests": [
+          {
+            "id": "0",
+            "past_tokens": 127
+          },
+          {
+            "id": "1",
+            "past_tokens": 127
+          },
+          {
+            "id": "2",
+            "past_tokens": 127
+          },
+          {
+            "id": "3",
+            "past_tokens": 127
+          },
+          {
+            "id": "4",
+            "past_tokens": 127
+          },
+          {
+            "id": "5",
+            "past_tokens": 127
+          },
+          {
+            "id": "6",
+            "past_tokens": 127
+          },
+          {
+            "id": "7",
+            "past_tokens": 127
+          },
+          {
+            "id": "8",
+            "past_tokens": 127
+          },
+          {
+            "id": "9",
+            "past_tokens": 127
+          },
+          {
+            "id": "10",
+            "past_tokens": 127
+          },
+          {
+            "id": "11",
+            "past_tokens": 127
+          },
+          {
+            "id": "12",
+            "past_tokens": 127
+          },
+          {
+            "id": "13",
+            "past_tokens": 127
+          },
+          {
+            "id": "14",
+            "past_tokens": 127
+          },
+          {
+            "id": "15",
+            "past_tokens": 127
+          },
+          {
+            "id": "16",
+            "past_tokens": 127
+          },
+          {
+            "id": "17",
+            "past_tokens": 127
+          },
+          {
+            "id": "18",
+            "past_tokens": 127
+          },
+          {
+            "id": "19",
+            "past_tokens": 127
+          },
+          {
+            "id": "20",
+            "past_tokens": 127
+          },
+          {
+            "id": "21",
+            "past_tokens": 127
+          },
+          {
+            "id": "22",
+            "past_tokens": 127
+          },
+          {
+            "id": "23",
+            "past_tokens": 127
+          },
+          {
+            "id": "24",
+            "past_tokens": 127
+          },
+          {
+            "id": "25",
+            "past_tokens": 127
+          },
+          {
+            "id": "26",
+            "past_tokens": 127
+          },
+          {
+            "id": "27",
+            "past_tokens": 127
+          },
+          {
+            "id": "28",
+            "past_tokens": 127
+          },
+          {
+            "id": "29",
+            "past_tokens": 127
+          },
+          {
+            "id": "30",
+            "past_tokens": 127
+          },
+          {
+            "id": "31",
+            "past_tokens": 127
+          },
+          {
+            "id": "32",
+            "past_tokens": 127
+          },
+          {
+            "id": "33",
+            "past_tokens": 127
+          },
+          {
+            "id": "34",
+            "past_tokens": 127
+          },
+          {
+            "id": "35",
+            "past_tokens": 127
+          },
+          {
+            "id": "36",
+            "past_tokens": 127
+          },
+          {
+            "id": "37",
+            "past_tokens": 127
+          },
+          {
+            "id": "38",
+            "past_tokens": 127
+          },
+          {
+            "id": "39",
+            "past_tokens": 127
+          },
+          {
+            "id": "40",
+            "past_tokens": 127
+          },
+          {
+            "id": "41",
+            "past_tokens": 127
+          },
+          {
+            "id": "42",
+            "past_tokens": 127
+          },
+          {
+            "id": "43",
+            "past_tokens": 127
+          },
+          {
+            "id": "44",
+            "past_tokens": 127
+          },
+          {
+            "id": "45",
+            "past_tokens": 127
+          },
+          {
+            "id": "46",
+            "past_tokens": 127
+          },
+          {
+            "id": "47",
+            "past_tokens": 127
+          },
+          {
+            "id": "48",
+            "past_tokens": 127
+          },
+          {
+            "id": "49",
+            "past_tokens": 127
+          },
+          {
+            "id": "50",
+            "past_tokens": 127
+          },
+          {
+            "id": "51",
+            "past_tokens": 127
+          },
+          {
+            "id": "52",
+            "past_tokens": 127
+          },
+          {
+            "id": "53",
+            "past_tokens": 127
+          },
+          {
+            "id": "54",
+            "past_tokens": 127
+          },
+          {
+            "id": "55",
+            "past_tokens": 127
+          },
+          {
+            "id": "56",
+            "past_tokens": 127
+          },
+          {
+            "id": "57",
+            "past_tokens": 127
+          },
+          {
+            "id": "58",
+            "past_tokens": 127
+          },
+          {
+            "id": "59",
+            "past_tokens": 127
+          },
+          {
+            "id": "60",
+            "past_tokens": 127
+          },
+          {
+            "id": "61",
+            "past_tokens": 127
+          },
+          {
+            "id": "62",
+            "past_tokens": 127
+          },
+          {
+            "id": "63",
+            "past_tokens": 127
+          }
+        ]
+      },
+      "predictions": {
+        "core": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "core",
+          "route": "native_fused",
+          "latency_us": 17.072030585992284,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 17.072030585992284
+          },
+          "state_bytes": 50331648,
+          "conv_state_bytes": 1769472,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        },
+        "module": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "module",
+          "route": "native_fused",
+          "latency_us": 47.68869083609277,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 17.072030585992284,
+            "qkvgfab_projection": 20.780764170724304,
+            "decay_projection": 2.3994942307985587,
+            "output_projection": 7.436401848577624
+          },
+          "state_bytes": 50331648,
+          "conv_state_bytes": 1769472,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890",
+            "gemm": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        }
+      }
+    },
+    {
+      "spec": {
+        "family": "kda",
+        "route": "native_fused",
+        "heads": 24,
+        "hidden_size": 7168,
+        "requests": [
+          {
+            "id": "0",
+            "past_tokens": 127
+          },
+          {
+            "id": "1",
+            "past_tokens": 127
+          },
+          {
+            "id": "2",
+            "past_tokens": 127
+          },
+          {
+            "id": "3",
+            "past_tokens": 127
+          },
+          {
+            "id": "4",
+            "past_tokens": 127
+          },
+          {
+            "id": "5",
+            "past_tokens": 127
+          },
+          {
+            "id": "6",
+            "past_tokens": 127
+          },
+          {
+            "id": "7",
+            "past_tokens": 127
+          },
+          {
+            "id": "8",
+            "past_tokens": 127
+          },
+          {
+            "id": "9",
+            "past_tokens": 127
+          },
+          {
+            "id": "10",
+            "past_tokens": 127
+          },
+          {
+            "id": "11",
+            "past_tokens": 127
+          },
+          {
+            "id": "12",
+            "past_tokens": 127
+          },
+          {
+            "id": "13",
+            "past_tokens": 127
+          },
+          {
+            "id": "14",
+            "past_tokens": 127
+          },
+          {
+            "id": "15",
+            "past_tokens": 127
+          },
+          {
+            "id": "16",
+            "past_tokens": 127
+          },
+          {
+            "id": "17",
+            "past_tokens": 127
+          },
+          {
+            "id": "18",
+            "past_tokens": 127
+          },
+          {
+            "id": "19",
+            "past_tokens": 127
+          },
+          {
+            "id": "20",
+            "past_tokens": 127
+          },
+          {
+            "id": "21",
+            "past_tokens": 127
+          },
+          {
+            "id": "22",
+            "past_tokens": 127
+          },
+          {
+            "id": "23",
+            "past_tokens": 127
+          },
+          {
+            "id": "24",
+            "past_tokens": 127
+          },
+          {
+            "id": "25",
+            "past_tokens": 127
+          },
+          {
+            "id": "26",
+            "past_tokens": 127
+          },
+          {
+            "id": "27",
+            "past_tokens": 127
+          },
+          {
+            "id": "28",
+            "past_tokens": 127
+          },
+          {
+            "id": "29",
+            "past_tokens": 127
+          },
+          {
+            "id": "30",
+            "past_tokens": 127
+          },
+          {
+            "id": "31",
+            "past_tokens": 127
+          },
+          {
+            "id": "32",
+            "past_tokens": 127
+          },
+          {
+            "id": "33",
+            "past_tokens": 127
+          },
+          {
+            "id": "34",
+            "past_tokens": 127
+          },
+          {
+            "id": "35",
+            "past_tokens": 127
+          },
+          {
+            "id": "36",
+            "past_tokens": 127
+          },
+          {
+            "id": "37",
+            "past_tokens": 127
+          },
+          {
+            "id": "38",
+            "past_tokens": 127
+          },
+          {
+            "id": "39",
+            "past_tokens": 127
+          },
+          {
+            "id": "40",
+            "past_tokens": 127
+          },
+          {
+            "id": "41",
+            "past_tokens": 127
+          },
+          {
+            "id": "42",
+            "past_tokens": 127
+          },
+          {
+            "id": "43",
+            "past_tokens": 127
+          },
+          {
+            "id": "44",
+            "past_tokens": 127
+          },
+          {
+            "id": "45",
+            "past_tokens": 127
+          },
+          {
+            "id": "46",
+            "past_tokens": 127
+          },
+          {
+            "id": "47",
+            "past_tokens": 127
+          },
+          {
+            "id": "48",
+            "past_tokens": 127
+          },
+          {
+            "id": "49",
+            "past_tokens": 127
+          },
+          {
+            "id": "50",
+            "past_tokens": 127
+          },
+          {
+            "id": "51",
+            "past_tokens": 127
+          },
+          {
+            "id": "52",
+            "past_tokens": 127
+          },
+          {
+            "id": "53",
+            "past_tokens": 127
+          },
+          {
+            "id": "54",
+            "past_tokens": 127
+          },
+          {
+            "id": "55",
+            "past_tokens": 127
+          },
+          {
+            "id": "56",
+            "past_tokens": 127
+          },
+          {
+            "id": "57",
+            "past_tokens": 127
+          },
+          {
+            "id": "58",
+            "past_tokens": 127
+          },
+          {
+            "id": "59",
+            "past_tokens": 127
+          },
+          {
+            "id": "60",
+            "past_tokens": 127
+          },
+          {
+            "id": "61",
+            "past_tokens": 127
+          },
+          {
+            "id": "62",
+            "past_tokens": 127
+          },
+          {
+            "id": "63",
+            "past_tokens": 127
+          }
+        ]
+      },
+      "predictions": {
+        "core": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "core",
+          "route": "native_fused",
+          "latency_us": 29.943167969393123,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 29.943167969393123
+          },
+          "state_bytes": 100663296,
+          "conv_state_bytes": 3538944,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        },
+        "module": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "module",
+          "route": "native_fused",
+          "latency_us": 78.1843833233444,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 29.943167969393123,
+            "qkvgfab_projection": 33.44266636724084,
+            "decay_projection": 2.4456783531402317,
+            "output_projection": 12.352870633570205
+          },
+          "state_bytes": 100663296,
+          "conv_state_bytes": 3538944,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890",
+            "gemm": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        }
+      }
+    },
+    {
+      "spec": {
+        "family": "kda",
+        "route": "native_fused",
+        "heads": 48,
+        "hidden_size": 7168,
+        "requests": [
+          {
+            "id": "0",
+            "past_tokens": 127
+          },
+          {
+            "id": "1",
+            "past_tokens": 127
+          },
+          {
+            "id": "2",
+            "past_tokens": 127
+          },
+          {
+            "id": "3",
+            "past_tokens": 127
+          },
+          {
+            "id": "4",
+            "past_tokens": 127
+          },
+          {
+            "id": "5",
+            "past_tokens": 127
+          },
+          {
+            "id": "6",
+            "past_tokens": 127
+          },
+          {
+            "id": "7",
+            "past_tokens": 127
+          },
+          {
+            "id": "8",
+            "past_tokens": 127
+          },
+          {
+            "id": "9",
+            "past_tokens": 127
+          },
+          {
+            "id": "10",
+            "past_tokens": 127
+          },
+          {
+            "id": "11",
+            "past_tokens": 127
+          },
+          {
+            "id": "12",
+            "past_tokens": 127
+          },
+          {
+            "id": "13",
+            "past_tokens": 127
+          },
+          {
+            "id": "14",
+            "past_tokens": 127
+          },
+          {
+            "id": "15",
+            "past_tokens": 127
+          },
+          {
+            "id": "16",
+            "past_tokens": 127
+          },
+          {
+            "id": "17",
+            "past_tokens": 127
+          },
+          {
+            "id": "18",
+            "past_tokens": 127
+          },
+          {
+            "id": "19",
+            "past_tokens": 127
+          },
+          {
+            "id": "20",
+            "past_tokens": 127
+          },
+          {
+            "id": "21",
+            "past_tokens": 127
+          },
+          {
+            "id": "22",
+            "past_tokens": 127
+          },
+          {
+            "id": "23",
+            "past_tokens": 127
+          },
+          {
+            "id": "24",
+            "past_tokens": 127
+          },
+          {
+            "id": "25",
+            "past_tokens": 127
+          },
+          {
+            "id": "26",
+            "past_tokens": 127
+          },
+          {
+            "id": "27",
+            "past_tokens": 127
+          },
+          {
+            "id": "28",
+            "past_tokens": 127
+          },
+          {
+            "id": "29",
+            "past_tokens": 127
+          },
+          {
+            "id": "30",
+            "past_tokens": 127
+          },
+          {
+            "id": "31",
+            "past_tokens": 127
+          },
+          {
+            "id": "32",
+            "past_tokens": 127
+          },
+          {
+            "id": "33",
+            "past_tokens": 127
+          },
+          {
+            "id": "34",
+            "past_tokens": 127
+          },
+          {
+            "id": "35",
+            "past_tokens": 127
+          },
+          {
+            "id": "36",
+            "past_tokens": 127
+          },
+          {
+            "id": "37",
+            "past_tokens": 127
+          },
+          {
+            "id": "38",
+            "past_tokens": 127
+          },
+          {
+            "id": "39",
+            "past_tokens": 127
+          },
+          {
+            "id": "40",
+            "past_tokens": 127
+          },
+          {
+            "id": "41",
+            "past_tokens": 127
+          },
+          {
+            "id": "42",
+            "past_tokens": 127
+          },
+          {
+            "id": "43",
+            "past_tokens": 127
+          },
+          {
+            "id": "44",
+            "past_tokens": 127
+          },
+          {
+            "id": "45",
+            "past_tokens": 127
+          },
+          {
+            "id": "46",
+            "past_tokens": 127
+          },
+          {
+            "id": "47",
+            "past_tokens": 127
+          },
+          {
+            "id": "48",
+            "past_tokens": 127
+          },
+          {
+            "id": "49",
+            "past_tokens": 127
+          },
+          {
+            "id": "50",
+            "past_tokens": 127
+          },
+          {
+            "id": "51",
+            "past_tokens": 127
+          },
+          {
+            "id": "52",
+            "past_tokens": 127
+          },
+          {
+            "id": "53",
+            "past_tokens": 127
+          },
+          {
+            "id": "54",
+            "past_tokens": 127
+          },
+          {
+            "id": "55",
+            "past_tokens": 127
+          },
+          {
+            "id": "56",
+            "past_tokens": 127
+          },
+          {
+            "id": "57",
+            "past_tokens": 127
+          },
+          {
+            "id": "58",
+            "past_tokens": 127
+          },
+          {
+            "id": "59",
+            "past_tokens": 127
+          },
+          {
+            "id": "60",
+            "past_tokens": 127
+          },
+          {
+            "id": "61",
+            "past_tokens": 127
+          },
+          {
+            "id": "62",
+            "past_tokens": 127
+          },
+          {
+            "id": "63",
+            "past_tokens": 127
+          }
+        ]
+      },
+      "predictions": {
+        "core": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "core",
+          "route": "native_fused",
+          "latency_us": 55.6854427361948,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 55.6854427361948
+          },
+          "state_bytes": 201326592,
+          "conv_state_bytes": 7077888,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        },
+        "module": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "module",
+          "route": "native_fused",
+          "latency_us": 134.832975582584,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 55.6854427361948,
+            "qkvgfab_projection": 56.039835440388316,
+            "decay_projection": 2.57291634414604,
+            "output_projection": 20.53478106185485
+          },
+          "state_bytes": 201326592,
+          "conv_state_bytes": 7077888,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890",
+            "gemm": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        }
+      }
+    },
+    {
+      "spec": {
+        "family": "kda",
+        "route": "native_fused",
+        "heads": 96,
+        "hidden_size": 7168,
+        "requests": [
+          {
+            "id": "0",
+            "past_tokens": 127
+          },
+          {
+            "id": "1",
+            "past_tokens": 127
+          },
+          {
+            "id": "2",
+            "past_tokens": 127
+          },
+          {
+            "id": "3",
+            "past_tokens": 127
+          },
+          {
+            "id": "4",
+            "past_tokens": 127
+          },
+          {
+            "id": "5",
+            "past_tokens": 127
+          },
+          {
+            "id": "6",
+            "past_tokens": 127
+          },
+          {
+            "id": "7",
+            "past_tokens": 127
+          },
+          {
+            "id": "8",
+            "past_tokens": 127
+          },
+          {
+            "id": "9",
+            "past_tokens": 127
+          },
+          {
+            "id": "10",
+            "past_tokens": 127
+          },
+          {
+            "id": "11",
+            "past_tokens": 127
+          },
+          {
+            "id": "12",
+            "past_tokens": 127
+          },
+          {
+            "id": "13",
+            "past_tokens": 127
+          },
+          {
+            "id": "14",
+            "past_tokens": 127
+          },
+          {
+            "id": "15",
+            "past_tokens": 127
+          },
+          {
+            "id": "16",
+            "past_tokens": 127
+          },
+          {
+            "id": "17",
+            "past_tokens": 127
+          },
+          {
+            "id": "18",
+            "past_tokens": 127
+          },
+          {
+            "id": "19",
+            "past_tokens": 127
+          },
+          {
+            "id": "20",
+            "past_tokens": 127
+          },
+          {
+            "id": "21",
+            "past_tokens": 127
+          },
+          {
+            "id": "22",
+            "past_tokens": 127
+          },
+          {
+            "id": "23",
+            "past_tokens": 127
+          },
+          {
+            "id": "24",
+            "past_tokens": 127
+          },
+          {
+            "id": "25",
+            "past_tokens": 127
+          },
+          {
+            "id": "26",
+            "past_tokens": 127
+          },
+          {
+            "id": "27",
+            "past_tokens": 127
+          },
+          {
+            "id": "28",
+            "past_tokens": 127
+          },
+          {
+            "id": "29",
+            "past_tokens": 127
+          },
+          {
+            "id": "30",
+            "past_tokens": 127
+          },
+          {
+            "id": "31",
+            "past_tokens": 127
+          },
+          {
+            "id": "32",
+            "past_tokens": 127
+          },
+          {
+            "id": "33",
+            "past_tokens": 127
+          },
+          {
+            "id": "34",
+            "past_tokens": 127
+          },
+          {
+            "id": "35",
+            "past_tokens": 127
+          },
+          {
+            "id": "36",
+            "past_tokens": 127
+          },
+          {
+            "id": "37",
+            "past_tokens": 127
+          },
+          {
+            "id": "38",
+            "past_tokens": 127
+          },
+          {
+            "id": "39",
+            "past_tokens": 127
+          },
+          {
+            "id": "40",
+            "past_tokens": 127
+          },
+          {
+            "id": "41",
+            "past_tokens": 127
+          },
+          {
+            "id": "42",
+            "past_tokens": 127
+          },
+          {
+            "id": "43",
+            "past_tokens": 127
+          },
+          {
+            "id": "44",
+            "past_tokens": 127
+          },
+          {
+            "id": "45",
+            "past_tokens": 127
+          },
+          {
+            "id": "46",
+            "past_tokens": 127
+          },
+          {
+            "id": "47",
+            "past_tokens": 127
+          },
+          {
+            "id": "48",
+            "past_tokens": 127
+          },
+          {
+            "id": "49",
+            "past_tokens": 127
+          },
+          {
+            "id": "50",
+            "past_tokens": 127
+          },
+          {
+            "id": "51",
+            "past_tokens": 127
+          },
+          {
+            "id": "52",
+            "past_tokens": 127
+          },
+          {
+            "id": "53",
+            "past_tokens": 127
+          },
+          {
+            "id": "54",
+            "past_tokens": 127
+          },
+          {
+            "id": "55",
+            "past_tokens": 127
+          },
+          {
+            "id": "56",
+            "past_tokens": 127
+          },
+          {
+            "id": "57",
+            "past_tokens": 127
+          },
+          {
+            "id": "58",
+            "past_tokens": 127
+          },
+          {
+            "id": "59",
+            "past_tokens": 127
+          },
+          {
+            "id": "60",
+            "past_tokens": 127
+          },
+          {
+            "id": "61",
+            "past_tokens": 127
+          },
+          {
+            "id": "62",
+            "past_tokens": 127
+          },
+          {
+            "id": "63",
+            "past_tokens": 127
+          }
+        ]
+      },
+      "predictions": {
+        "core": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "core",
+          "route": "native_fused",
+          "latency_us": 107.16999226979816,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 107.16999226979816
+          },
+          "state_bytes": 402653184,
+          "conv_state_bytes": 14155776,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        },
+        "module": {
+          "status": "estimated",
+          "family": "kda",
+          "target_spec": "b200",
+          "boundary": "module",
+          "route": "native_fused",
+          "latency_us": 246.28002932053707,
+          "service_us": {
+            "conv_decay_delta_readout_gate": 107.16999226979816,
+            "qkvgfab_projection": 101.94439206690444,
+            "decay_projection": 2.57291634414604,
+            "output_projection": 34.59272863968842
+          },
+          "state_bytes": 402653184,
+          "conv_state_bytes": 14155776,
+          "profile_ids": {
+            "fused": "3cdb096eb6b393187deff94d9b8e94358e805e5118aa8df9c08f3a73027aa890",
+            "gemm": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da"
+          },
+          "new_calibrated_parameters": 2,
+          "scope": "rank-local serial BF16 non-spec, FP32 state, graph, no TP collective"
+        }
+      }
+    }
+  ],
+  "model_sha256": "816f608087729b29870b87fb41d1a536cb901b4b7a55472c2bd8f10eb7fc4a2b"
+}

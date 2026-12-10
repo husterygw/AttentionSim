@@ -1,0 +1,7102 @@
+{
+  "suite_sha256": "5ed748384f68b0d696288fcef330c6ecb826b3bdf8d8edd69cdfbac5976f65c2",
+  "profile_id": "a17412dc24c48fe719c2e53eacfc46198198322b36767fd7e2d23f21e21792f9",
+  "fp8_id": "b6e161933b4775de0b46053c9a50ea777a716773c0e5e39066687d96f79cbca1",
+  "base_id": "e8e6682c7284322efbdce66b1d2c47fb2950b9c9aebe23820042f0bd1d31fb65",
+  "waves_id": "c86575051a51db31114b9df19b01193cce1f604384b21e4acb45621b0f5c9516",
+  "solvers": {
+    "attention_sim.grouped_merge": "ecd4aaa84f5ccabf4ff644b08336bca4ad31f759097696d70d2bf33491c5a7d0",
+    "attention_sim.fp8_kv": "617d6a195422ccdb973066ce8afa5723f3ff3637db5166dc4ec38a1134239a59",
+    "attention_sim.vllm_b200": "92e1bd7e1ff5bb09079c2abc8d15022df01e3bfdf0ef2d18ff764fdd9e71e207"
+  },
+  "rows": [
+    {
+      "shape": [
+        8,
+        24,
+        1,
+        1,
+        4095
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-8-24-1-128-1-4095-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 38.26396194723653,
+        "core": 14.292763227236533,
+        "old_combined": 40.410628661537245,
+        "combined": 16.439429941537245,
+        "old_merge": 26.71466533,
+        "new_merge": 2.74346661,
+        "grid": [
+          8,
+          1,
+          8
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 8,
+          "heads_per_group": 24,
+          "splits": 8,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            15
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 36.60523503878227,
+        "core": 12.63403631878227,
+        "old_combined": 39.29483494684277,
+        "combined": 15.323636226842767,
+        "old_merge": 26.71466533,
+        "new_merge": 2.74346661,
+        "grid": [
+          8,
+          1,
+          8
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 8,
+          "heads_per_group": 24,
+          "splits": 8,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            15
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        8,
+        32,
+        1,
+        1,
+        4095
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-8-32-1-128-1-4095-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 47.42243383149103,
+        "core": 14.57763611149103,
+        "old_combined": 49.56910054579174,
+        "combined": 16.724302825791742,
+        "old_merge": 35.86453115,
+        "new_merge": 3.0197334300000005,
+        "grid": [
+          8,
+          1,
+          8
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 8,
+          "heads_per_group": 32,
+          "splits": 8,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            15
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 45.77109277576703,
+        "core": 12.926295055767033,
+        "old_combined": 48.46069268382753,
+        "combined": 15.61589496382753,
+        "old_merge": 35.86453115,
+        "new_merge": 3.0197334300000005,
+        "grid": [
+          8,
+          1,
+          8
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 8,
+          "heads_per_group": 32,
+          "splits": 8,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            15
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        5,
+        1,
+        1,
+        4095
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-5-1-128-1-4095-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 24.553658651125524,
+        "core": 18.945392263625525,
+        "old_combined": 26.90032533612062,
+        "combined": 21.29205894862062,
+        "old_merge": 7.10506642,
+        "new_merge": 1.4968000325,
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 5,
+          "splits": 4,
+          "resource": "512x174872",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 19.705879709592026,
+        "core": 14.102146552092025,
+        "old_combined": 22.554260531393393,
+        "combined": 16.950527373893394,
+        "old_merge": 7.10506642,
+        "new_merge": 1.5013332624999998,
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 5,
+          "splits": 4,
+          "resource": "512x187160",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        6,
+        1,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-6-1-128-1-8191-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 40.664231685821974,
+        "core": 33.47756537082197,
+        "old_combined": 43.01089837081707,
+        "combined": 35.82423205581706,
+        "old_merge": 8.741333010000002,
+        "new_merge": 1.5546666949999999,
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 6,
+          "splits": 4,
+          "resource": "512x174872",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 23.66808558144432,
+        "core": 16.479819236444317,
+        "old_combined": 26.516466403245687,
+        "combined": 19.328200058245685,
+        "old_merge": 8.741333010000002,
+        "new_merge": 1.553066665,
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 6,
+          "splits": 4,
+          "resource": "512x187160",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        8,
+        1,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-8-1-128-1-8191-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 43.88613618921567,
+        "core": 33.54267001921567,
+        "old_combined": 46.23280287421076,
+        "combined": 35.88933670421076,
+        "old_merge": 12.01386619,
+        "new_merge": 1.6704000199999998,
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 8,
+          "splits": 4,
+          "resource": "512x174872",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 26.89401405176195,
+        "core": 16.53668133176195,
+        "old_combined": 29.742394873563317,
+        "combined": 19.385062153563318,
+        "old_merge": 12.01386619,
+        "new_merge": 1.6565334700000003,
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 8,
+          "splits": 4,
+          "resource": "512x187160",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        16,
+        12,
+        1,
+        1,
+        2047
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-16-12-1-128-1-2047-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 20.549221449896628,
+        "core": 13.508155039896625,
+        "old_combined": 22.762554821095467,
+        "combined": 15.721488411095464,
+        "old_merge": 8.741333010000002,
+        "new_merge": 1.7002666,
+        "grid": [
+          4,
+          1,
+          16
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 16,
+          "heads_per_group": 12,
+          "splits": 4,
+          "resource": "512x183576",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            9,
+            16
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 18.883317339763167,
+        "core": 11.852917779763164,
+        "old_combined": 21.7179838601203,
+        "combined": 14.687584300120296,
+        "old_merge": 8.741333010000002,
+        "new_merge": 1.7109334499999997,
+        "grid": [
+          4,
+          1,
+          16
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 16,
+          "heads_per_group": 12,
+          "splits": 4,
+          "resource": "512x191768",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            9,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        16,
+        1,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-16-1-128-1-16383-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 80.34213883020303,
+        "core": 57.012006810203026,
+        "old_combined": 82.68880551519813,
+        "combined": 59.35867349519812,
+        "old_merge": 25.10399891,
+        "new_merge": 1.7738668899999999,
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 16,
+          "splits": 4,
+          "resource": "512x183576",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            9,
+            16
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 58.53730894786949,
+        "core": 35.22531008786949,
+        "old_combined": 61.38568976967086,
+        "combined": 38.07369090967086,
+        "old_merge": 25.10399891,
+        "new_merge": 1.79200005,
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 16,
+          "splits": 4,
+          "resource": "512x191768",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            9,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        24,
+        1,
+        1,
+        2047
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-24-1-128-1-2047-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 50.49769910959948,
+        "core": 14.516901079599487,
+        "old_combined": 52.84436579459457,
+        "combined": 16.86356776459458,
+        "old_merge": 38.194131629999994,
+        "new_merge": 2.2133336,
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 24,
+          "splits": 4,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 49.08335739997257,
+        "core": 13.102559369972576,
+        "old_combined": 51.93173822177394,
+        "combined": 15.950940191773944,
+        "old_merge": 38.194131629999994,
+        "new_merge": 2.2133336,
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 24,
+          "splits": 4,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        8,
+        32,
+        1,
+        1,
+        2047
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-8-32-1-128-1-2047-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 23.259639119967364,
+        "core": 13.720439529967363,
+        "old_combined": 25.406305834268075,
+        "combined": 15.867106244268076,
+        "old_merge": 12.01386619,
+        "new_merge": 2.4746665999999995,
+        "grid": [
+          4,
+          1,
+          8
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 8,
+          "heads_per_group": 32,
+          "splits": 4,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 21.55307061272361,
+        "core": 12.013871022723608,
+        "old_combined": 24.242670520784106,
+        "combined": 14.703470930784105,
+        "old_merge": 12.01386619,
+        "new_merge": 2.4746665999999995,
+        "grid": [
+          4,
+          1,
+          8
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 8,
+          "heads_per_group": 32,
+          "splits": 4,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        64,
+        3,
+        1,
+        1,
+        2047
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-64-3-1-128-1-2047-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 20.399581256208332,
+        "core": 18.673181366208333,
+        "old_combined": 22.77714447127258,
+        "combined": 21.050744581272582,
+        "old_merge": 2.846933119999999,
+        "new_merge": 1.12053323,
+        "grid": [
+          2,
+          1,
+          64
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 64,
+          "heads_per_group": 3,
+          "splits": 2,
+          "resource": "512x174872",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 15.553472935379908,
+        "core": 13.820673175379909,
+        "old_combined": 18.429282360069745,
+        "combined": 16.696482600069746,
+        "old_merge": 2.846933119999999,
+        "new_merge": 1.11413336,
+        "grid": [
+          2,
+          1,
+          64
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 64,
+          "heads_per_group": 3,
+          "splits": 2,
+          "resource": "512x187160",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        64,
+        4,
+        1,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-64-4-1-128-1-8191-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 59.734775538784085,
+        "core": 56.70330894878409,
+        "old_combined": 62.112338753848334,
+        "combined": 59.08087216384834,
+        "old_merge": 4.133332959999999,
+        "new_merge": 1.10186637,
+        "grid": [
+          2,
+          1,
+          64
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 64,
+          "heads_per_group": 4,
+          "splits": 2,
+          "resource": "512x174872",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 37.90107337009523,
+        "core": 34.868540330095236,
+        "old_combined": 40.776882794785074,
+        "combined": 37.74434975478508,
+        "old_merge": 4.133332959999999,
+        "new_merge": 1.10079992,
+        "grid": [
+          2,
+          1,
+          64
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 64,
+          "heads_per_group": 4,
+          "splits": 2,
+          "resource": "512x187160",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        64,
+        5,
+        1,
+        1,
+        4095
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-64-5-1-128-1-4095-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 37.37302570599897,
+        "core": 33.13942608599897,
+        "old_combined": 39.75058892106322,
+        "combined": 35.51698930106322,
+        "old_merge": 5.419732799999999,
+        "new_merge": 1.1861331800000001,
+        "grid": [
+          2,
+          1,
+          64
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 64,
+          "heads_per_group": 5,
+          "splits": 2,
+          "resource": "512x174872",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 20.38382851963103,
+        "core": 16.148895599631032,
+        "old_combined": 23.25963794432087,
+        "combined": 19.02470502432087,
+        "old_merge": 5.419732799999999,
+        "new_merge": 1.18479988,
+        "grid": [
+          2,
+          1,
+          64
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 64,
+          "heads_per_group": 5,
+          "splits": 2,
+          "resource": "512x187160",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        64,
+        6,
+        1,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-64-6-1-128-1-8191-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 62.240489603779274,
+        "core": 56.804756953779275,
+        "old_combined": 64.61805281884352,
+        "combined": 59.182320168843525,
+        "old_merge": 6.706132639999998,
+        "new_merge": 1.27039999,
+        "grid": [
+          2,
+          1,
+          64
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 64,
+          "heads_per_group": 6,
+          "splits": 2,
+          "resource": "512x174872",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 40.42034436559754,
+        "core": 34.98301156559754,
+        "old_combined": 43.296153790287384,
+        "combined": 37.858820990287384,
+        "old_merge": 6.706132639999998,
+        "new_merge": 1.26879984,
+        "grid": [
+          2,
+          1,
+          64
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 64,
+          "heads_per_group": 6,
+          "splits": 2,
+          "resource": "512x187160",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        8,
+        1,
+        1,
+        1023
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-8-1-128-1-1023-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 16.058475559389215,
+        "core": 13.341675949389217,
+        "old_combined": 18.40514224438431,
+        "combined": 15.68834263438431,
+        "old_merge": 4.133332959999999,
+        "new_merge": 1.41653335,
+        "grid": [
+          2,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 8,
+          "splits": 2,
+          "resource": "512x174872",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 14.396941780135544,
+        "core": 11.678008800135546,
+        "old_combined": 17.245322601936913,
+        "combined": 14.526389621936913,
+        "old_merge": 4.133332959999999,
+        "new_merge": 1.41439998,
+        "grid": [
+          2,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 8,
+          "splits": 2,
+          "resource": "512x187160",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        64,
+        12,
+        1,
+        1,
+        4095
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-64-12-1-128-1-4095-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 46.14302493348213,
+        "core": 33.412359743482135,
+        "old_combined": 48.52058814854638,
+        "combined": 35.789922958546384,
+        "old_merge": 14.424531679999996,
+        "new_merge": 1.69386649,
+        "grid": [
+          2,
+          1,
+          64
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 64,
+          "heads_per_group": 12,
+          "splits": 2,
+          "resource": "512x183576",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            9,
+            16
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 29.178679179703906,
+        "core": 16.42241403970391,
+        "old_combined": 32.05448860439375,
+        "combined": 19.298223464393747,
+        "old_merge": 14.424531679999996,
+        "new_merge": 1.6682665399999999,
+        "grid": [
+          2,
+          1,
+          64
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 64,
+          "heads_per_group": 12,
+          "splits": 2,
+          "resource": "512x191768",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            9,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        16,
+        1,
+        1,
+        1023
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-16-1-128-1-1023-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 20.939475033775196,
+        "core": 13.378942483775198,
+        "old_combined": 23.286141718770292,
+        "combined": 15.725609168770292,
+        "old_merge": 9.278932319999997,
+        "new_merge": 1.7183997700000004,
+        "grid": [
+          2,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 16,
+          "splits": 2,
+          "resource": "512x183576",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            9,
+            16
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 19.314501168272017,
+        "core": 11.76996840827202,
+        "old_combined": 22.162881990073384,
+        "combined": 14.618349230073386,
+        "old_merge": 9.278932319999997,
+        "new_merge": 1.73439956,
+        "grid": [
+          2,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 16,
+          "splits": 2,
+          "resource": "512x191768",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            9,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        16,
+        24,
+        1,
+        1,
+        1023
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-16-24-1-128-1-1023-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 17.928253722398445,
+        "core": 13.138921102398447,
+        "old_combined": 20.141587093597284,
+        "combined": 15.352254473597286,
+        "old_merge": 6.706132639999998,
+        "new_merge": 1.9168000199999997,
+        "grid": [
+          2,
+          1,
+          16
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 16,
+          "heads_per_group": 24,
+          "splits": 2,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 16.237009064955508,
+        "core": 11.44767644495551,
+        "old_combined": 19.07167558531264,
+        "combined": 14.282342965312642,
+        "old_merge": 6.706132639999998,
+        "new_merge": 1.9168000199999997,
+        "grid": [
+          2,
+          1,
+          16
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 16,
+          "heads_per_group": 24,
+          "splits": 2,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        32,
+        1,
+        1,
+        1023
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-32-1-128-1-1023-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 31.02162835036325,
+        "core": 13.834430690363257,
+        "old_combined": 33.368295035358344,
+        "combined": 16.181097375358352,
+        "old_merge": 19.570131039999993,
+        "new_merge": 2.3829333799999994,
+        "grid": [
+          2,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 32,
+          "splits": 2,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 29.45733301825052,
+        "core": 12.270135358250526,
+        "old_combined": 32.30571384005189,
+        "combined": 15.118516180051893,
+        "old_merge": 19.570131039999993,
+        "new_merge": 2.3829333799999994,
+        "grid": [
+          2,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 32,
+          "splits": 2,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        5,
+        1,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 8192,
+      "id": "generation-32-5-1-128-1-16383-8192-bfloat16-fp8",
+      "bf16": {
+        "old_core": 39.05327943412513,
+        "core": 33.44501304662513,
+        "old_combined": 41.39994611912022,
+        "combined": 35.79167973162022,
+        "old_merge": 7.10506642,
+        "new_merge": 1.4968000325,
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 5,
+          "splits": 4,
+          "resource": "512x174872",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 24.408075440829897,
+        "core": 18.8043422833299,
+        "old_combined": 27.256456262631264,
+        "combined": 21.652723105131265,
+        "old_merge": 7.10506642,
+        "new_merge": 1.5013332624999998,
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 5,
+          "splits": 4,
+          "resource": "512x187160",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        6,
+        1,
+        1,
+        4095
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-6-1-128-1-4095-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 26.163954400176586,
+        "core": 18.977288085176582,
+        "old_combined": 28.51062108517168,
+        "combined": 21.323954770171678,
+        "old_merge": 8.741333010000002,
+        "new_merge": 1.5546666949999999,
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 6,
+          "splits": 4,
+          "resource": "512x174872",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 21.318843944750842,
+        "core": 14.13057759975084,
+        "old_combined": 24.16722476655221,
+        "combined": 16.978958421552207,
+        "old_merge": 8.741333010000002,
+        "new_merge": 1.553066665,
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 6,
+          "splits": 4,
+          "resource": "512x187160",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        8,
+        1,
+        1,
+        4095
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-8-1-128-1-4095-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 29.38454589827871,
+        "core": 19.041079728278707,
+        "old_combined": 31.731212583273805,
+        "combined": 21.387746413273803,
+        "old_merge": 12.01386619,
+        "new_merge": 1.6704000199999998,
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 8,
+          "splits": 4,
+          "resource": "512x174872",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 24.544772415068472,
+        "core": 14.187439695068473,
+        "old_combined": 27.39315323686984,
+        "combined": 17.03582051686984,
+        "old_merge": 12.01386619,
+        "new_merge": 1.6565334700000003,
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 8,
+          "splits": 4,
+          "resource": "512x187160",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        12,
+        1,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-12-1-128-1-16383-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 73.9214409423507,
+        "core": 57.0297084823507,
+        "old_combined": 76.2681076273458,
+        "combined": 59.37637516734579,
+        "old_merge": 18.55893255,
+        "new_merge": 1.6672000899999997,
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 12,
+          "splits": 4,
+          "resource": "512x183576",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            9,
+            16
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 52.10261452317477,
+        "core": 35.20768224317477,
+        "old_combined": 54.950995344976135,
+        "combined": 38.05606306497614,
+        "old_merge": 18.55893255,
+        "new_merge": 1.6640002699999998,
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 12,
+          "splits": 4,
+          "resource": "512x191768",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            9,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        16,
+        1,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-16-1-128-1-8191-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 56.72753196492033,
+        "core": 33.39739994492033,
+        "old_combined": 59.074198649915424,
+        "combined": 35.74406662991542,
+        "old_merge": 25.10399891,
+        "new_merge": 1.7738668899999999,
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 16,
+          "splits": 4,
+          "resource": "512x183576",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            9,
+            16
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 39.75150569516238,
+        "core": 16.439506835162376,
+        "old_combined": 42.59988651696375,
+        "combined": 19.287887656963743,
+        "old_merge": 25.10399891,
+        "new_merge": 1.79200005,
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 16,
+          "splits": 4,
+          "resource": "512x191768",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            9,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        8,
+        24,
+        1,
+        1,
+        2047
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-8-24-1-128-1-2047-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 19.97849987571287,
+        "core": 13.43023394571287,
+        "old_combined": 22.12516659001358,
+        "combined": 15.576900660013582,
+        "old_merge": 8.741333010000002,
+        "new_merge": 2.1930670800000005,
+        "grid": [
+          4,
+          1,
+          8
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 8,
+          "heads_per_group": 24,
+          "splits": 4,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 18.264604930514896,
+        "core": 11.716339000514894,
+        "old_combined": 20.954204838575393,
+        "combined": 14.405938908575392,
+        "old_merge": 8.741333010000002,
+        "new_merge": 2.1930670800000005,
+        "grid": [
+          4,
+          1,
+          8
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 8,
+          "heads_per_group": 24,
+          "splits": 4,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        4,
+        40,
+        2,
+        1,
+        4095
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-4-40-2-128-1-4095-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 33.71714520872176,
+        "core": 14.152650975864617,
+        "old_combined": 35.88311346511819,
+        "combined": 16.31861923226105,
+        "old_merge": 22.13973242,
+        "new_merge": 2.5752381871428573,
+        "grid": [
+          8,
+          2,
+          4
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 8,
+          "heads_per_group": 20,
+          "splits": 8,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            15
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 32.05382558070624,
+        "core": 12.489331347849095,
+        "old_combined": 34.717292204794,
+        "combined": 15.152797971936852,
+        "old_merge": 22.13973242,
+        "new_merge": 2.5752381871428573,
+        "grid": [
+          8,
+          2,
+          4
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 8,
+          "heads_per_group": 20,
+          "splits": 8,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            15
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        4,
+        48,
+        2,
+        1,
+        4095
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-4-48-2-128-1-4095-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 38.26396194723653,
+        "core": 14.292763227236533,
+        "old_combined": 40.42993020363296,
+        "combined": 16.458731483632967,
+        "old_merge": 26.71466533,
+        "new_merge": 2.74346661,
+        "grid": [
+          8,
+          2,
+          4
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 8,
+          "heads_per_group": 24,
+          "splits": 8,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            15
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 36.60523503878227,
+        "core": 12.63403631878227,
+        "old_combined": 39.26870166287003,
+        "combined": 15.297502942870027,
+        "old_merge": 26.71466533,
+        "new_merge": 2.74346661,
+        "grid": [
+          8,
+          2,
+          4
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 8,
+          "heads_per_group": 24,
+          "splits": 8,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            15
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        4,
+        64,
+        2,
+        1,
+        4095
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-4-64-2-128-1-4095-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 47.42243383149103,
+        "core": 14.57763611149103,
+        "old_combined": 49.58840208788746,
+        "combined": 16.743604367887464,
+        "old_merge": 35.86453115,
+        "new_merge": 3.0197334300000005,
+        "grid": [
+          8,
+          2,
+          4
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 8,
+          "heads_per_group": 32,
+          "splits": 8,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            15
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 45.77109277576703,
+        "core": 12.926295055767033,
+        "old_combined": 48.43455939985479,
+        "combined": 15.58976167985479,
+        "old_merge": 35.86453115,
+        "new_merge": 3.0197334300000005,
+        "grid": [
+          8,
+          2,
+          4
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 8,
+          "heads_per_group": 32,
+          "splits": 8,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            15
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        4,
+        40,
+        8,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 8192,
+      "id": "generation-4-40-8-128-1-16383-8192-bfloat16-fp8",
+      "bf16": {
+        "old_core": 39.05327943412513,
+        "core": 33.44501304662513,
+        "old_combined": 41.384327011701636,
+        "combined": 35.776060624201634,
+        "old_merge": 7.10506642,
+        "new_merge": 1.4968000325,
+        "grid": [
+          4,
+          8,
+          4
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 5,
+          "splits": 4,
+          "resource": "512x174872",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 24.408075440829897,
+        "core": 18.8043422833299,
+        "old_combined": 27.23954210238911,
+        "combined": 21.63580894488911,
+        "old_merge": 7.10506642,
+        "new_merge": 1.5013332624999998,
+        "grid": [
+          4,
+          8,
+          4
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 5,
+          "splits": 4,
+          "resource": "512x187160",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        16,
+        12,
+        2,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-16-12-2-128-1-8191-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 40.664231685821974,
+        "core": 33.47756537082197,
+        "old_combined": 42.943639116814055,
+        "combined": 35.75697280181405,
+        "old_merge": 8.741333010000002,
+        "new_merge": 1.5546666949999999,
+        "grid": [
+          4,
+          2,
+          16
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 6,
+          "splits": 4,
+          "resource": "512x174872",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 23.66808558144432,
+        "core": 16.479819236444317,
+        "old_combined": 26.51430774534671,
+        "combined": 19.326041400346707,
+        "old_merge": 8.741333010000002,
+        "new_merge": 1.553066665,
+        "grid": [
+          4,
+          2,
+          16
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 6,
+          "splits": 4,
+          "resource": "512x187160",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        4,
+        64,
+        8,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-4-64-8-128-1-8191-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 43.88613618921567,
+        "core": 33.54267001921567,
+        "old_combined": 46.217183766792175,
+        "combined": 35.873717596792176,
+        "old_merge": 12.01386619,
+        "new_merge": 1.6704000199999998,
+        "grid": [
+          4,
+          8,
+          4
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 8,
+          "splits": 4,
+          "resource": "512x174872",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 26.89401405176195,
+        "core": 16.53668133176195,
+        "old_combined": 29.72548071332116,
+        "combined": 19.368147993321163,
+        "old_merge": 12.01386619,
+        "new_merge": 1.6565334700000003,
+        "grid": [
+          4,
+          8,
+          4
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 8,
+          "splits": 4,
+          "resource": "512x187160",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        8,
+        40,
+        4,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-8-40-4-128-1-8191-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 47.096485133141826,
+        "core": 33.45879696647516,
+        "old_combined": 49.43515175722097,
+        "combined": 35.79746359055431,
+        "old_merge": 15.286399369999998,
+        "new_merge": 1.648711203333333,
+        "grid": [
+          4,
+          4,
+          8
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 10,
+          "splits": 4,
+          "resource": "512x183576",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            9,
+            16
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 30.108386962612055,
+        "core": 16.49238757594539,
+        "old_combined": 32.90234255856896,
+        "combined": 19.2863431719023,
+        "old_merge": 15.286399369999998,
+        "new_merge": 1.6703999833333334,
+        "grid": [
+          4,
+          4,
+          8
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 10,
+          "splits": 4,
+          "resource": "512x191768",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            9,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        16,
+        24,
+        2,
+        1,
+        2047
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-16-24-2-128-1-2047-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 31.243483477791898,
+        "core": 14.351751017791896,
+        "old_combined": 33.52289090878398,
+        "combined": 16.631158448783978,
+        "old_merge": 18.55893255,
+        "new_merge": 1.6672000899999997,
+        "grid": [
+          4,
+          2,
+          16
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 12,
+          "splits": 4,
+          "resource": "512x183576",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            9,
+            16
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 29.79889764857638,
+        "core": 12.903965368576376,
+        "old_combined": 32.64511981247877,
+        "combined": 15.750187532478765,
+        "old_merge": 18.55893255,
+        "new_merge": 1.6640002699999998,
+        "grid": [
+          4,
+          2,
+          16
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 12,
+          "splits": 4,
+          "resource": "512x191768",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            9,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        16,
+        32,
+        2,
+        1,
+        4095
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-16-32-2-128-1-4095-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 42.2206896528171,
+        "core": 18.8905576328171,
+        "old_combined": 44.50009708380918,
+        "combined": 21.169965063809183,
+        "old_merge": 25.10399891,
+        "new_merge": 1.7738668899999999,
+        "grid": [
+          4,
+          2,
+          16
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 16,
+          "splits": 4,
+          "resource": "512x183576",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            9,
+            16
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 37.4022640584689,
+        "core": 14.0902651984689,
+        "old_combined": 40.24848622237129,
+        "combined": 16.936487362371288,
+        "old_merge": 25.10399891,
+        "new_merge": 1.79200005,
+        "grid": [
+          4,
+          2,
+          16
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 16,
+          "splits": 4,
+          "resource": "512x191768",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            9,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        16,
+        40,
+        2,
+        1,
+        4095
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-16-40-2-128-1-4095-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 48.6387615300863,
+        "core": 19.158534414372014,
+        "old_combined": 50.91816896107838,
+        "combined": 21.437941845364097,
+        "old_merge": 31.649065269999998,
+        "new_merge": 2.168838154285714,
+        "grid": [
+          4,
+          2,
+          16
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 20,
+          "splits": 4,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 43.84651973825359,
+        "core": 14.366292622539307,
+        "old_combined": 46.69274190215598,
+        "combined": 17.212514786441695,
+        "old_merge": 31.649065269999998,
+        "new_merge": 2.168838154285714,
+        "grid": [
+          4,
+          2,
+          16
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 20,
+          "splits": 4,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        4,
+        48,
+        2,
+        1,
+        2047
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-4-48-2-128-1-2047-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 19.97849987571287,
+        "core": 13.43023394571287,
+        "old_combined": 22.144468132109303,
+        "combined": 15.596202202109303,
+        "old_merge": 8.741333010000002,
+        "new_merge": 2.1930670800000005,
+        "grid": [
+          4,
+          2,
+          4
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 8,
+          "heads_per_group": 24,
+          "splits": 4,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 18.264604930514896,
+        "core": 11.716339000514894,
+        "old_combined": 20.928071554602653,
+        "combined": 14.379805624602652,
+        "old_merge": 8.741333010000002,
+        "new_merge": 2.1930670800000005,
+        "grid": [
+          4,
+          2,
+          4
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 8,
+          "heads_per_group": 24,
+          "splits": 4,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        16,
+        64,
+        2,
+        1,
+        4095
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-16-64-2-128-1-4095-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 67.8929771618939,
+        "core": 19.095113171893896,
+        "old_combined": 70.17238459288598,
+        "combined": 21.37452060288598,
+        "old_merge": 51.28426435,
+        "new_merge": 2.48640036,
+        "grid": [
+          4,
+          2,
+          16
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 32,
+          "splits": 4,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 63.1219926598246,
+        "core": 14.3241286698246,
+        "old_combined": 65.96821482372698,
+        "combined": 17.17035083372699,
+        "old_merge": 51.28426435,
+        "new_merge": 2.48640036,
+        "grid": [
+          4,
+          2,
+          16
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 32,
+          "splits": 4,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        8,
+        24,
+        8,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-8-24-8-128-1-8191-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 58.51446540713643,
+        "core": 56.788065517136424,
+        "old_combined": 60.88513206791879,
+        "combined": 59.158732177918786,
+        "old_merge": 2.846933119999999,
+        "new_merge": 1.12053323,
+        "grid": [
+          2,
+          8,
+          8
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 64,
+          "heads_per_group": 3,
+          "splits": 2,
+          "resource": "512x174872",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 36.67364631729424,
+        "core": 34.940846557294236,
+        "old_combined": 39.554179688001014,
+        "combined": 37.82137992800101,
+        "old_merge": 2.846933119999999,
+        "new_merge": 1.11413336,
+        "grid": [
+          2,
+          8,
+          8
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 64,
+          "heads_per_group": 3,
+          "splits": 2,
+          "resource": "512x187160",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        8,
+        32,
+        8,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-8-32-8-128-1-16383-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 106.9639892693495,
+        "core": 103.93252267934949,
+        "old_combined": 109.33465593013186,
+        "combined": 106.30318934013185,
+        "old_merge": 4.133332959999999,
+        "new_merge": 1.10186637,
+        "grid": [
+          2,
+          8,
+          8
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 64,
+          "heads_per_group": 4,
+          "splits": 2,
+          "resource": "512x174872",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 61.515680235377936,
+        "core": 58.48314719537794,
+        "old_combined": 64.3962136060847,
+        "combined": 61.36368056608471,
+        "old_merge": 4.133332959999999,
+        "new_merge": 1.10079992,
+        "grid": [
+          2,
+          8,
+          8
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 64,
+          "heads_per_group": 4,
+          "splits": 2,
+          "resource": "512x187160",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        16,
+        20,
+        4,
+        1,
+        1023
+      ],
+      "phase": "generation",
+      "window": 8192,
+      "id": "generation-16-20-4-128-1-1023-8192-bfloat16-fp8",
+      "bf16": {
+        "old_core": 18.31098811201444,
+        "core": 14.07738849201444,
+        "old_combined": 20.722543662593004,
+        "combined": 16.48894404259301,
+        "old_merge": 5.419732799999999,
+        "new_merge": 1.1861331800000001,
+        "grid": [
+          2,
+          4,
+          16
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 64,
+          "heads_per_group": 5,
+          "splits": 2,
+          "resource": "512x174872",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 16.859966294745245,
+        "core": 12.625033374745247,
+        "old_combined": 19.729299745738146,
+        "combined": 15.49436682573815,
+        "old_merge": 5.419732799999999,
+        "new_merge": 1.18479988,
+        "grid": [
+          2,
+          4,
+          16
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 64,
+          "heads_per_group": 5,
+          "splits": 2,
+          "resource": "512x187160",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        4,
+        48,
+        8,
+        1,
+        1023
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-4-48-8-128-1-1023-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 14.826670131325198,
+        "core": 13.236270216325199,
+        "old_combined": 17.157717708901703,
+        "combined": 15.567317793901704,
+        "old_merge": 2.846933119999999,
+        "new_merge": 1.2565332049999998,
+        "grid": [
+          2,
+          8,
+          4
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 6,
+          "splits": 2,
+          "resource": "512x174872",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 13.1559963736339,
+        "core": 11.557063278633901,
+        "old_combined": 15.987463035193112,
+        "combined": 14.388529940193113,
+        "old_merge": 2.846933119999999,
+        "new_merge": 1.248000025,
+        "grid": [
+          2,
+          8,
+          4
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 6,
+          "splits": 2,
+          "resource": "512x187160",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        16,
+        2,
+        1,
+        1023
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-16-2-128-1-1023-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 22.06562019363252,
+        "core": 14.225621483632523,
+        "old_combined": 24.48250911815505,
+        "combined": 16.642510408155054,
+        "old_merge": 9.278932319999997,
+        "new_merge": 1.4389336100000003,
+        "grid": [
+          2,
+          2,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 64,
+          "heads_per_group": 8,
+          "splits": 2,
+          "resource": "512x174872",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 20.629949883506953,
+        "core": 12.787817323506955,
+        "old_combined": 23.49318793172928,
+        "combined": 15.651055371729285,
+        "old_merge": 9.278932319999997,
+        "new_merge": 1.43679976,
+        "grid": [
+          2,
+          2,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 64,
+          "heads_per_group": 8,
+          "splits": 2,
+          "resource": "512x187160",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        16,
+        40,
+        4,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-16-40-4-128-1-16383-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 114.48113146433505,
+        "core": 104.29482150766839,
+        "old_combined": 116.89268701491362,
+        "combined": 106.70637705824696,
+        "old_merge": 11.851731999999997,
+        "new_merge": 1.6654220433333333,
+        "grid": [
+          2,
+          4,
+          16
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 64,
+          "heads_per_group": 10,
+          "splits": 2,
+          "resource": "512x183576",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            9,
+            16
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 69.07260436503265,
+        "core": 58.88771681836598,
+        "old_combined": 71.94193781602554,
+        "combined": 61.757050269358885,
+        "old_merge": 11.851731999999997,
+        "new_merge": 1.6668444533333333,
+        "grid": [
+          2,
+          4,
+          16
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 64,
+          "heads_per_group": 10,
+          "splits": 2,
+          "resource": "512x191768",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            9,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        8,
+        96,
+        8,
+        1,
+        4095
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-8-96-8-128-1-4095-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 46.14302493348213,
+        "core": 33.412359743482135,
+        "old_combined": 48.51369159426449,
+        "combined": 35.7830264042645,
+        "old_merge": 14.424531679999996,
+        "new_merge": 1.69386649,
+        "grid": [
+          2,
+          8,
+          8
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 64,
+          "heads_per_group": 12,
+          "splits": 2,
+          "resource": "512x183576",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            9,
+            16
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 29.178679179703906,
+        "core": 16.42241403970391,
+        "old_combined": 32.05921255041068,
+        "combined": 19.30294741041068,
+        "old_merge": 14.424531679999996,
+        "new_merge": 1.6682665399999999,
+        "grid": [
+          2,
+          8,
+          8
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 64,
+          "heads_per_group": 12,
+          "splits": 2,
+          "resource": "512x191768",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            9,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        8,
+        32,
+        2,
+        1,
+        1023
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-8-32-2-128-1-1023-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 15.367270651872124,
+        "core": 12.986471131872126,
+        "old_combined": 17.57793733609898,
+        "combined": 15.197137816098984,
+        "old_merge": 4.133332959999999,
+        "new_merge": 1.75253344,
+        "grid": [
+          2,
+          2,
+          8
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 16,
+          "heads_per_group": 16,
+          "splits": 2,
+          "resource": "512x183576",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            9,
+            16
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 13.66114946055662,
+        "core": 11.287816490556622,
+        "old_combined": 16.38553459791592,
+        "combined": 14.012201627915923,
+        "old_merge": 4.133332959999999,
+        "new_merge": 1.7599999900000003,
+        "grid": [
+          2,
+          2,
+          8
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 16,
+          "heads_per_group": 16,
+          "splits": 2,
+          "resource": "512x191768",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            9,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        16,
+        40,
+        2,
+        1,
+        1023
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-16-40-2-128-1-1023-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 23.37997477096819,
+        "core": 13.478718596682478,
+        "old_combined": 25.659382201960273,
+        "combined": 15.75812602767456,
+        "old_merge": 11.851731999999997,
+        "new_merge": 1.950475825714286,
+        "grid": [
+          2,
+          2,
+          16
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 20,
+          "splits": 2,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 21.77239200548803,
+        "core": 11.871135831202318,
+        "old_combined": 24.61861416939042,
+        "combined": 14.717357995104706,
+        "old_merge": 11.851731999999997,
+        "new_merge": 1.950475825714286,
+        "grid": [
+          2,
+          2,
+          16
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 20,
+          "splits": 2,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        48,
+        2,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-48-2-128-1-8191-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 84.8905828435322,
+        "core": 57.08791955353221,
+        "old_combined": 87.30747176805474,
+        "combined": 59.50480847805474,
+        "old_merge": 29.86132975999999,
+        "new_merge": 2.05866647,
+        "grid": [
+          2,
+          2,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 64,
+          "heads_per_group": 24,
+          "splits": 2,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 63.185339125096796,
+        "core": 35.382675835096805,
+        "old_combined": 66.04857717331913,
+        "combined": 38.24591388331913,
+        "old_merge": 29.86132975999999,
+        "new_merge": 2.05866647,
+        "grid": [
+          2,
+          2,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 64,
+          "heads_per_group": 24,
+          "splits": 2,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        64,
+        2,
+        1,
+        2047
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-64-2-128-1-2047-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 56.85914445392564,
+        "core": 19.11408262392565,
+        "old_combined": 59.27603337844817,
+        "combined": 21.530971548448182,
+        "old_merge": 40.15252847999999,
+        "new_merge": 2.40746665,
+        "grid": [
+          2,
+          2,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 64,
+          "heads_per_group": 32,
+          "splits": 2,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 52.15110620915873,
+        "core": 14.406044379158747,
+        "old_combined": 55.01434425738106,
+        "combined": 17.269282427381075,
+        "old_merge": 40.15252847999999,
+        "new_merge": 2.40746665,
+        "grid": [
+          2,
+          2,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 64,
+          "heads_per_group": 32,
+          "splits": 2,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            74
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        16,
+        10,
+        2,
+        1,
+        32767
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-16-10-2-128-1-32767-0-bfloat16-fp8",
+      "bf16": {
+        "old_core": 109.89710002997323,
+        "core": 104.28883364247324,
+        "old_combined": 112.17650746096531,
+        "combined": 106.56824107346532,
+        "old_merge": 7.10506642,
+        "new_merge": 1.4968000325,
+        "grid": [
+          4,
+          2,
+          16
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 5,
+          "splits": 4,
+          "resource": "512x174872",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 64.43917280604043,
+        "core": 58.83543964854043,
+        "old_combined": 67.28539496994281,
+        "combined": 61.68166181244282,
+        "old_merge": 7.10506642,
+        "new_merge": 1.5013332624999998,
+        "grid": [
+          4,
+          2,
+          16
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 5,
+          "splits": 4,
+          "resource": "512x187160",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            1,
+            8
+          ]
+        }
+      }
+    }
+  ],
+  "diagnostic": [
+    {
+      "id": "original",
+      "shape": [
+        32,
+        32,
+        1,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "bf16": {
+        "old_core": 82.41032351632965,
+        "core": 33.61245952632965,
+        "old_combined": 84.75699020132475,
+        "combined": 35.959126211324744,
+        "old_merge": 51.28426435,
+        "new_merge": 2.48640036,
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 32,
+          "splits": 4,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      },
+      "fp8": {
+        "old_core": 66.54775610907033,
+        "core": 17.749892119070335,
+        "old_combined": 69.3961369308717,
+        "combined": 20.598272940871702,
+        "old_merge": 51.28426435,
+        "new_merge": 2.48640036,
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "merge": "cluster",
+        "config": {
+          "groups": 32,
+          "heads_per_group": 32,
+          "splits": 4,
+          "resource": "512x200984",
+          "group_range": [
+            1,
+            33
+          ],
+          "head_range": [
+            17,
+            32
+          ]
+        }
+      }
+    }
+  ],
+  "interventions": [
+    {
+      "shape": [
+        32,
+        32,
+        1,
+        1,
+        2047
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-32-1-128-1-2047-0-bfloat16-fp8",
+      "budgets": [
+        64,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 35.52415754312196,
+            "core": 18.336959883121967,
+            "old_combined": 37.87082422811705,
+            "combined": 20.683626568117063,
+            "old_merge": 19.570131039999993,
+            "new_merge": 2.3829333799999994,
+            "grid": [
+              2,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 32,
+              "splits": 2,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 30.888113547726377,
+            "core": 13.700915887726383,
+            "old_combined": 33.73649436952775,
+            "combined": 16.549296709527752,
+            "old_merge": 19.570131039999993,
+            "new_merge": 2.3829333799999994,
+            "grid": [
+              2,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 32,
+              "splits": 2,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 63.33384286413788,
+            "core": 14.535978874137879,
+            "old_combined": 65.68050954913298,
+            "combined": 16.882645559132975,
+            "old_merge": 51.28426435,
+            "new_merge": 2.48640036,
+            "grid": [
+              4,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 32,
+              "splits": 4,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 61.939071329668565,
+            "core": 13.141207339668565,
+            "old_combined": 64.78745215146994,
+            "combined": 15.989588161469932,
+            "old_merge": 51.28426435,
+            "new_merge": 2.48640036,
+            "grid": [
+              4,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 32,
+              "splits": 4,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        32,
+        5,
+        1,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-5-1-128-1-8191-0-bfloat16-fp8",
+      "budgets": [
+        64,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 54.057242088525506,
+            "core": 53.0300420210255,
+            "old_combined": 56.4039087735206,
+            "combined": 55.376708706020594,
+            "old_merge": 2.2037332,
+            "new_merge": 1.1765331325,
+            "grid": [
+              2,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 5,
+              "splits": 2,
+              "resource": "512x174872",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 24.893133230989203,
+            "core": 23.854200078489207,
+            "old_combined": 27.74151405279057,
+            "combined": 26.702580900290574,
+            "old_merge": 2.2037332,
+            "new_merge": 1.1648000475,
+            "grid": [
+              2,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 5,
+              "splits": 2,
+              "resource": "512x187160",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 39.05327943412513,
+            "core": 33.44501304662513,
+            "old_combined": 41.39994611912022,
+            "combined": 35.79167973162022,
+            "old_merge": 7.10506642,
+            "new_merge": 1.4968000325,
+            "grid": [
+              4,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 5,
+              "splits": 4,
+              "resource": "512x174872",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 22.055121346285503,
+            "core": 16.451388188785504,
+            "old_combined": 24.90350216808687,
+            "combined": 19.29976901058687,
+            "old_merge": 7.10506642,
+            "new_merge": 1.5013332624999998,
+            "grid": [
+              4,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 5,
+              "splits": 4,
+              "resource": "512x187160",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        32,
+        6,
+        1,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-6-1-128-1-16383-0-bfloat16-fp8",
+      "budgets": [
+        64,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 99.0208308788683,
+            "core": 97.43043096386829,
+            "old_combined": 101.3674975638634,
+            "combined": 99.77709764886339,
+            "old_merge": 2.846933119999999,
+            "new_merge": 1.2565332049999998,
+            "grid": [
+              2,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 6,
+              "splits": 2,
+              "resource": "512x174872",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 43.72546570416529,
+            "core": 42.12653260916529,
+            "old_combined": 46.57384652596666,
+            "combined": 44.97491343096665,
+            "old_merge": 2.846933119999999,
+            "new_merge": 1.248000025,
+            "grid": [
+              2,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 6,
+              "splits": 2,
+              "resource": "512x187160",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 64.27883855110468,
+            "core": 57.09217223610468,
+            "old_combined": 66.62550523609978,
+            "combined": 59.43883892109977,
+            "old_merge": 8.741333010000002,
+            "new_merge": 1.5546666949999999,
+            "grid": [
+              4,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 6,
+              "splits": 4,
+              "resource": "512x174872",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 42.43901732666518,
+            "core": 35.25075098166518,
+            "old_combined": 45.28739814846655,
+            "combined": 38.09913180346655,
+            "old_merge": 8.741333010000002,
+            "new_merge": 1.553066665,
+            "grid": [
+              4,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 6,
+              "splits": 4,
+              "resource": "512x187160",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        32,
+        8,
+        1,
+        1,
+        2047
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-8-1-128-1-2047-0-bfloat16-fp8",
+      "budgets": [
+        64,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 20.561004752147916,
+            "core": 17.84420514214792,
+            "old_combined": 22.907671437143012,
+            "combined": 20.190871827143017,
+            "old_merge": 4.133332959999999,
+            "new_merge": 1.41653335,
+            "grid": [
+              2,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 8,
+              "splits": 2,
+              "resource": "512x174872",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 15.481815414900746,
+            "core": 12.762882434900748,
+            "old_combined": 18.330196236702115,
+            "combined": 15.611263256702115,
+            "old_merge": 4.133332959999999,
+            "new_merge": 1.41439998,
+            "grid": [
+              2,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 8,
+              "splits": 2,
+              "resource": "512x187160",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 24.8254116005227,
+            "core": 14.4819454305227,
+            "old_combined": 27.172078285517795,
+            "combined": 16.828612115517796,
+            "old_merge": 12.01386619,
+            "new_merge": 1.6704000199999998,
+            "grid": [
+              4,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 8,
+              "splits": 4,
+              "resource": "512x174872",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 23.37015182687616,
+            "core": 13.012819106876162,
+            "old_combined": 26.218532648677527,
+            "combined": 15.861199928677529,
+            "old_merge": 12.01386619,
+            "new_merge": 1.6565334700000003,
+            "grid": [
+              4,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 8,
+              "splits": 4,
+              "resource": "512x187160",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        32,
+        12,
+        1,
+        1,
+        4095
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-12-1-128-1-4095-0-bfloat16-fp8",
+      "budgets": [
+        64,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 32.233219366912486,
+            "core": 27.162286756912486,
+            "old_combined": 34.57988605190758,
+            "combined": 29.508953441907583,
+            "old_merge": 6.706132639999998,
+            "new_merge": 1.63520003,
+            "grid": [
+              2,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 12,
+              "splits": 2,
+              "resource": "512x183576",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 20.47614113794937,
+            "core": 15.411608387949371,
+            "old_combined": 23.324521959750736,
+            "combined": 18.25998920975074,
+            "old_merge": 6.706132639999998,
+            "new_merge": 1.6415998900000002,
+            "grid": [
+              2,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 12,
+              "splits": 2,
+              "resource": "512x191768",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 35.8026177755479,
+            "core": 18.9108853155479,
+            "old_combined": 38.149284460542994,
+            "combined": 21.257552000542997,
+            "old_merge": 18.55893255,
+            "new_merge": 1.6672000899999997,
+            "grid": [
+              4,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 12,
+              "splits": 4,
+              "resource": "512x183576",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 30.973518236768687,
+            "core": 14.078585956768684,
+            "old_combined": 33.821899058570054,
+            "combined": 16.92696677857005,
+            "old_merge": 18.55893255,
+            "new_merge": 1.6640002699999998,
+            "grid": [
+              4,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 12,
+              "splits": 4,
+              "resource": "512x191768",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        32,
+        16,
+        1,
+        1,
+        4095
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-16-1-128-1-4095-0-bfloat16-fp8",
+      "budgets": [
+        64,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 34.68790413900198,
+            "core": 27.127371589001985,
+            "old_combined": 37.03457082399707,
+            "combined": 29.47403827399708,
+            "old_merge": 9.278932319999997,
+            "new_merge": 1.7183997700000004,
+            "grid": [
+              2,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 16,
+              "splits": 2,
+              "resource": "512x183576",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 22.991677293074567,
+            "core": 15.44714453307457,
+            "old_combined": 25.840058114875934,
+            "combined": 18.295525354875934,
+            "old_merge": 9.278932319999997,
+            "new_merge": 1.73439956,
+            "grid": [
+              2,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 16,
+              "splits": 2,
+              "resource": "512x191768",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 42.2206896528171,
+            "core": 18.8905576328171,
+            "old_combined": 44.56735633781219,
+            "combined": 21.237224317812196,
+            "old_merge": 25.10399891,
+            "new_merge": 1.7738668899999999,
+            "grid": [
+              4,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 16,
+              "splits": 4,
+              "resource": "512x183576",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 37.4022640584689,
+            "core": 14.0902651984689,
+            "old_combined": 40.25064488027027,
+            "combined": 16.93864602027027,
+            "old_merge": 25.10399891,
+            "new_merge": 1.79200005,
+            "grid": [
+              4,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 16,
+              "splits": 4,
+              "resource": "512x191768",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        32,
+        24,
+        1,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-24-1-128-1-16383-0-bfloat16-fp8",
+      "budgets": [
+        64,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 110.18097835939753,
+            "core": 97.77884657939752,
+            "old_combined": 112.52764504439263,
+            "combined": 100.12551326439262,
+            "old_merge": 14.424531679999996,
+            "new_merge": 2.0223999000000004,
+            "grid": [
+              2,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 24,
+              "splits": 2,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 54.900142450763,
+            "core": 42.49801067076301,
+            "old_combined": 57.74852327256437,
+            "combined": 45.34639149256438,
+            "old_merge": 14.424531679999996,
+            "new_merge": 2.0223999000000004,
+            "grid": [
+              2,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 24,
+              "splits": 2,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 93.18353460590768,
+            "core": 57.202736575907686,
+            "old_combined": 95.53020129090278,
+            "combined": 59.54940326090278,
+            "old_merge": 38.194131629999994,
+            "new_merge": 2.2133336,
+            "grid": [
+              4,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 24,
+              "splits": 4,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 71.40492008355449,
+            "core": 35.42412205355449,
+            "old_combined": 74.25330090535586,
+            "combined": 38.272502875355855,
+            "old_merge": 38.194131629999994,
+            "new_merge": 2.2133336,
+            "grid": [
+              4,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 24,
+              "splits": 4,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        32,
+        32,
+        1,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-32-1-128-1-16383-0-bfloat16-fp8",
+      "budgets": [
+        64,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 115.33313256295642,
+            "core": 98.14593490295643,
+            "old_combined": 117.67979924795152,
+            "combined": 100.49260158795153,
+            "old_merge": 19.570131039999993,
+            "new_merge": 2.3829333799999994,
+            "grid": [
+              2,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 32,
+              "splits": 2,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 60.0522925332231,
+            "core": 42.86509487322311,
+            "old_combined": 62.900673355024466,
+            "combined": 45.71347569502447,
+            "old_merge": 19.570131039999993,
+            "new_merge": 2.3829333799999994,
+            "grid": [
+              2,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 32,
+              "splits": 2,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 106.02493038161236,
+            "core": 57.22706639161236,
+            "old_combined": 108.37159706660746,
+            "combined": 59.57373307660745,
+            "old_merge": 51.28426435,
+            "new_merge": 2.48640036,
+            "grid": [
+              4,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 32,
+              "splits": 4,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 84.27253121923948,
+            "core": 35.47466722923948,
+            "old_combined": 87.12091204104085,
+            "combined": 38.32304805104084,
+            "old_merge": 51.28426435,
+            "new_merge": 2.48640036,
+            "grid": [
+              4,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 32,
+              "splits": 4,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        32,
+        6,
+        1,
+        1,
+        2047
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-6-1-128-1-2047-0-bfloat16-fp8",
+      "budgets": [
+        64,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 19.3291993240839,
+            "core": 17.7387994090839,
+            "old_combined": 21.675866009078995,
+            "combined": 20.085466094078996,
+            "old_merge": 2.846933119999999,
+            "new_merge": 1.2565332049999998,
+            "grid": [
+              2,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 6,
+              "splits": 2,
+              "resource": "512x174872",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 14.240870008399103,
+            "core": 12.641936913399103,
+            "old_combined": 17.08925083020047,
+            "combined": 15.49031773520047,
+            "old_merge": 2.846933119999999,
+            "new_merge": 1.248000025,
+            "grid": [
+              2,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 6,
+              "splits": 2,
+              "resource": "512x187160",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 21.60482010242058,
+            "core": 14.418153787420577,
+            "old_combined": 23.951486787415675,
+            "combined": 16.76482047241567,
+            "old_merge": 8.741333010000002,
+            "new_merge": 1.5546666949999999,
+            "grid": [
+              4,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 6,
+              "splits": 4,
+              "resource": "512x174872",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 20.144223356558534,
+            "core": 12.955957011558532,
+            "old_combined": 22.9926041783599,
+            "combined": 15.804337833359899,
+            "old_merge": 8.741333010000002,
+            "new_merge": 1.553066665,
+            "grid": [
+              4,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 6,
+              "splits": 4,
+              "resource": "512x187160",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        32,
+        8,
+        1,
+        1,
+        32767
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-8-1-128-1-32767-0-bfloat16-fp8",
+      "budgets": [
+        64,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 188.94800845955388,
+            "core": 186.2312088495539,
+            "old_combined": 191.29467514454896,
+            "combined": 188.57787553454898,
+            "old_merge": 4.133332959999999,
+            "new_merge": 1.41653335,
+            "grid": [
+              2,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 8,
+              "splits": 2,
+              "resource": "512x174872",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 81.3803267334247,
+            "core": 78.66139375342469,
+            "old_combined": 84.22870755522607,
+            "combined": 81.50977457522606,
+            "old_merge": 4.133332959999999,
+            "new_merge": 1.41439998,
+            "grid": [
+              2,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 8,
+              "splits": 2,
+              "resource": "512x187160",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 114.72995678506378,
+            "core": 104.38649061506378,
+            "old_combined": 117.07662347005888,
+            "combined": 106.73315730005888,
+            "old_merge": 12.01386619,
+            "new_merge": 1.6704000199999998,
+            "grid": [
+              4,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 8,
+              "splits": 4,
+              "resource": "512x174872",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 69.28252696376275,
+            "core": 58.925194243762746,
+            "old_combined": 72.13090778556412,
+            "combined": 61.77357506556412,
+            "old_merge": 12.01386619,
+            "new_merge": 1.6565334700000003,
+            "grid": [
+              4,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 8,
+              "splits": 4,
+              "resource": "512x187160",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        32,
+        12,
+        1,
+        1,
+        32767
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-12-1-128-1-32767-0-bfloat16-fp8",
+      "budgets": [
+        64,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 191.4065610375238,
+            "core": 186.3356284275238,
+            "old_combined": 193.7532277225189,
+            "combined": 188.6822951125189,
+            "old_merge": 6.706132639999998,
+            "new_merge": 1.63520003,
+            "grid": [
+              2,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 12,
+              "splits": 2,
+              "resource": "512x183576",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 83.84302799433003,
+            "core": 78.77849524433003,
+            "old_combined": 86.6914088161314,
+            "combined": 81.6268760661314,
+            "old_merge": 6.706132639999998,
+            "new_merge": 1.6415998900000002,
+            "grid": [
+              2,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 12,
+              "splits": 2,
+              "resource": "512x191768",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 121.15065467291612,
+            "core": 104.2589222129161,
+            "old_combined": 123.49732135791122,
+            "combined": 106.6055888979112,
+            "old_merge": 18.55893255,
+            "new_merge": 1.6672000899999997,
+            "grid": [
+              4,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 12,
+              "splits": 4,
+              "resource": "512x183576",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 75.71722138845749,
+            "core": 58.82228910845749,
+            "old_combined": 78.56560221025886,
+            "combined": 61.67066993025885,
+            "old_merge": 18.55893255,
+            "new_merge": 1.6640002699999998,
+            "grid": [
+              4,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 12,
+              "splits": 4,
+              "resource": "512x191768",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        32,
+        16,
+        1,
+        1,
+        32767
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-32-16-1-128-1-32767-0-bfloat16-fp8",
+      "budgets": [
+        64,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 193.8651136154937,
+            "core": 186.3045810654937,
+            "old_combined": 196.21178030048878,
+            "combined": 188.65124775048878,
+            "old_merge": 9.278932319999997,
+            "new_merge": 1.7183997700000004,
+            "grid": [
+              2,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 16,
+              "splits": 2,
+              "resource": "512x183576",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 86.30572925523538,
+            "core": 78.76119649523538,
+            "old_combined": 89.15411007703675,
+            "combined": 81.60957731703675,
+            "old_merge": 9.278932319999997,
+            "new_merge": 1.73439956,
+            "grid": [
+              2,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 16,
+              "splits": 2,
+              "resource": "512x191768",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 127.57135256076845,
+            "core": 104.24122054076844,
+            "old_combined": 129.91801924576353,
+            "combined": 106.58788722576354,
+            "old_merge": 25.10399891,
+            "new_merge": 1.7738668899999999,
+            "grid": [
+              4,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 16,
+              "splits": 4,
+              "resource": "512x183576",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 82.15191581315219,
+            "core": 58.83991695315218,
+            "old_combined": 85.00029663495356,
+            "combined": 61.688297774953554,
+            "old_merge": 25.10399891,
+            "new_merge": 1.79200005,
+            "grid": [
+              4,
+              1,
+              32
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 16,
+              "splits": 4,
+              "resource": "512x191768",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        16,
+        24,
+        1,
+        1,
+        2047
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-16-24-1-128-1-2047-0-bfloat16-fp8",
+      "budgets": [
+        32,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 22.26158776602046,
+            "core": 17.472255146020462,
+            "old_combined": 24.4749211372193,
+            "combined": 19.6855885172193,
+            "old_merge": 6.706132639999998,
+            "new_merge": 1.9168000199999997,
+            "grid": [
+              2,
+              1,
+              16
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 16,
+              "heads_per_group": 24,
+              "splits": 2,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 17.806015773002734,
+            "core": 13.016683153002736,
+            "old_combined": 20.640682293359866,
+            "combined": 15.851349673359868,
+            "old_merge": 6.706132639999998,
+            "new_merge": 1.9168000199999997,
+            "grid": [
+              2,
+              1,
+              16
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 16,
+              "heads_per_group": 24,
+              "splits": 2,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 30.093183383922113,
+            "core": 13.679317093922112,
+            "old_combined": 32.30651675512095,
+            "combined": 15.892650465120951,
+            "old_merge": 18.55893255,
+            "new_merge": 2.14506626,
+            "grid": [
+              4,
+              1,
+              16
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 16,
+              "heads_per_group": 24,
+              "splits": 4,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 28.457106763222892,
+            "core": 12.043240473222891,
+            "old_combined": 31.291773283580024,
+            "combined": 14.877906993580023,
+            "old_merge": 18.55893255,
+            "new_merge": 2.14506626,
+            "grid": [
+              4,
+              1,
+              16
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 16,
+              "heads_per_group": 24,
+              "splits": 4,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        16,
+        32,
+        1,
+        1,
+        2047
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-16-32-1-128-1-2047-0-bfloat16-fp8",
+      "budgets": [
+        32,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 24.822570836546788,
+            "core": 17.91590504654679,
+            "old_combined": 27.035904207745627,
+            "combined": 20.12923841774563,
+            "old_merge": 9.278932319999997,
+            "new_merge": 2.37226653,
+            "grid": [
+              2,
+              1,
+              16
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 16,
+              "heads_per_group": 32,
+              "splits": 2,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 20.3791760530773,
+            "core": 13.4725102630773,
+            "old_combined": 23.21384257343443,
+            "combined": 16.307176783434432,
+            "old_merge": 9.278932319999997,
+            "new_merge": 2.37226653,
+            "grid": [
+              2,
+              1,
+              16
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 16,
+              "heads_per_group": 32,
+              "splits": 2,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 36.62643313444844,
+            "core": 13.946967584448439,
+            "old_combined": 38.83976650564728,
+            "combined": 16.16030095564728,
+            "old_merge": 25.10399891,
+            "new_merge": 2.42453336,
+            "grid": [
+              4,
+              1,
+              16
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 16,
+              "heads_per_group": 32,
+              "splits": 4,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 35.005292462397826,
+            "core": 12.325826912397824,
+            "old_combined": 37.83995898275496,
+            "combined": 15.160493432754956,
+            "old_merge": 25.10399891,
+            "new_merge": 2.42453336,
+            "grid": [
+              4,
+              1,
+              16
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 16,
+              "heads_per_group": 32,
+              "splits": 4,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        8,
+        24,
+        4,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-8-24-4-128-1-16383-0-bfloat16-fp8",
+      "budgets": [
+        64,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 99.0208308788683,
+            "core": 97.43043096386829,
+            "old_combined": 101.35949750294745,
+            "combined": 99.76909758794744,
+            "old_merge": 2.846933119999999,
+            "new_merge": 1.2565332049999998,
+            "grid": [
+              2,
+              4,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 6,
+              "splits": 2,
+              "resource": "512x174872",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 43.72546570416529,
+            "core": 42.12653260916529,
+            "old_combined": 46.5194213001222,
+            "combined": 44.9204882051222,
+            "old_merge": 2.846933119999999,
+            "new_merge": 1.248000025,
+            "grid": [
+              2,
+              4,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 6,
+              "splits": 2,
+              "resource": "512x187160",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 64.27883855110468,
+            "core": 57.09217223610468,
+            "old_combined": 66.61750517518384,
+            "combined": 59.430838860183826,
+            "old_merge": 8.741333010000002,
+            "new_merge": 1.5546666949999999,
+            "grid": [
+              4,
+              4,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 6,
+              "splits": 4,
+              "resource": "512x174872",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 42.43901732666518,
+            "core": 35.25075098166518,
+            "old_combined": 45.23297292262209,
+            "combined": 38.04470657762209,
+            "old_merge": 8.741333010000002,
+            "new_merge": 1.553066665,
+            "grid": [
+              4,
+              4,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 6,
+              "splits": 4,
+              "resource": "512x187160",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        4,
+        64,
+        8,
+        1,
+        32767
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-4-64-8-128-1-32767-0-bfloat16-fp8",
+      "budgets": [
+        64,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 188.94800845955388,
+            "core": 186.2312088495539,
+            "old_combined": 191.27905603713037,
+            "combined": 188.5622564271304,
+            "old_merge": 4.133332959999999,
+            "new_merge": 1.41653335,
+            "grid": [
+              2,
+              8,
+              4
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 8,
+              "splits": 2,
+              "resource": "512x174872",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 81.3803267334247,
+            "core": 78.66139375342469,
+            "old_combined": 84.2117933949839,
+            "combined": 81.4928604149839,
+            "old_merge": 4.133332959999999,
+            "new_merge": 1.41439998,
+            "grid": [
+              2,
+              8,
+              4
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 8,
+              "splits": 2,
+              "resource": "512x187160",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 114.72995678506378,
+            "core": 104.38649061506378,
+            "old_combined": 117.06100436264028,
+            "combined": 106.71753819264028,
+            "old_merge": 12.01386619,
+            "new_merge": 1.6704000199999998,
+            "grid": [
+              4,
+              8,
+              4
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 8,
+              "splits": 4,
+              "resource": "512x174872",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 69.28252696376275,
+            "core": 58.925194243762746,
+            "old_combined": 72.11399362532195,
+            "combined": 61.75666090532196,
+            "old_merge": 12.01386619,
+            "new_merge": 1.6565334700000003,
+            "grid": [
+              4,
+              8,
+              4
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 8,
+              "splits": 4,
+              "resource": "512x187160",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        8,
+        40,
+        4,
+        1,
+        32767
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-8-40-4-128-1-32767-0-bfloat16-fp8",
+      "budgets": [
+        64,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 190.17728474853882,
+            "core": 186.39844079853884,
+            "old_combined": 192.51595137261796,
+            "combined": 188.73710742261798,
+            "old_merge": 5.419732799999999,
+            "new_merge": 1.6408888499999998,
+            "grid": [
+              2,
+              4,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 10,
+              "splits": 2,
+              "resource": "512x183576",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 82.61167736387736,
+            "core": 78.83923344054402,
+            "old_combined": 85.40563295983426,
+            "combined": 81.63318903650092,
+            "old_merge": 5.419732799999999,
+            "new_merge": 1.647288876666667,
+            "grid": [
+              2,
+              4,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 10,
+              "splits": 2,
+              "resource": "512x191768",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 117.94030572898994,
+            "core": 104.30261756232328,
+            "old_combined": 120.2789723530691,
+            "combined": 106.64128418640243,
+            "old_merge": 15.286399369999998,
+            "new_merge": 1.648711203333333,
+            "grid": [
+              4,
+              4,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 10,
+              "splits": 4,
+              "resource": "512x183576",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 72.49987417611011,
+            "core": 58.883874789443446,
+            "old_combined": 75.29382977206701,
+            "combined": 61.677830385400355,
+            "old_merge": 15.286399369999998,
+            "new_merge": 1.6703999833333334,
+            "grid": [
+              4,
+              4,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 10,
+              "splits": 4,
+              "resource": "512x191768",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        8,
+        48,
+        4,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-8-48-4-128-1-16383-0-bfloat16-fp8",
+      "budgets": [
+        64,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 102.7202153052907,
+            "core": 97.64928269529071,
+            "old_combined": 105.05888192936985,
+            "combined": 99.98794931936986,
+            "old_merge": 6.706132639999998,
+            "new_merge": 1.63520003,
+            "grid": [
+              2,
+              4,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 12,
+              "splits": 2,
+              "resource": "512x183576",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 47.43107315499083,
+            "core": 42.36654040499083,
+            "old_combined": 50.225028750947736,
+            "combined": 45.16049600094774,
+            "old_merge": 6.706132639999998,
+            "new_merge": 1.6415998900000002,
+            "grid": [
+              2,
+              4,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 12,
+              "splits": 2,
+              "resource": "512x191768",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 73.9214409423507,
+            "core": 57.0297084823507,
+            "old_combined": 76.26010756642985,
+            "combined": 59.368375106429845,
+            "old_merge": 18.55893255,
+            "new_merge": 1.6672000899999997,
+            "grid": [
+              4,
+              4,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 12,
+              "splits": 4,
+              "resource": "512x183576",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 52.10261452317477,
+            "core": 35.20768224317477,
+            "old_combined": 54.89657011913168,
+            "combined": 38.00163783913168,
+            "old_merge": 18.55893255,
+            "new_merge": 1.6640002699999998,
+            "grid": [
+              4,
+              4,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 12,
+              "splits": 4,
+              "resource": "512x191768",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        8,
+        32,
+        2,
+        1,
+        2047
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-8-32-2-128-1-2047-0-bfloat16-fp8",
+      "budgets": [
+        32,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 19.700604695494143,
+            "core": 17.319805175494142,
+            "old_combined": 21.911271379721,
+            "combined": 19.530471859721,
+            "old_merge": 4.133332959999999,
+            "new_merge": 1.75253344,
+            "grid": [
+              2,
+              2,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 16,
+              "heads_per_group": 16,
+              "splits": 2,
+              "resource": "512x183576",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 14.70114961860827,
+            "core": 12.327816648608271,
+            "old_combined": 17.425534755967572,
+            "combined": 15.052201785967572,
+            "old_merge": 4.133332959999999,
+            "new_merge": 1.7599999900000003,
+            "grid": [
+              2,
+              2,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 16,
+              "heads_per_group": 16,
+              "splits": 2,
+              "resource": "512x191768",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 23.709877360817792,
+            "core": 13.492277970817792,
+            "old_combined": 25.92054404504465,
+            "combined": 15.70294465504465,
+            "old_merge": 12.01386619,
+            "new_merge": 1.7962667999999997,
+            "grid": [
+              4,
+              2,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 16,
+              "heads_per_group": 16,
+              "splits": 4,
+              "resource": "512x183576",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 22.054703111641224,
+            "core": 11.811503521641225,
+            "old_combined": 24.779088249000527,
+            "combined": 14.535888659000525,
+            "old_merge": 12.01386619,
+            "new_merge": 1.7706665999999998,
+            "grid": [
+              4,
+              2,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 16,
+              "heads_per_group": 16,
+              "splits": 4,
+              "resource": "512x191768",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        16,
+        40,
+        2,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-16-40-2-128-1-8191-0-bfloat16-fp8",
+      "budgets": [
+        64,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 63.294147595114005,
+            "core": 53.39289142082829,
+            "old_combined": 65.57355502610609,
+            "combined": 55.67229885182037,
+            "old_merge": 11.851731999999997,
+            "new_merge": 1.950475825714286,
+            "grid": [
+              2,
+              2,
+              16
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 20,
+              "splits": 2,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 34.48393931999227,
+            "core": 24.582683145706554,
+            "old_combined": 37.330161483894656,
+            "combined": 27.428905309608943,
+            "old_merge": 11.851731999999997,
+            "new_merge": 1.950475825714286,
+            "grid": [
+              2,
+              2,
+              16
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 20,
+              "splits": 2,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 63.14822985277266,
+            "core": 33.66800273705837,
+            "old_combined": 65.42763728376474,
+            "combined": 35.94741016805045,
+            "old_merge": 31.649065269999998,
+            "new_merge": 2.168838154285714,
+            "grid": [
+              4,
+              2,
+              16
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 20,
+              "splits": 4,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 47.272283187499326,
+            "core": 17.79205607178504,
+            "old_combined": 50.118505351401716,
+            "combined": 20.63827823568743,
+            "old_merge": 31.649065269999998,
+            "new_merge": 2.168838154285714,
+            "grid": [
+              4,
+              2,
+              16
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 20,
+              "splits": 4,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        16,
+        48,
+        2,
+        1,
+        4095
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-16-48-2-128-1-4095-0-bfloat16-fp8",
+      "budgets": [
+        64,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 39.68237900337801,
+            "core": 27.280247223378016,
+            "old_combined": 41.96178643437009,
+            "combined": 29.5596546543701,
+            "old_merge": 14.424531679999996,
+            "new_merge": 2.0223999000000004,
+            "grid": [
+              2,
+              2,
+              16
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 24,
+              "splits": 2,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 29.572538757678693,
+            "core": 17.1704069776787,
+            "old_combined": 32.41876092158108,
+            "combined": 20.016629141581088,
+            "old_merge": 14.424531679999996,
+            "new_merge": 2.0223999000000004,
+            "grid": [
+              2,
+              2,
+              16
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 24,
+              "splits": 2,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 55.05683340735549,
+            "core": 19.076035377355495,
+            "old_combined": 57.33624083834757,
+            "combined": 21.35544280834758,
+            "old_merge": 38.194131629999994,
+            "new_merge": 2.2133336,
+            "grid": [
+              4,
+              2,
+              16
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 24,
+              "splits": 4,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 50.271677378777255,
+            "core": 14.290879348777262,
+            "old_combined": 53.117899542679645,
+            "combined": 17.13710151267965,
+            "old_merge": 38.194131629999994,
+            "new_merge": 2.2133336,
+            "grid": [
+              4,
+              2,
+              16
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 24,
+              "splits": 4,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        8,
+        64,
+        2,
+        1,
+        2047
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-8-64-2-128-1-2047-0-bfloat16-fp8",
+      "budgets": [
+        32,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 24.822570836546788,
+            "core": 17.91590504654679,
+            "old_combined": 27.033237520773646,
+            "combined": 20.126571730773648,
+            "old_merge": 9.278932319999997,
+            "new_merge": 2.37226653,
+            "grid": [
+              2,
+              2,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 16,
+              "heads_per_group": 32,
+              "splits": 2,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 20.3791760530773,
+            "core": 13.4725102630773,
+            "old_combined": 23.1035611904366,
+            "combined": 16.196895400436603,
+            "old_merge": 9.278932319999997,
+            "new_merge": 2.37226653,
+            "grid": [
+              2,
+              2,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 16,
+              "heads_per_group": 32,
+              "splits": 2,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 36.62643313444844,
+            "core": 13.946967584448439,
+            "old_combined": 38.8370998186753,
+            "combined": 16.157634268675295,
+            "old_merge": 25.10399891,
+            "new_merge": 2.42453336,
+            "grid": [
+              4,
+              2,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 16,
+              "heads_per_group": 32,
+              "splits": 4,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 35.005292462397826,
+            "core": 12.325826912397824,
+            "old_combined": 37.729677599757125,
+            "combined": 15.050212049757125,
+            "old_merge": 25.10399891,
+            "new_merge": 2.42453336,
+            "grid": [
+              4,
+              2,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 16,
+              "heads_per_group": 32,
+              "splits": 4,
+              "resource": "512x200984",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                17,
+                32
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        16,
+        10,
+        2,
+        1,
+        4095
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-16-10-2-128-1-4095-0-bfloat16-fp8",
+      "budgets": [
+        64,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 27.920187676554587,
+            "core": 26.89298760905459,
+            "old_combined": 30.19959510754667,
+            "combined": 29.172395040046673,
+            "old_merge": 2.2037332,
+            "new_merge": 1.1765331325,
+            "grid": [
+              2,
+              2,
+              16
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 5,
+              "splits": 2,
+              "resource": "512x174872",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 15.790144521154403,
+            "core": 14.751211368654403,
+            "old_combined": 18.636366685056792,
+            "combined": 17.597433532556792,
+            "old_merge": 2.2037332,
+            "new_merge": 1.1648000475,
+            "grid": [
+              2,
+              2,
+              16
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 5,
+              "splits": 2,
+              "resource": "512x187160",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 24.553658651125524,
+            "core": 18.945392263625525,
+            "old_combined": 26.833066082117607,
+            "combined": 21.22479969461761,
+            "old_merge": 7.10506642,
+            "new_merge": 1.4968000325,
+            "grid": [
+              4,
+              2,
+              16
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 5,
+              "splits": 4,
+              "resource": "512x174872",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 19.705879709592026,
+            "core": 14.102146552092025,
+            "old_combined": 22.552101873494415,
+            "combined": 16.948368715994413,
+            "old_merge": 7.10506642,
+            "new_merge": 1.5013332624999998,
+            "grid": [
+              4,
+              2,
+              16
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 5,
+              "splits": 4,
+              "resource": "512x187160",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        4,
+        48,
+        8,
+        1,
+        2047
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-4-48-8-128-1-2047-0-bfloat16-fp8",
+      "budgets": [
+        64,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 19.3291993240839,
+            "core": 17.7387994090839,
+            "old_combined": 21.660246901660404,
+            "combined": 20.069846986660405,
+            "old_merge": 2.846933119999999,
+            "new_merge": 1.2565332049999998,
+            "grid": [
+              2,
+              8,
+              4
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 6,
+              "splits": 2,
+              "resource": "512x174872",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 14.240870008399103,
+            "core": 12.641936913399103,
+            "old_combined": 17.072336669958315,
+            "combined": 15.473403574958315,
+            "old_merge": 2.846933119999999,
+            "new_merge": 1.248000025,
+            "grid": [
+              2,
+              8,
+              4
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 6,
+              "splits": 2,
+              "resource": "512x187160",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 21.60482010242058,
+            "core": 14.418153787420577,
+            "old_combined": 23.935867679997084,
+            "combined": 16.74920136499708,
+            "old_merge": 8.741333010000002,
+            "new_merge": 1.5546666949999999,
+            "grid": [
+              4,
+              8,
+              4
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 6,
+              "splits": 4,
+              "resource": "512x174872",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 20.144223356558534,
+            "core": 12.955957011558532,
+            "old_combined": 22.975690018117746,
+            "combined": 15.787423673117743,
+            "old_merge": 8.741333010000002,
+            "new_merge": 1.553066665,
+            "grid": [
+              4,
+              8,
+              4
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 6,
+              "splits": 4,
+              "resource": "512x187160",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        8,
+        32,
+        4,
+        1,
+        2047
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-8-32-4-128-1-2047-0-bfloat16-fp8",
+      "budgets": [
+        64,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 20.561004752147916,
+            "core": 17.84420514214792,
+            "old_combined": 22.899671376227065,
+            "combined": 20.18287176622707,
+            "old_merge": 4.133332959999999,
+            "new_merge": 1.41653335,
+            "grid": [
+              2,
+              4,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 8,
+              "splits": 2,
+              "resource": "512x174872",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 15.481815414900746,
+            "core": 12.762882434900748,
+            "old_combined": 18.275771010857653,
+            "combined": 15.556838030857655,
+            "old_merge": 4.133332959999999,
+            "new_merge": 1.41439998,
+            "grid": [
+              2,
+              4,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 8,
+              "splits": 2,
+              "resource": "512x187160",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 24.8254116005227,
+            "core": 14.4819454305227,
+            "old_combined": 27.164078224601848,
+            "combined": 16.82061205460185,
+            "old_merge": 12.01386619,
+            "new_merge": 1.6704000199999998,
+            "grid": [
+              4,
+              4,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 8,
+              "splits": 4,
+              "resource": "512x174872",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 23.37015182687616,
+            "core": 13.012819106876162,
+            "old_combined": 26.16410742283307,
+            "combined": 15.80677470283307,
+            "old_merge": 12.01386619,
+            "new_merge": 1.6565334700000003,
+            "grid": [
+              4,
+              4,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 8,
+              "splits": 4,
+              "resource": "512x187160",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                1,
+                8
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        4,
+        40,
+        4,
+        1,
+        2047
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-4-40-4-128-1-2047-0-bfloat16-fp8",
+      "budgets": [
+        32,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 17.91966893435049,
+            "core": 17.344024607683824,
+            "old_combined": 20.221764117477473,
+            "combined": 19.646119790810808,
+            "old_merge": 2.2037332,
+            "new_merge": 1.6280888733333334,
+            "grid": [
+              2,
+              4,
+              4
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 16,
+              "heads_per_group": 10,
+              "splits": 2,
+              "resource": "512x183576",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 12.903117503017366,
+            "core": 12.337428659684033,
+            "old_combined": 15.659384171456278,
+            "combined": 15.093695328122944,
+            "old_merge": 2.2037332,
+            "new_merge": 1.6380443566666665,
+            "grid": [
+              2,
+              4,
+              4
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 16,
+              "heads_per_group": 10,
+              "splits": 2,
+              "resource": "512x191768",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 18.968893494436045,
+            "core": 13.544893827769378,
+            "old_combined": 21.27098867756303,
+            "combined": 15.846989010896362,
+            "old_merge": 7.10506642,
+            "new_merge": 1.6810667533333334,
+            "grid": [
+              4,
+              4,
+              4
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 16,
+              "heads_per_group": 10,
+              "splits": 4,
+              "resource": "512x183576",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 17.297624453824135,
+            "core": 11.868647083824134,
+            "old_combined": 20.053891122263046,
+            "combined": 14.624913752263046,
+            "old_merge": 7.10506642,
+            "new_merge": 1.67608905,
+            "grid": [
+              4,
+              4,
+              4
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 16,
+              "heads_per_group": 10,
+              "splits": 4,
+              "resource": "512x191768",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        4,
+        96,
+        8,
+        1,
+        16383
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-4-96-8-128-1-16383-0-bfloat16-fp8",
+      "budgets": [
+        64,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 102.7202153052907,
+            "core": 97.64928269529071,
+            "old_combined": 105.05126288286719,
+            "combined": 99.9803302728672,
+            "old_merge": 6.706132639999998,
+            "new_merge": 1.63520003,
+            "grid": [
+              2,
+              8,
+              4
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 12,
+              "splits": 2,
+              "resource": "512x183576",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 47.43107315499083,
+            "core": 42.36654040499083,
+            "old_combined": 50.26253981655004,
+            "combined": 45.19800706655004,
+            "old_merge": 6.706132639999998,
+            "new_merge": 1.6415998900000002,
+            "grid": [
+              2,
+              8,
+              4
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 12,
+              "splits": 2,
+              "resource": "512x191768",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 73.9214409423507,
+            "core": 57.0297084823507,
+            "old_combined": 76.2524885199272,
+            "combined": 59.360756059927205,
+            "old_merge": 18.55893255,
+            "new_merge": 1.6672000899999997,
+            "grid": [
+              4,
+              8,
+              4
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 12,
+              "splits": 4,
+              "resource": "512x183576",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 52.10261452317477,
+            "core": 35.20768224317477,
+            "old_combined": 54.934081184733984,
+            "combined": 38.039148904733985,
+            "old_merge": 18.55893255,
+            "new_merge": 1.6640002699999998,
+            "grid": [
+              4,
+              8,
+              4
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 12,
+              "splits": 4,
+              "resource": "512x191768",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        8,
+        64,
+        4,
+        1,
+        8191
+      ],
+      "phase": "generation",
+      "window": 0,
+      "id": "generation-8-64-4-128-1-8191-0-bfloat16-fp8",
+      "budgets": [
+        64,
+        148
+      ],
+      "points": [
+        {
+          "bf16": {
+            "old_core": 60.83559501714408,
+            "core": 53.27506246714408,
+            "old_combined": 63.174261641223225,
+            "combined": 55.61372909122323,
+            "old_merge": 9.278932319999997,
+            "new_merge": 1.7183997700000004,
+            "grid": [
+              2,
+              4,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 16,
+              "splits": 2,
+              "resource": "512x183576",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 31.67211072887814,
+            "core": 24.127577968878143,
+            "old_combined": 34.46606632483505,
+            "combined": 26.921533564835052,
+            "old_merge": 9.278932319999997,
+            "new_merge": 1.73439956,
+            "grid": [
+              2,
+              4,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 16,
+              "splits": 2,
+              "resource": "512x191768",
+              "group_range": [
+                1,
+                74
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          }
+        },
+        {
+          "bf16": {
+            "old_core": 56.72753196492033,
+            "core": 33.39739994492033,
+            "old_combined": 59.06619858899948,
+            "combined": 35.736066568999476,
+            "old_merge": 25.10399891,
+            "new_merge": 1.7738668899999999,
+            "grid": [
+              4,
+              4,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 16,
+              "splits": 4,
+              "resource": "512x183576",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          },
+          "fp8": {
+            "old_core": 39.75150569516238,
+            "core": 16.439506835162376,
+            "old_combined": 42.54546129111929,
+            "combined": 19.233462431119285,
+            "old_merge": 25.10399891,
+            "new_merge": 1.79200005,
+            "grid": [
+              4,
+              4,
+              8
+            ],
+            "merge": "cluster",
+            "config": {
+              "groups": 32,
+              "heads_per_group": 16,
+              "splits": 4,
+              "resource": "512x191768",
+              "group_range": [
+                1,
+                33
+              ],
+              "head_range": [
+                9,
+                16
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

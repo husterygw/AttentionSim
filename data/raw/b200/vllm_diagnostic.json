@@ -1,0 +1,4682 @@
+{
+  "suite_sha256": "7109d2d72e3b23815c59e5c33f42cf838f0755dc6d288457be613b720b70f0eb",
+  "partition": "diagnostic",
+  "device": "_CudaDeviceProperties(name='NVIDIA B200', major=10, minor=0, total_memory=182624MB, multi_processor_count=148, uuid=87a22e4a-d294-2d56-323d-081fb62dd255, pci_bus_id=61, pci_device_id=0, pci_domain_id=0, L2_cache_size=126MB)",
+  "torch": "2.13.0+cu130",
+  "vllm": "0.32.0",
+  "flashinfer": "0.7.0.post1",
+  "rows": [
+    {
+      "id": "context-32-20-4-128-1-0-0-bfloat16-bfloat16",
+      "shape": [
+        32,
+        20,
+        4,
+        1,
+        0
+      ],
+      "window": 0,
+      "phase": "context",
+      "archive_backend": "vllm_flashinfer_trtllmdecode",
+      "backend": "FLASHINFER",
+      "variant": "FlashInferTrtllmAPIDecode.trtllm-gen",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 3,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              0,
+              0,
+              0
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 6.364800035953522,
+        "samples_us": [
+          6.28053347269694,
+          6.3786665598551435,
+          6.394666433334351,
+          6.364800035953522,
+          6.362666686375936,
+          6.386133531729381,
+          6.353066861629486
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              2,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              4,
+              32
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      },
+      "combined": {
+        "us": 11.20853324731191,
+        "samples_us": [
+          8.362666765848795,
+          11.265066266059875,
+          11.15733285744985,
+          11.14453375339508,
+          11.20853324731191,
+          11.230933666229248,
+          11.246933539708456
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              32,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              2,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              4,
+              32
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-1-16-2-128-1-0-0-bfloat16-bfloat16",
+      "shape": [
+        1,
+        16,
+        2,
+        1,
+        0
+      ],
+      "window": 0,
+      "phase": "context",
+      "archive_backend": "vllm_flashinfer_trtllmdecode",
+      "backend": "FLASHINFER",
+      "variant": "FlashInferTrtllmAPIDecode.trtllm-gen",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 1,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              0,
+              0,
+              0
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 7.789866626262665,
+        "samples_us": [
+          5.8026666442553205,
+          7.7642664313316345,
+          7.789866626262665,
+          8.126933375994364,
+          7.952000200748444,
+          7.768533130486806,
+          7.824000219504039
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              2,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      },
+      "combined": {
+        "us": 10.665599505106607,
+        "samples_us": [
+          7.884799937407176,
+          10.72106659412384,
+          10.667733351389566,
+          10.726400216420492,
+          10.665599505106607,
+          10.60160001118978,
+          10.644267002741495
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              2,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-128-32-32-128-1-0-0-bfloat16-bfloat16",
+      "shape": [
+        128,
+        32,
+        32,
+        1,
+        0
+      ],
+      "window": 0,
+      "phase": "context",
+      "archive_backend": "vllm_flashinfer_trtllmdecode",
+      "backend": "FLASHINFER",
+      "variant": "FlashInferTrtllmAPIDecode.trtllm-gen",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 3,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              0,
+              0,
+              0
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 50.45760075251261,
+        "samples_us": [
+          48.368000984191895,
+          50.46079953511556,
+          50.397864977518715,
+          50.47680139541626,
+          50.48746665318807,
+          50.32533407211304,
+          50.45760075251261
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              8,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              32,
+              128
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      },
+      "combined": {
+        "us": 55.627731482187905,
+        "samples_us": [
+          52.66773303349813,
+          55.623467763264976,
+          55.627731482187905,
+          55.81973393758138,
+          55.69173494974772,
+          55.51999807357788,
+          55.67040046056112
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              8,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              32,
+              128
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-1-2-2-128-1-0-0-bfloat16-bfloat16",
+      "shape": [
+        1,
+        2,
+        2,
+        1,
+        0
+      ],
+      "window": 0,
+      "phase": "context",
+      "archive_backend": "vllm_flashinfer_trtllmdecode",
+      "backend": "FLASHINFER",
+      "variant": "FlashInferTrtllmAPIDecode.trtllm-gen",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 1,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              0,
+              0,
+              0
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 7.824000219504039,
+        "samples_us": [
+          5.836800237496694,
+          7.811200122038524,
+          7.803733150164287,
+          8.002133170763651,
+          7.824000219504039,
+          7.926400005817413,
+          7.87306676308314
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              2,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      },
+      "combined": {
+        "us": 10.60373286406199,
+        "samples_us": [
+          7.815466821193695,
+          10.902399818102518,
+          10.60373286406199,
+          10.594133536020914,
+          10.694400469462076,
+          10.662399729092916,
+          10.545066992441813
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              2,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-16-3-1-128-1-0-0-bfloat16-bfloat16",
+      "shape": [
+        16,
+        3,
+        1,
+        1,
+        0
+      ],
+      "window": 0,
+      "phase": "context",
+      "archive_backend": "vllm_flashinfer_trtllmdecode",
+      "backend": "FLASHINFER",
+      "variant": "FlashInferTrtllmAPIDecode.trtllm-gen",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 3,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              0,
+              0,
+              0
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 7.780266801516215,
+        "samples_us": [
+          5.8026666442553205,
+          7.860266665617625,
+          7.7984000245730085,
+          7.780266801516215,
+          7.784533500671387,
+          7.77706652879715,
+          7.7749331792195635
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              1,
+              16
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      },
+      "combined": {
+        "us": 10.570666193962097,
+        "samples_us": [
+          7.7482665578524275,
+          10.60160001118978,
+          10.689066847165426,
+          10.680533448855082,
+          10.551466544469198,
+          10.517332951227823,
+          10.570666193962097
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              16,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              1,
+              16
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-1-3-1-128-1-0-0-bfloat16-bfloat16",
+      "shape": [
+        1,
+        3,
+        1,
+        1,
+        0
+      ],
+      "window": 0,
+      "phase": "context",
+      "archive_backend": "vllm_flashinfer_trtllmdecode",
+      "backend": "FLASHINFER",
+      "variant": "FlashInferTrtllmAPIDecode.trtllm-gen",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 1,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              0,
+              0,
+              0
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 7.783466577529907,
+        "samples_us": [
+          5.73333352804184,
+          7.73119976123174,
+          7.783466577529907,
+          7.725866635640462,
+          7.791999975840251,
+          13.2341335217158,
+          7.820799946784973
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      },
+      "combined": {
+        "us": 10.482133428255716,
+        "samples_us": [
+          7.7482665578524275,
+          10.482133428255716,
+          10.471466183662415,
+          10.403199990590414,
+          10.483200351397196,
+          10.569600264231363,
+          10.582400361696878
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-2-64-4-128-64-0-0-bfloat16-bfloat16",
+      "shape": [
+        2,
+        64,
+        4,
+        64,
+        0
+      ],
+      "window": 0,
+      "phase": "context",
+      "archive_backend": "vllm_flashinfer_trtllmprefill",
+      "backend": "FLASHINFER",
+      "variant": "TRTLLMPrefill",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 6,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.004781842231750488,
+            "mean_abs": 0.00024367222795262933,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              63,
+              28,
+              23
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 10.659199953079224,
+        "samples_us": [
+          8.738133311271667,
+          10.768000284830729,
+          10.732799768447876,
+          10.682666301727295,
+          10.659199953079224,
+          10.658133029937744,
+          10.6005330880483
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext",
+            "grid": [
+              1,
+              64,
+              2
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 165248
+          }
+        ]
+      },
+      "combined": {
+        "us": 13.753599921862284,
+        "samples_us": [
+          10.956799983978271,
+          13.787733515103659,
+          13.796266913414001,
+          13.753599921862284,
+          13.714133699735006,
+          13.736533125241598,
+          13.781332969665527
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext",
+            "grid": [
+              1,
+              64,
+              2
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 165248
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-1-12-2-128-128-0-0-bfloat16-bfloat16",
+      "shape": [
+        1,
+        12,
+        2,
+        128,
+        0
+      ],
+      "window": 0,
+      "phase": "context",
+      "archive_backend": "vllm_flashinfer_trtllmprefill",
+      "backend": "FLASHINFER",
+      "variant": "TRTLLMPrefill",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 3,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.002480804920196533,
+            "mean_abs": 0.00018670596182346344,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              64,
+              2,
+              18
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 11.300266782442728,
+        "samples_us": [
+          9.284266829490662,
+          11.353600025177002,
+          13.152000308036804,
+          11.255466938018799,
+          11.270399888356527,
+          11.300266782442728,
+          11.351466178894043
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext",
+            "grid": [
+              1,
+              12,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 165248
+          }
+        ]
+      },
+      "combined": {
+        "us": 14.219733079274496,
+        "samples_us": [
+          11.434666315714518,
+          14.247467120488485,
+          14.313600460688273,
+          14.361600081125895,
+          14.216533303260803,
+          14.21440045038859,
+          14.219733079274496
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext",
+            "grid": [
+              1,
+              12,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 165248
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-2-32-32-128-128-0-0-bfloat16-bfloat16",
+      "shape": [
+        2,
+        32,
+        32,
+        128,
+        0
+      ],
+      "window": 0,
+      "phase": "context",
+      "archive_backend": "vllm_flashinfer_trtllmprefill",
+      "backend": "FLASHINFER",
+      "variant": "TRTLLMPrefill",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 6,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.0023195743560791016,
+            "mean_abs": 0.0001823072525439784,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              64,
+              8,
+              39
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 10.675199826558432,
+        "samples_us": [
+          8.669867118199667,
+          10.675199826558432,
+          10.596266388893127,
+          10.686933000882467,
+          11.299199859301249,
+          10.634666681289673,
+          10.71999967098236
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext",
+            "grid": [
+              1,
+              32,
+              2
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 165248
+          }
+        ]
+      },
+      "combined": {
+        "us": 14.844800035158793,
+        "samples_us": [
+          12.04906702041626,
+          14.928000171979269,
+          14.844800035158793,
+          14.822399616241455,
+          14.842666188875834,
+          15.054933230082193,
+          14.872533082962036
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              256,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext",
+            "grid": [
+              1,
+              32,
+              2
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 165248
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-1-12-12-128-256-0-0-bfloat16-bfloat16",
+      "shape": [
+        1,
+        12,
+        12,
+        256,
+        0
+      ],
+      "window": 0,
+      "phase": "context",
+      "archive_backend": "vllm_flashinfer_trtllmprefill",
+      "backend": "FLASHINFER",
+      "variant": "TRTLLMPrefill",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 3,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.0013773143291473389,
+            "mean_abs": 0.00013697957911062986,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              128,
+              0,
+              102
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 14.782933394114176,
+        "samples_us": [
+          12.731732924779257,
+          14.825600385665894,
+          14.653866489728292,
+          14.782933394114176,
+          14.773333072662354,
+          15.07200002670288,
+          14.784000317255655
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext",
+            "grid": [
+              1,
+              12,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 165248
+          }
+        ]
+      },
+      "combined": {
+        "us": 18.15146605173747,
+        "samples_us": [
+          15.325867136319479,
+          18.242132663726807,
+          18.291199207305908,
+          18.15146605173747,
+          18.260266383488972,
+          18.129066626230877,
+          18.089600404103596
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              256,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext",
+            "grid": [
+              1,
+              12,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 165248
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-4-32-1-128-64-0-0-bfloat16-bfloat16",
+      "shape": [
+        4,
+        32,
+        1,
+        64,
+        0
+      ],
+      "window": 0,
+      "phase": "context",
+      "archive_backend": "vllm_flashinfer_trtllmprefill",
+      "backend": "FLASHINFER",
+      "variant": "TRTLLMPrefill",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 9,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.00310361385345459,
+            "mean_abs": 0.00023270465317182243,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              32,
+              5,
+              79
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 10.678399602572123,
+        "samples_us": [
+          8.738133311271667,
+          10.771200060844421,
+          10.800000031789144,
+          10.668800274531046,
+          10.782933235168457,
+          10.643200079600016,
+          10.678399602572123
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext",
+            "grid": [
+              1,
+              32,
+              4
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 165248
+          }
+        ]
+      },
+      "combined": {
+        "us": 13.674666484196981,
+        "samples_us": [
+          10.888533790906271,
+          13.751467068990072,
+          13.702399532000223,
+          13.81119986375173,
+          13.60319952170054,
+          13.619200388590494,
+          13.674666484196981
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              256,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext",
+            "grid": [
+              1,
+              32,
+              4
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 165248
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-1-40-1-128-256-0-0-bfloat16-bfloat16",
+      "shape": [
+        1,
+        40,
+        1,
+        256,
+        0
+      ],
+      "window": 0,
+      "phase": "context",
+      "archive_backend": "vllm_flashinfer_trtllmprefill",
+      "backend": "FLASHINFER",
+      "variant": "TRTLLMPrefill",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 3,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.002135634422302246,
+            "mean_abs": 0.00013222939742263407,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              128,
+              37,
+              56
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 15.140266219774881,
+        "samples_us": [
+          13.107200463612875,
+          15.187199910481771,
+          15.09866714477539,
+          15.063466628392538,
+          15.149866541226706,
+          15.140266219774881,
+          15.179733435312906
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext",
+            "grid": [
+              1,
+              40,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 165248
+          }
+        ]
+      },
+      "combined": {
+        "us": 18.105600277582806,
+        "samples_us": [
+          15.326933066050211,
+          18.105600277582806,
+          18.065067132314045,
+          18.077866236368816,
+          18.21226676305135,
+          18.180267016092937,
+          18.153599898020428
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              256,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext",
+            "grid": [
+              1,
+              40,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 165248
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-2-40-4-128-1-0-128-bfloat16-bfloat16",
+      "shape": [
+        2,
+        40,
+        4,
+        1,
+        0
+      ],
+      "window": 128,
+      "phase": "context",
+      "archive_backend": "vllm_flashinfer_trtllmdecode",
+      "backend": "FLASHINFER",
+      "variant": "FlashInferTrtllmAPIDecode.trtllm-gen",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 2,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              0,
+              0,
+              0
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 8.060800035794577,
+        "samples_us": [
+          6.075733403364818,
+          8.17386656999588,
+          8.008533219496409,
+          8.641067147254944,
+          8.074666559696198,
+          8.045866588751474,
+          8.060800035794577
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ16Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              4,
+              2
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 153984
+          }
+        ]
+      },
+      "combined": {
+        "us": 11.021866401036581,
+        "samples_us": [
+          8.226133386294046,
+          11.085866888364157,
+          10.931199789047241,
+          10.963199536005655,
+          11.030399799346924,
+          11.077333490053812,
+          11.021866401036581
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              2,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ16Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              4,
+              2
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 153984
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-1-12-2-128-16-0-128-bfloat16-bfloat16",
+      "shape": [
+        1,
+        12,
+        2,
+        16,
+        0
+      ],
+      "window": 128,
+      "phase": "context",
+      "archive_backend": "vllm_flashinfer_trtllmprefill",
+      "backend": "FLASHINFER",
+      "variant": "TRTLLMPrefill",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 3,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.005498170852661133,
+            "mean_abs": 0.000403099344111979,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              8,
+              2,
+              62
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 9.619200229644775,
+        "samples_us": [
+          7.576533158620198,
+          9.530666470527649,
+          9.619200229644775,
+          9.62453285853068,
+          9.626666704813639,
+          9.727999567985535,
+          9.53706701596578
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext",
+            "grid": [
+              1,
+              12,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 165248
+          }
+        ]
+      },
+      "combined": {
+        "us": 12.364799777666727,
+        "samples_us": [
+          9.592533111572266,
+          12.353066603342691,
+          12.403200070063273,
+          12.377599875132242,
+          12.374400099118551,
+          12.282666563987732,
+          12.364799777666727
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              16,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext",
+            "grid": [
+              1,
+              12,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 165248
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-2-2-2-128-64-0-128-bfloat16-bfloat16",
+      "shape": [
+        2,
+        2,
+        2,
+        64,
+        0
+      ],
+      "window": 128,
+      "phase": "context",
+      "archive_backend": "vllm_flashinfer_trtllmprefill",
+      "backend": "FLASHINFER",
+      "variant": "TRTLLMPrefill",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 6,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.0035539865493774414,
+            "mean_abs": 0.0002578468411229551,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              63,
+              1,
+              124
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 9.758933385213217,
+        "samples_us": [
+          7.782400151093801,
+          9.733333190282186,
+          9.758933385213217,
+          9.738666812578836,
+          9.768533706665039,
+          9.816533327102661,
+          9.866666793823242
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext",
+            "grid": [
+              1,
+              2,
+              2
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 165248
+          }
+        ]
+      },
+      "combined": {
+        "us": 12.804266810417175,
+        "samples_us": [
+          10.002133250236511,
+          12.86186675230662,
+          12.718933820724487,
+          12.804266810417175,
+          12.821333607037863,
+          12.820266683896383,
+          12.76586651802063
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext",
+            "grid": [
+              1,
+              2,
+              2
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 165248
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-1-12-12-128-1-0-128-bfloat16-bfloat16",
+      "shape": [
+        1,
+        12,
+        12,
+        1,
+        0
+      ],
+      "window": 128,
+      "phase": "context",
+      "archive_backend": "vllm_flashinfer_trtllmdecode",
+      "backend": "FLASHINFER",
+      "variant": "FlashInferTrtllmAPIDecode.trtllm-gen",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 1,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              0,
+              0,
+              0
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 7.746133208274841,
+        "samples_us": [
+          5.8026666442553205,
+          7.7749331792195635,
+          7.712000111738841,
+          7.779199878374736,
+          7.72266685962677,
+          7.746133208274841,
+          7.815466821193695
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              12,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      },
+      "combined": {
+        "us": 10.7232004404068,
+        "samples_us": [
+          7.884799937407176,
+          10.90666651725769,
+          10.7232004404068,
+          10.641066233317057,
+          10.76479951540629,
+          10.679466525713602,
+          10.74773371219635
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              12,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-2-4-1-128-64-0-128-bfloat16-bfloat16",
+      "shape": [
+        2,
+        4,
+        1,
+        64,
+        0
+      ],
+      "window": 128,
+      "phase": "context",
+      "archive_backend": "vllm_flashinfer_trtllmprefill",
+      "backend": "FLASHINFER",
+      "variant": "TRTLLMPrefill",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 6,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.0026313066482543945,
+            "mean_abs": 0.00023935007629916072,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              96,
+              0,
+              39
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 9.905067086219788,
+        "samples_us": [
+          7.850666840871175,
+          9.966933727264404,
+          9.992532928784689,
+          9.833600123723349,
+          10.201600193977356,
+          9.905067086219788,
+          9.859200318654379
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext",
+            "grid": [
+              1,
+              4,
+              2
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 165248
+          }
+        ]
+      },
+      "combined": {
+        "us": 12.67093320687612,
+        "samples_us": [
+          9.864532947540283,
+          12.67093320687612,
+          12.663466731707254,
+          12.705066800117493,
+          12.770133217175802,
+          12.7210666735967,
+          12.620799740155539
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext",
+            "grid": [
+              1,
+              4,
+              2
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 165248
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-1-5-1-128-1-0-8192-bfloat16-bfloat16",
+      "shape": [
+        1,
+        5,
+        1,
+        1,
+        0
+      ],
+      "window": 8192,
+      "phase": "context",
+      "archive_backend": "vllm_flashinfer_trtllmdecode",
+      "backend": "FLASHINFER",
+      "variant": "FlashInferTrtllmAPIDecode.trtllm-gen",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 1,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              0,
+              0,
+              0
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 7.77706652879715,
+        "samples_us": [
+          5.8037335673968,
+          7.860266665617625,
+          7.831466694672902,
+          7.77706652879715,
+          7.800533374150594,
+          7.702399790287018,
+          7.754666606585185
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      },
+      "combined": {
+        "us": 10.540800293286642,
+        "samples_us": [
+          7.7482665578524275,
+          10.558933019638062,
+          10.483200351397196,
+          10.63253382841746,
+          10.540800293286642,
+          10.505599776903788,
+          10.550399621327719
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      }
+    },
+    {
+      "id": "generation-256-24-2-128-1-31-0-bfloat16-bfloat16",
+      "shape": [
+        256,
+        24,
+        2,
+        1,
+        31
+      ],
+      "window": 0,
+      "phase": "generation",
+      "archive_backend": "vllm_flashinfer_trtllmdecode",
+      "backend": "FLASHINFER",
+      "variant": "FlashInferTrtllmAPIDecode.trtllm-gen",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 3,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.002690732479095459,
+            "mean_abs": 0.00040595728205516934,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              0,
+              4,
+              43
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 13.904000322024027,
+        "samples_us": [
+          11.877333124478659,
+          13.904000322024027,
+          13.88159990310669,
+          13.864533106486002,
+          13.980799913406372,
+          13.992533087730408,
+          13.964800039927164
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              12,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ16Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              2,
+              256
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 153984
+          }
+        ]
+      },
+      "combined": {
+        "us": 17.183999220530193,
+        "samples_us": [
+          14.36906655629476,
+          17.14666684468587,
+          17.245866854985554,
+          17.222400506337483,
+          17.183999220530193,
+          17.150932550430298,
+          17.194666465123493
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              256,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              12,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ16Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              2,
+              256
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 153984
+          }
+        ]
+      }
+    },
+    {
+      "id": "generation-1-20-4-128-1-1-0-bfloat16-bfloat16",
+      "shape": [
+        1,
+        20,
+        4,
+        1,
+        1
+      ],
+      "window": 0,
+      "phase": "generation",
+      "archive_backend": "vllm_flashinfer_trtllmdecode",
+      "backend": "FLASHINFER",
+      "variant": "FlashInferTrtllmAPIDecode.trtllm-gen",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 1,
+        "criterion": "max<0.01 and mean<0.001",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.007896661758422852,
+            "mean_abs": 0.0009630117565393448,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              0,
+              12,
+              1
+            ],
+            "passed": true
+          },
+          "cutlass": {
+            "max_abs": 0.007896661758422852,
+            "mean_abs": 0.0009630117565393448,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              0,
+              12,
+              1
+            ],
+            "passed": true
+          },
+          "reference": {
+            "max_abs": 0.0077283382415771484,
+            "mean_abs": 0.000880498846527189,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              0,
+              12,
+              1
+            ],
+            "passed": true
+          },
+          "native_vs_native_reference": {
+            "max_abs": 0.015625,
+            "mean_abs": 0.0002895026409532875
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 7.817600170771281,
+        "samples_us": [
+          5.8037335673968,
+          7.84853349129359,
+          7.769600053628285,
+          7.765333354473114,
+          7.833600044250488,
+          8.111999928951263,
+          7.817600170771281
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              4,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      },
+      "combined": {
+        "us": 10.674132903416952,
+        "samples_us": [
+          7.817600170771281,
+          10.79253355662028,
+          10.819199681282043,
+          10.641066233317057,
+          10.683733224868774,
+          10.621866583824158,
+          10.674132903416952
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              4,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      }
+    },
+    {
+      "id": "generation-256-4-4-128-1-255-0-bfloat16-bfloat16",
+      "shape": [
+        256,
+        4,
+        4,
+        1,
+        255
+      ],
+      "window": 0,
+      "phase": "generation",
+      "archive_backend": "vllm_flashinfer_trtllmdecode",
+      "backend": "FLASHINFER",
+      "variant": "FlashInferTrtllmAPIDecode.trtllm-gen",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 3,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.0009971559047698975,
+            "mean_abs": 0.0001687851472524926,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              128,
+              3,
+              29
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 26.202666759490967,
+        "samples_us": [
+          24.33706720670064,
+          26.19946599006653,
+          26.347732543945312,
+          26.202666759490967,
+          26.168533166249592,
+          26.32960081100464,
+          26.32426619529724
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              2,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              4,
+              256
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      },
+      "combined": {
+        "us": 30.909866094589233,
+        "samples_us": [
+          28.15999984741211,
+          30.909866094589233,
+          30.96853295962016,
+          30.988800525665283,
+          30.86293339729309,
+          30.999465783437092,
+          30.843732754389446
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              256,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              2,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              4,
+              256
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      }
+    },
+    {
+      "id": "generation-1-8-8-128-1-7-0-bfloat16-bfloat16",
+      "shape": [
+        1,
+        8,
+        8,
+        1,
+        7
+      ],
+      "window": 0,
+      "phase": "generation",
+      "archive_backend": "vllm_flashinfer_trtllmdecode",
+      "backend": "FLASHINFER",
+      "variant": "FlashInferTrtllmAPIDecode.trtllm-gen",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 1,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.007124423980712891,
+            "mean_abs": 0.0006637534825131297,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              0,
+              1,
+              70
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 7.754666606585185,
+        "samples_us": [
+          5.768533547719319,
+          7.736533383528392,
+          7.733333110809326,
+          7.795199751853943,
+          7.754666606585185,
+          7.786666850248973,
+          7.9050665100415545
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              8,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      },
+      "combined": {
+        "us": 10.616532961527506,
+        "samples_us": [
+          7.817600170771281,
+          10.63146690527598,
+          10.653866330782572,
+          10.548266768455505,
+          10.645332932472229,
+          10.612266262372335,
+          10.616532961527506
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              8,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      }
+    },
+    {
+      "id": "generation-4-12-1-128-1-16383-0-bfloat16-bfloat16",
+      "shape": [
+        4,
+        12,
+        1,
+        1,
+        16383
+      ],
+      "window": 0,
+      "phase": "generation",
+      "archive_backend": "vllm_flashinfer_trtllmdecode",
+      "backend": "FLASHINFER",
+      "variant": "FlashInferTrtllmAPIDecode.trtllm-gen",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 4,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.00016830116510391235,
+            "mean_abs": 2.8440623282222077e-05,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              3,
+              4,
+              59
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 15.429332852363586,
+        "samples_us": [
+          13.380266229311625,
+          15.518933534622192,
+          15.493333339691162,
+          15.429332852363586,
+          15.42080044746399,
+          15.435733397801718,
+          15.413332978884378
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ16Kv256StaticGroupedSwapsAbForGen",
+            "grid": [
+              32,
+              1,
+              4
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 149776
+          }
+        ]
+      },
+      "combined": {
+        "us": 18.010665973027546,
+        "samples_us": [
+          15.257599949836731,
+          18.13653310139974,
+          18.064000209172566,
+          18.010665973027546,
+          18.007467190424602,
+          18.006400267283123,
+          18.28160087267558
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ16Kv256StaticGroupedSwapsAbForGen",
+            "grid": [
+              32,
+              1,
+              4
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 149776
+          }
+        ]
+      }
+    },
+    {
+      "id": "generation-1-3-1-128-1-1-0-bfloat16-bfloat16",
+      "shape": [
+        1,
+        3,
+        1,
+        1,
+        1
+      ],
+      "window": 0,
+      "phase": "generation",
+      "archive_backend": "vllm_flashinfer_trtllmdecode",
+      "backend": "FLASHINFER",
+      "variant": "FlashInferTrtllmAPIDecode.trtllm-gen",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 1,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.006369352340698242,
+            "mean_abs": 0.0009071783861145377,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              0,
+              1,
+              83
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 7.812266548474629,
+        "samples_us": [
+          5.801600217819214,
+          7.852800190448761,
+          7.714133461316426,
+          7.763200004895528,
+          7.852800190448761,
+          7.812266548474629,
+          7.871999839941661
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      },
+      "combined": {
+        "us": 10.58026651541392,
+        "samples_us": [
+          7.7482665578524275,
+          10.565333565076193,
+          10.506666700045267,
+          10.679466525713602,
+          10.58026651541392,
+          10.60479978720347,
+          10.861866672833761
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      }
+    },
+    {
+      "id": "generation-2-32-2-128-1-511-128-bfloat16-bfloat16",
+      "shape": [
+        2,
+        32,
+        2,
+        1,
+        511
+      ],
+      "window": 128,
+      "phase": "generation",
+      "archive_backend": "vllm_flashinfer_trtllmdecode",
+      "backend": "FLASHINFER",
+      "variant": "FlashInferTrtllmAPIDecode.trtllm-gen",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 2,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.0020844340324401855,
+            "mean_abs": 0.00022992331651039422,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              1,
+              18,
+              86
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 8.331733445326487,
+        "samples_us": [
+          6.28053347269694,
+          8.408533533414206,
+          8.331733445326487,
+          8.419199784596762,
+          8.330666522185007,
+          8.291199803352356,
+          8.335999647776285
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ16Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              2,
+              2
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 153984
+          }
+        ]
+      },
+      "combined": {
+        "us": 11.080533266067505,
+        "samples_us": [
+          8.29440007607142,
+          11.16373340288798,
+          11.165866255760193,
+          12.597333391507467,
+          11.06773316860199,
+          11.080533266067505,
+          11.059199770291647
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              2,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ16Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              2,
+              2
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 153984
+          }
+        ]
+      }
+    },
+    {
+      "id": "generation-1-40-4-128-1-31-128-bfloat16-bfloat16",
+      "shape": [
+        1,
+        40,
+        4,
+        1,
+        31
+      ],
+      "window": 128,
+      "phase": "generation",
+      "archive_backend": "vllm_flashinfer_trtllmdecode",
+      "backend": "FLASHINFER",
+      "variant": "FlashInferTrtllmAPIDecode.trtllm-gen",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 1,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.004272818565368652,
+            "mean_abs": 0.00042685840162448585,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              0,
+              35,
+              18
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 8.075733482837677,
+        "samples_us": [
+          6.108800073464711,
+          8.005333443482717,
+          8.059733112653097,
+          8.075733482837677,
+          8.166400094827017,
+          8.189866443475088,
+          8.154666423797607
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ16Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              4,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 153984
+          }
+        ]
+      },
+      "combined": {
+        "us": 11.018666625022888,
+        "samples_us": [
+          8.226133386294046,
+          10.968533158302307,
+          10.936533411343893,
+          11.166933178901672,
+          11.100799838701883,
+          11.018666625022888,
+          11.043199896812439
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ16Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              4,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 153984
+          }
+        ]
+      }
+    },
+    {
+      "id": "generation-256-2-2-128-1-7-128-bfloat16-bfloat16",
+      "shape": [
+        256,
+        2,
+        2,
+        1,
+        7
+      ],
+      "window": 128,
+      "phase": "generation",
+      "archive_backend": "vllm_flashinfer_trtllmdecode",
+      "backend": "FLASHINFER",
+      "variant": "FlashInferTrtllmAPIDecode.trtllm-gen",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 3,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.004913926124572754,
+            "mean_abs": 0.0006656512850895524,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              0,
+              0,
+              121
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 12.335999806722006,
+        "samples_us": [
+          10.308266679445902,
+          12.402133146921793,
+          12.342400352160135,
+          12.29759951432546,
+          12.943999965985617,
+          12.335999806722006,
+          12.251733740170797
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              2,
+              256
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      },
+      "combined": {
+        "us": 15.341867009798685,
+        "samples_us": [
+          12.56106694539388,
+          15.341867009798685,
+          15.325867136319479,
+          15.611732999483744,
+          15.411200126012167,
+          15.35040040810903,
+          15.32906691233317
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              256,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              2,
+              256
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      }
+    },
+    {
+      "id": "generation-1-1-1-128-1-511-128-bfloat16-bfloat16",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        511
+      ],
+      "window": 128,
+      "phase": "generation",
+      "archive_backend": "vllm_flashinfer_trtllmdecode",
+      "backend": "FLASHINFER",
+      "variant": "FlashInferTrtllmAPIDecode.trtllm-gen",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 1,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.0013611316680908203,
+            "mean_abs": 0.00026473833713680506,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              0,
+              0,
+              55
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 8.053333560625711,
+        "samples_us": [
+          6.007466713587443,
+          7.993599772453308,
+          8.74773363272349,
+          8.110933502515158,
+          8.053333560625711,
+          7.933866480986278,
+          8.053333560625711
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      },
+      "combined": {
+        "us": 10.689066847165426,
+        "samples_us": [
+          7.95306662718455,
+          10.97706655661265,
+          10.743467013041178,
+          10.74773371219635,
+          10.614400108655294,
+          10.672000050544739,
+          10.689066847165426
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      }
+    },
+    {
+      "id": "generation-32-12-1-128-1-511-128-bfloat16-bfloat16",
+      "shape": [
+        32,
+        12,
+        1,
+        1,
+        511
+      ],
+      "window": 128,
+      "phase": "generation",
+      "archive_backend": "vllm_flashinfer_trtllmdecode",
+      "backend": "FLASHINFER",
+      "variant": "FlashInferTrtllmAPIDecode.trtllm-gen",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 3,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.0014580488204956055,
+            "mean_abs": 0.0002253389247925952,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              0,
+              6,
+              74
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 8.4906667470932,
+        "samples_us": [
+          6.485333542029063,
+          8.468266328175863,
+          8.503466844558716,
+          8.398933211962381,
+          8.4906667470932,
+          8.571733037630716,
+          8.546132842699686
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ16Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              1,
+              32
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 153984
+          }
+        ]
+      },
+      "combined": {
+        "us": 11.338667074839273,
+        "samples_us": [
+          8.568533261617025,
+          11.338667074839273,
+          11.224533120791117,
+          11.300266782442728,
+          11.39946679274241,
+          11.371733744939169,
+          11.346133550008139
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              32,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ16Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              1,
+              32
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 153984
+          }
+        ]
+      }
+    },
+    {
+      "id": "generation-1-8-1-128-1-4095-128-bfloat16-bfloat16",
+      "shape": [
+        1,
+        8,
+        1,
+        1,
+        4095
+      ],
+      "window": 128,
+      "phase": "generation",
+      "archive_backend": "vllm_flashinfer_trtllmdecode",
+      "backend": "FLASHINFER",
+      "variant": "FlashInferTrtllmAPIDecode.trtllm-gen",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 1,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.0017673969268798828,
+            "mean_abs": 0.0002283692010678351,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              0,
+              2,
+              91
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 7.413333157698314,
+        "samples_us": [
+          6.006399790445964,
+          7.413333157698314,
+          7.375999788443248,
+          7.438933352629344,
+          7.412266731262207,
+          7.483733197053273,
+          7.444266478220622
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      },
+      "combined": {
+        "us": 10.051199793815613,
+        "samples_us": [
+          7.884799937407176,
+          9.983999530474344,
+          10.051199793815613,
+          10.178132851918539,
+          10.149332880973816,
+          10.199466347694397,
+          9.974400202433268
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-1-1-1-128-16384-0-0-bfloat16-bfloat16",
+      "shape": [
+        1,
+        1,
+        1,
+        16384,
+        0
+      ],
+      "window": 0,
+      "phase": "context",
+      "archive_backend": "vllm_flashinfer_trtllmprefill",
+      "backend": "FLASHINFER",
+      "variant": "TRTLLMPrefill",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 3,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.0001293569803237915,
+            "mean_abs": 1.757530844770372e-05,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              8192,
+              0,
+              8
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 199.2128054300944,
+        "samples_us": [
+          197.22240765889487,
+          199.22986030578613,
+          199.30133819580078,
+          199.11039670308432,
+          199.22773043314615,
+          199.2128054300944,
+          199.1626739501953
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext",
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 165248
+          }
+        ]
+      },
+      "combined": {
+        "us": 210.23467381795248,
+        "samples_us": [
+          207.49653180440268,
+          210.20587285359701,
+          210.27414004007974,
+          210.23467381795248,
+          210.53546269734701,
+          210.78079541524252,
+          210.2293332417806
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              16384,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext",
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 165248
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-1-96-8-128-128-0-0-bfloat16-bfloat16",
+      "shape": [
+        1,
+        96,
+        8,
+        128,
+        0
+      ],
+      "window": 0,
+      "phase": "context",
+      "archive_backend": "vllm_flashinfer_trtllmprefill",
+      "backend": "FLASHINFER",
+      "variant": "TRTLLMPrefill",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 3,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.0023130178451538086,
+            "mean_abs": 0.00018504465697333217,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              64,
+              49,
+              98
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 11.665067076683044,
+        "samples_us": [
+          9.659733374913534,
+          11.665067076683044,
+          11.72053317228953,
+          11.717333396275839,
+          11.627733707427979,
+          11.514666676521301,
+          11.735467116038004
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext",
+            "grid": [
+              1,
+              96,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 165248
+          }
+        ]
+      },
+      "combined": {
+        "us": 14.14293348789215,
+        "samples_us": [
+          11.980799833933512,
+          14.230400323867798,
+          14.250666896502176,
+          14.243200421333313,
+          13.99786671002706,
+          14.059733351071676,
+          14.14293348789215
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext",
+            "grid": [
+              1,
+              96,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 165248
+          }
+        ]
+      }
+    },
+    {
+      "id": "generation-1-1-1-128-1-131071-0-bfloat16-bfloat16",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        131071
+      ],
+      "window": 0,
+      "phase": "generation",
+      "archive_backend": "vllm_flashinfer_trtllmdecode",
+      "backend": "FLASHINFER",
+      "variant": "FlashInferTrtllmAPIDecode.trtllm-gen",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 1,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 4.134140908718109e-05,
+            "mean_abs": 1.0779240255942568e-05,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              0,
+              0,
+              77
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 30.027733246485393,
+        "samples_us": [
+          28.02346746126811,
+          30.289065837860107,
+          29.997867345809937,
+          30.103466908137005,
+          29.935999711354572,
+          30.18239935239156,
+          30.027733246485393
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 141072
+          }
+        ]
+      },
+      "combined": {
+        "us": 32.76906609535217,
+        "samples_us": [
+          29.934932788213093,
+          32.79573321342468,
+          32.7562669912974,
+          32.870399951934814,
+          32.81493385632833,
+          32.76906609535217,
+          32.61439998944601
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 141072
+          }
+        ]
+      }
+    },
+    {
+      "id": "generation-1-5-1-128-1-16383-8192-bfloat16-bfloat16",
+      "shape": [
+        1,
+        5,
+        1,
+        1,
+        16383
+      ],
+      "window": 8192,
+      "phase": "generation",
+      "archive_backend": "vllm_flashinfer_trtllmdecode",
+      "backend": "FLASHINFER",
+      "variant": "FlashInferTrtllmAPIDecode.trtllm-gen",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 1,
+        "criterion": "allclose atol=.013 rtol=.02",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.00014259666204452515,
+            "mean_abs": 3.710412056534551e-05,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              0,
+              4,
+              63
+            ],
+            "passed": true
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 11.947733163833618,
+        "samples_us": [
+          10.036266843477884,
+          12.115200360616049,
+          11.90720001856486,
+          12.013866504033407,
+          11.88800036907196,
+          11.955199639002482,
+          11.947733163833618
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+            "grid": [
+              17,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 141072
+          }
+        ]
+      },
+      "combined": {
+        "us": 14.427733421325684,
+        "samples_us": [
+          11.639466881752014,
+          14.427733421325684,
+          14.407466848691305,
+          14.422399799029032,
+          15.177599589029947,
+          14.531200130780539,
+          14.528000354766846
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+            "grid": [
+              17,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 141072
+          }
+        ]
+      }
+    },
+    {
+      "id": "generation-2048-1-1-128-1-1-0-bfloat16-bfloat16",
+      "shape": [
+        2048,
+        1,
+        1,
+        1,
+        1
+      ],
+      "window": 0,
+      "phase": "generation",
+      "archive_backend": "vllm_flashinfer_trtllmdecode",
+      "backend": "FLASHINFER",
+      "variant": "FlashInferTrtllmAPIDecode.trtllm-gen",
+      "layout": "LBHNC",
+      "correctness": {
+        "checked_tokens": 2048,
+        "criterion": "max<0.01 and mean<0.001",
+        "outputs": {
+          "vllm": {
+            "max_abs": 0.009996891021728516,
+            "mean_abs": 0.0009821157436817884,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              692,
+              0,
+              74
+            ],
+            "passed": true
+          },
+          "cutlass": {
+            "max_abs": 0.009996891021728516,
+            "mean_abs": 0.000982115976512432,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              692,
+              0,
+              74
+            ],
+            "passed": true
+          },
+          "reference": {
+            "max_abs": 0.009996891021728516,
+            "mean_abs": 0.0008908874006010592,
+            "nonfinite": 0,
+            "worst_token_head_col": [
+              692,
+              0,
+              74
+            ],
+            "passed": true
+          },
+          "native_vs_native_reference": {
+            "max_abs": 0.015625,
+            "mean_abs": 0.0002954181400127709
+          }
+        }
+      },
+      "fused_update": false,
+      "core": {
+        "us": 27.92853315671285,
+        "samples_us": [
+          25.907200574874878,
+          27.90186603864034,
+          27.923200527826946,
+          27.945599953333538,
+          28.02026669184367,
+          31.957334280014038,
+          27.92853315671285
+        ],
+        "launches": [
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              1,
+              2048
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      },
+      "combined": {
+        "us": 31.986133257548016,
+        "samples_us": [
+          28.843732674916584,
+          31.7194660504659,
+          31.81653420130412,
+          32.013867298762,
+          32.07786679267883,
+          31.986133257548016,
+          32.06933339436849
+        ],
+        "launches": [
+          {
+            "symbol": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "grid": [
+              2048,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "smem": 0
+          },
+          {
+            "symbol": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "grid": [
+              1,
+              1,
+              2048
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "smem": 143232
+          }
+        ]
+      }
+    }
+  ]
+}

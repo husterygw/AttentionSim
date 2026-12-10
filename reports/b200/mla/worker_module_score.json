@@ -1,0 +1,1375 @@
+{
+  "forecast_id": "6829f501de59439d3c45a4a3e24462e6eef360c0ebb786929e6a237b593cd1f7",
+  "raw_id": "77d79c39867c2e785f3e2085dcc67307950ed2169c48ecb1deeef0a4b46ba2c4",
+  "profile_id": "a20decd10eaa0d774bf25ed556043489204c4a176414aa3bd5204f0fbc1815b7",
+  "boundary": "union of occupied GPU intervals from input GEMM through output projection",
+  "passed_groups": 11,
+  "errors": {
+    "context": {
+      "n": 216,
+      "p50": 5.15040063907864,
+      "p90": 14.603061322788902,
+      "median_bias_pct": -3.5662032792163343,
+      "passed": true
+    },
+    "context/bf16/bf16/bf16": {
+      "n": 24,
+      "p50": 8.101977655607135,
+      "p90": 15.847467267953395,
+      "median_bias_pct": -8.101977655607135,
+      "passed": true,
+      "planned": 24
+    },
+    "context/bf16/bf16/fp8_block": {
+      "n": 24,
+      "p50": 3.6502399795533993,
+      "p90": 9.581974700770221,
+      "median_bias_pct": -3.6502399795533993,
+      "passed": true,
+      "planned": 24
+    },
+    "context/bf16/bf16/nvfp4": {
+      "n": 24,
+      "p50": 7.3520170596108825,
+      "p90": 13.53991545526232,
+      "median_bias_pct": 2.4447477624811254,
+      "passed": true,
+      "planned": 24
+    },
+    "context/bf16/fp8/bf16": {
+      "n": 24,
+      "p50": 8.878492729016823,
+      "p90": 16.63548284365267,
+      "median_bias_pct": -8.878492729016823,
+      "passed": true,
+      "planned": 24
+    },
+    "context/bf16/fp8/fp8_block": {
+      "n": 24,
+      "p50": 3.77457644417879,
+      "p90": 9.719083527342743,
+      "median_bias_pct": -3.77457644417879,
+      "passed": true,
+      "planned": 24
+    },
+    "context/bf16/fp8/nvfp4": {
+      "n": 24,
+      "p50": 6.950263257821154,
+      "p90": 13.250413942104041,
+      "median_bias_pct": 2.035367173997593,
+      "passed": true,
+      "planned": 24
+    },
+    "context/fp8/fp8/bf16": {
+      "n": 24,
+      "p50": 4.041062699124181,
+      "p90": 16.966982375811266,
+      "median_bias_pct": -4.041062699124181,
+      "passed": true,
+      "planned": 24
+    },
+    "context/fp8/fp8/fp8_block": {
+      "n": 24,
+      "p50": 3.218758757782175,
+      "p90": 8.922303743525552,
+      "median_bias_pct": -3.218758757782175,
+      "passed": true,
+      "planned": 24
+    },
+    "context/fp8/fp8/nvfp4": {
+      "n": 24,
+      "p50": 4.3251184091591455,
+      "p90": 14.66471164691199,
+      "median_bias_pct": 2.2344915001964893,
+      "passed": true,
+      "planned": 24
+    },
+    "generation": {
+      "n": 144,
+      "p50": 17.164352779886535,
+      "p90": 23.874129620662803,
+      "median_bias_pct": -17.164352779886535,
+      "passed": false
+    },
+    "generation/bf16/bf16/bf16": {
+      "n": 24,
+      "p50": 14.106364356963219,
+      "p90": 19.109381744817693,
+      "median_bias_pct": -14.106364356963219,
+      "passed": true,
+      "planned": 24
+    },
+    "generation/bf16/bf16/fp8_block": {
+      "n": 24,
+      "p50": 19.673895269919367,
+      "p90": 27.626758183699287,
+      "median_bias_pct": -19.673895269919367,
+      "passed": false,
+      "planned": 24
+    },
+    "generation/bf16/bf16/nvfp4": {
+      "n": 24,
+      "p50": 17.168940909782656,
+      "p90": 27.431115225595573,
+      "median_bias_pct": -17.168940909782656,
+      "passed": false,
+      "planned": 24
+    },
+    "generation/bf16/fp8/bf16": {
+      "n": 24,
+      "p50": 10.390056189570075,
+      "p90": 16.001926752102833,
+      "median_bias_pct": -10.390056189570075,
+      "passed": true,
+      "planned": 24
+    },
+    "generation/bf16/fp8/fp8_block": {
+      "n": 24,
+      "p50": 20.435428611045694,
+      "p90": 22.286282564972744,
+      "median_bias_pct": -20.435428611045694,
+      "passed": false,
+      "planned": 24
+    },
+    "generation/bf16/fp8/nvfp4": {
+      "n": 24,
+      "p50": 18.078747350382137,
+      "p90": 20.875830157303756,
+      "median_bias_pct": -18.078747350382137,
+      "passed": false,
+      "planned": 24
+    }
+  },
+  "worst": {
+    "context/bf16/bf16/bf16": {
+      "case": {
+        "split": "worker_holdout",
+        "phase": "context",
+        "b": 8,
+        "h": 128,
+        "q": 18,
+        "p": 0,
+        "compute": "bf16",
+        "cache": "bf16",
+        "gemm": "bf16",
+        "capture_max_length": 8192
+      },
+      "predicted_us": 124.92154273066636,
+      "measured_us": 157.248046875,
+      "ape_pct": 20.557650658790504,
+      "stages": {
+        "core": {
+          "trace_us": 27.36,
+          "predicted_us": 27.94760147631855,
+          "delta_us": -0.5876014763185502
+        },
+        "current_concat": {
+          "trace_us": 6.336,
+          "predicted_us": 5.541950947289062,
+          "delta_us": 0.7940490527109381
+        },
+        "current_kv_proj": {
+          "trace_us": 9.92,
+          "predicted_us": 6.865008626852737,
+          "delta_us": 3.0549913731472627
+        },
+        "dual_norm": {
+          "trace_us": 2.784,
+          "predicted_us": 3.4801531923956035,
+          "delta_us": -0.6961531923956037
+        },
+        "input_proj": {
+          "trace_us": 14.432,
+          "predicted_us": 7.024718659845151,
+          "delta_us": 7.407281340154849
+        },
+        "kv_update": {
+          "trace_us": 3.2,
+          "predicted_us": 2.6829999987967312,
+          "delta_us": 0.5170000012032689
+        },
+        "output_proj": {
+          "trace_us": 60.254999999999995,
+          "predicted_us": 46.03197847300998,
+          "delta_us": 14.223021526990017
+        },
+        "prefill_output_copy": {
+          "trace_us": 2.688,
+          "predicted_us": 2.598342491205571,
+          "delta_us": 0.08965750879442913
+        },
+        "q_proj": {
+          "trace_us": 20.992,
+          "predicted_us": 9.824366721370255,
+          "delta_us": 11.167633278629745
+        },
+        "qkv_convert": {
+          "trace_us": 0,
+          "predicted_us": 0.0,
+          "delta_us": 0.0
+        },
+        "rope": {
+          "trace_us": 12.288,
+          "predicted_us": 12.92442214358272,
+          "delta_us": -0.6364221435827204
+        },
+        "unattributed": {
+          "trace_us": 0,
+          "predicted_us": 0,
+          "delta_us": 0
+        }
+      }
+    },
+    "context/bf16/bf16/fp8_block": {
+      "case": {
+        "split": "worker_holdout",
+        "phase": "context",
+        "b": 1,
+        "h": 128,
+        "q": 32,
+        "p": 0,
+        "compute": "bf16",
+        "cache": "bf16",
+        "gemm": "fp8_block",
+        "capture_max_length": 8192
+      },
+      "predicted_us": 73.67647956132666,
+      "measured_us": 90.5615234375,
+      "ape_pct": 18.644831971964738,
+      "stages": {
+        "core": {
+          "trace_us": 6.752,
+          "predicted_us": 7.21154605914196,
+          "delta_us": -0.45954605914196023
+        },
+        "current_concat": {
+          "trace_us": 6.049,
+          "predicted_us": 4.219158469453125,
+          "delta_us": 1.8298415305468758
+        },
+        "current_kv_proj": {
+          "trace_us": 10.528,
+          "predicted_us": 7.577809630950225,
+          "delta_us": 2.9501903690497757
+        },
+        "dual_norm": {
+          "trace_us": 2.592,
+          "predicted_us": 3.314657589876133,
+          "delta_us": -0.7226575898761327
+        },
+        "input_proj": {
+          "trace_us": 9.855,
+          "predicted_us": 7.323215260960875,
+          "delta_us": 2.531784739039125
+        },
+        "kv_update": {
+          "trace_us": 2.4,
+          "predicted_us": 2.503999974578619,
+          "delta_us": -0.10399997457861909
+        },
+        "output_proj": {
+          "trace_us": 32.416000000000004,
+          "predicted_us": 23.220087723095855,
+          "delta_us": 9.19591227690415
+        },
+        "prefill_output_copy": {
+          "trace_us": 1.856,
+          "predicted_us": 1.763801805372892,
+          "delta_us": 0.09219819462710799
+        },
+        "q_proj": {
+          "trace_us": 12.705,
+          "predicted_us": 10.8366175668139,
+          "delta_us": 1.8683824331861008
+        },
+        "qkv_convert": {
+          "trace_us": 0,
+          "predicted_us": 0.0,
+          "delta_us": 0.0
+        },
+        "rope": {
+          "trace_us": 5.792,
+          "predicted_us": 5.705585481083078,
+          "delta_us": 0.08641451891692142
+        },
+        "unattributed": {
+          "trace_us": 0,
+          "predicted_us": 0,
+          "delta_us": 0
+        }
+      }
+    },
+    "context/bf16/bf16/nvfp4": {
+      "case": {
+        "split": "worker_holdout",
+        "phase": "context",
+        "b": 1,
+        "h": 128,
+        "q": 32,
+        "p": 0,
+        "compute": "bf16",
+        "cache": "bf16",
+        "gemm": "nvfp4",
+        "capture_max_length": 8192
+      },
+      "predicted_us": 54.44345378812997,
+      "measured_us": 64.0947265625,
+      "ape_pct": 15.057826582595501,
+      "stages": {
+        "core": {
+          "trace_us": 6.56,
+          "predicted_us": 7.21154605914196,
+          "delta_us": -0.6515460591419604
+        },
+        "current_concat": {
+          "trace_us": 5.856,
+          "predicted_us": 4.219158469453125,
+          "delta_us": 1.6368415305468753
+        },
+        "current_kv_proj": {
+          "trace_us": 6.56,
+          "predicted_us": 5.603864505040399,
+          "delta_us": 0.956135494959601
+        },
+        "dual_norm": {
+          "trace_us": 2.496,
+          "predicted_us": 3.314657589876133,
+          "delta_us": -0.8186575898761328
+        },
+        "input_proj": {
+          "trace_us": 6.976,
+          "predicted_us": 5.5040659470329905,
+          "delta_us": 1.4719340529670095
+        },
+        "kv_update": {
+          "trace_us": 2.432,
+          "predicted_us": 2.503999974578619,
+          "delta_us": -0.07199997457861906
+        },
+        "output_proj": {
+          "trace_us": 19.264,
+          "predicted_us": 11.735487909015553,
+          "delta_us": 7.528512090984446
+        },
+        "prefill_output_copy": {
+          "trace_us": 1.632,
+          "predicted_us": 1.763801805372892,
+          "delta_us": -0.1318018053728922
+        },
+        "q_proj": {
+          "trace_us": 8.416,
+          "predicted_us": 6.881286047535223,
+          "delta_us": 1.5347139524647773
+        },
+        "qkv_convert": {
+          "trace_us": 0,
+          "predicted_us": 0.0,
+          "delta_us": 0.0
+        },
+        "rope": {
+          "trace_us": 5.4719999999999995,
+          "predicted_us": 5.705585481083078,
+          "delta_us": -0.23358548108307886
+        },
+        "unattributed": {
+          "trace_us": 0,
+          "predicted_us": 0,
+          "delta_us": 0
+        }
+      }
+    },
+    "context/bf16/fp8/bf16": {
+      "case": {
+        "split": "worker_holdout",
+        "phase": "context",
+        "b": 8,
+        "h": 128,
+        "q": 18,
+        "p": 0,
+        "compute": "bf16",
+        "cache": "fp8",
+        "gemm": "bf16",
+        "capture_max_length": 8192
+      },
+      "predicted_us": 124.9165426925939,
+      "measured_us": 156.640625,
+      "ape_pct": 20.25278072492759,
+      "stages": {
+        "core": {
+          "trace_us": 27.36,
+          "predicted_us": 27.94760147631855,
+          "delta_us": -0.5876014763185502
+        },
+        "current_concat": {
+          "trace_us": 6.368,
+          "predicted_us": 5.541950947289062,
+          "delta_us": 0.8260490527109381
+        },
+        "current_kv_proj": {
+          "trace_us": 9.792,
+          "predicted_us": 6.865008626852737,
+          "delta_us": 2.9269913731472625
+        },
+        "dual_norm": {
+          "trace_us": 2.752,
+          "predicted_us": 3.4801531923956035,
+          "delta_us": -0.7281531923956037
+        },
+        "input_proj": {
+          "trace_us": 13.696,
+          "predicted_us": 7.024718659845151,
+          "delta_us": 6.671281340154849
+        },
+        "kv_update": {
+          "trace_us": 3.68,
+          "predicted_us": 2.6779999607242644,
+          "delta_us": 1.0020000392757358
+        },
+        "output_proj": {
+          "trace_us": 59.967999999999996,
+          "predicted_us": 46.03197847300998,
+          "delta_us": 13.936021526990018
+        },
+        "prefill_output_copy": {
+          "trace_us": 2.784,
+          "predicted_us": 2.598342491205571,
+          "delta_us": 0.18565750879442877
+        },
+        "q_proj": {
+          "trace_us": 20.928,
+          "predicted_us": 9.824366721370255,
+          "delta_us": 11.103633278629745
+        },
+        "qkv_convert": {
+          "trace_us": 0,
+          "predicted_us": 0.0,
+          "delta_us": 0.0
+        },
+        "rope": {
+          "trace_us": 12.512,
+          "predicted_us": 12.92442214358272,
+          "delta_us": -0.4124221435827202
+        },
+        "unattributed": {
+          "trace_us": 0,
+          "predicted_us": 0,
+          "delta_us": 0
+        }
+      }
+    },
+    "context/bf16/fp8/fp8_block": {
+      "case": {
+        "split": "worker_holdout",
+        "phase": "context",
+        "b": 1,
+        "h": 128,
+        "q": 32,
+        "p": 0,
+        "compute": "bf16",
+        "cache": "fp8",
+        "gemm": "fp8_block",
+        "capture_max_length": 8192
+      },
+      "predicted_us": 73.75381286263243,
+      "measured_us": 90.8173828125,
+      "ape_pct": 18.788880962465882,
+      "stages": {
+        "core": {
+          "trace_us": 6.72,
+          "predicted_us": 7.21154605914196,
+          "delta_us": -0.49154605914196026
+        },
+        "current_concat": {
+          "trace_us": 6.272,
+          "predicted_us": 4.219158469453125,
+          "delta_us": 2.0528415305468757
+        },
+        "current_kv_proj": {
+          "trace_us": 10.879999999999999,
+          "predicted_us": 7.577809630950225,
+          "delta_us": 3.3021903690497743
+        },
+        "dual_norm": {
+          "trace_us": 2.56,
+          "predicted_us": 3.314657589876133,
+          "delta_us": -0.7546575898761327
+        },
+        "input_proj": {
+          "trace_us": 9.408,
+          "predicted_us": 7.323215260960875,
+          "delta_us": 2.084784739039124
+        },
+        "kv_update": {
+          "trace_us": 2.528,
+          "predicted_us": 2.58133327588439,
+          "delta_us": -0.05333327588438985
+        },
+        "output_proj": {
+          "trace_us": 32.352000000000004,
+          "predicted_us": 23.220087723095855,
+          "delta_us": 9.13191227690415
+        },
+        "prefill_output_copy": {
+          "trace_us": 1.792,
+          "predicted_us": 1.763801805372892,
+          "delta_us": 0.02819819462710793
+        },
+        "q_proj": {
+          "trace_us": 12.896,
+          "predicted_us": 10.8366175668139,
+          "delta_us": 2.0593824331861015
+        },
+        "qkv_convert": {
+          "trace_us": 0,
+          "predicted_us": 0.0,
+          "delta_us": 0.0
+        },
+        "rope": {
+          "trace_us": 5.792,
+          "predicted_us": 5.705585481083078,
+          "delta_us": 0.08641451891692142
+        },
+        "unattributed": {
+          "trace_us": 0,
+          "predicted_us": 0,
+          "delta_us": 0
+        }
+      }
+    },
+    "context/bf16/fp8/nvfp4": {
+      "case": {
+        "split": "worker_holdout",
+        "phase": "context",
+        "b": 1,
+        "h": 128,
+        "q": 32,
+        "p": 0,
+        "compute": "bf16",
+        "cache": "fp8",
+        "gemm": "nvfp4",
+        "capture_max_length": 8192
+      },
+      "predicted_us": 54.52078708943574,
+      "measured_us": 65.248046875,
+      "ape_pct": 16.4407370018526,
+      "stages": {
+        "core": {
+          "trace_us": 6.72,
+          "predicted_us": 7.21154605914196,
+          "delta_us": -0.49154605914196026
+        },
+        "current_concat": {
+          "trace_us": 5.888,
+          "predicted_us": 4.219158469453125,
+          "delta_us": 1.6688415305468753
+        },
+        "current_kv_proj": {
+          "trace_us": 6.784,
+          "predicted_us": 5.603864505040399,
+          "delta_us": 1.1801354949596012
+        },
+        "dual_norm": {
+          "trace_us": 1.984,
+          "predicted_us": 3.314657589876133,
+          "delta_us": -1.3306575898761328
+        },
+        "input_proj": {
+          "trace_us": 7.168,
+          "predicted_us": 5.5040659470329905,
+          "delta_us": 1.6639340529670097
+        },
+        "kv_update": {
+          "trace_us": 2.976,
+          "predicted_us": 2.58133327588439,
+          "delta_us": 0.3946667241156101
+        },
+        "output_proj": {
+          "trace_us": 18.912,
+          "predicted_us": 11.735487909015553,
+          "delta_us": 7.1765120909844455
+        },
+        "prefill_output_copy": {
+          "trace_us": 1.727,
+          "predicted_us": 1.763801805372892,
+          "delta_us": -0.036801805372892016
+        },
+        "q_proj": {
+          "trace_us": 8.352,
+          "predicted_us": 6.881286047535223,
+          "delta_us": 1.4707139524647772
+        },
+        "qkv_convert": {
+          "trace_us": 0,
+          "predicted_us": 0.0,
+          "delta_us": 0.0
+        },
+        "rope": {
+          "trace_us": 5.6,
+          "predicted_us": 5.705585481083078,
+          "delta_us": -0.10558548108307875
+        },
+        "unattributed": {
+          "trace_us": 0,
+          "predicted_us": 0,
+          "delta_us": 0
+        }
+      }
+    },
+    "context/fp8/fp8/bf16": {
+      "case": {
+        "split": "worker_holdout",
+        "phase": "context",
+        "b": 8,
+        "h": 128,
+        "q": 18,
+        "p": 0,
+        "compute": "fp8",
+        "cache": "fp8",
+        "gemm": "bf16",
+        "capture_max_length": 8192
+      },
+      "predicted_us": 131.26038727684738,
+      "measured_us": 168.576171875,
+      "ape_pct": 22.135859524572933,
+      "stages": {
+        "core": {
+          "trace_us": 25.408,
+          "predicted_us": 22.769112961686112,
+          "delta_us": 2.6388870383138894
+        },
+        "current_concat": {
+          "trace_us": 6.4,
+          "predicted_us": 5.541950947289062,
+          "delta_us": 0.8580490527109381
+        },
+        "current_kv_proj": {
+          "trace_us": 9.696,
+          "predicted_us": 6.865008626852737,
+          "delta_us": 2.8309913731472625
+        },
+        "dual_norm": {
+          "trace_us": 2.913,
+          "predicted_us": 3.4801531923956035,
+          "delta_us": -0.5671531923956037
+        },
+        "input_proj": {
+          "trace_us": 15.04,
+          "predicted_us": 7.024718659845151,
+          "delta_us": 8.015281340154848
+        },
+        "kv_update": {
+          "trace_us": 3.36,
+          "predicted_us": 2.6779999607242644,
+          "delta_us": 0.6820000392757355
+        },
+        "output_proj": {
+          "trace_us": 60.64,
+          "predicted_us": 46.03197847300998,
+          "delta_us": 14.608021526990022
+        },
+        "prefill_output_copy": {
+          "trace_us": 2.592,
+          "predicted_us": 2.598342491205571,
+          "delta_us": -0.006342491205570955
+        },
+        "q_proj": {
+          "trace_us": 20.928,
+          "predicted_us": 9.824366721370255,
+          "delta_us": 11.103633278629745
+        },
+        "qkv_convert": {
+          "trace_us": 13.76,
+          "predicted_us": 11.522333098885913,
+          "delta_us": 2.2376669011140873
+        },
+        "rope": {
+          "trace_us": 12.767,
+          "predicted_us": 12.92442214358272,
+          "delta_us": -0.15742214358272122
+        },
+        "unattributed": {
+          "trace_us": 0,
+          "predicted_us": 0,
+          "delta_us": 0
+        }
+      }
+    },
+    "context/fp8/fp8/fp8_block": {
+      "case": {
+        "split": "worker_holdout",
+        "phase": "context",
+        "b": 1,
+        "h": 128,
+        "q": 32,
+        "p": 0,
+        "compute": "fp8",
+        "cache": "fp8",
+        "gemm": "fp8_block",
+        "capture_max_length": 8192
+      },
+      "predicted_us": 80.05031458682788,
+      "measured_us": 94.3359375,
+      "ape_pct": 15.143351825143114,
+      "stages": {
+        "core": {
+          "trace_us": 6.88,
+          "predicted_us": 7.176047841918836,
+          "delta_us": -0.2960478419188357
+        },
+        "current_concat": {
+          "trace_us": 5.792,
+          "predicted_us": 4.219158469453125,
+          "delta_us": 1.5728415305468753
+        },
+        "current_kv_proj": {
+          "trace_us": 10.432,
+          "predicted_us": 7.577809630950225,
+          "delta_us": 2.8541903690497756
+        },
+        "dual_norm": {
+          "trace_us": 2.528,
+          "predicted_us": 3.314657589876133,
+          "delta_us": -0.7866575898761328
+        },
+        "input_proj": {
+          "trace_us": 9.504,
+          "predicted_us": 7.323215260960875,
+          "delta_us": 2.180784739039124
+        },
+        "kv_update": {
+          "trace_us": 2.56,
+          "predicted_us": 2.58133327588439,
+          "delta_us": -0.021333275884389824
+        },
+        "output_proj": {
+          "trace_us": 28.832,
+          "predicted_us": 23.220087723095855,
+          "delta_us": 5.611912276904146
+        },
+        "prefill_output_copy": {
+          "trace_us": 1.952,
+          "predicted_us": 1.763801805372892,
+          "delta_us": 0.18819819462710785
+        },
+        "q_proj": {
+          "trace_us": 12.544,
+          "predicted_us": 10.8366175668139,
+          "delta_us": 1.7073824331861012
+        },
+        "qkv_convert": {
+          "trace_us": 7.968,
+          "predicted_us": 6.331999941418569,
+          "delta_us": 1.6360000585814314
+        },
+        "rope": {
+          "trace_us": 5.728,
+          "predicted_us": 5.705585481083078,
+          "delta_us": 0.022414518916921367
+        },
+        "unattributed": {
+          "trace_us": 0,
+          "predicted_us": 0,
+          "delta_us": 0
+        }
+      }
+    },
+    "context/fp8/fp8/nvfp4": {
+      "case": {
+        "split": "worker_holdout",
+        "phase": "context",
+        "b": 1,
+        "h": 128,
+        "q": 32,
+        "p": 0,
+        "compute": "fp8",
+        "cache": "fp8",
+        "gemm": "nvfp4",
+        "capture_max_length": 8192
+      },
+      "predicted_us": 60.81728881363119,
+      "measured_us": 75.392578125,
+      "ape_pct": 19.332525394214738,
+      "stages": {
+        "core": {
+          "trace_us": 6.944,
+          "predicted_us": 7.176047841918836,
+          "delta_us": -0.23204784191883565
+        },
+        "current_concat": {
+          "trace_us": 6.272,
+          "predicted_us": 4.219158469453125,
+          "delta_us": 2.0528415305468757
+        },
+        "current_kv_proj": {
+          "trace_us": 6.848,
+          "predicted_us": 5.603864505040399,
+          "delta_us": 1.2441354949596013
+        },
+        "dual_norm": {
+          "trace_us": 2.56,
+          "predicted_us": 3.314657589876133,
+          "delta_us": -0.7546575898761327
+        },
+        "input_proj": {
+          "trace_us": 7.264,
+          "predicted_us": 5.5040659470329905,
+          "delta_us": 1.7599340529670098
+        },
+        "kv_update": {
+          "trace_us": 2.944,
+          "predicted_us": 2.58133327588439,
+          "delta_us": 0.3626667241156101
+        },
+        "output_proj": {
+          "trace_us": 19.616,
+          "predicted_us": 11.735487909015553,
+          "delta_us": 7.880512090984446
+        },
+        "prefill_output_copy": {
+          "trace_us": 1.856,
+          "predicted_us": 1.763801805372892,
+          "delta_us": 0.09219819462710799
+        },
+        "q_proj": {
+          "trace_us": 8.64,
+          "predicted_us": 6.881286047535223,
+          "delta_us": 1.7587139524647775
+        },
+        "qkv_convert": {
+          "trace_us": 7.807,
+          "predicted_us": 6.331999941418569,
+          "delta_us": 1.4750000585814318
+        },
+        "rope": {
+          "trace_us": 5.792,
+          "predicted_us": 5.705585481083078,
+          "delta_us": 0.08641451891692142
+        },
+        "unattributed": {
+          "trace_us": 0,
+          "predicted_us": 0,
+          "delta_us": 0
+        }
+      }
+    },
+    "generation/bf16/bf16/bf16": {
+      "case": {
+        "split": "worker_holdout",
+        "phase": "generation",
+        "b": 2,
+        "h": 128,
+        "q": 1,
+        "p": 2047,
+        "compute": "bf16",
+        "cache": "bf16",
+        "gemm": "bf16",
+        "capture_max_length": 8192
+      },
+      "predicted_us": 89.518309083686,
+      "measured_us": 112.5439453125,
+      "ape_pct": 20.45924031264309,
+      "stages": {
+        "core": {
+          "trace_us": 24.544,
+          "predicted_us": 11.82661168998713,
+          "delta_us": 12.71738831001287
+        },
+        "dual_norm": {
+          "trace_us": 3.072,
+          "predicted_us": 3.2703284106298462,
+          "delta_us": -0.19832841062984619
+        },
+        "input_proj": {
+          "trace_us": 8.672,
+          "predicted_us": 5.846274688126119,
+          "delta_us": 2.8257253118738817
+        },
+        "kv_update": {
+          "trace_us": 2.656,
+          "predicted_us": 2.0031787435940833,
+          "delta_us": 0.6528212564059168
+        },
+        "output_proj": {
+          "trace_us": 44.544000000000004,
+          "predicted_us": 41.40848969698166,
+          "delta_us": 3.135510303018343
+        },
+        "q_absorb": {
+          "trace_us": 5.696,
+          "predicted_us": 5.787999927997589,
+          "delta_us": -0.09199992799758938
+        },
+        "q_prepare": {
+          "trace_us": 2.912,
+          "predicted_us": 3.0255123881417343,
+          "delta_us": -0.11351238814173437
+        },
+        "q_proj": {
+          "trace_us": 16.576,
+          "predicted_us": 8.483763099319901,
+          "delta_us": 8.0922369006801
+        },
+        "rope": {
+          "trace_us": 4.032,
+          "predicted_us": 3.7719685179135314,
+          "delta_us": 0.26003148208646865
+        },
+        "unattributed": {
+          "trace_us": 0,
+          "predicted_us": 0,
+          "delta_us": 0
+        },
+        "v_up": {
+          "trace_us": 5.472,
+          "predicted_us": 4.094181920994412,
+          "delta_us": 1.3778180790055883
+        }
+      }
+    },
+    "generation/bf16/bf16/fp8_block": {
+      "case": {
+        "split": "worker_holdout",
+        "phase": "generation",
+        "b": 2,
+        "h": 128,
+        "q": 1,
+        "p": 1023,
+        "compute": "bf16",
+        "cache": "bf16",
+        "gemm": "fp8_block",
+        "capture_max_length": 8192
+      },
+      "predicted_us": 71.52460551471573,
+      "measured_us": 99.58203125,
+      "ape_pct": 28.175189221483443,
+      "stages": {
+        "core": {
+          "trace_us": 24.288,
+          "predicted_us": 11.298642590320398,
+          "delta_us": 12.989357409679602
+        },
+        "dual_norm": {
+          "trace_us": 3.136,
+          "predicted_us": 3.2703284106298462,
+          "delta_us": -0.13432841062984613
+        },
+        "input_proj": {
+          "trace_us": 10.784,
+          "predicted_us": 7.047052713535927,
+          "delta_us": 3.7369472864640736
+        },
+        "kv_update": {
+          "trace_us": 2.176,
+          "predicted_us": 2.0031787435940833,
+          "delta_us": 0.17282125640591683
+        },
+        "output_proj": {
+          "trace_us": 30.4,
+          "predicted_us": 21.07773584004171,
+          "delta_us": 9.322264159958287
+        },
+        "q_absorb": {
+          "trace_us": 6.816,
+          "predicted_us": 5.787999927997589,
+          "delta_us": 1.0280000720024107
+        },
+        "q_prepare": {
+          "trace_us": 3.232,
+          "predicted_us": 3.0255123881417343,
+          "delta_us": 0.20648761185826592
+        },
+        "q_proj": {
+          "trace_us": 14.367999999999999,
+          "predicted_us": 10.148004461546497,
+          "delta_us": 4.219995538453501
+        },
+        "rope": {
+          "trace_us": 4.128,
+          "predicted_us": 3.7719685179135314,
+          "delta_us": 0.35603148208646873
+        },
+        "unattributed": {
+          "trace_us": 0,
+          "predicted_us": 0,
+          "delta_us": 0
+        },
+        "v_up": {
+          "trace_us": 5.76,
+          "predicted_us": 4.094181920994412,
+          "delta_us": 1.6658180790055876
+        }
+      }
+    },
+    "generation/bf16/bf16/nvfp4": {
+      "case": {
+        "split": "worker_holdout",
+        "phase": "generation",
+        "b": 2,
+        "h": 128,
+        "q": 1,
+        "p": 2047,
+        "compute": "bf16",
+        "cache": "bf16",
+        "gemm": "nvfp4",
+        "capture_max_length": 8192
+      },
+      "predicted_us": 57.90062150284209,
+      "measured_us": 81.6328125,
+      "ape_pct": 29.0718771905083,
+      "stages": {
+        "core": {
+          "trace_us": 25.28,
+          "predicted_us": 11.82661168998713,
+          "delta_us": 13.45338831001287
+        },
+        "dual_norm": {
+          "trace_us": 2.272,
+          "predicted_us": 3.2703284106298462,
+          "delta_us": -0.9983284106298465
+        },
+        "input_proj": {
+          "trace_us": 6.944,
+          "predicted_us": 5.5040659470329905,
+          "delta_us": 1.4399340529670095
+        },
+        "kv_update": {
+          "trace_us": 1.824,
+          "predicted_us": 2.0031787435940833,
+          "delta_us": -0.17917874359408326
+        },
+        "output_proj": {
+          "trace_us": 22.112000000000002,
+          "predicted_us": 11.735487909015553,
+          "delta_us": 10.376512090984448
+        },
+        "q_absorb": {
+          "trace_us": 7.04,
+          "predicted_us": 5.787999927997589,
+          "delta_us": 1.252000072002411
+        },
+        "q_prepare": {
+          "trace_us": 2.88,
+          "predicted_us": 3.0255123881417343,
+          "delta_us": -0.1455123881417344
+        },
+        "q_proj": {
+          "trace_us": 9.184000000000001,
+          "predicted_us": 6.881286047535223,
+          "delta_us": 2.302713952464778
+        },
+        "rope": {
+          "trace_us": 3.904,
+          "predicted_us": 3.7719685179135314,
+          "delta_us": 0.13203148208646853
+        },
+        "unattributed": {
+          "trace_us": 0,
+          "predicted_us": 0,
+          "delta_us": 0
+        },
+        "v_up": {
+          "trace_us": 5.728,
+          "predicted_us": 4.094181920994412,
+          "delta_us": 1.6338180790055876
+        }
+      }
+    },
+    "generation/bf16/fp8/bf16": {
+      "case": {
+        "split": "worker_holdout",
+        "phase": "generation",
+        "b": 32,
+        "h": 128,
+        "q": 1,
+        "p": 3,
+        "compute": "bf16",
+        "cache": "fp8",
+        "gemm": "bf16",
+        "capture_max_length": 8192
+      },
+      "predicted_us": 92.38448728583731,
+      "measured_us": 111.328125,
+      "ape_pct": 17.016039490616308,
+      "stages": {
+        "core": {
+          "trace_us": 14.879999999999999,
+          "predicted_us": 10.133154992113633,
+          "delta_us": 4.746845007886366
+        },
+        "dual_norm": {
+          "trace_us": 2.56,
+          "predicted_us": 3.314657589876133,
+          "delta_us": -0.7546575898761327
+        },
+        "input_proj": {
+          "trace_us": 12.0,
+          "predicted_us": 5.846274688126119,
+          "delta_us": 6.153725311873881
+        },
+        "kv_update": {
+          "trace_us": 2.752,
+          "predicted_us": 2.2786928038862833,
+          "delta_us": 0.4733071961137165
+        },
+        "output_proj": {
+          "trace_us": 46.784,
+          "predicted_us": 41.40848969698166,
+          "delta_us": 5.375510303018338
+        },
+        "q_absorb": {
+          "trace_us": 6.207,
+          "predicted_us": 5.807999987155199,
+          "delta_us": 0.3990000128448008
+        },
+        "q_prepare": {
+          "trace_us": 4.672,
+          "predicted_us": 4.711937994710347,
+          "delta_us": -0.03993799471034709
+        },
+        "q_proj": {
+          "trace_us": 16.769,
+          "predicted_us": 8.483763099319901,
+          "delta_us": 8.285236900680097
+        },
+        "rope": {
+          "trace_us": 5.6,
+          "predicted_us": 5.705585481083078,
+          "delta_us": -0.10558548108307875
+        },
+        "unattributed": {
+          "trace_us": 0,
+          "predicted_us": 0,
+          "delta_us": 0
+        },
+        "v_up": {
+          "trace_us": 5.792,
+          "predicted_us": 4.693930952584949,
+          "delta_us": 1.0980690474150512
+        }
+      }
+    },
+    "generation/bf16/fp8/fp8_block": {
+      "case": {
+        "split": "worker_holdout",
+        "phase": "generation",
+        "b": 2,
+        "h": 128,
+        "q": 1,
+        "p": 2047,
+        "compute": "bf16",
+        "cache": "fp8",
+        "gemm": "fp8_block",
+        "capture_max_length": 8192
+      },
+      "predicted_us": 69.7394353883927,
+      "measured_us": 90.46484375,
+      "ape_pct": 22.909903452530187,
+      "stages": {
+        "core": {
+          "trace_us": 14.816,
+          "predicted_us": 10.629030907845525,
+          "delta_us": 4.1869690921544755
+        },
+        "dual_norm": {
+          "trace_us": 3.552,
+          "predicted_us": 3.2703284106298462,
+          "delta_us": 0.2816715893701538
+        },
+        "input_proj": {
+          "trace_us": 10.816,
+          "predicted_us": 7.047052713535927,
+          "delta_us": 3.7689472864640736
+        },
+        "kv_update": {
+          "trace_us": 2.624,
+          "predicted_us": 2.036219298981835,
+          "delta_us": 0.5877807010181653
+        },
+        "output_proj": {
+          "trace_us": 30.784,
+          "predicted_us": 21.07773584004171,
+          "delta_us": 9.706264159958288
+        },
+        "q_absorb": {
+          "trace_us": 7.072,
+          "predicted_us": 5.787999927997589,
+          "delta_us": 1.284000072002411
+        },
+        "q_prepare": {
+          "trace_us": 1.984,
+          "predicted_us": 1.876913388905825,
+          "delta_us": 0.10708661109417505
+        },
+        "q_proj": {
+          "trace_us": 14.207999999999998,
+          "predicted_us": 10.148004461546497,
+          "delta_us": 4.059995538453501
+        },
+        "rope": {
+          "trace_us": 4.32,
+          "predicted_us": 3.7719685179135314,
+          "delta_us": 0.5480314820864689
+        },
+        "unattributed": {
+          "trace_us": 0,
+          "predicted_us": 0,
+          "delta_us": 0
+        },
+        "v_up": {
+          "trace_us": 5.856,
+          "predicted_us": 4.094181920994412,
+          "delta_us": 1.7618180790055877
+        }
+      }
+    },
+    "generation/bf16/fp8/nvfp4": {
+      "case": {
+        "split": "worker_holdout",
+        "phase": "generation",
+        "b": 2,
+        "h": 128,
+        "q": 1,
+        "p": 2047,
+        "compute": "bf16",
+        "cache": "fp8",
+        "gemm": "nvfp4",
+        "capture_max_length": 8192
+      },
+      "predicted_us": 55.58748227685233,
+      "measured_us": 72.19140625,
+      "ape_pct": 22.99986222133977,
+      "stages": {
+        "core": {
+          "trace_us": 15.36,
+          "predicted_us": 10.629030907845525,
+          "delta_us": 4.730969092154474
+        },
+        "dual_norm": {
+          "trace_us": 2.656,
+          "predicted_us": 3.2703284106298462,
+          "delta_us": -0.6143284106298461
+        },
+        "input_proj": {
+          "trace_us": 7.104,
+          "predicted_us": 5.5040659470329905,
+          "delta_us": 1.5999340529670096
+        },
+        "kv_update": {
+          "trace_us": 2.432,
+          "predicted_us": 2.036219298981835,
+          "delta_us": 0.3957807010181651
+        },
+        "output_proj": {
+          "trace_us": 22.4,
+          "predicted_us": 11.735487909015553,
+          "delta_us": 10.664512090984445
+        },
+        "q_absorb": {
+          "trace_us": 6.944,
+          "predicted_us": 5.787999927997589,
+          "delta_us": 1.1560000720024108
+        },
+        "q_prepare": {
+          "trace_us": 1.792,
+          "predicted_us": 1.876913388905825,
+          "delta_us": -0.0849133889058249
+        },
+        "q_proj": {
+          "trace_us": 9.152000000000001,
+          "predicted_us": 6.881286047535223,
+          "delta_us": 2.270713952464778
+        },
+        "rope": {
+          "trace_us": 3.904,
+          "predicted_us": 3.7719685179135314,
+          "delta_us": 0.13203148208646853
+        },
+        "unattributed": {
+          "trace_us": 0,
+          "predicted_us": 0,
+          "delta_us": 0
+        },
+        "v_up": {
+          "trace_us": 6.08,
+          "predicted_us": 4.094181920994412,
+          "delta_us": 1.985818079005588
+        }
+      }
+    }
+  },
+  "failures": {},
+  "directions": {
+    "context/fp8_block": {
+      "pairs": 72,
+      "informative": 68,
+      "correct": 68,
+      "passed": true,
+      "ratio_error": {
+        "n": 68,
+        "p50": 2.8617886846624527,
+        "p90": 9.292272968066555,
+        "median_bias_pct": -2.667687391921075,
+        "passed": true
+      }
+    },
+    "context/nvfp4": {
+      "pairs": 72,
+      "informative": 72,
+      "correct": 72,
+      "passed": true,
+      "ratio_error": {
+        "n": 72,
+        "p50": 8.306848982054804,
+        "p90": 11.467581261558005,
+        "median_bias_pct": -8.306848982054804,
+        "passed": true
+      }
+    },
+    "generation/fp8_block": {
+      "pairs": 48,
+      "informative": 37,
+      "correct": 37,
+      "passed": true,
+      "ratio_error": {
+        "n": 37,
+        "p50": 9.984267534963486,
+        "p90": 11.834927736651121,
+        "median_bias_pct": 9.984267534963486,
+        "passed": true
+      }
+    },
+    "generation/nvfp4": {
+      "pairs": 48,
+      "informative": 48,
+      "correct": 48,
+      "passed": true,
+      "ratio_error": {
+        "n": 48,
+        "p50": 7.455557936343382,
+        "p90": 10.925173053114417,
+        "median_bias_pct": 7.455557936343382,
+        "passed": true
+      }
+    }
+  },
+  "span_to_busy_median": {
+    "context": 2.0118224795983175,
+    "generation": 1.0035456273374181
+  },
+  "span_errors": {
+    "context": {
+      "n": 216,
+      "p50": 53.06826405689079,
+      "p90": 89.43805775150454,
+      "median_bias_pct": -53.06826405689079,
+      "passed": false
+    },
+    "generation": {
+      "n": 144,
+      "p50": 17.38625105747358,
+      "p90": 24.204963622034388,
+      "median_bias_pct": -17.38625105747358,
+      "passed": false
+    }
+  }
+}

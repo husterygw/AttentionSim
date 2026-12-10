@@ -1,0 +1,1373 @@
+{
+  "rows": [
+    {
+      "shape": [
+        512,
+        1,
+        4
+      ],
+      "core_us": 23.330321617950837,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 8,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 512,
+        "cta_group": 1,
+        "merge": "persistent",
+        "grid": [
+          1,
+          1,
+          512
+        ],
+        "splits": 1,
+        "workers": 512,
+        "max_serial_tiles": 1
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 12.362702969914755
+    },
+    {
+      "shape": [
+        1024,
+        1,
+        8
+      ],
+      "core_us": 44.799311758807725,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 8,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 512,
+        "cta_group": 1,
+        "merge": "persistent",
+        "grid": [
+          1,
+          1,
+          1024
+        ],
+        "splits": 1,
+        "workers": 1024,
+        "max_serial_tiles": 1
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 23.225405926790994
+    },
+    {
+      "shape": [
+        32,
+        1,
+        512
+      ],
+      "core_us": 10.42651625634283,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 8,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 128,
+        "cta_group": 1,
+        "merge": "persistent",
+        "grid": [
+          1,
+          4,
+          32
+        ],
+        "splits": 1,
+        "workers": 128,
+        "max_serial_tiles": 2
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 10.257333429763094
+    },
+    {
+      "shape": [
+        4,
+        1,
+        2048
+      ],
+      "core_us": 11.518842724443003,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 8,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 128,
+        "cta_group": 1,
+        "merge": "inline",
+        "grid": [
+          4,
+          4,
+          4
+        ],
+        "splits": 4,
+        "workers": 64,
+        "max_serial_tiles": 2
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 10.920000097636754
+    },
+    {
+      "shape": [
+        32,
+        1,
+        8192
+      ],
+      "core_us": 66.60317570313785,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 8,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 512,
+        "cta_group": 1,
+        "merge": "inline",
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "splits": 4,
+        "workers": 128,
+        "max_serial_tiles": 8
+      },
+      "dominant": "exposed_page_io",
+      "baseline_us": 88.66562358279889
+    },
+    {
+      "shape": [
+        4,
+        1,
+        131072
+      ],
+      "core_us": 110.81409951177805,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 8,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 512,
+        "cta_group": 1,
+        "merge": "inline",
+        "grid": [
+          37,
+          1,
+          4
+        ],
+        "splits": 37,
+        "workers": 148,
+        "max_serial_tiles": 14
+      },
+      "dominant": "exposed_page_io",
+      "baseline_us": 206.3600046967622
+    },
+    {
+      "shape": [
+        8,
+        2,
+        32
+      ],
+      "core_us": 6.936765897162132,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 8,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 128,
+        "cta_group": 1,
+        "merge": "persistent",
+        "grid": [
+          1,
+          4,
+          8
+        ],
+        "splits": 1,
+        "workers": 32,
+        "max_serial_tiles": 1
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 6.9240001030266285
+    },
+    {
+      "shape": [
+        128,
+        2,
+        64
+      ],
+      "core_us": 9.699156171184368,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 8,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 512,
+        "cta_group": 1,
+        "merge": "persistent",
+        "grid": [
+          1,
+          1,
+          128
+        ],
+        "splits": 1,
+        "workers": 128,
+        "max_serial_tiles": 1
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 6.9240001030266285
+    },
+    {
+      "shape": [
+        4,
+        2,
+        4096
+      ],
+      "core_us": 11.976230534506485,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 8,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 128,
+        "cta_group": 1,
+        "merge": "inline",
+        "grid": [
+          8,
+          4,
+          4
+        ],
+        "splits": 8,
+        "workers": 128,
+        "max_serial_tiles": 2
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 11.680000141495839
+    },
+    {
+      "shape": [
+        1,
+        2,
+        128
+      ],
+      "core_us": 5.9986251549951755,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 8,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 128,
+        "cta_group": 1,
+        "merge": "persistent",
+        "grid": [
+          1,
+          4,
+          1
+        ],
+        "splits": 1,
+        "workers": 4,
+        "max_serial_tiles": 1
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 10.064000176498666
+    },
+    {
+      "shape": [
+        2,
+        2,
+        32768
+      ],
+      "core_us": 22.586261215203372,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 8,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 512,
+        "cta_group": 1,
+        "merge": "inline",
+        "grid": [
+          64,
+          1,
+          2
+        ],
+        "splits": 64,
+        "workers": 128,
+        "max_serial_tiles": 2
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 55.64000117010437
+    },
+    {
+      "shape": [
+        32,
+        2,
+        16384
+      ],
+      "core_us": 122.24200495704584,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 8,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 512,
+        "cta_group": 1,
+        "merge": "inline",
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "splits": 4,
+        "workers": 128,
+        "max_serial_tiles": 16
+      },
+      "dominant": "exposed_page_io",
+      "baseline_us": 175.5672472378088
+    },
+    {
+      "shape": [
+        512,
+        4,
+        16
+      ],
+      "core_us": 23.798188609640636,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 8,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 512,
+        "cta_group": 1,
+        "merge": "persistent",
+        "grid": [
+          1,
+          1,
+          512
+        ],
+        "splits": 1,
+        "workers": 512,
+        "max_serial_tiles": 1
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 12.362702969914755
+    },
+    {
+      "shape": [
+        4,
+        4,
+        2
+      ],
+      "core_us": 6.875473014176441,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 8,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 128,
+        "cta_group": 1,
+        "merge": "persistent",
+        "grid": [
+          1,
+          4,
+          4
+        ],
+        "splits": 1,
+        "workers": 16,
+        "max_serial_tiles": 1
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 6.9240001030266285
+    },
+    {
+      "shape": [
+        64,
+        4,
+        4096
+      ],
+      "core_us": 68.64673134163942,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 8,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 512,
+        "cta_group": 1,
+        "merge": "inline",
+        "grid": [
+          2,
+          1,
+          64
+        ],
+        "splits": 2,
+        "workers": 128,
+        "max_serial_tiles": 8
+      },
+      "dominant": "exposed_page_io",
+      "baseline_us": 88.82618831377523
+    },
+    {
+      "shape": [
+        128,
+        4,
+        512
+      ],
+      "core_us": 16.2068326294782,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 8,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 512,
+        "cta_group": 1,
+        "merge": "persistent",
+        "grid": [
+          1,
+          1,
+          128
+        ],
+        "splits": 1,
+        "workers": 128,
+        "max_serial_tiles": 2
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 23.682054629348016
+    },
+    {
+      "shape": [
+        4,
+        4,
+        8192
+      ],
+      "core_us": 14.619556743331042,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 8,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 256,
+        "cta_group": 1,
+        "merge": "inline",
+        "grid": [
+          16,
+          2,
+          4
+        ],
+        "splits": 16,
+        "workers": 128,
+        "max_serial_tiles": 2
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 17.960000288439915
+    },
+    {
+      "shape": [
+        1,
+        4,
+        131072
+      ],
+      "core_us": 44.06876520439928,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 8,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 256,
+        "cta_group": 1,
+        "merge": "inline",
+        "grid": [
+          74,
+          2,
+          1
+        ],
+        "splits": 74,
+        "workers": 148,
+        "max_serial_tiles": 7
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 206.3600046967622
+    },
+    {
+      "shape": [
+        1,
+        8,
+        32
+      ],
+      "core_us": 6.62065642067267,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 8,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 128,
+        "cta_group": 1,
+        "merge": "persistent",
+        "grid": [
+          1,
+          4,
+          1
+        ],
+        "splits": 1,
+        "workers": 4,
+        "max_serial_tiles": 1
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 6.9240001030266285
+    },
+    {
+      "shape": [
+        16,
+        8,
+        64
+      ],
+      "core_us": 7.207017927839333,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 8,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 128,
+        "cta_group": 1,
+        "merge": "persistent",
+        "grid": [
+          1,
+          4,
+          16
+        ],
+        "splits": 1,
+        "workers": 64,
+        "max_serial_tiles": 1
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 6.9240001030266285
+    },
+    {
+      "shape": [
+        8,
+        8,
+        2048
+      ],
+      "core_us": 14.410516246890527,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 8,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 128,
+        "cta_group": 1,
+        "merge": "inline",
+        "grid": [
+          4,
+          4,
+          8
+        ],
+        "splits": 4,
+        "workers": 128,
+        "max_serial_tiles": 2
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 10.920000097636754
+    },
+    {
+      "shape": [
+        1024,
+        8,
+        512
+      ],
+      "core_us": 116.79641145946923,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 8,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 512,
+        "cta_group": 1,
+        "merge": "persistent",
+        "grid": [
+          1,
+          1,
+          1024
+        ],
+        "splits": 1,
+        "workers": 1024,
+        "max_serial_tiles": 2
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 175.30324732305834
+    },
+    {
+      "shape": [
+        1,
+        8,
+        8192
+      ],
+      "core_us": 10.951223767387537,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 8,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 128,
+        "cta_group": 1,
+        "merge": "inline",
+        "grid": [
+          16,
+          4,
+          1
+        ],
+        "splits": 16,
+        "workers": 64,
+        "max_serial_tiles": 2
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 17.960000288439915
+    },
+    {
+      "shape": [
+        16,
+        8,
+        65536
+      ],
+      "core_us": 214.54185048379378,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 8,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 512,
+        "cta_group": 1,
+        "merge": "inline",
+        "grid": [
+          9,
+          1,
+          16
+        ],
+        "splits": 9,
+        "workers": 144,
+        "max_serial_tiles": 29
+      },
+      "dominant": "exposed_page_io",
+      "baseline_us": 349.81410237595617
+    },
+    {
+      "shape": [
+        16,
+        16,
+        16
+      ],
+      "core_us": 7.59012001315396,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 16,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 128,
+        "cta_group": 1,
+        "merge": "persistent",
+        "grid": [
+          1,
+          4,
+          16
+        ],
+        "splits": 1,
+        "workers": 64,
+        "max_serial_tiles": 1
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 6.9240001030266285
+    },
+    {
+      "shape": [
+        2,
+        16,
+        4
+      ],
+      "core_us": 6.922369304948229,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 16,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 128,
+        "cta_group": 1,
+        "merge": "persistent",
+        "grid": [
+          1,
+          4,
+          2
+        ],
+        "splits": 1,
+        "workers": 8,
+        "max_serial_tiles": 1
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 6.9240001030266285
+    },
+    {
+      "shape": [
+        512,
+        16,
+        512
+      ],
+      "core_us": 61.83176981652909,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 16,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 512,
+        "cta_group": 1,
+        "merge": "persistent",
+        "grid": [
+          1,
+          1,
+          512
+        ],
+        "splits": 1,
+        "workers": 512,
+        "max_serial_tiles": 2
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 89.10726755522091
+    },
+    {
+      "shape": [
+        256,
+        16,
+        1024
+      ],
+      "core_us": 58.80318222785175,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 16,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 512,
+        "cta_group": 1,
+        "merge": "persistent",
+        "grid": [
+          1,
+          1,
+          256
+        ],
+        "splits": 1,
+        "workers": 256,
+        "max_serial_tiles": 4
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 88.40162366804843
+    },
+    {
+      "shape": [
+        32,
+        16,
+        32768
+      ],
+      "core_us": 237.72870860004383,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 16,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 512,
+        "cta_group": 1,
+        "merge": "inline",
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "splits": 4,
+        "workers": 128,
+        "max_serial_tiles": 32
+      },
+      "dominant": "exposed_page_io",
+      "baseline_us": 350.5217101188342
+    },
+    {
+      "shape": [
+        8,
+        16,
+        16384
+      ],
+      "core_us": 38.61590348590312,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 16,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 512,
+        "cta_group": 1,
+        "merge": "inline",
+        "grid": [
+          18,
+          1,
+          8
+        ],
+        "splits": 18,
+        "workers": 144,
+        "max_serial_tiles": 4
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 49.08845576963134
+    },
+    {
+      "shape": [
+        256,
+        32,
+        2
+      ],
+      "core_us": 24.635766183321568,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 16,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 512,
+        "cta_group": 1,
+        "merge": "persistent",
+        "grid": [
+          1,
+          2,
+          256
+        ],
+        "splits": 1,
+        "workers": 512,
+        "max_serial_tiles": 1
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 9.417838184162974
+    },
+    {
+      "shape": [
+        128,
+        32,
+        8
+      ],
+      "core_us": 14.525171737620164,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 16,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 512,
+        "cta_group": 1,
+        "merge": "persistent",
+        "grid": [
+          1,
+          2,
+          128
+        ],
+        "splits": 1,
+        "workers": 256,
+        "max_serial_tiles": 1
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 8.956000208854675
+    },
+    {
+      "shape": [
+        128,
+        32,
+        512
+      ],
+      "core_us": 24.599964713182256,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 16,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 512,
+        "cta_group": 1,
+        "merge": "persistent",
+        "grid": [
+          1,
+          2,
+          128
+        ],
+        "splits": 1,
+        "workers": 256,
+        "max_serial_tiles": 2
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 36.82454231799253
+    },
+    {
+      "shape": [
+        1,
+        32,
+        256
+      ],
+      "core_us": 7.031249953575379,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 16,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 128,
+        "cta_group": 1,
+        "merge": "persistent",
+        "grid": [
+          1,
+          8,
+          1
+        ],
+        "splits": 1,
+        "workers": 8,
+        "max_serial_tiles": 1
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 13.58550033182837
+    },
+    {
+      "shape": [
+        2,
+        32,
+        16384
+      ],
+      "core_us": 17.952584476741393,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 16,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 512,
+        "cta_group": 1,
+        "merge": "inline",
+        "grid": [
+          32,
+          2,
+          2
+        ],
+        "splits": 32,
+        "workers": 128,
+        "max_serial_tiles": 2
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 42.61450152262114
+    },
+    {
+      "shape": [
+        8,
+        32,
+        8192
+      ],
+      "core_us": 30.04865979005489,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 16,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 512,
+        "cta_group": 1,
+        "merge": "inline",
+        "grid": [
+          9,
+          2,
+          8
+        ],
+        "splits": 9,
+        "workers": 144,
+        "max_serial_tiles": 4
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 37.517264456158856
+    },
+    {
+      "shape": [
+        2,
+        64,
+        8
+      ],
+      "core_us": 7.096047422997742,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 16,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 128,
+        "cta_group": 1,
+        "merge": "persistent",
+        "grid": [
+          1,
+          16,
+          2
+        ],
+        "splits": 1,
+        "workers": 32,
+        "max_serial_tiles": 1
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 13.283999636769295
+    },
+    {
+      "shape": [
+        512,
+        64,
+        4
+      ],
+      "core_us": 26.033891870022668,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 64,
+        "token_tile": 128,
+        "page_size": 64,
+        "v_per_cta": 512,
+        "cta_group": 1,
+        "merge": "persistent",
+        "grid": [
+          1,
+          1,
+          512
+        ],
+        "splits": 1,
+        "workers": 512,
+        "max_serial_tiles": 1
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 23.863675318205274
+    },
+    {
+      "shape": [
+        32,
+        64,
+        512
+      ],
+      "core_us": 14.160676609212736,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 16,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 512,
+        "cta_group": 1,
+        "merge": "persistent",
+        "grid": [
+          1,
+          4,
+          32
+        ],
+        "splits": 1,
+        "workers": 128,
+        "max_serial_tiles": 2
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 22.188571655885777
+    },
+    {
+      "shape": [
+        2,
+        64,
+        256
+      ],
+      "core_us": 7.201531228332669,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 16,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 128,
+        "cta_group": 1,
+        "merge": "persistent",
+        "grid": [
+          1,
+          16,
+          2
+        ],
+        "splits": 1,
+        "workers": 32,
+        "max_serial_tiles": 1
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 19.862661705308316
+    },
+    {
+      "shape": [
+        8,
+        64,
+        16384
+      ],
+      "core_us": 50.37142422826141,
+      "schedule": {
+        "reduction_grid": [
+          8,
+          1,
+          8
+        ],
+        "status": "source_derived",
+        "head_tile": 64,
+        "token_tile": 128,
+        "page_size": 64,
+        "v_per_cta": 512,
+        "cta_group": 1,
+        "merge": "separate",
+        "grid": [
+          18,
+          1,
+          8
+        ],
+        "splits": 18,
+        "workers": 144,
+        "max_serial_tiles": 8
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 102.70031709033915
+    },
+    {
+      "shape": [
+        4,
+        64,
+        32768
+      ],
+      "core_us": 47.951980751190185,
+      "schedule": {
+        "reduction_grid": [
+          8,
+          1,
+          4
+        ],
+        "status": "source_derived",
+        "head_tile": 64,
+        "token_tile": 128,
+        "page_size": 64,
+        "v_per_cta": 512,
+        "cta_group": 1,
+        "merge": "separate",
+        "grid": [
+          37,
+          1,
+          4
+        ],
+        "splits": 37,
+        "workers": 148,
+        "max_serial_tiles": 7
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 114.78018758468508
+    },
+    {
+      "shape": [
+        32,
+        128,
+        16
+      ],
+      "core_us": 9.827177827709486,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 64,
+        "token_tile": 128,
+        "page_size": 64,
+        "v_per_cta": 256,
+        "cta_group": 2,
+        "merge": "persistent",
+        "grid": [
+          2,
+          1,
+          32
+        ],
+        "splits": 1,
+        "workers": 64,
+        "max_serial_tiles": 1
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 13.283999636769295
+    },
+    {
+      "shape": [
+        1024,
+        128,
+        32
+      ],
+      "core_us": 87.74229308630322,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 64,
+        "token_tile": 128,
+        "page_size": 64,
+        "v_per_cta": 256,
+        "cta_group": 2,
+        "merge": "persistent",
+        "grid": [
+          2,
+          1,
+          1024
+        ],
+        "splits": 1,
+        "workers": 2048,
+        "max_serial_tiles": 1
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 90.95470123370555
+    },
+    {
+      "shape": [
+        4,
+        128,
+        2048
+      ],
+      "core_us": 20.507349364943025,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 16,
+        "token_tile": 256,
+        "page_size": 64,
+        "v_per_cta": 512,
+        "cta_group": 1,
+        "merge": "inline",
+        "grid": [
+          4,
+          8,
+          4
+        ],
+        "splits": 4,
+        "workers": 128,
+        "max_serial_tiles": 2
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 21.594837367506898
+    },
+    {
+      "shape": [
+        64,
+        128,
+        4096
+      ],
+      "core_us": 84.24574316967757,
+      "schedule": {
+        "reduction_grid": null,
+        "status": "source_derived",
+        "head_tile": 64,
+        "token_tile": 128,
+        "page_size": 64,
+        "v_per_cta": 256,
+        "cta_group": 2,
+        "merge": "persistent",
+        "grid": [
+          2,
+          1,
+          64
+        ],
+        "splits": 1,
+        "workers": 128,
+        "max_serial_tiles": 32
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 368.3761840045452
+    },
+    {
+      "shape": [
+        2,
+        128,
+        32768
+      ],
+      "core_us": 31.112237774240043,
+      "schedule": {
+        "reduction_grid": [
+          8,
+          2,
+          2
+        ],
+        "status": "source_derived",
+        "head_tile": 64,
+        "token_tile": 128,
+        "page_size": 64,
+        "v_per_cta": 256,
+        "cta_group": 2,
+        "merge": "separate",
+        "grid": [
+          74,
+          1,
+          2
+        ],
+        "splits": 37,
+        "workers": 148,
+        "max_serial_tiles": 7
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 112.09783586810363
+    },
+    {
+      "shape": [
+        32,
+        128,
+        8192
+      ],
+      "core_us": 106.5337438464585,
+      "schedule": {
+        "reduction_grid": [
+          4,
+          2,
+          32
+        ],
+        "status": "source_derived",
+        "head_tile": 64,
+        "token_tile": 128,
+        "page_size": 64,
+        "v_per_cta": 256,
+        "cta_group": 2,
+        "merge": "separate",
+        "grid": [
+          4,
+          1,
+          32
+        ],
+        "splits": 2,
+        "workers": 128,
+        "max_serial_tiles": 32
+      },
+      "dominant": "resident_mainloop",
+      "baseline_us": 366.11183922733557
+    }
+  ],
+  "suite_id": "770eb74a8bfb14e0cd353929e700e6658bc8460a1d088d2562a637e222501792",
+  "profile_id": "a958edb8973d968d94eb43c3e5f2757300626db546c78d2d919a9f5c91c5b2c0",
+  "solver_sha256": "46f44cbea9315ce2ee01006d9e3133656babebd0066a4a0591e3ac20a0346e6a",
+  "boundary": "prepared_absorbed_mla_decode_core",
+  "source_sha256": {
+    "worker": "21df0da237a81fe81b991082a8e12f59299acd0c443e06f23f6fd607c7d008f5",
+    "scheduler": "d30ce37d98da8b7aa42d682c3b10d9ba5ccd747f9ce942ef265256277a2e04a8"
+  },
+  "id": "d6f5b78be16d3755d89f9b5bf00269b98276c1f7a5bade82a28f3f1af542b3f8"
+}

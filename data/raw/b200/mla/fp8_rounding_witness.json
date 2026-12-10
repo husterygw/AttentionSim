@@ -1,0 +1,23 @@
+{
+  "seed": 9541,
+  "element_check": {
+    "max_abs_reference_error": 0.05864727202286271,
+    "mismatched_elements": 1,
+    "checked_elements": 1024,
+    "within_reference_tolerance": false
+  },
+  "misses": [
+    {
+      "batch": 127,
+      "head": 31,
+      "channel": 487,
+      "bf16_inputs_fp64": 0.10088007516500391,
+      "encoded_inputs_fp64": 0.09087383452286271,
+      "rounded_output_bf16": 0.0908203125,
+      "native": 0.0322265625,
+      "limit": 0.05136116841660039
+    }
+  ],
+  "assertions": "quantized Q and newly written KV matched byte-for-byte; reference uses decoded E4M3 inputs and FP64 softmax/PV",
+  "id": "a262747254375f00c5fac09184b71949aa343015bd7e136b9d3845a22b0631a8"
+}

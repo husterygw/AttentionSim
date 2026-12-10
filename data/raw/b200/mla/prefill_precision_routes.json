@@ -1,0 +1,436 @@
+{
+  "rows": [
+    {
+      "shape": [
+        3,
+        4,
+        37
+      ],
+      "mode": "bf16",
+      "backend": "FLASH_ATTN",
+      "input_dtype": "torch.bfloat16",
+      "output_dtype": "torch.bfloat16",
+      "strides": [
+        [
+          768,
+          192,
+          1
+        ],
+        [
+          768,
+          192,
+          1
+        ],
+        [
+          1024,
+          256,
+          1
+        ]
+      ],
+      "numerics": {
+        "checked": 768,
+        "mismatched": 0,
+        "max_abs": 0.0021589390883921533
+      },
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            12,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "shape": [
+        3,
+        4,
+        37
+      ],
+      "mode": "fp8_cache",
+      "backend": "FLASH_ATTN",
+      "input_dtype": "torch.bfloat16",
+      "output_dtype": "torch.bfloat16",
+      "strides": [
+        [
+          768,
+          192,
+          1
+        ],
+        [
+          768,
+          192,
+          1
+        ],
+        [
+          1024,
+          256,
+          1
+        ]
+      ],
+      "numerics": {
+        "checked": 768,
+        "mismatched": 0,
+        "max_abs": 0.0021589390883921533
+      },
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            12,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "shape": [
+        3,
+        4,
+        37
+      ],
+      "mode": "fp8_compute",
+      "backend": "TRTLLM_RAGGED",
+      "input_dtype": "torch.float8_e4m3fn",
+      "output_dtype": "torch.bfloat16",
+      "strides": [
+        [
+          768,
+          192,
+          1
+        ],
+        [
+          768,
+          192,
+          1
+        ],
+        [
+          512,
+          128,
+          1
+        ]
+      ],
+      "numerics": {
+        "checked": 768,
+        "mismatched": 0,
+        "max_abs": 0.021567830430513107
+      },
+      "launches": [
+        {
+          "name": "fmhaSm100aKernel_QkvE4m3OBfloat16HQk192HV128SeparateQkvCausalVarSeqQ256Kv128PersistentContext",
+          "grid": [
+            1,
+            4,
+            3
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "shape": [
+        2,
+        8,
+        641
+      ],
+      "mode": "bf16",
+      "backend": "FLASH_ATTN",
+      "input_dtype": "torch.bfloat16",
+      "output_dtype": "torch.bfloat16",
+      "strides": [
+        [
+          1536,
+          192,
+          1
+        ],
+        [
+          1536,
+          192,
+          1
+        ],
+        [
+          2048,
+          256,
+          1
+        ]
+      ],
+      "numerics": {
+        "checked": 1024,
+        "mismatched": 0,
+        "max_abs": 0.0014708100127640011
+      },
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            56,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "shape": [
+        2,
+        8,
+        641
+      ],
+      "mode": "fp8_cache",
+      "backend": "FLASH_ATTN",
+      "input_dtype": "torch.bfloat16",
+      "output_dtype": "torch.bfloat16",
+      "strides": [
+        [
+          1536,
+          192,
+          1
+        ],
+        [
+          1536,
+          192,
+          1
+        ],
+        [
+          2048,
+          256,
+          1
+        ]
+      ],
+      "numerics": {
+        "checked": 1024,
+        "mismatched": 0,
+        "max_abs": 0.0014708100127640011
+      },
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            56,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "shape": [
+        2,
+        8,
+        641
+      ],
+      "mode": "fp8_compute",
+      "backend": "TRTLLM_RAGGED",
+      "input_dtype": "torch.float8_e4m3fn",
+      "output_dtype": "torch.bfloat16",
+      "strides": [
+        [
+          1536,
+          192,
+          1
+        ],
+        [
+          1536,
+          192,
+          1
+        ],
+        [
+          1024,
+          128,
+          1
+        ]
+      ],
+      "numerics": {
+        "checked": 1024,
+        "mismatched": 0,
+        "max_abs": 0.0082498377430818
+      },
+      "launches": [
+        {
+          "name": "fmhaSm100aKernel_QkvE4m3OBfloat16HQk192HV128SeparateQkvCausalVarSeqQ256Kv128PersistentContext",
+          "grid": [
+            3,
+            8,
+            2
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "shape": [
+        1,
+        2,
+        4993
+      ],
+      "mode": "bf16",
+      "backend": "FLASH_ATTN",
+      "input_dtype": "torch.bfloat16",
+      "output_dtype": "torch.bfloat16",
+      "strides": [
+        [
+          384,
+          192,
+          1
+        ],
+        [
+          384,
+          192,
+          1
+        ],
+        [
+          512,
+          256,
+          1
+        ]
+      ],
+      "numerics": {
+        "checked": 1024,
+        "mismatched": 0,
+        "max_abs": 0.0009342080298759825
+      },
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            40,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "shape": [
+        1,
+        2,
+        4993
+      ],
+      "mode": "fp8_cache",
+      "backend": "FLASH_ATTN",
+      "input_dtype": "torch.bfloat16",
+      "output_dtype": "torch.bfloat16",
+      "strides": [
+        [
+          384,
+          192,
+          1
+        ],
+        [
+          384,
+          192,
+          1
+        ],
+        [
+          512,
+          256,
+          1
+        ]
+      ],
+      "numerics": {
+        "checked": 1024,
+        "mismatched": 0,
+        "max_abs": 0.0009342080298759825
+      },
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            40,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "shape": [
+        1,
+        2,
+        4993
+      ],
+      "mode": "fp8_compute",
+      "backend": "TRTLLM_RAGGED",
+      "input_dtype": "torch.float8_e4m3fn",
+      "output_dtype": "torch.bfloat16",
+      "strides": [
+        [
+          384,
+          192,
+          1
+        ],
+        [
+          384,
+          192,
+          1
+        ],
+        [
+          256,
+          128,
+          1
+        ]
+      ],
+      "numerics": {
+        "checked": 1024,
+        "mismatched": 0,
+        "max_abs": 0.00940017204968685
+      },
+      "launches": [
+        {
+          "name": "fmhaSm100aKernel_QkvE4m3OBfloat16HQk192HV128SeparateQkvCausalVarSeqQ256Kv128PersistentContext",
+          "grid": [
+            20,
+            2,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

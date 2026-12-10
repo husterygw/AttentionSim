@@ -1,0 +1,3109 @@
+{
+  "source_sha256": "85f94041877d5a0546b7c8154cfd58929652ac464999d213a45951bdc9ea1c12",
+  "archive_rows_sha256": "19b78717f5f6fe8f48136ab036a868b9d2abb97e22b4b172fd1da184390fd785",
+  "inventory": {
+    "first_profile": {
+      "total": 74,
+      "by_service": {
+        "dense-1-bf16-chunk": 4,
+        "dense-1-bf16-prefill": 4,
+        "dense-1-fp8-chunk": 4,
+        "dense-1-fp8-prefill": 4,
+        "dense-32-bf16-chunk": 5,
+        "dense-32-bf16-decode": 4,
+        "dense-32-bf16-prefill": 4,
+        "dense-32-fp8-chunk": 5,
+        "dense-32-fp8-decode": 4,
+        "dense-32-fp8-prefill": 4,
+        "dense-8-bf16-chunk": 4,
+        "dense-8-bf16-decode": 4,
+        "dense-8-bf16-prefill": 4,
+        "dense-8-fp8-chunk": 5,
+        "dense-8-fp8-decode": 4,
+        "dense-8-fp8-prefill": 4,
+        "gdn-prompt-batched": 3,
+        "gdn-prompt-single": 2,
+        "kda-decode": 2
+      }
+    },
+    "followup_profile": {
+      "total": 61,
+      "by_service": {
+        "dsa-bf16-h128-chunk/core": 5,
+        "dsa-bf16-h128-decode/core": 4,
+        "dsa-fp8-h128-chunk/core": 5,
+        "kimi-gated-decode/core": 4,
+        "kimi-kda-prefill/core": 3,
+        "mla-history-chunk/current": 3,
+        "mla-history-chunk/history": 3,
+        "mla-history-chunk/merge": 2,
+        "v4-c128-prefill/core": 3,
+        "v4-c4-chunk/core": 3,
+        "v4-c4-prefill/core": 3,
+        "v4-swa-chunk/core": 3,
+        "v4-swa-prefill/core": 3,
+        "v41-c1-prefill/core": 3,
+        "v41-c2-prefill/core": 3,
+        "v41-swa-prefill/core": 3,
+        "mqa-fp8/cga": 5,
+        "mqa-fp8/static": 3
+      }
+    },
+    "gdn_packed_reused_core": 2,
+    "module_scope": "route-local coefficients only; projection GEMM and glue are reused"
+  },
+  "sparse_worker": {
+    "v4-swa-prefill": {
+      "n": 24,
+      "p50": 2.437203997263937,
+      "p90": 5.607686127969928,
+      "median_absolute_us": 0.8617353310415767,
+      "worst": {
+        "case": {
+          "kind": "v4",
+          "cohort": "v4-swa-prefill",
+          "phase": "prefill",
+          "b": 1,
+          "q": 127,
+          "p": 0,
+          "id": "v4-swa-prefill-prefill-b1-q127-p0",
+          "ratio": 0
+        },
+        "predicted_us": 9.431747828269861,
+        "actual_us": 11.0712890625,
+        "samples_us": [
+          11.072265625,
+          10.9443359375,
+          11.0712890625
+        ]
+      },
+      "planned": 24,
+      "directions": {
+        "total": 38,
+        "resolved": 36,
+        "correct": 35
+      },
+      "passed": true,
+      "rejected": {},
+      "worker_gather_matches": 0,
+      "worker_gather_median_us": null
+    },
+    "v4-c4-prefill": {
+      "n": 24,
+      "p50": 2.028991937742858,
+      "p90": 6.974288521929104,
+      "median_absolute_us": 0.894834602619051,
+      "worst": {
+        "case": {
+          "kind": "v4",
+          "cohort": "v4-c4-prefill",
+          "phase": "prefill",
+          "b": 1,
+          "q": 1409,
+          "p": 0,
+          "id": "v4-c4-prefill-prefill-b1-q1409-p0",
+          "ratio": 4,
+          "cache_block_size": 256
+        },
+        "predicted_us": 83.4543998009796,
+        "actual_us": 91.9677734375,
+        "samples_us": [
+          91.9033203125,
+          92.0,
+          91.9677734375
+        ]
+      },
+      "planned": 24,
+      "directions": {
+        "total": 38,
+        "resolved": 35,
+        "correct": 35
+      },
+      "passed": true,
+      "rejected": {},
+      "worker_gather_matches": 0,
+      "worker_gather_median_us": null
+    },
+    "v41-swa-prefill": {
+      "n": 24,
+      "p50": 2.4071052165778486,
+      "p90": 6.170127114923411,
+      "median_absolute_us": 1.3354324621085265,
+      "worst": {
+        "case": {
+          "kind": "v41",
+          "cohort": "v41-swa-prefill",
+          "phase": "prefill",
+          "b": 1,
+          "q": 127,
+          "p": 0,
+          "id": "v41-swa-prefill-prefill-b1-q127-p0",
+          "ratio": 0
+        },
+        "predicted_us": 8.905894951612675,
+        "actual_us": 9.984375,
+        "samples_us": [
+          9.984375,
+          9.7275390625,
+          10.0478515625
+        ]
+      },
+      "planned": 24,
+      "directions": {
+        "total": 38,
+        "resolved": 35,
+        "correct": 35
+      },
+      "passed": true,
+      "rejected": {},
+      "worker_gather_matches": 24,
+      "worker_gather_median_us": 3.05615234375
+    },
+    "v41-c1-prefill": {
+      "n": 24,
+      "p50": 7.870882917709205,
+      "p90": 17.076740887644252,
+      "median_absolute_us": 1.5924260697117614,
+      "worst": {
+        "case": {
+          "kind": "v41",
+          "cohort": "v41-c1-prefill",
+          "phase": "prefill",
+          "b": 1,
+          "q": 1409,
+          "p": 0,
+          "id": "v41-c1-prefill-prefill-b1-q1409-p0",
+          "ratio": 1
+        },
+        "predicted_us": 112.21343834859532,
+        "actual_us": 189.248046875,
+        "samples_us": [
+          190.84765625,
+          186.3359375,
+          189.248046875
+        ]
+      },
+      "planned": 24,
+      "directions": {
+        "total": 38,
+        "resolved": 37,
+        "correct": 37
+      },
+      "passed": true,
+      "rejected": {},
+      "worker_gather_matches": 24,
+      "worker_gather_median_us": 5.9521484375
+    },
+    "v41-c2-prefill": {
+      "n": 24,
+      "p50": 3.737088992963966,
+      "p90": 18.787793735184593,
+      "median_absolute_us": 1.1604194279460671,
+      "worst": {
+        "case": {
+          "kind": "v41",
+          "cohort": "v41-c2-prefill",
+          "phase": "prefill",
+          "b": 1,
+          "q": 1409,
+          "p": 0,
+          "id": "v41-c2-prefill-prefill-b1-q1409-p0",
+          "ratio": 2
+        },
+        "predicted_us": 98.68272025011531,
+        "actual_us": 157.34375,
+        "samples_us": [
+          137.3134765625,
+          157.34375,
+          158.2080078125
+        ]
+      },
+      "planned": 24,
+      "directions": {
+        "total": 38,
+        "resolved": 35,
+        "correct": 35
+      },
+      "passed": true,
+      "rejected": {},
+      "worker_gather_matches": 24,
+      "worker_gather_median_us": 5.68017578125
+    }
+  },
+  "v41_independent_gather": {
+    "mxfp8": {
+      "shapes": 72,
+      "packed_bytes": [
+        67056,
+        5951616
+      ],
+      "workspace_bytes": [
+        130048,
+        11542528
+      ],
+      "median_us": 2.0484999999999998,
+      "kernels": [
+        "kernel_cutlass_device_kernel_tensorptrbf16gmemalign32o512i64div16i64div161_tensorptri8gmemalign32o32512i64div325121_tensorptri8gmemalign32o3216i64div32161_tensorptri32gmemo1_tensorptri32__0"
+      ]
+    },
+    "nvfp4": {
+      "shapes": 48,
+      "packed_bytes": [
+        18144,
+        3246336
+      ],
+      "workspace_bytes": [
+        64512,
+        11542528
+      ],
+      "median_us": 2.1595,
+      "kernels": [
+        "_dequantize_and_gather_k_nvfp4_kernel"
+      ]
+    }
+  },
+  "v41_extended_diagnostic": {
+    "scores": {
+      "v41-c1-chunk/prefill_bf16_workspace": {
+        "n": 24,
+        "p50": 20.543268647533694,
+        "p90": 62.104656639531285,
+        "median_absolute_us": 23.81824676102919,
+        "worst": {
+          "case": {
+            "kind": "v41",
+            "cohort": "v41-c1-chunk",
+            "phase": "chunk",
+            "b": 1,
+            "q": 368,
+            "p": 896,
+            "id": "v41-c1-chunk-chunk-b1-q240-p1024",
+            "ratio": 1
+          },
+          "predicted_us": 36.70168313597063,
+          "actual_us": 128.9267578125,
+          "samples_us": [
+            128.9267578125,
+            130.4306640625,
+            128.3193359375
+          ]
+        },
+        "directions": {
+          "total": 18,
+          "resolved": 18,
+          "correct": 17
+        }
+      },
+      "v41-c1-decode/cold": {
+        "n": 24,
+        "p50": 17.098487966714604,
+        "p90": 25.385651167036286,
+        "median_absolute_us": 6.143025890198793,
+        "worst": {
+          "case": {
+            "kind": "v41",
+            "cohort": "v41-c1-decode",
+            "phase": "decode",
+            "b": 1,
+            "q": 1,
+            "p": 1058,
+            "id": "v41-c1-decode-decode-b1-q1-p1058",
+            "ratio": 1
+          },
+          "predicted_us": 31.669092009435314,
+          "actual_us": 43.0400390625,
+          "samples_us": [
+            43.0400390625,
+            43.51953125,
+            42.208984375
+          ]
+        },
+        "directions": {
+          "total": 38,
+          "resolved": 20,
+          "correct": 8
+        }
+      },
+      "v41-c1-decode/resident": {
+        "n": 24,
+        "p50": 43.57682904977212,
+        "p90": 53.53537160421169,
+        "median_absolute_us": 17.29537050447024,
+        "worst": {
+          "case": {
+            "kind": "v41",
+            "cohort": "v41-c1-decode",
+            "phase": "decode",
+            "b": 1,
+            "q": 1,
+            "p": 1058,
+            "id": "v41-c1-decode-decode-b1-q1-p1058",
+            "ratio": 1
+          },
+          "predicted_us": 19.72130849985188,
+          "actual_us": 43.0400390625,
+          "samples_us": [
+            43.0400390625,
+            43.51953125,
+            42.208984375
+          ]
+        },
+        "directions": {
+          "total": 38,
+          "resolved": 20,
+          "correct": 8
+        }
+      },
+      "v41-c2-chunk/prefill_bf16_workspace": {
+        "n": 24,
+        "p50": 26.642536372083097,
+        "p90": 57.641950492447194,
+        "median_absolute_us": 32.25358233560428,
+        "worst": {
+          "case": {
+            "kind": "v41",
+            "cohort": "v41-c2-chunk",
+            "phase": "chunk",
+            "b": 2,
+            "q": 400,
+            "p": 1408,
+            "id": "v41-c2-chunk-chunk-b2-q272-p1536",
+            "ratio": 2
+          },
+          "predicted_us": 71.07487619349985,
+          "actual_us": 212.064453125,
+          "samples_us": [
+            214.0146484375,
+            204.255859375,
+            212.064453125
+          ]
+        },
+        "directions": {
+          "total": 18,
+          "resolved": 18,
+          "correct": 18
+        }
+      },
+      "v41-c2-decode/cold": {
+        "n": 24,
+        "p50": 19.24469092480753,
+        "p90": 34.53799944624315,
+        "median_absolute_us": 6.8968022748400255,
+        "worst": {
+          "case": {
+            "kind": "v41",
+            "cohort": "v41-c2-decode",
+            "phase": "decode",
+            "b": 1,
+            "q": 1,
+            "p": 2098,
+            "id": "v41-c2-decode-decode-b1-q1-p2098",
+            "ratio": 2
+          },
+          "predicted_us": 28.313122476725507,
+          "actual_us": 44.6083984375,
+          "samples_us": [
+            45.0556640625,
+            44.6083984375,
+            44.0322265625
+          ]
+        },
+        "directions": {
+          "total": 38,
+          "resolved": 24,
+          "correct": 12
+        }
+      },
+      "v41-c2-decode/resident": {
+        "n": 24,
+        "p50": 49.68904666756372,
+        "p90": 59.51442187899548,
+        "median_absolute_us": 17.73967680691387,
+        "worst": {
+          "case": {
+            "kind": "v41",
+            "cohort": "v41-c2-decode",
+            "phase": "decode",
+            "b": 1,
+            "q": 1,
+            "p": 2098,
+            "id": "v41-c2-decode-decode-b1-q1-p2098",
+            "ratio": 2
+          },
+          "predicted_us": 17.32318448213212,
+          "actual_us": 44.6083984375,
+          "samples_us": [
+            45.0556640625,
+            44.6083984375,
+            44.0322265625
+          ]
+        },
+        "directions": {
+          "total": 38,
+          "resolved": 24,
+          "correct": 12
+        }
+      },
+      "v41-swa-chunk/prefill_bf16_workspace": {
+        "n": 24,
+        "p50": 6.41550643432941,
+        "p90": 13.340832528044402,
+        "median_absolute_us": 3.101874188674117,
+        "worst": {
+          "case": {
+            "kind": "v41",
+            "cohort": "v41-swa-chunk",
+            "phase": "chunk",
+            "b": 2,
+            "q": 208,
+            "p": 128,
+            "id": "v41-swa-chunk-chunk-b2-q80-p256",
+            "ratio": 0
+          },
+          "predicted_us": 21.831815412623467,
+          "actual_us": 18.6884765625,
+          "samples_us": [
+            18.6884765625,
+            18.81640625,
+            18.65625
+          ]
+        },
+        "directions": {
+          "total": 18,
+          "resolved": 18,
+          "correct": 18
+        }
+      },
+      "v41-swa-decode/cold": {
+        "n": 24,
+        "p50": 39.75586308478596,
+        "p90": 40.65658284497993,
+        "median_absolute_us": 8.968972905703126,
+        "worst": {
+          "case": {
+            "kind": "v41",
+            "cohort": "v41-swa-decode",
+            "phase": "decode",
+            "b": 1,
+            "q": 1,
+            "p": 126,
+            "id": "v41-swa-decode-decode-b1-q1-p126",
+            "ratio": 0
+          },
+          "predicted_us": 13.591085688046874,
+          "actual_us": 23.16796875,
+          "samples_us": [
+            23.3916015625,
+            23.16796875,
+            22.912109375
+          ]
+        },
+        "directions": {
+          "total": 38,
+          "resolved": 14,
+          "correct": 0
+        }
+      },
+      "v41-swa-decode/resident": {
+        "n": 24,
+        "p50": 54.64999326055759,
+        "p90": 55.3314608161193,
+        "median_absolute_us": 12.329087903276424,
+        "worst": {
+          "case": {
+            "kind": "v41",
+            "cohort": "v41-swa-decode",
+            "phase": "decode",
+            "b": 1,
+            "q": 1,
+            "p": 126,
+            "id": "v41-swa-decode-decode-b1-q1-p126",
+            "ratio": 0
+          },
+          "predicted_us": 10.228915019512554,
+          "actual_us": 23.16796875,
+          "samples_us": [
+            23.3916015625,
+            23.16796875,
+            22.912109375
+          ]
+        },
+        "directions": {
+          "total": 38,
+          "resolved": 14,
+          "correct": 1
+        }
+      }
+    },
+    "corrected_worker_shapes": {
+      "v41-swa-chunk": 24,
+      "v41-swa-decode": 0,
+      "v41-c1-chunk": 24,
+      "v41-c1-decode": 0,
+      "v41-c2-chunk": 24,
+      "v41-c2-decode": 0
+    },
+    "rejected": {},
+    "verified_chunk_envelopes": {
+      "v41-swa-chunk": {
+        "b": [
+          1,
+          8
+        ],
+        "q": [
+          208,
+          456
+        ],
+        "p": [
+          128,
+          3968
+        ]
+      }
+    }
+  },
+  "mqa_independent_core": {
+    "mqa-bf16/cga/after_kv_write": {
+      "n": 12,
+      "p50": 1.6806379744587985,
+      "p90": 3.0563177585662062,
+      "median_absolute_us": 0.1483727334101781,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "mqa-bf16",
+          "phase": "decode",
+          "b": 4,
+          "q": 1,
+          "p": 257,
+          "id": "mqa-bf16-decode-b4-q1-p257",
+          "cache": "bf16",
+          "kv_heads": 1
+        },
+        "actual_us": 8.864,
+        "samples_us": [
+          8.928,
+          8.736,
+          8.864,
+          8.768,
+          8.864
+        ],
+        "predicted_us": 8.464507457361503
+      },
+      "directions": {
+        "total": 17,
+        "resolved": 8,
+        "correct": 7
+      }
+    },
+    "mqa-bf16/cga/cold": {
+      "n": 12,
+      "p50": 1.746020706466933,
+      "p90": 2.6370210884136926,
+      "median_absolute_us": 0.15052393347690174,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "mqa-bf16",
+          "phase": "decode",
+          "b": 2,
+          "q": 1,
+          "p": 125,
+          "id": "mqa-bf16-decode-b2-q1-p125",
+          "cache": "bf16",
+          "kv_heads": 1
+        },
+        "actual_us": 8.608,
+        "samples_us": [
+          8.576,
+          8.8,
+          8.607,
+          8.608,
+          8.64
+        ],
+        "predicted_us": 8.934807590310422
+      },
+      "directions": {
+        "total": 17,
+        "resolved": 7,
+        "correct": 6
+      }
+    },
+    "mqa-bf16/cga/resident": {
+      "n": 12,
+      "p50": 1.4030930251201224,
+      "p90": 2.576257098740973,
+      "median_absolute_us": 0.10136284516925143,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "mqa-bf16",
+          "phase": "decode",
+          "b": 4,
+          "q": 1,
+          "p": 125,
+          "id": "mqa-bf16-decode-b4-q1-p125",
+          "cache": "bf16",
+          "kv_heads": 1
+        },
+        "actual_us": 7.872,
+        "samples_us": [
+          7.808,
+          7.775,
+          7.872,
+          7.904,
+          7.872
+        ],
+        "predicted_us": 7.594448739393916
+      },
+      "directions": {
+        "total": 17,
+        "resolved": 7,
+        "correct": 7
+      }
+    },
+    "mqa-bf16/static/after_kv_write": {
+      "n": 12,
+      "p50": 3.8217158245588356,
+      "p90": 17.31231367465309,
+      "median_absolute_us": 0.39044452239118854,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "mqa-bf16",
+          "phase": "decode",
+          "b": 5,
+          "q": 1,
+          "p": 257,
+          "id": "mqa-bf16-decode-b5-q1-p257",
+          "cache": "bf16",
+          "kv_heads": 1
+        },
+        "actual_us": 8.672,
+        "samples_us": [
+          8.736,
+          8.64,
+          8.768,
+          8.672,
+          8.479
+        ],
+        "predicted_us": 10.218166173945121
+      },
+      "directions": {
+        "total": 17,
+        "resolved": 8,
+        "correct": 5
+      }
+    },
+    "mqa-bf16/static/cold": {
+      "n": 12,
+      "p50": 2.461090957570317,
+      "p90": 19.09097161355054,
+      "median_absolute_us": 0.24440055203957467,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "mqa-bf16",
+          "phase": "decode",
+          "b": 5,
+          "q": 1,
+          "p": 1039,
+          "id": "mqa-bf16-decode-b5-q1-p1039",
+          "cache": "bf16",
+          "kv_heads": 1
+        },
+        "actual_us": 8.384,
+        "samples_us": [
+          8.544,
+          8.384,
+          8.511,
+          8.384,
+          8.384
+        ],
+        "predicted_us": 10.171082738368867
+      },
+      "directions": {
+        "total": 17,
+        "resolved": 10,
+        "correct": 8
+      }
+    },
+    "mqa-bf16/static/resident": {
+      "n": 12,
+      "p50": 4.417554259765999,
+      "p90": 21.571033074623525,
+      "median_absolute_us": 0.40144619373082513,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "mqa-bf16",
+          "phase": "decode",
+          "b": 5,
+          "q": 1,
+          "p": 1039,
+          "id": "mqa-bf16-decode-b5-q1-p1039",
+          "cache": "bf16",
+          "kv_heads": 1
+        },
+        "actual_us": 7.168,
+        "samples_us": [
+          7.136,
+          7.136,
+          7.168,
+          7.2,
+          7.168
+        ],
+        "predicted_us": 8.806244069421
+      },
+      "directions": {
+        "total": 17,
+        "resolved": 13,
+        "correct": 7
+      }
+    },
+    "mqa-fp8/cga/after_kv_write": {
+      "n": 12,
+      "p50": 1.359988271974022,
+      "p90": 4.035317976518247,
+      "median_absolute_us": 0.11310917049874902,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "mqa-fp8",
+          "phase": "decode",
+          "b": 2,
+          "q": 1,
+          "p": 1039,
+          "id": "mqa-fp8-decode-b2-q1-p1039",
+          "cache": "fp8",
+          "kv_heads": 1
+        },
+        "actual_us": 7.616,
+        "samples_us": [
+          7.583,
+          7.616,
+          7.681,
+          7.744,
+          7.616
+        ],
+        "predicted_us": 8.038396243880788
+      },
+      "directions": {
+        "total": 17,
+        "resolved": 8,
+        "correct": 7
+      }
+    },
+    "mqa-fp8/cga/cold": {
+      "n": 12,
+      "p50": 2.3364266190891767,
+      "p90": 5.7048017510838545,
+      "median_absolute_us": 0.18568106774891202,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "mqa-fp8",
+          "phase": "decode",
+          "b": 2,
+          "q": 1,
+          "p": 1039,
+          "id": "mqa-fp8-decode-b2-q1-p1039",
+          "cache": "fp8",
+          "kv_heads": 1
+        },
+        "actual_us": 7.488,
+        "samples_us": [
+          7.424,
+          7.488,
+          7.52,
+          7.584,
+          7.457
+        ],
+        "predicted_us": 8.002191327058163
+      },
+      "directions": {
+        "total": 17,
+        "resolved": 7,
+        "correct": 6
+      }
+    },
+    "mqa-fp8/cga/resident": {
+      "n": 12,
+      "p50": 2.1171431626364647,
+      "p90": 3.454853918369141,
+      "median_absolute_us": 0.14355338700307918,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "mqa-fp8",
+          "phase": "decode",
+          "b": 4,
+          "q": 1,
+          "p": 125,
+          "id": "mqa-fp8-decode-b4-q1-p125",
+          "cache": "fp8",
+          "kv_heads": 1
+        },
+        "actual_us": 7.552,
+        "samples_us": [
+          7.52,
+          7.552,
+          7.584,
+          7.552,
+          7.616
+        ],
+        "predicted_us": 7.243930191107053
+      },
+      "directions": {
+        "total": 17,
+        "resolved": 8,
+        "correct": 6
+      }
+    },
+    "mqa-fp8/static/after_kv_write": {
+      "n": 12,
+      "p50": 3.5252425632363527,
+      "p90": 18.0944665045843,
+      "median_absolute_us": 0.32350885834110343,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "mqa-fp8",
+          "phase": "decode",
+          "b": 5,
+          "q": 1,
+          "p": 257,
+          "id": "mqa-fp8-decode-b5-q1-p257",
+          "cache": "fp8",
+          "kv_heads": 1
+        },
+        "actual_us": 7.808,
+        "samples_us": [
+          7.84,
+          7.68,
+          7.936,
+          7.808,
+          7.647
+        ],
+        "predicted_us": 9.411695408392124
+      },
+      "directions": {
+        "total": 17,
+        "resolved": 12,
+        "correct": 9
+      }
+    },
+    "mqa-fp8/static/cold": {
+      "n": 12,
+      "p50": 2.487783923422632,
+      "p90": 21.275473043030658,
+      "median_absolute_us": 0.24577106523309933,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "mqa-fp8",
+          "phase": "decode",
+          "b": 5,
+          "q": 1,
+          "p": 257,
+          "id": "mqa-fp8-decode-b5-q1-p257",
+          "cache": "fp8",
+          "kv_heads": 1
+        },
+        "actual_us": 7.872,
+        "samples_us": [
+          7.872,
+          7.872,
+          8.065,
+          7.84,
+          7.904
+        ],
+        "predicted_us": 9.73194671814423
+      },
+      "directions": {
+        "total": 17,
+        "resolved": 11,
+        "correct": 8
+      }
+    },
+    "mqa-fp8/static/resident": {
+      "n": 12,
+      "p50": 3.244509204890755,
+      "p90": 22.20938932289529,
+      "median_absolute_us": 0.2873677263955443,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "mqa-fp8",
+          "phase": "decode",
+          "b": 5,
+          "q": 1,
+          "p": 1039,
+          "id": "mqa-fp8-decode-b5-q1-p1039",
+          "cache": "fp8",
+          "kv_heads": 1
+        },
+        "actual_us": 6.72,
+        "samples_us": [
+          6.623,
+          6.624,
+          6.784,
+          6.72,
+          6.752
+        ],
+        "predicted_us": 8.510487419058006
+      },
+      "directions": {
+        "total": 17,
+        "resolved": 10,
+        "correct": 5
+      }
+    }
+  },
+  "mqa_worker": {
+    "mqa-bf16": {
+      "n": 24,
+      "p50": 16.443815622867113,
+      "p90": 21.338280246126306,
+      "median_absolute_us": 1.8544039566711028,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "mqa-bf16",
+          "phase": "decode",
+          "b": 2,
+          "q": 1,
+          "p": 125,
+          "id": "mqa-bf16-decode-b2-q1-p125",
+          "cache": "bf16",
+          "kv_heads": 1
+        },
+        "predicted_us": 9.240217157595119,
+        "actual_us": 12.0322265625,
+        "samples_us": [
+          12.2236328125,
+          12.0322265625,
+          11.904296875
+        ]
+      },
+      "directions": {
+        "total": 38,
+        "resolved": 18,
+        "correct": 13
+      },
+      "rejected": {},
+      "within_original_history_range": {
+        "n": 18,
+        "p50": 12.843797113525508,
+        "p90": 19.988819971435333,
+        "median_absolute_us": 1.3831132088922011,
+        "worst": {
+          "case": {
+            "kind": "dense",
+            "cohort": "mqa-bf16",
+            "phase": "decode",
+            "b": 1,
+            "q": 1,
+            "p": 1039,
+            "id": "mqa-bf16-decode-b1-q1-p1039",
+            "cache": "bf16",
+            "kv_heads": 1
+          },
+          "predicted_us": 8.46165476738474,
+          "actual_us": 10.84765625,
+          "samples_us": [
+            10.17578125,
+            10.84765625,
+            10.8798828125
+          ]
+        },
+        "directions": {
+          "total": 27,
+          "resolved": 10,
+          "correct": 9
+        }
+      }
+    },
+    "mqa-fp8": {
+      "n": 24,
+      "p50": 1.8271898792422858,
+      "p90": 3.3831785581560725,
+      "median_absolute_us": 0.16719781546015122,
+      "worst": {
+        "case": {
+          "kind": "dense",
+          "cohort": "mqa-fp8",
+          "phase": "decode",
+          "b": 16,
+          "q": 1,
+          "p": 125,
+          "id": "mqa-fp8-decode-b16-q1-p125",
+          "cache": "fp8",
+          "kv_heads": 1
+        },
+        "predicted_us": 9.441538698373046,
+        "actual_us": 9.919921875,
+        "samples_us": [
+          9.8564453125,
+          9.919921875,
+          9.984375
+        ]
+      },
+      "directions": {
+        "total": 38,
+        "resolved": 17,
+        "correct": 14
+      },
+      "rejected": {},
+      "within_original_history_range": {
+        "n": 18,
+        "p50": 2.001032728084351,
+        "p90": 3.2909951639143253,
+        "median_absolute_us": 0.16879543817196607,
+        "worst": {
+          "case": {
+            "kind": "dense",
+            "cohort": "mqa-fp8",
+            "phase": "decode",
+            "b": 5,
+            "q": 1,
+            "p": 257,
+            "id": "mqa-fp8-decode-b5-q1-p257",
+            "cache": "fp8",
+            "kv_heads": 1
+          },
+          "predicted_us": 9.411695408392124,
+          "actual_us": 9.025390625,
+          "samples_us": [
+            9.025390625,
+            9.0556640625,
+            8.927734375
+          ]
+        },
+        "directions": {
+          "total": 27,
+          "resolved": 8,
+          "correct": 8
+        }
+      }
+    }
+  },
+  "mqa_bf16_native_fallback": {
+    "observed_shapes": 24,
+    "signatures": [
+      [
+        "void flashinfer::BatchPrefillWithPagedKVCacheKernel",
+        "void flashinfer::PersistentVariableLengthMergeStatesKernel"
+      ]
+    ]
+  },
+  "mla_workspace": {
+    "1024": {
+      "cases": 8,
+      "chunk_counts_match": 8,
+      "observed_chunks": [
+        2,
+        16
+      ],
+      "median_history_us": 221.982
+    },
+    "4096": {
+      "cases": 8,
+      "chunk_counts_match": 8,
+      "observed_chunks": [
+        1,
+        4
+      ],
+      "median_history_us": 182.35000000000002
+    },
+    "65536": {
+      "cases": 8,
+      "chunk_counts_match": 8,
+      "observed_chunks": [
+        1,
+        1
+      ],
+      "median_history_us": 164.07850000000002
+    }
+  },
+  "mla_gated_recheck": {
+    "fused/fork_us": {
+      "n": 20,
+      "p50": 3.3131615597948194,
+      "p90": 8.136317243842365,
+      "median_absolute_us": 5.308392355502505,
+      "worst": {
+        "predicted_us": 146.9338135668149,
+        "actual_us": 167.820006608963
+      }
+    },
+    "fused/released_us": {
+      "n": 20,
+      "p50": 3.3131615597948194,
+      "p90": 8.136317243842365,
+      "median_absolute_us": 5.308392355502505,
+      "worst": {
+        "predicted_us": 146.9338135668149,
+        "actual_us": 167.820006608963
+      }
+    },
+    "parallel/fork_us": {
+      "n": 20,
+      "p50": 3.5877056366752536,
+      "p90": 19.21509229516033,
+      "median_absolute_us": 2.9342131276606267,
+      "worst": {
+        "predicted_us": 45.1547362827374,
+        "actual_us": 30.28400056064129
+      }
+    },
+    "parallel/released_us": {
+      "n": 20,
+      "p50": 12.062974002149296,
+      "p90": 25.33803872973616,
+      "median_absolute_us": 9.066213753444082,
+      "worst": {
+        "predicted_us": 109.25558086194062,
+        "actual_us": 150.5800038576126
+      }
+    }
+  },
+  "dsa_page_reuse": {
+    "errors": {
+      "private/physical": {
+        "n": 32,
+        "p50": 8.457495414221688,
+        "p90": 12.28489789386205,
+        "median_absolute_us": 2.490838452780128,
+        "worst": {
+          "predicted_us": 12.224016218765753,
+          "actual_us": 14.232000336050987
+        }
+      },
+      "private/without_refill": {
+        "n": 32,
+        "p50": 28.187303245453627,
+        "p90": 36.49634495439451,
+        "median_absolute_us": 9.287507166467442,
+        "worst": {
+          "predicted_us": 24.47734972276705,
+          "actual_us": 39.46400061249733
+        }
+      },
+      "shared/physical": {
+        "n": 32,
+        "p50": 13.068595490898854,
+        "p90": 14.880202031934152,
+        "median_absolute_us": 3.4259726204751164,
+        "worst": {
+          "predicted_us": 24.4683617193482,
+          "actual_us": 29.128000140190125
+        }
+      },
+      "shared/without_refill": {
+        "n": 32,
+        "p50": 13.068595490898854,
+        "p90": 14.880202031934152,
+        "median_absolute_us": 3.4259726204751164,
+        "worst": {
+          "predicted_us": 24.4683617193482,
+          "actual_us": 29.128000140190125
+        }
+      }
+    },
+    "decisive_directions": [
+      22,
+      22
+    ],
+    "without_refill_decisive_directions": [
+      0,
+      22
+    ]
+  },
+  "dsa_split_indexer": {
+    "n": 24,
+    "p50": 20.87227142990139,
+    "p90": 42.39042690136572,
+    "median_absolute_us": 2.437815587352434,
+    "worst": {
+      "case": {
+        "kind": "dsa",
+        "cohort": "dsa-bf16-h128-chunk",
+        "phase": "chunk",
+        "b": 2,
+        "q": 256,
+        "p": 3072,
+        "id": "dsa-bf16-h128-chunk-chunk-b2-q256-p3072",
+        "heads": 128,
+        "cache": "bf16"
+      },
+      "predicted_us": 27.4077243889787,
+      "actual_us": 51.904296875,
+      "samples_us": [
+        52.130859375,
+        51.904296875,
+        51.583984375
+      ]
+    },
+    "directions": {
+      "total": 22,
+      "resolved": 19,
+      "correct": 19
+    },
+    "rejected": {},
+    "stages": {
+      "gather": {
+        "n": 24,
+        "p50": 43.917247042677516,
+        "p90": 48.13510844344797,
+        "median_absolute_us": 1.7351834484943098,
+        "worst": {
+          "predicted_us": 2.11871898565207,
+          "actual_us": 4.224
+        }
+      },
+      "logits": {
+        "n": 24,
+        "p50": 7.636043373555291,
+        "p90": 15.084695225818313,
+        "median_absolute_us": 0.7618320810576766,
+        "worst": {
+          "predicted_us": 63.12345935182864,
+          "actual_us": 52.895
+        }
+      },
+      "topk": {
+        "n": 24,
+        "p50": 21.982404926707666,
+        "p90": 77.20188433082053,
+        "median_absolute_us": 0.7859387048729543,
+        "worst": {
+          "predicted_us": 6.15371665428377,
+          "actual_us": 30.336
+        }
+      }
+    }
+  },
+  "recurrent_state": {
+    "gdn": {
+      "n": 15,
+      "p50": 7.081841191469751,
+      "p90": 11.432702228112325,
+      "median_absolute_us": 0.7766158315704192,
+      "worst": {
+        "predicted_us": 9.930769977010756,
+        "actual_us": 8.853646762230817
+      },
+      "direction": [
+        13,
+        13
+      ]
+    },
+    "kda": {
+      "n": 15,
+      "p50": 10.09617135553964,
+      "p90": 19.46946279008938,
+      "median_absolute_us": 1.0690235096626362,
+      "worst": {
+        "predicted_us": 5.4296824918834545,
+        "actual_us": 4.360658982220818
+      },
+      "direction": [
+        15,
+        15
+      ]
+    }
+  },
+  "speculative_state": {
+    "gdn": [
+      {
+        "batch": 1,
+        "accepted_prefix": 1,
+        "source_state_bytes": 2097152,
+        "candidate_state_write_bytes": 8388608,
+        "actual_core_us": 12.256
+      },
+      {
+        "batch": 1,
+        "accepted_prefix": 2,
+        "source_state_bytes": 2097152,
+        "candidate_state_write_bytes": 8388608,
+        "actual_core_us": 12.256
+      },
+      {
+        "batch": 1,
+        "accepted_prefix": 3,
+        "source_state_bytes": 2097152,
+        "candidate_state_write_bytes": 8388608,
+        "actual_core_us": 12.256
+      },
+      {
+        "batch": 1,
+        "accepted_prefix": 4,
+        "source_state_bytes": 2097152,
+        "candidate_state_write_bytes": 8388608,
+        "actual_core_us": 12.287
+      },
+      {
+        "batch": 3,
+        "accepted_prefix": 1,
+        "source_state_bytes": 6291456,
+        "candidate_state_write_bytes": 25165824,
+        "actual_core_us": 12.48
+      },
+      {
+        "batch": 3,
+        "accepted_prefix": 2,
+        "source_state_bytes": 6291456,
+        "candidate_state_write_bytes": 25165824,
+        "actual_core_us": 12.416
+      },
+      {
+        "batch": 3,
+        "accepted_prefix": 3,
+        "source_state_bytes": 6291456,
+        "candidate_state_write_bytes": 25165824,
+        "actual_core_us": 12.416
+      },
+      {
+        "batch": 3,
+        "accepted_prefix": 4,
+        "source_state_bytes": 6291456,
+        "candidate_state_write_bytes": 25165824,
+        "actual_core_us": 12.416
+      },
+      {
+        "batch": 5,
+        "accepted_prefix": 1,
+        "source_state_bytes": 10485760,
+        "candidate_state_write_bytes": 41943040,
+        "actual_core_us": 17.631
+      },
+      {
+        "batch": 5,
+        "accepted_prefix": 2,
+        "source_state_bytes": 10485760,
+        "candidate_state_write_bytes": 41943040,
+        "actual_core_us": 17.631
+      },
+      {
+        "batch": 5,
+        "accepted_prefix": 3,
+        "source_state_bytes": 10485760,
+        "candidate_state_write_bytes": 41943040,
+        "actual_core_us": 17.664
+      },
+      {
+        "batch": 5,
+        "accepted_prefix": 4,
+        "source_state_bytes": 10485760,
+        "candidate_state_write_bytes": 41943040,
+        "actual_core_us": 17.665
+      },
+      {
+        "batch": 8,
+        "accepted_prefix": 1,
+        "source_state_bytes": 16777216,
+        "candidate_state_write_bytes": 67108864,
+        "actual_core_us": 18.24
+      },
+      {
+        "batch": 8,
+        "accepted_prefix": 2,
+        "source_state_bytes": 16777216,
+        "candidate_state_write_bytes": 67108864,
+        "actual_core_us": 18.528
+      },
+      {
+        "batch": 8,
+        "accepted_prefix": 3,
+        "source_state_bytes": 16777216,
+        "candidate_state_write_bytes": 67108864,
+        "actual_core_us": 18.303
+      },
+      {
+        "batch": 8,
+        "accepted_prefix": 4,
+        "source_state_bytes": 16777216,
+        "candidate_state_write_bytes": 67108864,
+        "actual_core_us": 18.944
+      },
+      {
+        "batch": 12,
+        "accepted_prefix": 1,
+        "source_state_bytes": 25165824,
+        "candidate_state_write_bytes": 100663296,
+        "actual_core_us": 27.873
+      },
+      {
+        "batch": 12,
+        "accepted_prefix": 2,
+        "source_state_bytes": 25165824,
+        "candidate_state_write_bytes": 100663296,
+        "actual_core_us": 27.872
+      },
+      {
+        "batch": 12,
+        "accepted_prefix": 3,
+        "source_state_bytes": 25165824,
+        "candidate_state_write_bytes": 100663296,
+        "actual_core_us": 27.52
+      },
+      {
+        "batch": 12,
+        "accepted_prefix": 4,
+        "source_state_bytes": 25165824,
+        "candidate_state_write_bytes": 100663296,
+        "actual_core_us": 27.232
+      },
+      {
+        "batch": 16,
+        "accepted_prefix": 1,
+        "source_state_bytes": 33554432,
+        "candidate_state_write_bytes": 134217728,
+        "actual_core_us": 37.214
+      },
+      {
+        "batch": 16,
+        "accepted_prefix": 2,
+        "source_state_bytes": 33554432,
+        "candidate_state_write_bytes": 134217728,
+        "actual_core_us": 37.28
+      },
+      {
+        "batch": 16,
+        "accepted_prefix": 3,
+        "source_state_bytes": 33554432,
+        "candidate_state_write_bytes": 134217728,
+        "actual_core_us": 36.8
+      },
+      {
+        "batch": 16,
+        "accepted_prefix": 4,
+        "source_state_bytes": 33554432,
+        "candidate_state_write_bytes": 134217728,
+        "actual_core_us": 36.767
+      }
+    ],
+    "kda": [
+      {
+        "batch": 1,
+        "accepted_prefix": 1,
+        "source_state_bytes": 6291456,
+        "candidate_state_write_bytes": 25165824,
+        "actual_core_us": 8.608
+      },
+      {
+        "batch": 1,
+        "accepted_prefix": 2,
+        "source_state_bytes": 6291456,
+        "candidate_state_write_bytes": 25165824,
+        "actual_core_us": 8.576
+      },
+      {
+        "batch": 1,
+        "accepted_prefix": 3,
+        "source_state_bytes": 6291456,
+        "candidate_state_write_bytes": 25165824,
+        "actual_core_us": 8.608
+      },
+      {
+        "batch": 1,
+        "accepted_prefix": 4,
+        "source_state_bytes": 6291456,
+        "candidate_state_write_bytes": 25165824,
+        "actual_core_us": 8.576
+      },
+      {
+        "batch": 3,
+        "accepted_prefix": 1,
+        "source_state_bytes": 18874368,
+        "candidate_state_write_bytes": 75497472,
+        "actual_core_us": 19.648
+      },
+      {
+        "batch": 3,
+        "accepted_prefix": 2,
+        "source_state_bytes": 18874368,
+        "candidate_state_write_bytes": 75497472,
+        "actual_core_us": 19.775
+      },
+      {
+        "batch": 3,
+        "accepted_prefix": 3,
+        "source_state_bytes": 18874368,
+        "candidate_state_write_bytes": 75497472,
+        "actual_core_us": 19.583
+      },
+      {
+        "batch": 3,
+        "accepted_prefix": 4,
+        "source_state_bytes": 18874368,
+        "candidate_state_write_bytes": 75497472,
+        "actual_core_us": 19.712
+      },
+      {
+        "batch": 5,
+        "accepted_prefix": 1,
+        "source_state_bytes": 31457280,
+        "candidate_state_write_bytes": 125829120,
+        "actual_core_us": 32.96
+      },
+      {
+        "batch": 5,
+        "accepted_prefix": 2,
+        "source_state_bytes": 31457280,
+        "candidate_state_write_bytes": 125829120,
+        "actual_core_us": 32.863
+      },
+      {
+        "batch": 5,
+        "accepted_prefix": 3,
+        "source_state_bytes": 31457280,
+        "candidate_state_write_bytes": 125829120,
+        "actual_core_us": 32.639
+      },
+      {
+        "batch": 5,
+        "accepted_prefix": 4,
+        "source_state_bytes": 31457280,
+        "candidate_state_write_bytes": 125829120,
+        "actual_core_us": 32.288
+      },
+      {
+        "batch": 8,
+        "accepted_prefix": 1,
+        "source_state_bytes": 50331648,
+        "candidate_state_write_bytes": 201326592,
+        "actual_core_us": 49.472
+      },
+      {
+        "batch": 8,
+        "accepted_prefix": 2,
+        "source_state_bytes": 50331648,
+        "candidate_state_write_bytes": 201326592,
+        "actual_core_us": 49.535
+      },
+      {
+        "batch": 8,
+        "accepted_prefix": 3,
+        "source_state_bytes": 50331648,
+        "candidate_state_write_bytes": 201326592,
+        "actual_core_us": 49.727
+      },
+      {
+        "batch": 8,
+        "accepted_prefix": 4,
+        "source_state_bytes": 50331648,
+        "candidate_state_write_bytes": 201326592,
+        "actual_core_us": 49.311
+      },
+      {
+        "batch": 12,
+        "accepted_prefix": 1,
+        "source_state_bytes": 75497472,
+        "candidate_state_write_bytes": 301989888,
+        "actual_core_us": 71.135
+      },
+      {
+        "batch": 12,
+        "accepted_prefix": 2,
+        "source_state_bytes": 75497472,
+        "candidate_state_write_bytes": 301989888,
+        "actual_core_us": 71.198
+      },
+      {
+        "batch": 12,
+        "accepted_prefix": 3,
+        "source_state_bytes": 75497472,
+        "candidate_state_write_bytes": 301989888,
+        "actual_core_us": 71.229
+      },
+      {
+        "batch": 12,
+        "accepted_prefix": 4,
+        "source_state_bytes": 75497472,
+        "candidate_state_write_bytes": 301989888,
+        "actual_core_us": 71.359
+      },
+      {
+        "batch": 16,
+        "accepted_prefix": 1,
+        "source_state_bytes": 100663296,
+        "candidate_state_write_bytes": 402653184,
+        "actual_core_us": 92.062
+      },
+      {
+        "batch": 16,
+        "accepted_prefix": 2,
+        "source_state_bytes": 100663296,
+        "candidate_state_write_bytes": 402653184,
+        "actual_core_us": 92.063
+      },
+      {
+        "batch": 16,
+        "accepted_prefix": 3,
+        "source_state_bytes": 100663296,
+        "candidate_state_write_bytes": 402653184,
+        "actual_core_us": 92.636
+      },
+      {
+        "batch": 16,
+        "accepted_prefix": 4,
+        "source_state_bytes": 100663296,
+        "candidate_state_write_bytes": 402653184,
+        "actual_core_us": 92.764
+      }
+    ]
+  },
+  "collective_delay": {
+    "gather": {
+      "n": 48,
+      "p50": 3.159885633009163,
+      "p90": 15.516049641304956,
+      "median_absolute_us": 1.1355000000000004,
+      "worst": {
+        "predicted_us": 23.328000000000003,
+        "actual_us": 8.16
+      },
+      "early_rank_slower": [
+        24,
+        24
+      ]
+    },
+    "scatter": {
+      "n": 24,
+      "p50": 3.5298052182697104,
+      "p90": 14.528804434781785,
+      "median_absolute_us": 0.8004999999999995,
+      "worst": {
+        "predicted_us": 8.383,
+        "actual_us": 5.952
+      },
+      "early_rank_slower": [
+        12,
+        12
+      ]
+    }
+  },
+  "b300_legacy_dense": {
+    "all": {
+      "target": {
+        "n": 48978,
+        "p50": 10.083024277670543,
+        "p90": 25.77645156872585,
+        "median_absolute_us": 1.850237730435781,
+        "worst": {
+          "predicted_us": 7242.387280476452,
+          "actual_us": 3739.8560841878257
+        }
+      },
+      "source_measurement_baseline": {
+        "n": 48978,
+        "p50": 9.685076484090992,
+        "p90": 22.016861054323257,
+        "median_absolute_us": 1.797333359718321,
+        "worst": {
+          "predicted_us": 367.0986493428548,
+          "actual_us": 119.58932876586914
+        }
+      },
+      "paired_speedup": {
+        "n": 48978,
+        "p50": 8.847802605450493,
+        "p90": 18.066964221349284,
+        "median_absolute_us": 0.09685076484090993,
+        "worst": {
+          "predicted_us": 1.0,
+          "actual_us": 0.28046094391223825
+        }
+      },
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.096168479383587,
+      "direction_above_3pct": [
+        200,
+        35410
+      ]
+    },
+    "context/bfloat16": {
+      "target": {
+        "n": 11288,
+        "p50": 8.581407795724738,
+        "p90": 26.38952798676801,
+        "median_absolute_us": 3.2166982767845207,
+        "worst": {
+          "predicted_us": 212.11620627951174,
+          "actual_us": 136.35200262069702
+        }
+      },
+      "source_measurement_baseline": {
+        "n": 11288,
+        "p50": 13.269356969984702,
+        "p90": 22.203921419067367,
+        "median_absolute_us": 8.637331426143643,
+        "worst": {
+          "predicted_us": 658.7040026982626,
+          "actual_us": 429.9306472142537
+        }
+      },
+      "paired_speedup": {
+        "n": 11288,
+        "p50": 11.734043543541045,
+        "p90": 18.180446683719808,
+        "median_absolute_us": 0.13269356969984702,
+        "worst": {
+          "predicted_us": 1.0,
+          "actual_us": 1.5321168820281863
+        }
+      },
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.1325494771110995,
+      "direction_above_3pct": [
+        0,
+        10103
+      ]
+    },
+    "context/fp8": {
+      "target": {
+        "n": 11288,
+        "p50": 10.120287035880065,
+        "p90": 39.48365068630924,
+        "median_absolute_us": 4.477091480071362,
+        "worst": {
+          "predicted_us": 7242.387280476452,
+          "actual_us": 3739.8560841878257
+        }
+      },
+      "source_measurement_baseline": {
+        "n": 11288,
+        "p50": 16.826120808181088,
+        "p90": 30.682757469164137,
+        "median_absolute_us": 11.869333684444427,
+        "worst": {
+          "predicted_us": 367.0986493428548,
+          "actual_us": 119.58932876586914
+        }
+      },
+      "paired_speedup": {
+        "n": 11288,
+        "p50": 14.40389066163485,
+        "p90": 23.49032882499134,
+        "median_absolute_us": 0.1682612080818109,
+        "worst": {
+          "predicted_us": 1.0,
+          "actual_us": 3.0696605887098594
+        }
+      },
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.1682539287034517,
+      "direction_above_3pct": [
+        0,
+        10548
+      ]
+    },
+    "generation/bfloat16": {
+      "target": {
+        "n": 13201,
+        "p50": 11.880505646178063,
+        "p90": 26.663587900024254,
+        "median_absolute_us": 1.5091970440364921,
+        "worst": {
+          "predicted_us": 20.132484349815183,
+          "actual_us": 11.039999624093374
+        }
+      },
+      "source_measurement_baseline": {
+        "n": 13201,
+        "p50": 3.4376565506792245,
+        "p90": 16.578316319116905,
+        "median_absolute_us": 0.5226669212182369,
+        "worst": {
+          "predicted_us": 8.826666822036108,
+          "actual_us": 31.471999982992806
+        }
+      },
+      "paired_speedup": {
+        "n": 13201,
+        "p50": 3.389833262609754,
+        "p90": 14.313924191447924,
+        "median_absolute_us": 0.0343580992963084,
+        "worst": {
+          "predicted_us": 1.0,
+          "actual_us": 0.28046094391223825
+        }
+      },
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.0295893154357434,
+      "direction_above_3pct": [
+        73,
+        7053
+      ]
+    },
+    "generation/fp8": {
+      "target": {
+        "n": 13201,
+        "p50": 9.893453127853103,
+        "p90": 20.429600573198815,
+        "median_absolute_us": 1.2015847828648951,
+        "worst": {
+          "predicted_us": 10.426158641250758,
+          "actual_us": 21.888000269730885
+        }
+      },
+      "source_measurement_baseline": {
+        "n": 13201,
+        "p50": 4.412676029333196,
+        "p90": 18.742654360933606,
+        "median_absolute_us": 0.6826668977737427,
+        "worst": {
+          "predicted_us": 10.885333021481832,
+          "actual_us": 21.888000269730885
+        }
+      },
+      "paired_speedup": {
+        "n": 13201,
+        "p50": 4.267536461595112,
+        "p90": 15.802473772778958,
+        "median_absolute_us": 0.04381296352457875,
+        "worst": {
+          "predicted_us": 1.0,
+          "actual_us": 0.4973196677329751
+        }
+      },
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.0414784698579924,
+      "direction_above_3pct": [
+        127,
+        7706
+      ]
+    }
+  },
+  "worker_target_examples": {
+    "dense_prefill": {
+      "b200": {
+        "status": "estimated",
+        "latency_us": 10.290187925717586,
+        "service_us": {
+          "attention_gflop": 0.3482942868131344,
+          "cache_mb": 2.578903474126217,
+          "startup": 6.167408864861018,
+          "tile_waves": 1.1955812999172162
+        },
+        "new_calibrated_parameters": 4,
+        "profile_ids": {
+          "worker_core": "1555ed90d36ce4a0dc71c9ce4636f8a49f2ebf91465b09ec6459a710ddccd8b9"
+        },
+        "family": "dense",
+        "boundary": "core",
+        "execution": "vllm_worker",
+        "target_spec": "b200",
+        "route": "dense-8-bf16-prefill",
+        "phase": "prefill",
+        "page_size": 16
+      },
+      "b300": {
+        "new_calibrated_parameters": 4,
+        "profile_ids": {
+          "worker_core": "1555ed90d36ce4a0dc71c9ce4636f8a49f2ebf91465b09ec6459a710ddccd8b9"
+        },
+        "family": "dense",
+        "boundary": "core",
+        "execution": "vllm_worker",
+        "target_spec": "b300",
+        "route": "dense-8-bf16-prefill",
+        "phase": "prefill",
+        "page_size": 16,
+        "status": "scenario",
+        "source_latency_us": 10.290187925717586,
+        "latency_lower_bound_us": 0.24047342933333332,
+        "resource_lower_bounds_us": {
+          "tensor": 0.24047342933333332,
+          "dram_read": 0.0
+        },
+        "work": {
+          "logical_tensor_flops": 541065216,
+          "accounted_unique_input_bytes": 2097152,
+          "optimistic_l2_resident_bytes": 2097152,
+          "compulsory_dram_read_bytes": 0
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "target BF16 peak used where tensor work is known"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 148
+        }
+      },
+      "dv100p": {
+        "new_calibrated_parameters": 4,
+        "profile_ids": {
+          "worker_core": "1555ed90d36ce4a0dc71c9ce4636f8a49f2ebf91465b09ec6459a710ddccd8b9"
+        },
+        "family": "dense",
+        "boundary": "core",
+        "execution": "vllm_worker",
+        "target_spec": "dv100p",
+        "route": "dense-8-bf16-prefill",
+        "phase": "prefill",
+        "page_size": 16,
+        "status": "scenario",
+        "source_latency_us": 10.290187925717586,
+        "latency_lower_bound_us": 0.90177536,
+        "resource_lower_bounds_us": {
+          "tensor": 0.90177536,
+          "dram_read": 0.0
+        },
+        "work": {
+          "logical_tensor_flops": 541065216,
+          "accounted_unique_input_bytes": 2097152,
+          "optimistic_l2_resident_bytes": 2097152,
+          "compulsory_dram_read_bytes": 0
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "target BF16 peak used where tensor work is known"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 80
+        }
+      },
+      "dv105": {
+        "new_calibrated_parameters": 4,
+        "profile_ids": {
+          "worker_core": "1555ed90d36ce4a0dc71c9ce4636f8a49f2ebf91465b09ec6459a710ddccd8b9"
+        },
+        "family": "dense",
+        "boundary": "core",
+        "execution": "vllm_worker",
+        "target_spec": "dv105",
+        "route": "dense-8-bf16-prefill",
+        "phase": "prefill",
+        "page_size": 16,
+        "status": "scenario",
+        "source_latency_us": 10.290187925717586,
+        "latency_lower_bound_us": 1.80355072,
+        "resource_lower_bounds_us": {
+          "tensor": 1.80355072,
+          "dram_read": 0.0
+        },
+        "work": {
+          "logical_tensor_flops": 541065216,
+          "accounted_unique_input_bytes": 2097152,
+          "optimistic_l2_resident_bytes": 2097152,
+          "compulsory_dram_read_bytes": 0
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "target BF16 peak used where tensor work is known"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 80
+        }
+      }
+    },
+    "fp8_mqa": {
+      "b200": {
+        "status": "estimated",
+        "latency_us": 8.040325762552827,
+        "service_us": {
+          "cga": 8.040325762552827
+        },
+        "family": "dense",
+        "boundary": "core",
+        "phase": "decode",
+        "page_size": 16,
+        "execution": "vllm_worker",
+        "profile_id": "f5e22c40ce9d404441fb8204d14ed186f76247c0dfff25889638cd5a0a0fe017",
+        "target_spec": "b200",
+        "route": "mqa-fp8"
+      },
+      "b300": {
+        "family": "dense",
+        "boundary": "core",
+        "phase": "decode",
+        "page_size": 16,
+        "execution": "vllm_worker",
+        "profile_id": "f5e22c40ce9d404441fb8204d14ed186f76247c0dfff25889638cd5a0a0fe017",
+        "target_spec": "b300",
+        "route": "mqa-fp8",
+        "status": "scenario",
+        "source_latency_us": 8.040325762552827,
+        "latency_lower_bound_us": 0.007471104,
+        "resource_lower_bounds_us": {
+          "tensor": 0.007471104,
+          "dram_read": 0.0
+        },
+        "work": {
+          "logical_tensor_flops": 33619968,
+          "accounted_unique_input_bytes": 525312,
+          "optimistic_l2_resident_bytes": 525312,
+          "compulsory_dram_read_bytes": 0
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "FP8 planning ceiling of 2x BF16"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 148
+        }
+      },
+      "dv100p": {
+        "family": "dense",
+        "boundary": "core",
+        "phase": "decode",
+        "page_size": 16,
+        "execution": "vllm_worker",
+        "profile_id": "f5e22c40ce9d404441fb8204d14ed186f76247c0dfff25889638cd5a0a0fe017",
+        "target_spec": "dv100p",
+        "route": "mqa-fp8",
+        "status": "scenario",
+        "source_latency_us": 8.040325762552827,
+        "latency_lower_bound_us": 0.02801664,
+        "resource_lower_bounds_us": {
+          "tensor": 0.02801664,
+          "dram_read": 0.0
+        },
+        "work": {
+          "logical_tensor_flops": 33619968,
+          "accounted_unique_input_bytes": 525312,
+          "optimistic_l2_resident_bytes": 525312,
+          "compulsory_dram_read_bytes": 0
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "FP8 planning ceiling of 2x BF16"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 80
+        }
+      },
+      "dv105": {
+        "family": "dense",
+        "boundary": "core",
+        "phase": "decode",
+        "page_size": 16,
+        "execution": "vllm_worker",
+        "profile_id": "f5e22c40ce9d404441fb8204d14ed186f76247c0dfff25889638cd5a0a0fe017",
+        "target_spec": "dv105",
+        "route": "mqa-fp8",
+        "status": "scenario",
+        "source_latency_us": 8.040325762552827,
+        "latency_lower_bound_us": 0.05603328,
+        "resource_lower_bounds_us": {
+          "tensor": 0.05603328,
+          "dram_read": 0.0
+        },
+        "work": {
+          "logical_tensor_flops": 33619968,
+          "accounted_unique_input_bytes": 525312,
+          "optimistic_l2_resident_bytes": 525312,
+          "compulsory_dram_read_bytes": 0
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "FP8 planning ceiling of 2x BF16"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 80
+        }
+      }
+    },
+    "mla_history": {
+      "b200": {
+        "status": "estimated",
+        "latency_us": 67.98699713742779,
+        "service_us": {
+          "current": 20.37209920300188,
+          "history": 39.02611225689844,
+          "merge": 8.588785677527463
+        },
+        "family": "mla",
+        "boundary": "core",
+        "phase": "chunk",
+        "page_size": 32,
+        "execution": "vllm_worker",
+        "profile_id": "f5e22c40ce9d404441fb8204d14ed186f76247c0dfff25889638cd5a0a0fe017",
+        "target_spec": "b200",
+        "route": "mla-history-chunk"
+      },
+      "b300": {
+        "family": "mla",
+        "boundary": "core",
+        "phase": "chunk",
+        "page_size": 32,
+        "execution": "vllm_worker",
+        "profile_id": "f5e22c40ce9d404441fb8204d14ed186f76247c0dfff25889638cd5a0a0fe017",
+        "target_spec": "b300",
+        "route": "mla-history-chunk",
+        "status": "scenario",
+        "source_latency_us": 67.98699713742779,
+        "latency_lower_bound_us": 7.8363579733333335,
+        "resource_lower_bounds_us": {
+          "tensor": 7.8363579733333335,
+          "dram_read": 0.0
+        },
+        "work": {
+          "logical_tensor_flops": 17631805440,
+          "accounted_unique_input_bytes": 0,
+          "optimistic_l2_resident_bytes": 0,
+          "compulsory_dram_read_bytes": 0
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "target BF16 peak used where tensor work is known"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 148
+        }
+      },
+      "dv100p": {
+        "family": "mla",
+        "boundary": "core",
+        "phase": "chunk",
+        "page_size": 32,
+        "execution": "vllm_worker",
+        "profile_id": "f5e22c40ce9d404441fb8204d14ed186f76247c0dfff25889638cd5a0a0fe017",
+        "target_spec": "dv100p",
+        "route": "mla-history-chunk",
+        "status": "scenario",
+        "source_latency_us": 67.98699713742779,
+        "latency_lower_bound_us": 29.3863424,
+        "resource_lower_bounds_us": {
+          "tensor": 29.3863424,
+          "dram_read": 0.0
+        },
+        "work": {
+          "logical_tensor_flops": 17631805440,
+          "accounted_unique_input_bytes": 0,
+          "optimistic_l2_resident_bytes": 0,
+          "compulsory_dram_read_bytes": 0
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "target BF16 peak used where tensor work is known"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 80
+        }
+      },
+      "dv105": {
+        "family": "mla",
+        "boundary": "core",
+        "phase": "chunk",
+        "page_size": 32,
+        "execution": "vllm_worker",
+        "profile_id": "f5e22c40ce9d404441fb8204d14ed186f76247c0dfff25889638cd5a0a0fe017",
+        "target_spec": "dv105",
+        "route": "mla-history-chunk",
+        "status": "scenario",
+        "source_latency_us": 67.98699713742779,
+        "latency_lower_bound_us": 58.7726848,
+        "resource_lower_bounds_us": {
+          "tensor": 58.7726848,
+          "dram_read": 0.0
+        },
+        "work": {
+          "logical_tensor_flops": 17631805440,
+          "accounted_unique_input_bytes": 0,
+          "optimistic_l2_resident_bytes": 0,
+          "compulsory_dram_read_bytes": 0
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "target BF16 peak used where tensor work is known"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 80
+        }
+      }
+    },
+    "gated_mla": {
+      "b200": {
+        "status": "estimated",
+        "latency_us": 12.98311626679901,
+        "service_us": {
+          "core": 12.98311626679901
+        },
+        "family": "mla",
+        "boundary": "gated_core",
+        "phase": "decode",
+        "page_size": 32,
+        "execution": "vllm_worker",
+        "profile_id": "f5e22c40ce9d404441fb8204d14ed186f76247c0dfff25889638cd5a0a0fe017",
+        "target_spec": "b200",
+        "route": "kimi-gated-decode"
+      },
+      "b300": {
+        "family": "mla",
+        "boundary": "gated_core",
+        "phase": "decode",
+        "page_size": 32,
+        "execution": "vllm_worker",
+        "profile_id": "f5e22c40ce9d404441fb8204d14ed186f76247c0dfff25889638cd5a0a0fe017",
+        "target_spec": "b300",
+        "route": "kimi-gated-decode",
+        "status": "scenario",
+        "source_latency_us": 12.98311626679901,
+        "latency_lower_bound_us": 0.190513152,
+        "resource_lower_bounds_us": {
+          "tensor": 0.190513152,
+          "dram_read": 0.0
+        },
+        "work": {
+          "logical_tensor_flops": 428654592,
+          "accounted_unique_input_bytes": 2363904,
+          "optimistic_l2_resident_bytes": 2363904,
+          "compulsory_dram_read_bytes": 0
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "target BF16 peak used where tensor work is known"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 148
+        }
+      },
+      "dv100p": {
+        "family": "mla",
+        "boundary": "gated_core",
+        "phase": "decode",
+        "page_size": 32,
+        "execution": "vllm_worker",
+        "profile_id": "f5e22c40ce9d404441fb8204d14ed186f76247c0dfff25889638cd5a0a0fe017",
+        "target_spec": "dv100p",
+        "route": "kimi-gated-decode",
+        "status": "scenario",
+        "source_latency_us": 12.98311626679901,
+        "latency_lower_bound_us": 0.71442432,
+        "resource_lower_bounds_us": {
+          "tensor": 0.71442432,
+          "dram_read": 0.0
+        },
+        "work": {
+          "logical_tensor_flops": 428654592,
+          "accounted_unique_input_bytes": 2363904,
+          "optimistic_l2_resident_bytes": 2363904,
+          "compulsory_dram_read_bytes": 0
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "target BF16 peak used where tensor work is known"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 80
+        }
+      },
+      "dv105": {
+        "family": "mla",
+        "boundary": "gated_core",
+        "phase": "decode",
+        "page_size": 32,
+        "execution": "vllm_worker",
+        "profile_id": "f5e22c40ce9d404441fb8204d14ed186f76247c0dfff25889638cd5a0a0fe017",
+        "target_spec": "dv105",
+        "route": "kimi-gated-decode",
+        "status": "scenario",
+        "source_latency_us": 12.98311626679901,
+        "latency_lower_bound_us": 1.42884864,
+        "resource_lower_bounds_us": {
+          "tensor": 1.42884864,
+          "dram_read": 0.0
+        },
+        "work": {
+          "logical_tensor_flops": 428654592,
+          "accounted_unique_input_bytes": 2363904,
+          "optimistic_l2_resident_bytes": 2363904,
+          "compulsory_dram_read_bytes": 0
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "target BF16 peak used where tensor work is known"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 80
+        }
+      }
+    },
+    "dsa": {
+      "b200": {
+        "status": "estimated",
+        "latency_us": 74.71429921188667,
+        "service_us": {
+          "core": 74.71429921188667
+        },
+        "family": "dsa",
+        "boundary": "core",
+        "phase": "chunk",
+        "page_size": 64,
+        "execution": "vllm_worker",
+        "profile_id": "f5e22c40ce9d404441fb8204d14ed186f76247c0dfff25889638cd5a0a0fe017",
+        "target_spec": "b200",
+        "route": "dsa-bf16-h128-chunk"
+      },
+      "b300": {
+        "family": "dsa",
+        "boundary": "core",
+        "phase": "chunk",
+        "page_size": 64,
+        "execution": "vllm_worker",
+        "profile_id": "f5e22c40ce9d404441fb8204d14ed186f76247c0dfff25889638cd5a0a0fe017",
+        "target_spec": "b300",
+        "route": "dsa-bf16-h128-chunk",
+        "status": "scenario",
+        "source_latency_us": 74.71429921188667,
+        "latency_lower_bound_us": 26.643617109333334,
+        "resource_lower_bounds_us": {
+          "tensor": 26.643617109333334,
+          "dram_read": 0.0
+        },
+        "work": {
+          "logical_tensor_flops": 59948138496.0,
+          "accounted_unique_input_bytes": 0,
+          "optimistic_l2_resident_bytes": 0,
+          "compulsory_dram_read_bytes": 0
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "target BF16 peak used where tensor work is known"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 148
+        }
+      },
+      "dv100p": {
+        "family": "dsa",
+        "boundary": "core",
+        "phase": "chunk",
+        "page_size": 64,
+        "execution": "vllm_worker",
+        "profile_id": "f5e22c40ce9d404441fb8204d14ed186f76247c0dfff25889638cd5a0a0fe017",
+        "target_spec": "dv100p",
+        "route": "dsa-bf16-h128-chunk",
+        "status": "scenario",
+        "source_latency_us": 74.71429921188667,
+        "latency_lower_bound_us": 99.91356416,
+        "resource_lower_bounds_us": {
+          "tensor": 99.91356416,
+          "dram_read": 0.0
+        },
+        "work": {
+          "logical_tensor_flops": 59948138496.0,
+          "accounted_unique_input_bytes": 0,
+          "optimistic_l2_resident_bytes": 0,
+          "compulsory_dram_read_bytes": 0
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "target BF16 peak used where tensor work is known"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 80
+        }
+      },
+      "dv105": {
+        "family": "dsa",
+        "boundary": "core",
+        "phase": "chunk",
+        "page_size": 64,
+        "execution": "vllm_worker",
+        "profile_id": "f5e22c40ce9d404441fb8204d14ed186f76247c0dfff25889638cd5a0a0fe017",
+        "target_spec": "dv105",
+        "route": "dsa-bf16-h128-chunk",
+        "status": "scenario",
+        "source_latency_us": 74.71429921188667,
+        "latency_lower_bound_us": 199.82712832,
+        "resource_lower_bounds_us": {
+          "tensor": 199.82712832,
+          "dram_read": 0.0
+        },
+        "work": {
+          "logical_tensor_flops": 59948138496.0,
+          "accounted_unique_input_bytes": 0,
+          "optimistic_l2_resident_bytes": 0,
+          "compulsory_dram_read_bytes": 0
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "target BF16 peak used where tensor work is known"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 80
+        }
+      }
+    },
+    "gdn_decode": {
+      "b200": {
+        "status": "estimated",
+        "family": "gdn",
+        "route": "gdn-packed",
+        "boundary": "core",
+        "target_spec": "b200",
+        "latency_us": 9.412028850835462,
+        "service_us": {
+          "core": 9.412028850835462
+        },
+        "profile_ids": {
+          "packed": "4090c0f5db98407547e9a2ea25733b039fcb262574c001911997e32a72de453d",
+          "worker_core": "1555ed90d36ce4a0dc71c9ce4636f8a49f2ebf91465b09ec6459a710ddccd8b9"
+        },
+        "state_bytes": 16777216,
+        "conv_state_bytes": 393216,
+        "new_calibrated_parameters": 2,
+        "execution": "vllm_worker",
+        "phase": "decode",
+        "page_size": 8192
+      },
+      "b300": {
+        "family": "gdn",
+        "route": "gdn-packed",
+        "boundary": "core",
+        "target_spec": "b300",
+        "profile_ids": {
+          "packed": "4090c0f5db98407547e9a2ea25733b039fcb262574c001911997e32a72de453d",
+          "worker_core": "1555ed90d36ce4a0dc71c9ce4636f8a49f2ebf91465b09ec6459a710ddccd8b9"
+        },
+        "state_bytes": 16777216,
+        "conv_state_bytes": 393216,
+        "new_calibrated_parameters": 2,
+        "execution": "vllm_worker",
+        "phase": "decode",
+        "page_size": 8192,
+        "status": "scenario",
+        "source_latency_us": 9.412028850835462,
+        "latency_lower_bound_us": 0.0,
+        "resource_lower_bounds_us": {
+          "tensor": 0.0,
+          "dram_read": 0.0
+        },
+        "work": {
+          "logical_tensor_flops": 0,
+          "accounted_unique_input_bytes": 16777216,
+          "optimistic_l2_resident_bytes": 16777216,
+          "compulsory_dram_read_bytes": 0,
+          "state_heads": 256,
+          "serial_tokens_per_request": 1,
+          "state_head_waves": 2
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "target BF16 peak used where tensor work is known",
+            "same launch cost; state-head waves; invariant or scalar-limited per-SM service"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 148
+        },
+        "latency_scenario_us": [
+          9.412028850835462,
+          9.412028850835462
+        ]
+      },
+      "dv100p": {
+        "family": "gdn",
+        "route": "gdn-packed",
+        "boundary": "core",
+        "target_spec": "dv100p",
+        "profile_ids": {
+          "packed": "4090c0f5db98407547e9a2ea25733b039fcb262574c001911997e32a72de453d",
+          "worker_core": "1555ed90d36ce4a0dc71c9ce4636f8a49f2ebf91465b09ec6459a710ddccd8b9"
+        },
+        "state_bytes": 16777216,
+        "conv_state_bytes": 393216,
+        "new_calibrated_parameters": 2,
+        "execution": "vllm_worker",
+        "phase": "decode",
+        "page_size": 8192,
+        "status": "scenario",
+        "source_latency_us": 9.412028850835462,
+        "latency_lower_bound_us": 0.0,
+        "resource_lower_bounds_us": {
+          "tensor": 0.0,
+          "dram_read": 0.0
+        },
+        "work": {
+          "logical_tensor_flops": 0,
+          "accounted_unique_input_bytes": 16777216,
+          "optimistic_l2_resident_bytes": 16777216,
+          "compulsory_dram_read_bytes": 0,
+          "state_heads": 256,
+          "serial_tokens_per_request": 1,
+          "state_head_waves": 4
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "target BF16 peak used where tensor work is known",
+            "same launch cost; state-head waves; invariant or scalar-limited per-SM service"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 80
+        },
+        "latency_scenario_us": [
+          14.65984774149865,
+          17.058113868435637
+        ]
+      },
+      "dv105": {
+        "family": "gdn",
+        "route": "gdn-packed",
+        "boundary": "core",
+        "target_spec": "dv105",
+        "profile_ids": {
+          "packed": "4090c0f5db98407547e9a2ea25733b039fcb262574c001911997e32a72de453d",
+          "worker_core": "1555ed90d36ce4a0dc71c9ce4636f8a49f2ebf91465b09ec6459a710ddccd8b9"
+        },
+        "state_bytes": 16777216,
+        "conv_state_bytes": 393216,
+        "new_calibrated_parameters": 2,
+        "execution": "vllm_worker",
+        "phase": "decode",
+        "page_size": 8192,
+        "status": "scenario",
+        "source_latency_us": 9.412028850835462,
+        "latency_lower_bound_us": 0.0,
+        "resource_lower_bounds_us": {
+          "tensor": 0.0,
+          "dram_read": 0.0
+        },
+        "work": {
+          "logical_tensor_flops": 0,
+          "accounted_unique_input_bytes": 16777216,
+          "optimistic_l2_resident_bytes": 16777216,
+          "compulsory_dram_read_bytes": 0,
+          "state_heads": 256,
+          "serial_tokens_per_request": 1,
+          "state_head_waves": 4
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "target BF16 peak used where tensor work is known",
+            "same launch cost; state-head waves; invariant or scalar-limited per-SM service"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 80
+        },
+        "latency_scenario_us": [
+          14.65984774149865,
+          17.058113868435637
+        ]
+      }
+    },
+    "kda_decode": {
+      "b200": {
+        "status": "estimated",
+        "latency_us": 34.48978428071836,
+        "service_us": {
+          "startup": 8.612877911000558,
+          "state_mb": 25.8769063697178
+        },
+        "new_calibrated_parameters": 2,
+        "profile_ids": {
+          "worker_core": "1555ed90d36ce4a0dc71c9ce4636f8a49f2ebf91465b09ec6459a710ddccd8b9"
+        },
+        "family": "kda",
+        "boundary": "core",
+        "execution": "vllm_worker",
+        "target_spec": "b200",
+        "route": "kda-decode",
+        "phase": "decode",
+        "page_size": 8192
+      },
+      "b300": {
+        "new_calibrated_parameters": 2,
+        "profile_ids": {
+          "worker_core": "1555ed90d36ce4a0dc71c9ce4636f8a49f2ebf91465b09ec6459a710ddccd8b9"
+        },
+        "family": "kda",
+        "boundary": "core",
+        "execution": "vllm_worker",
+        "target_spec": "b300",
+        "route": "kda-decode",
+        "phase": "decode",
+        "page_size": 8192,
+        "status": "scenario",
+        "source_latency_us": 34.48978428071836,
+        "latency_lower_bound_us": 0.0,
+        "resource_lower_bounds_us": {
+          "tensor": 0.0,
+          "dram_read": 0.0
+        },
+        "work": {
+          "logical_tensor_flops": 0,
+          "accounted_unique_input_bytes": 100663296,
+          "optimistic_l2_resident_bytes": 100663296,
+          "compulsory_dram_read_bytes": 0,
+          "state_heads": 1536,
+          "serial_tokens_per_request": 1,
+          "state_head_waves": 11
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "target BF16 peak used where tensor work is known",
+            "same launch cost; state-head waves; invariant or scalar-limited per-SM service"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 148
+        },
+        "latency_scenario_us": [
+          34.48978428071836,
+          34.48978428071836
+        ]
+      },
+      "dv100p": {
+        "new_calibrated_parameters": 2,
+        "profile_ids": {
+          "worker_core": "1555ed90d36ce4a0dc71c9ce4636f8a49f2ebf91465b09ec6459a710ddccd8b9"
+        },
+        "family": "kda",
+        "boundary": "core",
+        "execution": "vllm_worker",
+        "target_spec": "dv100p",
+        "route": "kda-decode",
+        "phase": "decode",
+        "page_size": 8192,
+        "status": "scenario",
+        "source_latency_us": 34.48978428071836,
+        "latency_lower_bound_us": 18.375921139101862,
+        "resource_lower_bounds_us": {
+          "tensor": 0.0,
+          "dram_read": 18.375921139101862
+        },
+        "work": {
+          "logical_tensor_flops": 0,
+          "accounted_unique_input_bytes": 100663296,
+          "optimistic_l2_resident_bytes": 67108864,
+          "compulsory_dram_read_bytes": 33554432,
+          "state_heads": 1536,
+          "serial_tokens_per_request": 1,
+          "state_head_waves": 20
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "target BF16 peak used where tensor work is known",
+            "same launch cost; state-head waves; invariant or scalar-limited per-SM service"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 80
+        },
+        "latency_scenario_us": [
+          55.66179858321474,
+          66.41253475647252
+        ]
+      },
+      "dv105": {
+        "new_calibrated_parameters": 2,
+        "profile_ids": {
+          "worker_core": "1555ed90d36ce4a0dc71c9ce4636f8a49f2ebf91465b09ec6459a710ddccd8b9"
+        },
+        "family": "kda",
+        "boundary": "core",
+        "execution": "vllm_worker",
+        "target_spec": "dv105",
+        "route": "kda-decode",
+        "phase": "decode",
+        "page_size": 8192,
+        "status": "scenario",
+        "source_latency_us": 34.48978428071836,
+        "latency_lower_bound_us": 54.61333333333334,
+        "resource_lower_bounds_us": {
+          "tensor": 0.0,
+          "dram_read": 54.61333333333334
+        },
+        "work": {
+          "logical_tensor_flops": 0,
+          "accounted_unique_input_bytes": 100663296,
+          "optimistic_l2_resident_bytes": 67108864,
+          "compulsory_dram_read_bytes": 33554432,
+          "state_heads": 1536,
+          "serial_tokens_per_request": 1,
+          "state_head_waves": 20
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "target BF16 peak used where tensor work is known",
+            "same launch cost; state-head waves; invariant or scalar-limited per-SM service"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 80
+        },
+        "latency_scenario_us": [
+          55.66179858321474,
+          66.41253475647252
+        ]
+      }
+    },
+    "v4_csa": {
+      "b200": {
+        "status": "estimated",
+        "latency_us": 151.36171146590252,
+        "service_us": {
+          "core": 151.36171146590252
+        },
+        "family": "deepseek_v4",
+        "boundary": "core",
+        "phase": "prefill",
+        "page_size": 4,
+        "execution": "vllm_worker",
+        "profile_id": "f5e22c40ce9d404441fb8204d14ed186f76247c0dfff25889638cd5a0a0fe017",
+        "target_spec": "b200",
+        "route": "v4-c4-prefill"
+      },
+      "b300": {
+        "family": "deepseek_v4",
+        "boundary": "core",
+        "phase": "prefill",
+        "page_size": 4,
+        "execution": "vllm_worker",
+        "profile_id": "f5e22c40ce9d404441fb8204d14ed186f76247c0dfff25889638cd5a0a0fe017",
+        "target_spec": "b300",
+        "route": "v4-c4-prefill",
+        "status": "scenario",
+        "source_latency_us": 151.36171146590252,
+        "latency_lower_bound_us": 38.14766091377778,
+        "resource_lower_bounds_us": {
+          "tensor": 38.14766091377778,
+          "dram_read": 0.0
+        },
+        "work": {
+          "logical_tensor_flops": 85832237056.0,
+          "accounted_unique_input_bytes": 3145728,
+          "optimistic_l2_resident_bytes": 3145728,
+          "compulsory_dram_read_bytes": 0
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "target BF16 peak used where tensor work is known"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 148
+        }
+      },
+      "dv100p": {
+        "family": "deepseek_v4",
+        "boundary": "core",
+        "phase": "prefill",
+        "page_size": 4,
+        "execution": "vllm_worker",
+        "profile_id": "f5e22c40ce9d404441fb8204d14ed186f76247c0dfff25889638cd5a0a0fe017",
+        "target_spec": "dv100p",
+        "route": "v4-c4-prefill",
+        "status": "scenario",
+        "source_latency_us": 151.36171146590252,
+        "latency_lower_bound_us": 143.05372842666668,
+        "resource_lower_bounds_us": {
+          "tensor": 143.05372842666668,
+          "dram_read": 0.0
+        },
+        "work": {
+          "logical_tensor_flops": 85832237056.0,
+          "accounted_unique_input_bytes": 3145728,
+          "optimistic_l2_resident_bytes": 3145728,
+          "compulsory_dram_read_bytes": 0
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "target BF16 peak used where tensor work is known"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 80
+        }
+      },
+      "dv105": {
+        "family": "deepseek_v4",
+        "boundary": "core",
+        "phase": "prefill",
+        "page_size": 4,
+        "execution": "vllm_worker",
+        "profile_id": "f5e22c40ce9d404441fb8204d14ed186f76247c0dfff25889638cd5a0a0fe017",
+        "target_spec": "dv105",
+        "route": "v4-c4-prefill",
+        "status": "scenario",
+        "source_latency_us": 151.36171146590252,
+        "latency_lower_bound_us": 286.10745685333336,
+        "resource_lower_bounds_us": {
+          "tensor": 286.10745685333336,
+          "dram_read": 0.0
+        },
+        "work": {
+          "logical_tensor_flops": 85832237056.0,
+          "accounted_unique_input_bytes": 3145728,
+          "optimistic_l2_resident_bytes": 3145728,
+          "compulsory_dram_read_bytes": 0
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "target BF16 peak used where tensor work is known"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 80
+        }
+      }
+    },
+    "v41_c2": {
+      "b200": {
+        "status": "estimated",
+        "latency_us": 173.42026042191316,
+        "service_us": {
+          "core": 173.42026042191316
+        },
+        "family": "deepseek_v41",
+        "boundary": "core",
+        "phase": "prefill",
+        "page_size": 128,
+        "execution": "vllm_worker",
+        "profile_id": "f5e22c40ce9d404441fb8204d14ed186f76247c0dfff25889638cd5a0a0fe017",
+        "target_spec": "b200",
+        "route": "v41-c2-prefill"
+      },
+      "b300": {
+        "family": "deepseek_v41",
+        "boundary": "core",
+        "phase": "prefill",
+        "page_size": 128,
+        "execution": "vllm_worker",
+        "profile_id": "f5e22c40ce9d404441fb8204d14ed186f76247c0dfff25889638cd5a0a0fe017",
+        "target_spec": "b300",
+        "route": "v41-c2-prefill",
+        "status": "scenario",
+        "source_latency_us": 173.42026042191316,
+        "latency_lower_bound_us": 55.37226934044445,
+        "resource_lower_bounds_us": {
+          "tensor": 55.37226934044445,
+          "dram_read": 0.0
+        },
+        "work": {
+          "logical_tensor_flops": 124587606016.0,
+          "accounted_unique_input_bytes": 3145728,
+          "optimistic_l2_resident_bytes": 3145728,
+          "compulsory_dram_read_bytes": 0
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "target BF16 peak used where tensor work is known"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 148
+        }
+      },
+      "dv100p": {
+        "family": "deepseek_v41",
+        "boundary": "core",
+        "phase": "prefill",
+        "page_size": 128,
+        "execution": "vllm_worker",
+        "profile_id": "f5e22c40ce9d404441fb8204d14ed186f76247c0dfff25889638cd5a0a0fe017",
+        "target_spec": "dv100p",
+        "route": "v41-c2-prefill",
+        "status": "scenario",
+        "source_latency_us": 173.42026042191316,
+        "latency_lower_bound_us": 207.64601002666666,
+        "resource_lower_bounds_us": {
+          "tensor": 207.64601002666666,
+          "dram_read": 0.0
+        },
+        "work": {
+          "logical_tensor_flops": 124587606016.0,
+          "accounted_unique_input_bytes": 3145728,
+          "optimistic_l2_resident_bytes": 3145728,
+          "compulsory_dram_read_bytes": 0
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "target BF16 peak used where tensor work is known"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 80
+        }
+      },
+      "dv105": {
+        "family": "deepseek_v41",
+        "boundary": "core",
+        "phase": "prefill",
+        "page_size": 128,
+        "execution": "vllm_worker",
+        "profile_id": "f5e22c40ce9d404441fb8204d14ed186f76247c0dfff25889638cd5a0a0fe017",
+        "target_spec": "dv105",
+        "route": "v41-c2-prefill",
+        "status": "scenario",
+        "source_latency_us": 173.42026042191316,
+        "latency_lower_bound_us": 415.2920200533333,
+        "resource_lower_bounds_us": {
+          "tensor": 415.2920200533333,
+          "dram_read": 0.0
+        },
+        "work": {
+          "logical_tensor_flops": 124587606016.0,
+          "accounted_unique_input_bytes": 3145728,
+          "optimistic_l2_resident_bytes": 3145728,
+          "compulsory_dram_read_bytes": 0
+        },
+        "transfer": {
+          "assumptions": [
+            "same kernel semantics and numerical path",
+            "up to the full target L2 available at launch",
+            "target BF16 peak used where tensor work is known"
+          ],
+          "unmeasured": [
+            "target dispatch and residency",
+            "kernel-stage service and overlap"
+          ],
+          "bottleneck": "undetermined",
+          "target_sm": 80
+        }
+      }
+    }
+  }
+}

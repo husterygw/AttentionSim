@@ -1,0 +1,111 @@
+{
+  "suite_id": "d08a91a56a90ce78329dc98a489138d23d954564d0cecab445a00ba52028f9e8",
+  "catalog_routes": {
+    "flashinfer_mla_decode": 72,
+    "flash_attn_mla_prefill": 904
+  },
+  "solver_sha256": "fe642bd04db3ad8c0fb56b4d16766d2c82db73028e058c1f29fdb6d277554dad",
+  "schedule_sha256": "c31dda6c4e4383de55de6bb54176130c540bcec0cc3e88d9e00e966412d57198",
+  "boundary": "prepared_mla_core",
+  "rows": [
+    {
+      "shape": [
+        2,
+        32,
+        32
+      ],
+      "cohort": "dispatch_confirmation",
+      "archive_backend": "FLASH_ATTN",
+      "profile_id": "f2ff7aa4527ed2f69f16497a1c2a65fffdd2524037a5a7e5243544b49e67a539",
+      "core_us": 6.277750158915296,
+      "schedule": {
+        "status": "source_derived",
+        "q_tile": 128,
+        "q_stages": 1,
+        "token_tile": 128,
+        "splits": 1,
+        "workers": 64,
+        "grid": [
+          64,
+          1,
+          1
+        ],
+        "mode": "static_persistent",
+        "prepare_grid": null,
+        "combine_grid": null,
+        "causal_k_tiles": 64,
+        "max_serial_tiles": 1,
+        "query_blocks_per_head": 1
+      }
+    },
+    {
+      "shape": [
+        2,
+        1,
+        1024
+      ],
+      "cohort": "dispatch_confirmation",
+      "archive_backend": "FLASH_ATTN",
+      "profile_id": "f2ff7aa4527ed2f69f16497a1c2a65fffdd2524037a5a7e5243544b49e67a539",
+      "core_us": 17.87366660622259,
+      "schedule": {
+        "status": "source_derived",
+        "q_tile": 128,
+        "q_stages": 2,
+        "token_tile": 128,
+        "splits": 1,
+        "workers": 8,
+        "grid": [
+          9,
+          1,
+          1
+        ],
+        "mode": "single_tile_varlen",
+        "prepare_grid": null,
+        "combine_grid": null,
+        "causal_k_tiles": 40,
+        "max_serial_tiles": 8,
+        "query_blocks_per_head": 4
+      }
+    },
+    {
+      "shape": [
+        1,
+        1,
+        12288
+      ],
+      "cohort": "dispatch_confirmation",
+      "archive_backend": "FLASH_ATTN",
+      "profile_id": "f2ff7aa4527ed2f69f16497a1c2a65fffdd2524037a5a7e5243544b49e67a539",
+      "core_us": 80.29809447249309,
+      "schedule": {
+        "status": "source_derived",
+        "q_tile": 128,
+        "q_stages": 2,
+        "token_tile": 64,
+        "splits": 3,
+        "workers": 144,
+        "grid": [
+          144,
+          1,
+          1
+        ],
+        "mode": "dynamic_persistent",
+        "prepare_grid": [
+          1,
+          1,
+          1
+        ],
+        "combine_grid": [
+          1536,
+          1,
+          1
+        ],
+        "causal_k_tiles": 4704,
+        "max_serial_tiles": 64,
+        "query_blocks_per_head": 48
+      }
+    }
+  ],
+  "id": "94705396dcc51e2820cf79b8df00fdd0aebb8679865f83625ae44d07a9006136"
+}

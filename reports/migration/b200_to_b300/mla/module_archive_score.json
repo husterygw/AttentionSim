@@ -1,0 +1,270 @@
+{
+  "source_sha256": {
+    "b200/context": "3a7f17cceffbfb22f10e4e8ae633a10ceb9ae5b63469150adfffa844bbd722a9",
+    "b200/meta": "2398281c969f5c82169f0ed573e03a29d1dbbf9f097d8f7524903253d68126da",
+    "b300/context": "786331601ba0a99f8324dba97518b2e3934d1c94b00557305b0e8b79db0bb54d",
+    "b300/meta": "58f4524dca5582a61aff0aea3a99ea45a435ee5e281de1396b7b2e3102755fbf",
+    "b200/generation": "f234bab577d580f739a54e603396d891973e5894e1e1768e696ee0a5398a68e9",
+    "b300/generation": "79b4d43dfc4f2dedf0b4a3a8fffc63b222c48971d7555d1332493391a9793635"
+  },
+  "latency_unit": "us",
+  "absolute_percentage_error": {
+    "context/b200": {
+      "n": 8784,
+      "p50": 10.459644785668475,
+      "p90": 23.191528953571446,
+      "median_bias_pct": 7.134925727717844,
+      "passed": true
+    },
+    "context/b300": {
+      "n": 8784,
+      "p50": 35.65007448925935,
+      "p90": 48.64641607591396,
+      "median_bias_pct": -35.65007448925935,
+      "passed": false
+    },
+    "context/copy_b200_to_b300": {
+      "n": 8784,
+      "p50": 39.12033714636829,
+      "p90": 51.4050418339875,
+      "median_bias_pct": -39.12033714636829,
+      "passed": false
+    },
+    "generation/b200": {
+      "n": 8832,
+      "p50": 11.556662033075593,
+      "p90": 31.638240209906485,
+      "median_bias_pct": 8.118223246542966,
+      "passed": false
+    },
+    "generation/b300": {
+      "n": 8832,
+      "p50": 35.84059398487272,
+      "p90": 48.880460864737294,
+      "median_bias_pct": -35.80506895057222,
+      "passed": false
+    },
+    "generation/copy_b200_to_b300": {
+      "n": 8832,
+      "p50": 40.667708250404694,
+      "p90": 55.66903210270457,
+      "median_bias_pct": -40.667708250404694,
+      "passed": false
+    }
+  },
+  "cohorts": {
+    "context/b200/bfloat16/bfloat16/bfloat16": {
+      "n": 976,
+      "p50": 9.0265641958912,
+      "p90": 20.546183041434027,
+      "median_bias_pct": 7.337449993454637,
+      "passed": true
+    },
+    "context/b300/bfloat16/bfloat16/bfloat16": {
+      "n": 976,
+      "p50": 35.636071542570264,
+      "p90": 50.4208425048569,
+      "median_bias_pct": -35.636071542570264,
+      "passed": false
+    },
+    "context/b200/bfloat16/bfloat16/fp8_block": {
+      "n": 976,
+      "p50": 14.937395996240323,
+      "p90": 23.797077830702396,
+      "median_bias_pct": 14.64670394207188,
+      "passed": true
+    },
+    "context/b300/bfloat16/bfloat16/fp8_block": {
+      "n": 976,
+      "p50": 31.508879883458352,
+      "p90": 38.34377338942167,
+      "median_bias_pct": -31.508879883458352,
+      "passed": false
+    },
+    "context/b200/bfloat16/bfloat16/nvfp4": {
+      "n": 976,
+      "p50": 8.989257783457694,
+      "p90": 28.388481112769334,
+      "median_bias_pct": -0.4311233409835524,
+      "passed": true
+    },
+    "context/b300/bfloat16/bfloat16/nvfp4": {
+      "n": 976,
+      "p50": 43.066578565363514,
+      "p90": 51.501989325548216,
+      "median_bias_pct": -43.066578565363514,
+      "passed": false
+    },
+    "context/b200/bfloat16/fp8/bfloat16": {
+      "n": 976,
+      "p50": 9.44692175818232,
+      "p90": 20.216664737500146,
+      "median_bias_pct": 7.30398635088263,
+      "passed": true
+    },
+    "context/b300/bfloat16/fp8/bfloat16": {
+      "n": 976,
+      "p50": 35.539623723670644,
+      "p90": 50.66021228976193,
+      "median_bias_pct": -35.539623723670644,
+      "passed": false
+    },
+    "context/b200/bfloat16/fp8/fp8_block": {
+      "n": 976,
+      "p50": 15.162427552884006,
+      "p90": 23.71806678209618,
+      "median_bias_pct": 14.755387563266176,
+      "passed": false
+    },
+    "context/b300/bfloat16/fp8/fp8_block": {
+      "n": 976,
+      "p50": 31.514137606737727,
+      "p90": 38.76023839766459,
+      "median_bias_pct": -31.514137606737727,
+      "passed": false
+    },
+    "context/b200/bfloat16/fp8/nvfp4": {
+      "n": 976,
+      "p50": 9.076474201042878,
+      "p90": 27.450787699474986,
+      "median_bias_pct": -0.39417038537174487,
+      "passed": true
+    },
+    "context/b300/bfloat16/fp8/nvfp4": {
+      "n": 976,
+      "p50": 43.439796131771715,
+      "p90": 51.419336659210074,
+      "median_bias_pct": -43.439796131771715,
+      "passed": false
+    },
+    "context/b200/fp8/fp8/bfloat16": {
+      "n": 976,
+      "p50": 5.570106489190524,
+      "p90": 15.689694250425934,
+      "median_bias_pct": 4.299722114621352,
+      "passed": true
+    },
+    "context/b300/fp8/fp8/bfloat16": {
+      "n": 976,
+      "p50": 33.073224688867725,
+      "p90": 48.50447794438122,
+      "median_bias_pct": -33.073224688867725,
+      "passed": false
+    },
+    "context/b200/fp8/fp8/fp8_block": {
+      "n": 976,
+      "p50": 11.952233854042937,
+      "p90": 20.144007565423706,
+      "median_bias_pct": 11.921715714920534,
+      "passed": true
+    },
+    "context/b300/fp8/fp8/fp8_block": {
+      "n": 976,
+      "p50": 29.162431929608545,
+      "p90": 36.46067839441861,
+      "median_bias_pct": -29.162431929608545,
+      "passed": false
+    },
+    "context/b200/fp8/fp8/nvfp4": {
+      "n": 976,
+      "p50": 8.822894128291498,
+      "p90": 22.652822253861935,
+      "median_bias_pct": -3.273817871382667,
+      "passed": true
+    },
+    "context/b300/fp8/fp8/nvfp4": {
+      "n": 976,
+      "p50": 40.436411619984625,
+      "p90": 49.31698568807302,
+      "median_bias_pct": -40.436411619984625,
+      "passed": false
+    },
+    "generation/b200/bfloat16/bfloat16/bfloat16": {
+      "n": 1472,
+      "p50": 6.283268274171822,
+      "p90": 29.478831198207825,
+      "median_bias_pct": 2.7008091767715903,
+      "passed": true
+    },
+    "generation/b300/bfloat16/bfloat16/bfloat16": {
+      "n": 1472,
+      "p50": 37.40513863219884,
+      "p90": 48.67310563626592,
+      "median_bias_pct": -37.40513863219884,
+      "passed": false
+    },
+    "generation/b200/bfloat16/bfloat16/fp8_block": {
+      "n": 1472,
+      "p50": 10.518526933905303,
+      "p90": 32.938017120912676,
+      "median_bias_pct": 10.24415536523019,
+      "passed": false
+    },
+    "generation/b300/bfloat16/bfloat16/fp8_block": {
+      "n": 1472,
+      "p50": 29.493390662525183,
+      "p90": 38.08955932301989,
+      "median_bias_pct": -29.45588334879039,
+      "passed": false
+    },
+    "generation/b200/bfloat16/bfloat16/nvfp4": {
+      "n": 1472,
+      "p50": 12.627463765835977,
+      "p90": 33.62237115704448,
+      "median_bias_pct": 12.306579273519503,
+      "passed": false
+    },
+    "generation/b300/bfloat16/bfloat16/nvfp4": {
+      "n": 1472,
+      "p50": 33.33330083729203,
+      "p90": 42.041872403099426,
+      "median_bias_pct": -33.31904358906223,
+      "passed": false
+    },
+    "generation/b200/bfloat16/fp8/bfloat16": {
+      "n": 1472,
+      "p50": 10.152615570425628,
+      "p90": 28.078963275568654,
+      "median_bias_pct": 1.7814187844558127,
+      "passed": true
+    },
+    "generation/b300/bfloat16/fp8/bfloat16": {
+      "n": 1472,
+      "p50": 43.64937271500159,
+      "p90": 55.557918495698644,
+      "median_bias_pct": -43.64937271500159,
+      "passed": false
+    },
+    "generation/b200/bfloat16/fp8/fp8_block": {
+      "n": 1472,
+      "p50": 14.150964595338579,
+      "p90": 32.960353703777145,
+      "median_bias_pct": 11.540834554966729,
+      "passed": false
+    },
+    "generation/b300/bfloat16/fp8/fp8_block": {
+      "n": 1472,
+      "p50": 34.64849027379924,
+      "p90": 45.425321138292375,
+      "median_bias_pct": -34.54888257623283,
+      "passed": false
+    },
+    "generation/b200/bfloat16/fp8/nvfp4": {
+      "n": 1472,
+      "p50": 16.03344394620947,
+      "p90": 31.53174949203077,
+      "median_bias_pct": 11.121386986385694,
+      "passed": false
+    },
+    "generation/b300/bfloat16/fp8/nvfp4": {
+      "n": 1472,
+      "p50": 40.28492945468149,
+      "p90": 50.043022051015036,
+      "median_bias_pct": -40.219278227767155,
+      "passed": false
+    }
+  },
+  "exclusions": {},
+  "single_query_context": "both archived kernel witnesses FLASHINFER_MLA; use one-query absorbed decode",
+  "transfer": "target GEMM library profile and same-route attention resource scaling; no B300 fit"
+}

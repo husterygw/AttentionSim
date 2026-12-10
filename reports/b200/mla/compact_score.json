@@ -1,0 +1,119 @@
+{
+  "bmm_knots": {
+    "released": 104,
+    "compact": 54
+  },
+  "bmm": {
+    "reserved/released/q_absorb": {
+      "n": 104,
+      "p50": 2.692736163310716,
+      "p90": 7.2016641406738255,
+      "median_bias_pct": -0.6602202502440535,
+      "passed": true
+    },
+    "reserved/released/v_up": {
+      "n": 104,
+      "p50": 2.5452047741571393,
+      "p90": 7.440384376534522,
+      "median_bias_pct": -0.8686537084665658,
+      "passed": true
+    },
+    "reserved/compact/q_absorb": {
+      "n": 104,
+      "p50": 2.5746349995032447,
+      "p90": 8.206491189081886,
+      "median_bias_pct": -0.2718346723547038,
+      "passed": true
+    },
+    "reserved/compact/v_up": {
+      "n": 104,
+      "p50": 3.1369760358943344,
+      "p90": 9.954692730466373,
+      "median_bias_pct": 0.2842351041133506,
+      "passed": true
+    },
+    "native_confirm/released/q_absorb": {
+      "n": 5,
+      "p50": 1.5146178936625843,
+      "p90": 2.114258597615528,
+      "median_bias_pct": 0.5391657618295298,
+      "passed": true
+    },
+    "native_confirm/released/v_up": {
+      "n": 5,
+      "p50": 0.848589164879443,
+      "p90": 4.179705008586296,
+      "median_bias_pct": -0.0014685541004366698,
+      "passed": true
+    },
+    "native_confirm/compact/q_absorb": {
+      "n": 5,
+      "p50": 3.0344816616040715,
+      "p90": 6.20101672120319,
+      "median_bias_pct": 3.0344816616040715,
+      "passed": true
+    },
+    "native_confirm/compact/v_up": {
+      "n": 5,
+      "p50": 4.253302143268867,
+      "p90": 5.689894397714386,
+      "median_bias_pct": -4.253302143268867,
+      "passed": true
+    }
+  },
+  "partial_coefficients": {
+    "publish": [
+      0.5573625561794401,
+      0.140876889365281
+    ],
+    "reduce": [
+      1.1490767403619262,
+      0.31419803351811637
+    ]
+  },
+  "partial": {
+    "publish/reserved": {
+      "n": 9,
+      "p50": 6.846366445400731,
+      "p90": 47.95067427066879,
+      "median_bias_pct": -2.142032514773873,
+      "passed": false
+    },
+    "reduce/reserved": {
+      "n": 9,
+      "p50": 26.264103632363888,
+      "p90": 31.047735870000945,
+      "median_bias_pct": -17.481760721775984,
+      "passed": false
+    },
+    "bf16/released/core": {
+      "n": 20,
+      "p50": 18.72169976115333,
+      "p90": 53.16535300243292,
+      "median_bias_pct": 18.72169976115333,
+      "passed": false
+    },
+    "bf16/compact/core": {
+      "n": 20,
+      "p50": 6.9653947037413015,
+      "p90": 24.334380141140013,
+      "median_bias_pct": 6.892968072027605,
+      "passed": true
+    },
+    "fp8/released/core": {
+      "n": 20,
+      "p50": 20.739910853985116,
+      "p90": 62.83433596790372,
+      "median_bias_pct": 16.500233365023988,
+      "passed": false
+    },
+    "fp8/compact/core": {
+      "n": 20,
+      "p50": 9.43699268140587,
+      "p90": 23.583326568333437,
+      "median_bias_pct": 4.976650250294268,
+      "passed": true
+    }
+  },
+  "scope": "Ablation on historical withheld BMM primitives and native H128 confirmation; partial fit uses BF16 isolated probes with 8*tile head rows excluded; shared physical BF16 partial layout in both precisions."
+}

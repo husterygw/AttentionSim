@@ -1,0 +1,2168 @@
+{
+  "forecast_id": "66d99fba2550cbef0f9517c1067856a2ee81f65df0c8669149643cd6454a2c91",
+  "rows": [
+    {
+      "case": {
+        "suite": "decode",
+        "shape": [
+          1,
+          128,
+          131
+        ],
+        "forecast": {
+          "bf16": 7.145703780569335,
+          "fp8": 5.32581139326164
+        }
+      },
+      "result": {
+        "bf16": {
+          "check": {
+            "max_abs_reference_error": 0.002508511417564918,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            6.3680000603199005,
+            6.996000185608864,
+            6.279999855905771,
+            6.248000077903271,
+            6.167999934405088,
+            6.279999855905771,
+            6.0800001956522465
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+              "stream": 7,
+              "us": 6.047,
+              "ts": 0.0,
+              "grid": [
+                1,
+                32,
+                1
+              ]
+            }
+          ]
+        },
+        "fp8": {
+          "check": {
+            "max_abs_reference_error": 0.012829380729762419,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            7.627999875694513,
+            7.215999998152256,
+            7.007999811321497,
+            6.876000203192234,
+            6.876000203192234,
+            6.812000181525946,
+            6.9519998505711555
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvE4m3OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+              "stream": 7,
+              "us": 5.376,
+              "ts": 0.0,
+              "grid": [
+                1,
+                32,
+                1
+              ]
+            }
+          ]
+        },
+        "bmm": {
+          "q_absorb": [
+            5.119999870657921,
+            5.679999943822622,
+            5.607999861240387,
+            5.59200020506978,
+            5.5599999614059925,
+            5.576000083237886,
+            5.431999918073416
+          ],
+          "v_up": [
+            5.092000123113394,
+            4.536000080406666,
+            4.379999823868275,
+            4.639999940991402,
+            4.559999797493219,
+            4.387999884784222,
+            4.69199987128377
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "suite": "decode",
+        "shape": [
+          4,
+          128,
+          131
+        ],
+        "forecast": {
+          "bf16": 8.619378290952294,
+          "fp8": 6.317212499570038
+        }
+      },
+      "result": {
+        "bf16": {
+          "check": {
+            "max_abs_reference_error": 0.002053722018011017,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            7.435999810695648,
+            8.263999596238136,
+            7.9840002581477165,
+            8.067999966442585,
+            8.191999979317188,
+            8.17199982702732,
+            7.935999892652035
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+              "stream": 7,
+              "us": 7.135,
+              "ts": 0.0,
+              "grid": [
+                1,
+                32,
+                4
+              ]
+            }
+          ]
+        },
+        "fp8": {
+          "check": {
+            "max_abs_reference_error": 0.012851309487330903,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            6.144000217318535,
+            6.87999976798892,
+            7.5159999541938305,
+            6.899999920278788,
+            6.9320001639425755,
+            6.883999798446894,
+            6.763999816030264
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvE4m3OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+              "stream": 7,
+              "us": 5.92,
+              "ts": 0.0,
+              "grid": [
+                1,
+                32,
+                4
+              ]
+            }
+          ]
+        },
+        "bmm": {
+          "q_absorb": [
+            5.071999970823526,
+            5.735999904572964,
+            5.644000135362148,
+            5.679999943822622,
+            5.543999839574099,
+            5.752000026404858,
+            5.675999913364649
+          ],
+          "v_up": [
+            4.4479998759925365,
+            4.035999998450279,
+            4.164000041782856,
+            4.112000111490488,
+            4.315999802201986,
+            4.004000220447779,
+            4.251999780535698
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "suite": "decode",
+        "shape": [
+          12,
+          128,
+          131
+        ],
+        "forecast": {
+          "bf16": 9.289866298252042,
+          "fp8": 8.249997758200223
+        }
+      },
+      "result": {
+        "bf16": {
+          "check": {
+            "max_abs_reference_error": 0.0022025743941632703,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            8.444000035524368,
+            9.255999699234962,
+            9.056000038981438,
+            9.019999764859676,
+            9.007999673485756,
+            8.976000361144543,
+            10.39199996739626
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+              "stream": 7,
+              "us": 8.256,
+              "ts": 0.0,
+              "grid": [
+                1,
+                8,
+                12
+              ]
+            }
+          ]
+        },
+        "fp8": {
+          "check": {
+            "max_abs_reference_error": 0.011740652351304462,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            6.6559999249875546,
+            7.552000228315592,
+            7.519999984651804,
+            7.548000197857618,
+            7.579999975860119,
+            7.439999841153622,
+            7.280000019818544
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvE4m3OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+              "stream": 7,
+              "us": 6.56,
+              "ts": 0.0,
+              "grid": [
+                1,
+                8,
+                12
+              ]
+            }
+          ]
+        },
+        "bmm": {
+          "q_absorb": [
+            5.119999870657921,
+            5.71200018748641,
+            5.936000030487776,
+            5.787999834865332,
+            5.836000200361013,
+            6.1039999127388,
+            5.779999773949385
+          ],
+          "v_up": [
+            3.94799979403615,
+            4.668000154197216,
+            4.424000158905983,
+            5.404000170528889,
+            4.668000154197216,
+            4.755999892950058,
+            4.507999867200851
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "suite": "decode",
+        "shape": [
+          24,
+          128,
+          131
+        ],
+        "forecast": {
+          "bf16": 10.85067542861497,
+          "fp8": 9.72165649673314
+        }
+      },
+      "result": {
+        "bf16": {
+          "check": {
+            "max_abs_reference_error": 0.0022673766371734683,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            9.991999715566635,
+            10.6800002977252,
+            10.503999888896942,
+            10.723999701440334,
+            10.552000254392624,
+            10.564000345766544,
+            10.615999810397625
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64VarSeqQ64Kv128Persistent2CtaKeepsAbForGen",
+              "stream": 7,
+              "us": 9.888,
+              "ts": 0.0,
+              "grid": [
+                2,
+                1,
+                24
+              ]
+            }
+          ]
+        },
+        "fp8": {
+          "check": {
+            "max_abs_reference_error": 0.012039772402706012,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            8.911999873816967,
+            9.824000298976898,
+            9.684000164270401,
+            9.668000042438507,
+            9.76799987256527,
+            9.816000238060951,
+            9.796000085771084
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvE4m3OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64VarSeqQ64Kv128Persistent2CtaKeepsAbForGen",
+              "stream": 7,
+              "us": 8.864,
+              "ts": 0.0,
+              "grid": [
+                2,
+                1,
+                24
+              ]
+            }
+          ]
+        },
+        "bmm": {
+          "q_absorb": [
+            5.644000135362148,
+            6.512000225484371,
+            6.436000112444162,
+            6.316000130027533,
+            6.231999956071377,
+            6.295999977737665,
+            6.300000008195639
+          ],
+          "v_up": [
+            3.6959999706596136,
+            4.612000193446875,
+            4.435999784618616,
+            4.4999998062849045,
+            4.579999949783087,
+            4.383999854326248,
+            4.45199990645051
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "suite": "decode",
+        "shape": [
+          32,
+          128,
+          131
+        ],
+        "forecast": {
+          "bf16": 11.200295414330641,
+          "fp8": 9.96088737082031
+        }
+      },
+      "result": {
+        "bf16": {
+          "check": {
+            "max_abs_reference_error": 0.0035337168712450406,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            9.995999746024609,
+            10.951999574899673,
+            10.816000401973724,
+            10.916000232100487,
+            10.804000310599804,
+            10.76400000602007,
+            10.835999622941017
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64VarSeqQ64Kv128Persistent2CtaKeepsAbForGen",
+              "stream": 7,
+              "us": 9.952,
+              "ts": 0.0,
+              "grid": [
+                2,
+                1,
+                32
+              ]
+            }
+          ]
+        },
+        "fp8": {
+          "check": {
+            "max_abs_reference_error": 0.016865810703348194,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            9.212000295519829,
+            10.076000355184078,
+            9.944000281393528,
+            10.03200002014637,
+            9.8879998549819,
+            9.908000007271767,
+            9.944000281393528
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvE4m3OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64VarSeqQ64Kv128Persistent2CtaKeepsAbForGen",
+              "stream": 7,
+              "us": 9.088,
+              "ts": 0.0,
+              "grid": [
+                2,
+                1,
+                32
+              ]
+            }
+          ]
+        },
+        "bmm": {
+          "q_absorb": [
+            5.119999870657921,
+            5.979999899864197,
+            5.756000056862831,
+            5.911999847739935,
+            5.960000213235617,
+            5.915999878197908,
+            6.000000052154064
+          ],
+          "v_up": [
+            3.8759999442845583,
+            4.803999792784452,
+            4.631999880075455,
+            4.679999779909849,
+            4.732000175863504,
+            4.728000145405531,
+            4.7160000540316105
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "suite": "decode",
+        "shape": [
+          1,
+          128,
+          1013
+        ],
+        "forecast": {
+          "bf16": 14.764246285709222,
+          "fp8": 9.88799765953054
+        }
+      },
+      "result": {
+        "bf16": {
+          "check": {
+            "max_abs_reference_error": 0.0017615386853042647,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            10.751999914646149,
+            11.563999578356743,
+            11.711999773979187,
+            11.699999682605267,
+            11.58399973064661,
+            11.636000126600266,
+            11.687999591231346
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64MultiCtasKvVarSeqQ16Kv256StaticSwapsAbForGen",
+              "stream": 7,
+              "us": 10.593,
+              "ts": 0.0,
+              "grid": [
+                2,
+                32,
+                1
+              ]
+            }
+          ]
+        },
+        "fp8": {
+          "check": {
+            "max_abs_reference_error": 0.004948298199245499,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            9.200000204145908,
+            9.903999976813793,
+            10.048000141978264,
+            9.987999685108662,
+            9.960000403225422,
+            10.04400011152029,
+            9.995999746024609
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvE4m3OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64MultiCtasKvVarSeqQ16Kv256StaticSwapsAbForGen",
+              "stream": 7,
+              "us": 9.056,
+              "ts": 0.0,
+              "grid": [
+                2,
+                32,
+                1
+              ]
+            }
+          ]
+        },
+        "bmm": {
+          "q_absorb": [
+            6.200000178068876,
+            5.768000148236752,
+            5.648000165820122,
+            5.768000148236752,
+            5.795999895781279,
+            5.8120000176131725,
+            5.739999935030937
+          ],
+          "v_up": [
+            4.095999989658594,
+            4.259999841451645,
+            4.207999911159277,
+            4.267999902367592,
+            4.1680000722408295,
+            4.087999928742647,
+            4.127999767661095
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "suite": "decode",
+        "shape": [
+          4,
+          128,
+          1013
+        ],
+        "forecast": {
+          "bf16": 17.841375405707627,
+          "fp8": 12.993210501578632
+        }
+      },
+      "result": {
+        "bf16": {
+          "check": {
+            "max_abs_reference_error": 0.0014491947546384498,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            13.299999758601189,
+            14.039999805390835,
+            14.183999970555305,
+            14.183999970555305,
+            14.135999605059624,
+            13.956000097095966,
+            14.000000432133675
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvVarSeqQ16Kv256StaticSwapsAbForGen",
+              "stream": 7,
+              "us": 13.6,
+              "ts": 0.0,
+              "grid": [
+                2,
+                16,
+                4
+              ]
+            }
+          ]
+        },
+        "fp8": {
+          "check": {
+            "max_abs_reference_error": 0.006722363543722548,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            10.723999701440334,
+            11.55600044876337,
+            11.707999743521214,
+            11.416000314056873,
+            11.58399973064661,
+            11.416000314056873,
+            11.575999669730663
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvE4m3OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvVarSeqQ16Kv256StaticSwapsAbForGen",
+              "stream": 7,
+              "us": 10.816,
+              "ts": 0.0,
+              "grid": [
+                2,
+                16,
+                4
+              ]
+            }
+          ]
+        },
+        "bmm": {
+          "q_absorb": [
+            5.119999870657921,
+            5.787999834865332,
+            5.752000026404858,
+            5.791999865323305,
+            5.644000135362148,
+            5.619999952614307,
+            5.615999922156334
+          ],
+          "v_up": [
+            3.344000084325671,
+            4.30000014603138,
+            4.1600000113248825,
+            4.1600000113248825,
+            4.007999785244465,
+            4.21199994161725,
+            4.228000063449144
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "suite": "decode",
+        "shape": [
+          12,
+          128,
+          1013
+        ],
+        "forecast": {
+          "bf16": 19.56763179890791,
+          "fp8": 13.706812996735106
+        }
+      },
+      "result": {
+        "bf16": {
+          "check": {
+            "max_abs_reference_error": 0.0011624827912641855,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            18.411999568343163,
+            18.97200010716915,
+            18.783999606966972,
+            18.73599924147129,
+            18.796000629663467,
+            18.73200014233589,
+            18.664000555872917
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+              "stream": 7,
+              "us": 18.72,
+              "ts": 0.0,
+              "grid": [
+                1,
+                8,
+                12
+              ]
+            }
+          ]
+        },
+        "fp8": {
+          "check": {
+            "max_abs_reference_error": 0.005341202090792557,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            13.059999793767929,
+            13.856000266969204,
+            13.84000014513731,
+            13.748000375926495,
+            13.756000436842442,
+            13.683999888598919,
+            13.85200023651123
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvE4m3OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+              "stream": 7,
+              "us": 12.8,
+              "ts": 0.0,
+              "grid": [
+                1,
+                8,
+                12
+              ]
+            }
+          ]
+        },
+        "bmm": {
+          "q_absorb": [
+            5.123999901115894,
+            5.696000065654516,
+            5.71200018748641,
+            5.59200020506978,
+            5.44800003990531,
+            5.5160000920295715,
+            5.667999852448702
+          ],
+          "v_up": [
+            3.599999938160181,
+            4.4479998759925365,
+            4.372000228613615,
+            4.383999854326248,
+            4.372000228613615,
+            4.308000206947327,
+            4.523999989032745
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "suite": "decode",
+        "shape": [
+          24,
+          128,
+          1013
+        ],
+        "forecast": {
+          "bf16": 33.20542592620478,
+          "fp8": 31.754605769346355
+        }
+      },
+      "result": {
+        "bf16": {
+          "check": {
+            "max_abs_reference_error": 0.0014300775998806192,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            18.187999725341797,
+            19.58799920976162,
+            19.527999684214592,
+            19.252000376582146,
+            19.463999196887016,
+            19.31600086390972,
+            19.34400014579296
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvGmemSepVarSeqQ64Kv128Static2CtaKeepsAbForGen",
+              "stream": 7,
+              "us": 13.311,
+              "ts": 0.0,
+              "grid": [
+                6,
+                1,
+                24
+              ]
+            },
+            {
+              "name": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, false, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+              "stream": 7,
+              "us": 5.984,
+              "ts": 12.5751953125,
+              "grid": [
+                6,
+                2,
+                24
+              ]
+            }
+          ]
+        },
+        "fp8": {
+          "check": {
+            "max_abs_reference_error": 0.00842469896737097,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            16.13200083374977,
+            17.46400073170662,
+            17.3799991607666,
+            17.443999648094177,
+            17.22799986600876,
+            17.43599958717823,
+            17.351999878883362
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvE4m3OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvGmemSepVarSeqQ64Kv128Static2CtaKeepsAbForGen",
+              "stream": 7,
+              "us": 11.008,
+              "ts": 0.0,
+              "grid": [
+                6,
+                1,
+                24
+              ]
+            },
+            {
+              "name": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, true, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+              "stream": 7,
+              "us": 6.048,
+              "ts": 10.400390625,
+              "grid": [
+                6,
+                2,
+                24
+              ]
+            }
+          ]
+        },
+        "bmm": {
+          "q_absorb": [
+            5.508000031113625,
+            6.391999777406454,
+            6.211999803781509,
+            6.312000099569559,
+            6.279999855905771,
+            6.256000138819218,
+            6.20400020852685
+          ],
+          "v_up": [
+            3.5880000796169043,
+            4.4479998759925365,
+            4.536000080406666,
+            4.519999958574772,
+            4.536000080406666,
+            4.492000211030245,
+            4.523999989032745
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "suite": "decode",
+        "shape": [
+          32,
+          128,
+          1013
+        ],
+        "forecast": {
+          "bf16": 38.88369518112342,
+          "fp8": 36.561991676723814
+        }
+      },
+      "result": {
+        "bf16": {
+          "check": {
+            "max_abs_reference_error": 0.0029459977861222564,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            18.939999863505363,
+            20.70000022649765,
+            20.191999152302742,
+            20.163999870419502,
+            20.183999091386795,
+            20.05999907851219,
+            20.099999383091927
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvGmemSepVarSeqQ64Kv128Static2CtaKeepsAbForGen",
+              "stream": 7,
+              "us": 13.983,
+              "ts": 0.0,
+              "grid": [
+                4,
+                1,
+                32
+              ]
+            },
+            {
+              "name": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, false, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+              "stream": 7,
+              "us": 5.92,
+              "ts": 13.3115234375,
+              "grid": [
+                4,
+                2,
+                32
+              ]
+            }
+          ]
+        },
+        "fp8": {
+          "check": {
+            "max_abs_reference_error": 0.005223737902651737,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            16.863999888300896,
+            17.680000513792038,
+            17.720000818371773,
+            17.612000927329063,
+            17.83600077033043,
+            17.61999912559986,
+            17.683999612927437
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvE4m3OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvGmemSepVarSeqQ64Kv128Static2CtaKeepsAbForGen",
+              "stream": 7,
+              "us": 11.487,
+              "ts": 0.0,
+              "grid": [
+                4,
+                1,
+                32
+              ]
+            },
+            {
+              "name": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, true, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+              "stream": 7,
+              "us": 6.048,
+              "ts": 10.783203125,
+              "grid": [
+                4,
+                2,
+                32
+              ]
+            }
+          ]
+        },
+        "bmm": {
+          "q_absorb": [
+            5.152000114321709,
+            5.975999869406223,
+            5.892000161111355,
+            5.807999987155199,
+            5.859999917447567,
+            5.8120000176131725,
+            5.692000035196543
+          ],
+          "v_up": [
+            3.9920001290738583,
+            4.652000032365322,
+            4.720000084489584,
+            4.575999919325113,
+            4.627999849617481,
+            4.556000232696533,
+            4.627999849617481
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "suite": "decode",
+        "shape": [
+          1,
+          128,
+          4079
+        ],
+        "forecast": {
+          "bf16": 20.287137000570365,
+          "fp8": 14.593027775714432
+        }
+      },
+      "result": {
+        "bf16": {
+          "check": {
+            "max_abs_reference_error": 0.0009944493394913878,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            16.383999958634377,
+            17.06800051033497,
+            17.21999980509281,
+            16.979999840259552,
+            16.85200072824955,
+            16.976000741124153,
+            16.95599965751171
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64MultiCtasKvVarSeqQ16Kv256StaticSwapsAbForGen",
+              "stream": 7,
+              "us": 16.383,
+              "ts": 0.0,
+              "grid": [
+                4,
+                32,
+                1
+              ]
+            }
+          ]
+        },
+        "fp8": {
+          "check": {
+            "max_abs_reference_error": 0.003039282975860088,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            13.055999763309956,
+            13.624000363051891,
+            13.679999858140945,
+            13.752000406384468,
+            13.643999584019184,
+            13.61200027167797,
+            13.628000393509865
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvE4m3OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64MultiCtasKvVarSeqQ16Kv256StaticSwapsAbForGen",
+              "stream": 7,
+              "us": 12.703,
+              "ts": 0.0,
+              "grid": [
+                4,
+                32,
+                1
+              ]
+            }
+          ]
+        },
+        "bmm": {
+          "q_absorb": [
+            4.875999875366688,
+            5.768000148236752,
+            5.648000165820122,
+            5.5680000223219395,
+            5.563999991863966,
+            5.756000056862831,
+            5.679999943822622
+          ],
+          "v_up": [
+            3.3080000430345535,
+            4.044000059366226,
+            4.108000081032515,
+            4.164000041782856,
+            4.044000059366226,
+            4.304000176489353,
+            9.519999846816063
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "suite": "decode",
+        "shape": [
+          4,
+          128,
+          4079
+        ],
+        "forecast": {
+          "bf16": 27.380623328243527,
+          "fp8": 19.829362636478727
+        }
+      },
+      "result": {
+        "bf16": {
+          "check": {
+            "max_abs_reference_error": 0.0013360453076212142,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            22.520000115036964,
+            23.64400029182434,
+            23.27599935233593,
+            23.388000205159187,
+            23.215999826788902,
+            23.14399927854538,
+            23.175999522209167
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64MultiCtasKvVarSeqQ16Kv256StaticSwapsAbForGen",
+              "stream": 7,
+              "us": 22.879,
+              "ts": 0.0,
+              "grid": [
+                4,
+                8,
+                4
+              ]
+            }
+          ]
+        },
+        "fp8": {
+          "check": {
+            "max_abs_reference_error": 0.0033304326436505577,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            16.380000859498978,
+            17.047999426722527,
+            16.791999340057373,
+            17.06000044941902,
+            16.728000715374947,
+            16.831999644637108,
+            16.759999096393585
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvE4m3OBfloat16HQk576HV512PagedKvDenseP64MultiCtasKvVarSeqQ16Kv256StaticSwapsAbForGen",
+              "stream": 7,
+              "us": 16.288,
+              "ts": 0.0,
+              "grid": [
+                4,
+                8,
+                4
+              ]
+            }
+          ]
+        },
+        "bmm": {
+          "q_absorb": [
+            4.879999905824661,
+            5.47999981790781,
+            5.644000135362148,
+            5.683999974280596,
+            5.495999939739704,
+            5.727999843657017,
+            5.543999839574099
+          ],
+          "v_up": [
+            3.344000084325671,
+            4.263999871909618,
+            4.240000154823065,
+            4.127999767661095,
+            4.248000215739012,
+            4.220000002533197,
+            4.251999780535698
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "suite": "decode",
+        "shape": [
+          12,
+          128,
+          4079
+        ],
+        "forecast": {
+          "bf16": 32.382453681216816,
+          "fp8": 29.567805809581138
+        }
+      },
+      "result": {
+        "bf16": {
+          "check": {
+            "max_abs_reference_error": 0.002179947747723787,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            22.26799912750721,
+            23.819999769330025,
+            24.143999442458153,
+            23.711999878287315,
+            23.391999304294586,
+            23.471999913454056,
+            23.428000509738922
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvGmemSepVarSeqQ64Kv128Static2CtaKeepsAbForGen",
+              "stream": 7,
+              "us": 18.016,
+              "ts": 0.0,
+              "grid": [
+                12,
+                1,
+                12
+              ]
+            },
+            {
+              "name": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, false, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+              "stream": 7,
+              "us": 5.408,
+              "ts": 17.3759765625,
+              "grid": [
+                8,
+                2,
+                12
+              ]
+            }
+          ]
+        },
+        "fp8": {
+          "check": {
+            "max_abs_reference_error": 0.004728432489520935,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            18.939999863505363,
+            20.160000771284103,
+            20.93599922955036,
+            20.004000514745712,
+            20.0360007584095,
+            19.923999905586243,
+            19.735999405384064
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvE4m3OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvGmemSepVarSeqQ64Kv128Static2CtaKeepsAbForGen",
+              "stream": 7,
+              "us": 14.24,
+              "ts": 0.0,
+              "grid": [
+                12,
+                1,
+                12
+              ]
+            },
+            {
+              "name": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, true, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+              "stream": 7,
+              "us": 5.504,
+              "ts": 13.6005859375,
+              "grid": [
+                8,
+                2,
+                12
+              ]
+            }
+          ]
+        },
+        "bmm": {
+          "q_absorb": [
+            4.871999844908714,
+            5.675999913364649,
+            5.8200000785291195,
+            5.8280001394450665,
+            5.584000144153833,
+            5.71999978274107,
+            5.6039998307824135
+          ],
+          "v_up": [
+            3.7879999727010727,
+            4.687999840825796,
+            4.55200020223856,
+            4.596000071614981,
+            4.4559999369084835,
+            4.528000019490719,
+            4.416000097990036
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "suite": "decode",
+        "shape": [
+          24,
+          128,
+          4079
+        ],
+        "forecast": {
+          "bf16": 49.196933292562186,
+          "fp8": 40.2675097899826
+        }
+      },
+      "result": {
+        "bf16": {
+          "check": {
+            "max_abs_reference_error": 0.0008112106673172081,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            36.12000122666359,
+            37.62799873948097,
+            37.459999322891235,
+            37.436001002788544,
+            37.2919999063015,
+            37.539999932050705,
+            37.50799968838692
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvGmemSepVarSeqQ64Kv128Static2CtaKeepsAbForGen",
+              "stream": 7,
+              "us": 31.967,
+              "ts": 0.0,
+              "grid": [
+                6,
+                1,
+                24
+              ]
+            },
+            {
+              "name": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, false, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+              "stream": 7,
+              "us": 6.368,
+              "ts": 31.263671875,
+              "grid": [
+                6,
+                2,
+                24
+              ]
+            }
+          ]
+        },
+        "fp8": {
+          "check": {
+            "max_abs_reference_error": 0.0034700050139732652,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            24.57600086927414,
+            25.807999074459076,
+            25.676000863313675,
+            25.787999853491783,
+            26.071999222040176,
+            25.919999927282333,
+            25.620000436902046
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvE4m3OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvGmemSepVarSeqQ64Kv128Static2CtaKeepsAbForGen",
+              "stream": 7,
+              "us": 19.583,
+              "ts": 0.0,
+              "grid": [
+                6,
+                1,
+                24
+              ]
+            },
+            {
+              "name": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, true, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+              "stream": 7,
+              "us": 6.145,
+              "ts": 18.943359375,
+              "grid": [
+                6,
+                2,
+                24
+              ]
+            }
+          ]
+        },
+        "bmm": {
+          "q_absorb": [
+            5.6039998307824135,
+            6.331999786198139,
+            6.256000138819218,
+            6.339999847114086,
+            6.335999816656113,
+            6.287999916821718,
+            6.463999859988689
+          ],
+          "v_up": [
+            3.5800000187009573,
+            4.348000045865774,
+            4.288000054657459,
+            4.296000115573406,
+            4.476000089198351,
+            4.4999998062849045,
+            4.395999945700169
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "suite": "decode",
+        "shape": [
+          32,
+          128,
+          4079
+        ],
+        "forecast": {
+          "bf16": 68.90042109736225,
+          "fp8": 49.016685416246766
+        }
+      },
+      "result": {
+        "bf16": {
+          "check": {
+            "max_abs_reference_error": 0.0016229340223374855,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            44.523999094963074,
+            45.98399996757507,
+            45.823998749256134,
+            45.59599980711937,
+            45.712001621723175,
+            45.57200148701668,
+            45.41200026869774
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvGmemSepVarSeqQ64Kv128Static2CtaKeepsAbForGen",
+              "stream": 7,
+              "us": 40.32,
+              "ts": 0.0,
+              "grid": [
+                4,
+                1,
+                32
+              ]
+            },
+            {
+              "name": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, false, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+              "stream": 7,
+              "us": 6.272,
+              "ts": 39.6474609375,
+              "grid": [
+                4,
+                2,
+                32
+              ]
+            }
+          ]
+        },
+        "fp8": {
+          "check": {
+            "max_abs_reference_error": 0.004319717461657879,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            29.69999983906746,
+            30.88800050318241,
+            30.848000198602676,
+            30.60000017285347,
+            30.5160004645586,
+            30.451999977231026,
+            30.33600002527237
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvE4m3OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvGmemSepVarSeqQ64Kv128Static2CtaKeepsAbForGen",
+              "stream": 7,
+              "us": 24.96,
+              "ts": 0.0,
+              "grid": [
+                4,
+                1,
+                32
+              ]
+            },
+            {
+              "name": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, true, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+              "stream": 7,
+              "us": 5.984,
+              "ts": 24.3203125,
+              "grid": [
+                4,
+                2,
+                32
+              ]
+            }
+          ]
+        },
+        "bmm": {
+          "q_absorb": [
+            5.3159999661147594,
+            5.903999786823988,
+            6.000000052154064,
+            5.807999987155199,
+            5.824000108987093,
+            5.936000030487776,
+            5.967999808490276
+          ],
+          "v_up": [
+            3.828000044450164,
+            4.900000058114529,
+            4.7079999931156635,
+            4.803999792784452,
+            4.7519998624920845,
+            4.612000193446875,
+            4.616000223904848
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "suite": "decode",
+        "shape": [
+          1,
+          128,
+          8129
+        ],
+        "forecast": {
+          "bf16": 22.141419270935746,
+          "fp8": 18.206706844982307
+        }
+      },
+      "result": {
+        "bf16": {
+          "check": {
+            "max_abs_reference_error": 0.0010573090179311073,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            21.247999742627144,
+            21.568000316619873,
+            21.6240007430315,
+            21.587999537587166,
+            21.49200066924095,
+            21.808000281453133,
+            21.57999947667122
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvVarSeqQ16Kv256StaticSwapsAbForGen",
+              "stream": 7,
+              "us": 20.479,
+              "ts": 0.0,
+              "grid": [
+                9,
+                16,
+                1
+              ]
+            }
+          ]
+        },
+        "fp8": {
+          "check": {
+            "max_abs_reference_error": 0.002633824219477998,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            15.104000456631184,
+            16.18799939751625,
+            15.95200039446354,
+            15.928000211715698,
+            15.84400050342083,
+            15.704000368714333,
+            15.839999541640282
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvE4m3OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvVarSeqQ16Kv256StaticSwapsAbForGen",
+              "stream": 7,
+              "us": 15.04,
+              "ts": 0.0,
+              "grid": [
+                9,
+                16,
+                1
+              ]
+            }
+          ]
+        },
+        "bmm": {
+          "q_absorb": [
+            5.119999870657921,
+            5.628000013530254,
+            5.71200018748641,
+            5.764000117778778,
+            5.71999978274107,
+            5.656000226736069,
+            5.696000065654516
+          ],
+          "v_up": [
+            3.4280000254511833,
+            4.311999771744013,
+            3.9400001987814903,
+            4.255999810993671,
+            4.143999889492989,
+            4.275999963283539,
+            3.944000229239464
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "suite": "decode",
+        "shape": [
+          4,
+          128,
+          8129
+        ],
+        "forecast": {
+          "bf16": 24.475984135420372,
+          "fp8": 23.644925141689523
+        }
+      },
+      "result": {
+        "bf16": {
+          "check": {
+            "max_abs_reference_error": 0.000983429787548451,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            19.732000306248665,
+            21.159999072551727,
+            21.0960004478693,
+            20.891999825835228,
+            20.816000178456306,
+            20.78000083565712,
+            21.12000063061714
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvGmemSepVarSeqQ64Kv128Static2CtaKeepsAbForGen",
+              "stream": 7,
+              "us": 14.656,
+              "ts": 0.0,
+              "grid": [
+                36,
+                1,
+                4
+              ]
+            },
+            {
+              "name": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, false, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+              "stream": 7,
+              "us": 6.56,
+              "ts": 13.984375,
+              "grid": [
+                8,
+                2,
+                4
+              ]
+            }
+          ]
+        },
+        "fp8": {
+          "check": {
+            "max_abs_reference_error": 0.002919171540816168,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            17.403999343514442,
+            18.880000337958336,
+            18.8400000333786,
+            18.796000629663467,
+            18.719999119639397,
+            18.828000873327255,
+            18.68000067770481
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvE4m3OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvGmemSepVarSeqQ64Kv128Static2CtaKeepsAbForGen",
+              "stream": 7,
+              "us": 12.0,
+              "ts": 0.0,
+              "grid": [
+                36,
+                1,
+                4
+              ]
+            },
+            {
+              "name": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, true, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+              "stream": 7,
+              "us": 6.496,
+              "ts": 11.3916015625,
+              "grid": [
+                8,
+                2,
+                4
+              ]
+            }
+          ]
+        },
+        "bmm": {
+          "q_absorb": [
+            5.119999870657921,
+            5.824000108987093,
+            5.8479998260736465,
+            5.727999843657017,
+            5.8120000176131725,
+            5.760000087320805,
+            5.791999865323305
+          ],
+          "v_up": [
+            3.456000005826354,
+            4.259999841451645,
+            4.248000215739012,
+            4.327999893575907,
+            3.9840000681579113,
+            4.1680000722408295,
+            4.188000224530697
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "suite": "decode",
+        "shape": [
+          12,
+          128,
+          8129
+        ],
+        "forecast": {
+          "bf16": 42.53981646474777,
+          "fp8": 34.914585930236555
+        }
+      },
+      "result": {
+        "bf16": {
+          "check": {
+            "max_abs_reference_error": 0.000797466922425577,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            35.32399982213974,
+            37.064000964164734,
+            36.77999973297119,
+            36.8879996240139,
+            36.928001791238785,
+            36.720000207424164,
+            36.68399900197983
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvGmemSepVarSeqQ64Kv128Static2CtaKeepsAbForGen",
+              "stream": 7,
+              "us": 31.199,
+              "ts": 0.0,
+              "grid": [
+                12,
+                1,
+                12
+              ]
+            },
+            {
+              "name": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, false, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+              "stream": 7,
+              "us": 5.856,
+              "ts": 30.4951171875,
+              "grid": [
+                8,
+                2,
+                12
+              ]
+            }
+          ]
+        },
+        "fp8": {
+          "check": {
+            "max_abs_reference_error": 0.0028997334904838634,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            23.80800060927868,
+            26.071999222040176,
+            24.808000773191452,
+            24.808000773191452,
+            25.072000920772552,
+            24.876000359654427,
+            24.8160008341074
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvE4m3OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvGmemSepVarSeqQ64Kv128Static2CtaKeepsAbForGen",
+              "stream": 7,
+              "us": 19.328,
+              "ts": 0.0,
+              "grid": [
+                12,
+                1,
+                12
+              ]
+            },
+            {
+              "name": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, true, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+              "stream": 7,
+              "us": 5.633,
+              "ts": 18.591796875,
+              "grid": [
+                8,
+                2,
+                12
+              ]
+            }
+          ]
+        },
+        "bmm": {
+          "q_absorb": [
+            4.896000027656555,
+            5.83200016990304,
+            5.752000026404858,
+            5.679999943822622,
+            5.648000165820122,
+            5.5599999614059925,
+            5.71999978274107
+          ],
+          "v_up": [
+            3.843999933451414,
+            4.476000089198351,
+            4.627999849617481,
+            4.408000037074089,
+            4.480000119656324,
+            4.720000084489584,
+            4.608000162988901
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "suite": "decode",
+        "shape": [
+          24,
+          128,
+          8129
+        ],
+        "forecast": {
+          "bf16": 80.09477709641578,
+          "fp8": 51.932799132865306
+        }
+      },
+      "result": {
+        "bf16": {
+          "check": {
+            "max_abs_reference_error": 0.0008633625360693342,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            58.107998222112656,
+            58.52799862623215,
+            58.48800018429756,
+            58.348000049591064,
+            58.22800099849701,
+            58.403998613357544,
+            58.21600183844566
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvGmemSepVarSeqQ64Kv128Static2CtaKeepsAbForGen",
+              "stream": 7,
+              "us": 52.384,
+              "ts": 0.0,
+              "grid": [
+                6,
+                1,
+                24
+              ]
+            },
+            {
+              "name": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, false, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+              "stream": 7,
+              "us": 6.24,
+              "ts": 51.7119140625,
+              "grid": [
+                6,
+                2,
+                24
+              ]
+            }
+          ]
+        },
+        "fp8": {
+          "check": {
+            "max_abs_reference_error": 0.002929502556935429,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            37.356000393629074,
+            38.81999850273132,
+            38.82800042629242,
+            38.80000114440918,
+            38.66799920797348,
+            38.53999823331833,
+            38.419999182224274
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvE4m3OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvGmemSepVarSeqQ64Kv128Static2CtaKeepsAbForGen",
+              "stream": 7,
+              "us": 33.214,
+              "ts": 0.0,
+              "grid": [
+                6,
+                1,
+                24
+              ]
+            },
+            {
+              "name": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, true, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+              "stream": 7,
+              "us": 6.336,
+              "ts": 32.5419921875,
+              "grid": [
+                6,
+                2,
+                24
+              ]
+            }
+          ]
+        },
+        "bmm": {
+          "q_absorb": [
+            5.584000144153833,
+            6.579999811947346,
+            6.428000051528215,
+            6.347999908030033,
+            6.4199999906122684,
+            6.448000203818083,
+            6.240000016987324
+          ],
+          "v_up": [
+            3.5920001100748777,
+            4.404000006616116,
+            4.372000228613615,
+            4.528000019490719,
+            4.352000076323748,
+            4.58399998024106,
+            4.383999854326248
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "suite": "decode",
+        "shape": [
+          32,
+          128,
+          8129
+        ],
+        "forecast": {
+          "bf16": 106.29966877798012,
+          "fp8": 73.52414264584989
+        }
+      },
+      "result": {
+        "bf16": {
+          "check": {
+            "max_abs_reference_error": 0.0008710502334475234,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            74.61600005626678,
+            75.40000230073929,
+            74.53600317239761,
+            74.8480036854744,
+            74.79199767112732,
+            75.02800226211548,
+            74.73199814558029
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvGmemSepVarSeqQ64Kv128Static2CtaKeepsAbForGen",
+              "stream": 7,
+              "us": 68.286,
+              "ts": 0.0,
+              "grid": [
+                4,
+                1,
+                32
+              ]
+            },
+            {
+              "name": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, false, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+              "stream": 7,
+              "us": 6.207,
+              "ts": 67.615234375,
+              "grid": [
+                4,
+                2,
+                32
+              ]
+            }
+          ]
+        },
+        "fp8": {
+          "check": {
+            "max_abs_reference_error": 0.0032895345307560886,
+            "mismatched_elements": 0,
+            "checked_elements": 1024,
+            "within_reference_tolerance": true
+          },
+          "us": [
+            46.592000871896744,
+            47.74399846792221,
+            47.628000378608704,
+            47.36800119280815,
+            47.01999947428703,
+            47.11199924349785,
+            47.21999913454056
+          ],
+          "trace": [
+            {
+              "name": "fmhaSm100fKernel_QkvE4m3OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64MultiCtasKvGmemSepVarSeqQ64Kv128Static2CtaKeepsAbForGen",
+              "stream": 7,
+              "us": 42.592,
+              "ts": 0.0,
+              "grid": [
+                4,
+                1,
+                32
+              ]
+            },
+            {
+              "name": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, true, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+              "stream": 7,
+              "us": 6.432,
+              "ts": 41.8876953125,
+              "grid": [
+                4,
+                2,
+                32
+              ]
+            }
+          ]
+        },
+        "bmm": {
+          "q_absorb": [
+            5.119999870657921,
+            6.1599998734891415,
+            5.963999778032303,
+            5.944000091403723,
+            6.0800001956522465,
+            6.087999790906906,
+            5.936000030487776
+          ],
+          "v_up": [
+            3.988000098615885,
+            4.7439998015761375,
+            4.7599999234080315,
+            4.739999771118164,
+            4.796000197529793,
+            4.720000084489584,
+            4.652000032365322
+          ]
+        }
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "seed": 9541,
+      "result": {
+        "max_abs_reference_error": 0.05864727202286271,
+        "mismatched_elements": 1,
+        "checked_elements": 1024,
+        "within_reference_tolerance": false
+      }
+    },
+    {
+      "seed": 8042,
+      "result": {
+        "max_abs_reference_error": 0.026265176415514957,
+        "mismatched_elements": 0,
+        "checked_elements": 1024,
+        "within_reference_tolerance": true
+      }
+    },
+    {
+      "seed": 8043,
+      "result": {
+        "max_abs_reference_error": 0.05041620451301965,
+        "mismatched_elements": 0,
+        "checked_elements": 1024,
+        "within_reference_tolerance": true
+      }
+    },
+    {
+      "seed": 8044,
+      "result": {
+        "max_abs_reference_error": 0.023538755149004942,
+        "mismatched_elements": 0,
+        "checked_elements": 1024,
+        "within_reference_tolerance": true
+      }
+    }
+  ],
+  "device": "NVIDIA B200",
+  "uuid": "87a22e4a-d294-2d56-323d-081fb62dd255",
+  "vllm": "0.32.0",
+  "torch": "2.13.0+cu130",
+  "flashinfer": "0.7.0.post1",
+  "collector": "8a0040a3448481cb8b820d892947d3fd272f2f7a438d3dd95191fcb8fb91bc8a",
+  "id": "78a53d077c9ccee76cd0944c8260f66852b554641c9d572af5d53e02b42ea9f6"
+}

@@ -1,0 +1,78 @@
+{
+  "scope": "B200 library GEMM. FP8 consumers use the final HBM rate and the six-weight rotation curve.",
+  "sources": {
+    "bandwidth_and_tma_ready": "data/raw/b200/calibration/service_samples.json",
+    "l2_packet_bandwidth": "data/raw/b200/calibration/packet_transfer.json",
+    "cache_miss": "data/raw/b200/calibration/panel_rotation.json"
+  },
+  "axes": "Bandwidth is bytes/us vs CTA blocks by memory tier. L2 packet keys are bytes. Cache ratios are working-set bytes / L2 bytes, fractions are measured DRAM-fill fractions.",
+  "bandwidth": {
+    "l2": {
+      "blocks": [
+        0,
+        1,
+        32,
+        148,
+        444
+      ],
+      "bytes_per_us": [
+        0,
+        56545.29767040553,
+        1847711.013215859,
+        8508182.456140352,
+        18209001.251564458
+      ]
+    },
+    "hbm": {
+      "blocks": [
+        0,
+        1,
+        32,
+        148,
+        444
+      ],
+      "bytes_per_us": [
+        0,
+        52910.41915719158,
+        1698356.6330920686,
+        6513948.499515972,
+        7423774.051191527
+      ]
+    }
+  },
+  "tma_ready_us": {
+    "l2": 0.385625,
+    "hbm": 0.8008517450556025
+  },
+  "l2_packet_bandwidth": {
+    "bytes_per_us_per_cta": {
+      "8192": 28760.678759508486,
+      "16384": 57732.4915577742,
+      "32768": 115261.90825150227,
+      "65536": 202819.34235976794
+    },
+    "saturation_bytes_per_us": 20037058.961925805
+  },
+  "cache_miss": {
+    "ratios": [
+      0,
+      0.2501235177865613,
+      0.4998764822134387,
+      0.75,
+      1.0001235177865613,
+      1.2498764822134387,
+      1.9998764822134387,
+      3.0
+    ],
+    "fractions": [
+      0,
+      0.0,
+      0.000617741536940944,
+      0.5598752470355731,
+      0.9779991817957268,
+      0.9786447524458939,
+      1,
+      1
+    ]
+  }
+}

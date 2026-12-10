@@ -1,0 +1,7390 @@
+{
+  "raw_sha256": "08d577b8834371a4167764eca08c387e3be89c163472a8692543c6cff3b8b7d6",
+  "frozen_sha256": "50a526301454ce1096f54cd232bab2cfc27a824dfec9a3a0df2d9b54b44c2ab8",
+  "total": 128,
+  "verified": 128,
+  "route_correct": 128,
+  "grid_correct": 128,
+  "grid_observed": 128,
+  "groups": {
+    "core": {
+      "all": {
+        "n": 128,
+        "p50": 6.960587322474909,
+        "p90": 21.34094772212558,
+        "median_absolute_us": 1.471586203778898,
+        "worst": {
+          "id": "generation-2-24-24-128-1-511-0-bfloat16-bfloat16",
+          "phase": "generation",
+          "shape": [
+            2,
+            24,
+            24,
+            1,
+            511
+          ],
+          "window": 0,
+          "boundary": "core",
+          "observed": "trtllm_gen_decode",
+          "predicted": "trtllm_gen_decode",
+          "actual_us": 7.714133461316426,
+          "predicted_us": 12.010034297008623,
+          "observed_grid": [
+            1,
+            24,
+            2
+          ],
+          "predicted_grid": [
+            1,
+            24,
+            2
+          ],
+          "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+        }
+      },
+      "context": {
+        "n": 64,
+        "p50": 6.130676631216442,
+        "p90": 17.383922313173432,
+        "median_absolute_us": 2.0146261980564635,
+        "worst": {
+          "id": "context-2-32-2-128-32-0-128-bfloat16-bfloat16",
+          "phase": "context",
+          "shape": [
+            2,
+            32,
+            2,
+            32,
+            0
+          ],
+          "window": 128,
+          "boundary": "core",
+          "observed": "trtllm_prefill",
+          "predicted": "trtllm_prefill",
+          "actual_us": 7.572266459465027,
+          "predicted_us": 9.60893096537071,
+          "observed_grid": [
+            1,
+            32,
+            2
+          ],
+          "predicted_grid": [
+            1,
+            32,
+            2
+          ],
+          "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+        }
+      },
+      "generation": {
+        "n": 64,
+        "p50": 7.464678301108263,
+        "p90": 31.73492312284291,
+        "median_absolute_us": 1.0841330843870218,
+        "worst": {
+          "id": "generation-2-24-24-128-1-511-0-bfloat16-bfloat16",
+          "phase": "generation",
+          "shape": [
+            2,
+            24,
+            24,
+            1,
+            511
+          ],
+          "window": 0,
+          "boundary": "core",
+          "observed": "trtllm_gen_decode",
+          "predicted": "trtllm_gen_decode",
+          "actual_us": 7.714133461316426,
+          "predicted_us": 12.010034297008623,
+          "observed_grid": [
+            1,
+            24,
+            2
+          ],
+          "predicted_grid": [
+            1,
+            24,
+            2
+          ],
+          "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+        }
+      }
+    },
+    "combined": {
+      "all": {
+        "n": 128,
+        "p50": 5.119712672407328,
+        "p90": 19.548917330110328,
+        "median_absolute_us": 1.7336058450074017,
+        "worst": {
+          "id": "generation-16-12-2-128-1-32767-0-bfloat16-bfloat16",
+          "phase": "generation",
+          "shape": [
+            16,
+            12,
+            2,
+            1,
+            32767
+          ],
+          "window": 0,
+          "boundary": "combined",
+          "observed": "trtllm_gen_decode",
+          "predicted": "trtllm_gen_decode",
+          "actual_us": 86.01813316345215,
+          "predicted_us": 113.78745971266217,
+          "observed_grid": [
+            4,
+            2,
+            16
+          ],
+          "predicted_grid": [
+            4,
+            2,
+            16
+          ],
+          "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen"
+        }
+      },
+      "context": {
+        "n": 64,
+        "p50": 5.987765351980073,
+        "p90": 15.390890546709008,
+        "median_absolute_us": 2.3671637393299676,
+        "worst": {
+          "id": "context-64-12-4-128-256-0-128-bfloat16-bfloat16",
+          "phase": "context",
+          "shape": [
+            64,
+            12,
+            4,
+            256,
+            0
+          ],
+          "window": 128,
+          "boundary": "combined",
+          "observed": "trtllm_prefill",
+          "predicted": "trtllm_prefill",
+          "actual_us": 114.5301342010498,
+          "predicted_us": 87.53581881683164,
+          "observed_grid": [
+            1,
+            12,
+            64
+          ],
+          "predicted_grid": [
+            1,
+            12,
+            64
+          ],
+          "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+        }
+      },
+      "generation": {
+        "n": 64,
+        "p50": 3.9808192573875747,
+        "p90": 22.00248086637225,
+        "median_absolute_us": 0.9919414988867601,
+        "worst": {
+          "id": "generation-16-12-2-128-1-32767-0-bfloat16-bfloat16",
+          "phase": "generation",
+          "shape": [
+            16,
+            12,
+            2,
+            1,
+            32767
+          ],
+          "window": 0,
+          "boundary": "combined",
+          "observed": "trtllm_gen_decode",
+          "predicted": "trtllm_gen_decode",
+          "actual_us": 86.01813316345215,
+          "predicted_us": 113.78745971266217,
+          "observed_grid": [
+            4,
+            2,
+            16
+          ],
+          "predicted_grid": [
+            4,
+            2,
+            16
+          ],
+          "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen"
+        }
+      }
+    }
+  },
+  "errors": [],
+  "rows": [
+    {
+      "id": "context-2-32-2-128-32-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        32,
+        2,
+        32,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 7.572266459465027,
+      "predicted_us": 9.60893096537071,
+      "observed_grid": [
+        1,
+        32,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        32,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-32-2-128-32-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        32,
+        2,
+        32,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 12.381866574287415,
+      "predicted_us": 12.046662774927993,
+      "observed_grid": [
+        1,
+        32,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        32,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-8-2-128-512-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        8,
+        2,
+        512,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 15.902933478355408,
+      "predicted_us": 16.337255494637958,
+      "observed_grid": [
+        2,
+        8,
+        2
+      ],
+      "predicted_grid": [
+        2,
+        8,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-8-2-128-512-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        8,
+        2,
+        512,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 19.489065806070965,
+      "predicted_us": 19.779625861908887,
+      "observed_grid": [
+        2,
+        8,
+        2
+      ],
+      "predicted_grid": [
+        2,
+        8,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-32-4-128-1024-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        32,
+        4,
+        1024,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 23.153066635131836,
+      "predicted_us": 21.428156859853473,
+      "observed_grid": [
+        4,
+        32,
+        1
+      ],
+      "predicted_grid": [
+        4,
+        32,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-32-4-128-1024-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        32,
+        4,
+        1024,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 28.412799040476482,
+      "predicted_us": 26.142823415178665,
+      "observed_grid": [
+        4,
+        32,
+        1
+      ],
+      "predicted_grid": [
+        4,
+        32,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-8-2-128-3072-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        8,
+        2,
+        3072,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 46.496001879374184,
+      "predicted_us": 50.40954307353163,
+      "observed_grid": [
+        12,
+        8,
+        1
+      ],
+      "predicted_grid": [
+        12,
+        8,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-8-2-128-3072-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        8,
+        2,
+        3072,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 52.733866373697914,
+      "predicted_us": 56.21739485967046,
+      "observed_grid": [
+        12,
+        8,
+        1
+      ],
+      "predicted_grid": [
+        12,
+        8,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-32-2-128-256-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        32,
+        2,
+        256,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 13.57866624991099,
+      "predicted_us": 14.284080464178667,
+      "observed_grid": [
+        1,
+        32,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        32,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-32-2-128-256-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        32,
+        2,
+        256,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 16.69013301531474,
+      "predicted_us": 17.126747148932033,
+      "observed_grid": [
+        1,
+        32,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        32,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-8-4-128-1024-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        8,
+        4,
+        1024,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 15.596800049146017,
+      "predicted_us": 15.131049845719199,
+      "observed_grid": [
+        4,
+        8,
+        2
+      ],
+      "predicted_grid": [
+        4,
+        8,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-8-4-128-1024-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        8,
+        4,
+        1024,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 23.333332935969036,
+      "predicted_us": 22.448383017484208,
+      "observed_grid": [
+        4,
+        8,
+        2
+      ],
+      "predicted_grid": [
+        4,
+        8,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-4-2-128-6144-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        4,
+        2,
+        6144,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 15.995732943216959,
+      "predicted_us": 15.429900912740983,
+      "observed_grid": [
+        24,
+        4,
+        1
+      ],
+      "predicted_grid": [
+        24,
+        4,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-4-2-128-6144-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        4,
+        2,
+        6144,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 25.296000639597576,
+      "predicted_us": 24.73597486037815,
+      "observed_grid": [
+        24,
+        4,
+        1
+      ],
+      "predicted_grid": [
+        24,
+        4,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-128-8-4-128-64-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        128,
+        8,
+        4,
+        64,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 31.860266129175823,
+      "predicted_us": 29.496842766306198,
+      "observed_grid": [
+        1,
+        8,
+        128
+      ],
+      "predicted_grid": [
+        1,
+        8,
+        128
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-128-8-4-128-64-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        128,
+        8,
+        4,
+        64,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 55.016533533732094,
+      "predicted_us": 51.15284189035634,
+      "observed_grid": [
+        1,
+        8,
+        128
+      ],
+      "predicted_grid": [
+        1,
+        8,
+        128
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-4-32-4-128-512-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        4,
+        32,
+        4,
+        512,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 26.90133253733317,
+      "predicted_us": 24.90874464712593,
+      "observed_grid": [
+        2,
+        32,
+        4
+      ],
+      "predicted_grid": [
+        2,
+        32,
+        4
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-4-32-4-128-512-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        4,
+        32,
+        4,
+        512,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 34.58453416824341,
+      "predicted_us": 32.226077818890936,
+      "observed_grid": [
+        2,
+        32,
+        4
+      ],
+      "predicted_grid": [
+        2,
+        32,
+        4
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-32-8-128-2048-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        32,
+        8,
+        2048,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 85.29386520385742,
+      "predicted_us": 80.50997056547541,
+      "observed_grid": [
+        8,
+        32,
+        2
+      ],
+      "predicted_grid": [
+        8,
+        32,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-32-8-128-2048-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        32,
+        8,
+        2048,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 103.52959632873535,
+      "predicted_us": 95.27411820364622,
+      "observed_grid": [
+        8,
+        32,
+        2
+      ],
+      "predicted_grid": [
+        8,
+        32,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-48-2-128-6144-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        48,
+        2,
+        6144,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 446.56639099121094,
+      "predicted_us": 421.18971971053884,
+      "observed_grid": [
+        24,
+        48,
+        1
+      ],
+      "predicted_grid": [
+        24,
+        48,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-48-2-128-6144-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        48,
+        2,
+        6144,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 454.7957420349121,
+      "predicted_us": 430.495793658176,
+      "observed_grid": [
+        24,
+        48,
+        1
+      ],
+      "predicted_grid": [
+        24,
+        48,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-64-12-4-128-256-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        64,
+        12,
+        4,
+        256,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 57.99039999643961,
+      "predicted_us": 46.761598423068,
+      "observed_grid": [
+        1,
+        12,
+        64
+      ],
+      "predicted_grid": [
+        1,
+        12,
+        64
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-64-12-4-128-256-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        64,
+        12,
+        4,
+        256,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 114.5301342010498,
+      "predicted_us": 87.53581881683164,
+      "observed_grid": [
+        1,
+        12,
+        64
+      ],
+      "predicted_grid": [
+        1,
+        12,
+        64
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-4-16-2-128-1024-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        4,
+        16,
+        2,
+        1024,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 25.46880046526591,
+      "predicted_us": 24.149205908387188,
+      "observed_grid": [
+        4,
+        16,
+        4
+      ],
+      "predicted_grid": [
+        4,
+        16,
+        4
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-4-16-2-128-1024-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        4,
+        16,
+        2,
+        1024,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 32.869333028793335,
+      "predicted_us": 31.1231317483588,
+      "observed_grid": [
+        4,
+        16,
+        4
+      ],
+      "predicted_grid": [
+        4,
+        16,
+        4
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-16-2-128-10240-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        16,
+        2,
+        10240,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 51.43893162409464,
+      "predicted_us": 47.514600791619934,
+      "observed_grid": [
+        40,
+        16,
+        1
+      ],
+      "predicted_grid": [
+        40,
+        16,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-16-2-128-10240-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        16,
+        2,
+        10240,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 68.92586549123128,
+      "predicted_us": 61.48497095458821,
+      "observed_grid": [
+        40,
+        16,
+        1
+      ],
+      "predicted_grid": [
+        40,
+        16,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-1-1-128-16-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        1,
+        1,
+        16,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 9.199999769528707,
+      "predicted_us": 9.606412908360431,
+      "observed_grid": [
+        1,
+        1,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-1-1-128-16-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        1,
+        1,
+        16,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 11.673600474993387,
+      "predicted_us": 11.953079593355525,
+      "observed_grid": [
+        1,
+        1,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-4-4-128-512-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        4,
+        4,
+        512,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 15.730133652687073,
+      "predicted_us": 16.188204092494253,
+      "observed_grid": [
+        2,
+        4,
+        1
+      ],
+      "predicted_grid": [
+        2,
+        4,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-4-4-128-512-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        4,
+        4,
+        512,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 19.387733936309814,
+      "predicted_us": 19.601537339599535,
+      "observed_grid": [
+        2,
+        4,
+        1
+      ],
+      "predicted_grid": [
+        2,
+        4,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-16-1-1-128-1024-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        16,
+        1,
+        1,
+        1024,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 22.01919953028361,
+      "predicted_us": 19.92279595387646,
+      "observed_grid": [
+        4,
+        1,
+        16
+      ],
+      "predicted_grid": [
+        4,
+        1,
+        16
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-16-1-1-128-1024-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        16,
+        1,
+        1,
+        1024,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 33.11786651611328,
+      "predicted_us": 30.98590748594206,
+      "observed_grid": [
+        4,
+        1,
+        16
+      ],
+      "predicted_grid": [
+        4,
+        1,
+        16
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-1-1-128-10240-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        1,
+        1,
+        10240,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 128.47572962443033,
+      "predicted_us": 152.1546528470374,
+      "observed_grid": [
+        40,
+        1,
+        2
+      ],
+      "predicted_grid": [
+        40,
+        1,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-1-1-128-10240-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        1,
+        1,
+        10240,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 141.77066485087076,
+      "predicted_us": 165.4346533846713,
+      "observed_grid": [
+        40,
+        1,
+        2
+      ],
+      "predicted_grid": [
+        40,
+        1,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-32-32-128-256-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        32,
+        32,
+        256,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 13.351466258366903,
+      "predicted_us": 15.202255494637956,
+      "observed_grid": [
+        1,
+        32,
+        1
+      ],
+      "predicted_grid": [
+        1,
+        32,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-32-32-128-256-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        32,
+        32,
+        256,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 17.44426687558492,
+      "predicted_us": 19.03257539510844,
+      "observed_grid": [
+        1,
+        32,
+        1
+      ],
+      "predicted_grid": [
+        1,
+        32,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-4-2-2-128-1024-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        4,
+        2,
+        2,
+        1024,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 15.337600310643515,
+      "predicted_us": 16.046855104012955,
+      "observed_grid": [
+        4,
+        2,
+        4
+      ],
+      "predicted_grid": [
+        4,
+        2,
+        4
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-4-2-2-128-1024-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        4,
+        2,
+        2,
+        1024,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 22.46933380762736,
+      "predicted_us": 23.02078094398457,
+      "observed_grid": [
+        4,
+        2,
+        4
+      ],
+      "predicted_grid": [
+        4,
+        2,
+        4
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-8-8-128-4096-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        8,
+        8,
+        4096,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 16.662399967511494,
+      "predicted_us": 15.64858220253701,
+      "observed_grid": [
+        16,
+        8,
+        1
+      ],
+      "predicted_grid": [
+        16,
+        8,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-8-8-128-4096-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        8,
+        8,
+        4096,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 30.04053235054016,
+      "predicted_us": 30.41272984070782,
+      "observed_grid": [
+        16,
+        8,
+        1
+      ],
+      "predicted_grid": [
+        16,
+        8,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-32-32-32-128-32-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        32,
+        32,
+        32,
+        32,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 29.751465717951458,
+      "predicted_us": 25.846382637424064,
+      "observed_grid": [
+        1,
+        32,
+        32
+      ],
+      "predicted_grid": [
+        1,
+        32,
+        32
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-32-32-32-128-32-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        32,
+        32,
+        32,
+        32,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 37.818666299184166,
+      "predicted_us": 34.9266788127715,
+      "observed_grid": [
+        1,
+        32,
+        32
+      ],
+      "predicted_grid": [
+        1,
+        32,
+        32
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-40-40-128-512-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        40,
+        40,
+        512,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 25.949867566426594,
+      "predicted_us": 22.233886755813316,
+      "observed_grid": [
+        2,
+        40,
+        2
+      ],
+      "predicted_grid": [
+        2,
+        40,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-40-40-128-512-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        40,
+        40,
+        512,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 34.85226631164551,
+      "predicted_us": 33.03433106986267,
+      "observed_grid": [
+        2,
+        40,
+        2
+      ],
+      "predicted_grid": [
+        2,
+        40,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-32-32-128-2048-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        32,
+        32,
+        2048,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 55.59146801630656,
+      "predicted_us": 45.64040141726107,
+      "observed_grid": [
+        8,
+        32,
+        1
+      ],
+      "predicted_grid": [
+        8,
+        32,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-32-32-128-2048-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        32,
+        32,
+        2048,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 74.68053499857585,
+      "predicted_us": 62.72128998330471,
+      "observed_grid": [
+        8,
+        32,
+        1
+      ],
+      "predicted_grid": [
+        8,
+        32,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-8-1-1-128-6144-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        8,
+        1,
+        1,
+        6144,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 106.80426756540935,
+      "predicted_us": 111.39600980607938,
+      "observed_grid": [
+        24,
+        1,
+        8
+      ],
+      "predicted_grid": [
+        24,
+        1,
+        8
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-8-1-1-128-6144-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        8,
+        1,
+        1,
+        6144,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 136.7413361867269,
+      "predicted_us": 140.19423338269132,
+      "observed_grid": [
+        24,
+        1,
+        8
+      ],
+      "predicted_grid": [
+        24,
+        1,
+        8
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-64-40-40-128-256-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        64,
+        40,
+        40,
+        256,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 148.93439610799155,
+      "predicted_us": 140.3896260950655,
+      "observed_grid": [
+        1,
+        40,
+        64
+      ],
+      "predicted_grid": [
+        1,
+        40,
+        64
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-64-40-40-128-256-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        64,
+        40,
+        40,
+        256,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 317.3450787862142,
+      "predicted_us": 298.6136214130809,
+      "observed_grid": [
+        1,
+        40,
+        64
+      ],
+      "predicted_grid": [
+        1,
+        40,
+        64
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-64-64-128-1536-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        64,
+        64,
+        1536,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 60.2453351020813,
+      "predicted_us": 54.44087466549381,
+      "observed_grid": [
+        6,
+        64,
+        2
+      ],
+      "predicted_grid": [
+        6,
+        64,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-64-64-128-1536-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        64,
+        64,
+        1536,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 110.66559950510661,
+      "predicted_us": 102.0022068350001,
+      "observed_grid": [
+        6,
+        64,
+        2
+      ],
+      "predicted_grid": [
+        6,
+        64,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-16-16-128-10240-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        16,
+        16,
+        10240,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 89.10400072733562,
+      "predicted_us": 88.55469448531363,
+      "observed_grid": [
+        40,
+        16,
+        2
+      ],
+      "predicted_grid": [
+        40,
+        16,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-16-16-128-10240-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        16,
+        16,
+        10240,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 195.17226219177246,
+      "predicted_us": 199.02135479613833,
+      "observed_grid": [
+        40,
+        16,
+        2
+      ],
+      "predicted_grid": [
+        40,
+        16,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-6-1-128-16-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        6,
+        1,
+        16,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 9.339732925097147,
+      "predicted_us": 9.669168033134817,
+      "observed_grid": [
+        1,
+        6,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        6,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-6-1-128-16-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        6,
+        1,
+        16,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 12.108799815177917,
+      "predicted_us": 12.015834718129911,
+      "observed_grid": [
+        1,
+        6,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        6,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-32-1-128-512-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        32,
+        1,
+        512,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 17.180800437927246,
+      "predicted_us": 16.131090193186804,
+      "observed_grid": [
+        2,
+        32,
+        2
+      ],
+      "predicted_grid": [
+        2,
+        32,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-32-1-128-512-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        32,
+        1,
+        512,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 20.334933201471966,
+      "predicted_us": 18.9373124664306,
+      "observed_grid": [
+        2,
+        32,
+        2
+      ],
+      "predicted_grid": [
+        2,
+        32,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-8-4-1-128-1024-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        8,
+        4,
+        1,
+        1024,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 23.114667336146038,
+      "predicted_us": 21.428156859853473,
+      "observed_grid": [
+        4,
+        4,
+        8
+      ],
+      "predicted_grid": [
+        4,
+        4,
+        8
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-8-4-1-128-1024-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        8,
+        4,
+        1,
+        1024,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 30.255999167760212,
+      "predicted_us": 28.05749038078249,
+      "observed_grid": [
+        4,
+        4,
+        8
+      ],
+      "predicted_grid": [
+        4,
+        4,
+        8
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-4-1-128-8192-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        4,
+        1,
+        8192,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 106.550399462382,
+      "predicted_us": 132.17119019318682,
+      "observed_grid": [
+        32,
+        4,
+        1
+      ],
+      "predicted_grid": [
+        32,
+        4,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-4-1-128-8192-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        4,
+        1,
+        8192,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 113.84106477101643,
+      "predicted_us": 138.80052371411583,
+      "observed_grid": [
+        32,
+        4,
+        1
+      ],
+      "predicted_grid": [
+        32,
+        4,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-40-1-128-256-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        40,
+        1,
+        256,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 15.645866592725119,
+      "predicted_us": 14.315790040754678,
+      "observed_grid": [
+        1,
+        40,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        40,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-40-1-128-256-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        40,
+        1,
+        256,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 18.594133853912354,
+      "predicted_us": 16.873123444332084,
+      "observed_grid": [
+        1,
+        40,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        40,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-8-1-128-2048-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        8,
+        1,
+        2048,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 16.521599888801575,
+      "predicted_us": 15.57790226408303,
+      "observed_grid": [
+        8,
+        8,
+        2
+      ],
+      "predicted_grid": [
+        8,
+        8,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-8-1-128-2048-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        8,
+        1,
+        2048,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 21.617066860198975,
+      "predicted_us": 19.990346779443755,
+      "observed_grid": [
+        8,
+        8,
+        2
+      ],
+      "predicted_grid": [
+        8,
+        8,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-2-1-128-4096-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        2,
+        1,
+        4096,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 15.639467040697733,
+      "predicted_us": 15.342792191104332,
+      "observed_grid": [
+        16,
+        2,
+        2
+      ],
+      "predicted_grid": [
+        16,
+        2,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-2-1-128-4096-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        2,
+        1,
+        4096,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 22.523732980092365,
+      "predicted_us": 21.97212571203335,
+      "observed_grid": [
+        16,
+        2,
+        2
+      ],
+      "predicted_grid": [
+        16,
+        2,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-64-64-1-128-64-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        64,
+        64,
+        1,
+        64,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 105.02506891886394,
+      "predicted_us": 98.56438180312583,
+      "observed_grid": [
+        1,
+        64,
+        64
+      ],
+      "predicted_grid": [
+        1,
+        64,
+        64
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-64-64-1-128-64-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        64,
+        64,
+        1,
+        64,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 111.78879737854004,
+      "predicted_us": 102.97682631848656,
+      "observed_grid": [
+        1,
+        64,
+        64
+      ],
+      "predicted_grid": [
+        1,
+        64,
+        64
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-256-6-1-128-256-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        256,
+        6,
+        1,
+        256,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 88.7231985727946,
+      "predicted_us": 86.97696541244218,
+      "observed_grid": [
+        1,
+        6,
+        256
+      ],
+      "predicted_grid": [
+        1,
+        6,
+        256
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-256-6-1-128-256-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        256,
+        6,
+        1,
+        256,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 134.65280532836914,
+      "predicted_us": 124.64274501132729,
+      "observed_grid": [
+        1,
+        6,
+        256
+      ],
+      "predicted_grid": [
+        1,
+        6,
+        256
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-128-4-1-128-1024-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        128,
+        4,
+        1,
+        1024,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 172.08852767944336,
+      "predicted_us": 186.657681294525,
+      "observed_grid": [
+        4,
+        4,
+        128
+      ],
+      "predicted_grid": [
+        4,
+        4,
+        128
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-128-4-1-128-1024-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        128,
+        4,
+        1,
+        1024,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 268.6911900838216,
+      "predicted_us": 259.7936849825028,
+      "observed_grid": [
+        4,
+        4,
+        128
+      ],
+      "predicted_grid": [
+        4,
+        4,
+        128
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-4-6-1-128-4096-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        4,
+        6,
+        1,
+        4096,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 119.68426704406738,
+      "predicted_us": 104.88043255763253,
+      "observed_grid": [
+        16,
+        6,
+        4
+      ],
+      "predicted_grid": [
+        16,
+        6,
+        4
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-4-6-1-128-4096-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        4,
+        6,
+        1,
+        4096,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 132.04053243001303,
+      "predicted_us": 115.94354408969814,
+      "observed_grid": [
+        16,
+        6,
+        4
+      ],
+      "predicted_grid": [
+        16,
+        6,
+        4
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-128-8-1-128-256-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        128,
+        8,
+        1,
+        256,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 57.53066539764404,
+      "predicted_us": 60.1917101462056,
+      "observed_grid": [
+        1,
+        8,
+        128
+      ],
+      "predicted_grid": [
+        1,
+        8,
+        128
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-128-8-1-128-256-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        128,
+        8,
+        1,
+        256,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 82.60266780853271,
+      "predicted_us": 80.12237770054438,
+      "observed_grid": [
+        1,
+        8,
+        128
+      ],
+      "predicted_grid": [
+        1,
+        8,
+        128
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-8-4-1-128-2048-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        8,
+        4,
+        1,
+        2048,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 25.502934058507282,
+      "predicted_us": 24.528975277756558,
+      "observed_grid": [
+        8,
+        4,
+        8
+      ],
+      "predicted_grid": [
+        8,
+        4,
+        8
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-8-4-1-128-2048-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        8,
+        4,
+        1,
+        2048,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 36.95573409398397,
+      "predicted_us": 35.59208680982216,
+      "observed_grid": [
+        8,
+        4,
+        8
+      ],
+      "predicted_grid": [
+        8,
+        4,
+        8
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-16-4-1-128-6144-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        16,
+        4,
+        1,
+        6144,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 103.3354679743449,
+      "predicted_us": 104.55957856939773,
+      "observed_grid": [
+        24,
+        4,
+        16
+      ],
+      "predicted_grid": [
+        24,
+        4,
+        16
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-16-4-1-128-6144-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        16,
+        4,
+        1,
+        6144,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 170.30293146769205,
+      "predicted_us": 159.96047021282916,
+      "observed_grid": [
+        24,
+        4,
+        16
+      ],
+      "predicted_grid": [
+        24,
+        4,
+        16
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-32-4-128-64-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        32,
+        4,
+        64,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 9.797333677609762,
+      "predicted_us": 10.091152011347722,
+      "observed_grid": [
+        1,
+        32,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        32,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-32-4-128-64-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        32,
+        4,
+        64,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 12.843733032544455,
+      "predicted_us": 12.650692199822966,
+      "observed_grid": [
+        1,
+        32,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        32,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-16-4-128-512-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        16,
+        4,
+        512,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 15.90826710065206,
+      "predicted_us": 16.337255494637958,
+      "observed_grid": [
+        2,
+        16,
+        1
+      ],
+      "predicted_grid": [
+        2,
+        16,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-16-4-128-512-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        16,
+        4,
+        512,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 19.58186626434326,
+      "predicted_us": 19.75058874174324,
+      "observed_grid": [
+        2,
+        16,
+        1
+      ],
+      "predicted_grid": [
+        2,
+        16,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-16-4-128-1024-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        16,
+        4,
+        1024,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 22.039467096328735,
+      "predicted_us": 19.92279595387646,
+      "observed_grid": [
+        4,
+        16,
+        1
+      ],
+      "predicted_grid": [
+        4,
+        16,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-16-4-128-1024-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        16,
+        4,
+        1024,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 27.013333638509113,
+      "predicted_us": 24.63746250920165,
+      "observed_grid": [
+        4,
+        16,
+        1
+      ],
+      "predicted_grid": [
+        4,
+        16,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-8-2-128-4096-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        8,
+        2,
+        4096,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 59.2960000038147,
+      "predicted_us": 68.88945685985348,
+      "observed_grid": [
+        16,
+        8,
+        1
+      ],
+      "predicted_grid": [
+        16,
+        8,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-8-2-128-4096-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        8,
+        2,
+        4096,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 66.58346652984619,
+      "predicted_us": 75.8633826998251,
+      "observed_grid": [
+        16,
+        8,
+        1
+      ],
+      "predicted_grid": [
+        16,
+        8,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-64-4-128-256-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        64,
+        4,
+        256,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 14.732799927393595,
+      "predicted_us": 14.588383125727294,
+      "observed_grid": [
+        1,
+        64,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        64,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-64-4-128-256-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        64,
+        4,
+        256,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 18.50559910138448,
+      "predicted_us": 18.001716372832576,
+      "observed_grid": [
+        1,
+        64,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        64,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-4-8-4-128-1024-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        4,
+        8,
+        4,
+        1024,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 16.616533199946087,
+      "predicted_us": 15.436542387175066,
+      "observed_grid": [
+        4,
+        8,
+        4
+      ],
+      "predicted_grid": [
+        4,
+        8,
+        4
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-4-8-4-128-1024-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        4,
+        8,
+        4,
+        1024,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 29.178667068481445,
+      "predicted_us": 27.533430876368453,
+      "observed_grid": [
+        4,
+        8,
+        4
+      ],
+      "predicted_grid": [
+        4,
+        8,
+        4
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-8-4-128-3072-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        8,
+        4,
+        3072,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 16.004266341527302,
+      "predicted_us": 15.38280300921243,
+      "observed_grid": [
+        12,
+        8,
+        1
+      ],
+      "predicted_grid": [
+        12,
+        8,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-8-4-128-3072-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        8,
+        4,
+        3072,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 25.997867186864216,
+      "predicted_us": 25.08991383969163,
+      "observed_grid": [
+        12,
+        8,
+        1
+      ],
+      "predicted_grid": [
+        12,
+        8,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-8-64-2-128-16-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        8,
+        64,
+        2,
+        16,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 18.724266688028973,
+      "predicted_us": 15.065802529760347,
+      "observed_grid": [
+        1,
+        64,
+        8
+      ],
+      "predicted_grid": [
+        1,
+        64,
+        8
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-8-64-2-128-16-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        8,
+        64,
+        2,
+        16,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 21.796266237894695,
+      "predicted_us": 17.545220109387134,
+      "observed_grid": [
+        1,
+        64,
+        8
+      ],
+      "predicted_grid": [
+        1,
+        64,
+        8
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-16-64-8-128-512-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        16,
+        64,
+        8,
+        512,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 124.2730696996053,
+      "predicted_us": 137.96186870476416,
+      "observed_grid": [
+        2,
+        64,
+        16
+      ],
+      "predicted_grid": [
+        2,
+        64,
+        16
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-16-64-8-128-512-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        16,
+        64,
+        8,
+        512,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 164.20586903889975,
+      "predicted_us": 166.6294229640644,
+      "observed_grid": [
+        2,
+        64,
+        16
+      ],
+      "predicted_grid": [
+        2,
+        64,
+        16
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-16-10-2-128-2048-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        16,
+        10,
+        2,
+        2048,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 179.2842706044515,
+      "predicted_us": 186.37859298465818,
+      "observed_grid": [
+        8,
+        10,
+        16
+      ],
+      "predicted_grid": [
+        8,
+        10,
+        16
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-16-10-2-128-2048-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        16,
+        10,
+        2,
+        2048,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 234.71147219340006,
+      "predicted_us": 226.0025923319476,
+      "observed_grid": [
+        8,
+        10,
+        16
+      ],
+      "predicted_grid": [
+        8,
+        10,
+        16
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-12-4-128-4096-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        12,
+        4,
+        4096,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 122.68160184224446,
+      "predicted_us": 104.88043255763253,
+      "observed_grid": [
+        16,
+        12,
+        2
+      ],
+      "predicted_grid": [
+        16,
+        12,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-12-4-128-4096-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        12,
+        4,
+        4096,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 144.33600107828775,
+      "predicted_us": 126.53643168168267,
+      "observed_grid": [
+        16,
+        12,
+        2
+      ],
+      "predicted_grid": [
+        16,
+        12,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-16-16-2-128-512-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        16,
+        16,
+        2,
+        512,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 41.933866341908775,
+      "predicted_us": 38.495652858756415,
+      "observed_grid": [
+        2,
+        16,
+        16
+      ],
+      "predicted_grid": [
+        2,
+        16,
+        16
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-16-16-2-128-512-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        16,
+        16,
+        2,
+        512,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 54.114135106404625,
+      "predicted_us": 50.13387491405914,
+      "observed_grid": [
+        2,
+        16,
+        16
+      ],
+      "predicted_grid": [
+        2,
+        16,
+        16
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-16-24-2-128-1536-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        16,
+        24,
+        2,
+        1536,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 161.70667012532553,
+      "predicted_us": 149.89595636388714,
+      "observed_grid": [
+        6,
+        24,
+        16
+      ],
+      "predicted_grid": [
+        6,
+        24,
+        16
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-16-24-2-128-1536-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        16,
+        24,
+        2,
+        1536,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 199.81226921081543,
+      "predicted_us": 180.1913632805143,
+      "observed_grid": [
+        6,
+        24,
+        16
+      ],
+      "predicted_grid": [
+        6,
+        24,
+        16
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-8-4-128-3072-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        8,
+        4,
+        3072,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 25.086933374404907,
+      "predicted_us": 22.31872421504336,
+      "observed_grid": [
+        12,
+        8,
+        2
+      ],
+      "predicted_grid": [
+        12,
+        8,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-8-4-128-3072-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        8,
+        4,
+        3072,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 42.29546785354614,
+      "predicted_us": 39.195168021665125,
+      "observed_grid": [
+        12,
+        8,
+        2
+      ],
+      "predicted_grid": [
+        12,
+        8,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-16-2-2-128-16-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        16,
+        2,
+        2,
+        16,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 9.441066781679789,
+      "predicted_us": 9.828956778665729,
+      "observed_grid": [
+        1,
+        2,
+        16
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        16
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-16-2-2-128-16-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        16,
+        2,
+        2,
+        16,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 12.222933769226074,
+      "predicted_us": 12.425313273015677,
+      "observed_grid": [
+        1,
+        2,
+        16
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        16
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-2-2-128-512-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        2,
+        2,
+        512,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 15.653333067893982,
+      "predicted_us": 16.321136775309505,
+      "observed_grid": [
+        2,
+        2,
+        1
+      ],
+      "predicted_grid": [
+        2,
+        2,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-1-2-2-128-512-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        1,
+        2,
+        2,
+        512,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 18.62613360087077,
+      "predicted_us": 19.16380346006287,
+      "observed_grid": [
+        2,
+        2,
+        1
+      ],
+      "predicted_grid": [
+        2,
+        2,
+        1
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-4-2-2-128-2048-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        4,
+        2,
+        2,
+        2048,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 33.91786813735962,
+      "predicted_us": 34.24706262054313,
+      "observed_grid": [
+        8,
+        2,
+        4
+      ],
+      "predicted_grid": [
+        8,
+        2,
+        4
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-4-2-2-128-2048-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        4,
+        2,
+        2,
+        2048,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 45.22986809412638,
+      "predicted_us": 45.88528467584586,
+      "observed_grid": [
+        8,
+        2,
+        4
+      ],
+      "predicted_grid": [
+        8,
+        2,
+        4
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-2-2-128-4096-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        2,
+        2,
+        4096,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 57.59893258412679,
+      "predicted_us": 62.895595953876466,
+      "observed_grid": [
+        16,
+        2,
+        2
+      ],
+      "predicted_grid": [
+        16,
+        2,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-2-2-128-4096-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        2,
+        2,
+        4096,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 68.81706714630127,
+      "predicted_us": 74.53381800917919,
+      "observed_grid": [
+        16,
+        2,
+        2
+      ],
+      "predicted_grid": [
+        16,
+        2,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-4-8-8-128-512-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        4,
+        8,
+        8,
+        512,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 15.573333700497946,
+      "predicted_us": 14.848726718539021,
+      "observed_grid": [
+        2,
+        8,
+        4
+      ],
+      "predicted_grid": [
+        2,
+        8,
+        4
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-4-8-8-128-512-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        4,
+        8,
+        8,
+        512,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 23.434666792551678,
+      "predicted_us": 22.661171046145117,
+      "observed_grid": [
+        2,
+        8,
+        4
+      ],
+      "predicted_grid": [
+        2,
+        8,
+        4
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-1-1-128-1536-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        1,
+        1,
+        1536,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 15.293866395950317,
+      "predicted_us": 16.013099936303288,
+      "observed_grid": [
+        6,
+        1,
+        2
+      ],
+      "predicted_grid": [
+        6,
+        1,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-2-1-1-128-1536-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        2,
+        1,
+        1,
+        1536,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 19.566933314005535,
+      "predicted_us": 19.87132220027194,
+      "observed_grid": [
+        6,
+        1,
+        2
+      ],
+      "predicted_grid": [
+        6,
+        1,
+        2
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-8-64-64-128-16-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        8,
+        64,
+        64,
+        16,
+        0
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 18.832000096638996,
+      "predicted_us": 15.065802529760347,
+      "observed_grid": [
+        1,
+        64,
+        8
+      ],
+      "predicted_grid": [
+        1,
+        64,
+        8
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-8-64-64-128-16-0-128-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        8,
+        64,
+        64,
+        16,
+        0
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 23.909332354863484,
+      "predicted_us": 19.563089778760254,
+      "observed_grid": [
+        1,
+        64,
+        8
+      ],
+      "predicted_grid": [
+        1,
+        64,
+        8
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-32-4-4-128-512-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        32,
+        4,
+        4,
+        512,
+        0
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 26.98240081469218,
+      "predicted_us": 24.90874464712593,
+      "observed_grid": [
+        2,
+        4,
+        32
+      ],
+      "predicted_grid": [
+        2,
+        4,
+        32
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "context-32-4-4-128-512-0-0-bfloat16-bfloat16",
+      "phase": "context",
+      "shape": [
+        32,
+        4,
+        4,
+        512,
+        0
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_prefill",
+      "predicted": "trtllm_prefill",
+      "actual_us": 83.35146903991699,
+      "predicted_us": 65.68296504088957,
+      "observed_grid": [
+        2,
+        4,
+        32
+      ],
+      "predicted_grid": [
+        2,
+        4,
+        32
+      ],
+      "kernel": "fmhaSm100aKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ256Kv128PersistentContext"
+    },
+    {
+      "id": "generation-2-48-4-128-1-1-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        2,
+        48,
+        4,
+        1,
+        1
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 7.812266548474629,
+      "predicted_us": 6.642512331402315,
+      "observed_grid": [
+        1,
+        4,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        4,
+        2
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ16Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-2-48-4-128-1-1-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        2,
+        48,
+        4,
+        1,
+        1
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 10.545066992441813,
+      "predicted_us": 8.926321794053216,
+      "observed_grid": [
+        1,
+        4,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        4,
+        2
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ16Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-16-40-4-128-1-511-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        16,
+        40,
+        4,
+        1,
+        511
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 8.83840024471283,
+      "predicted_us": 11.814657056682478,
+      "observed_grid": [
+        1,
+        4,
+        16
+      ],
+      "predicted_grid": [
+        1,
+        4,
+        16
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ16Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-16-40-4-128-1-511-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        16,
+        40,
+        4,
+        1,
+        511
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 11.628799637158712,
+      "predicted_us": 14.226212607261045,
+      "observed_grid": [
+        1,
+        4,
+        16
+      ],
+      "predicted_grid": [
+        1,
+        4,
+        16
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ16Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-4-32-2-128-1-1023-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        4,
+        32,
+        2,
+        1,
+        1023
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 9.5551997423172,
+      "predicted_us": 12.621361533582169,
+      "observed_grid": [
+        2,
+        2,
+        4
+      ],
+      "predicted_grid": [
+        2,
+        2,
+        4
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ16Kv256StaticGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-4-32-2-128-1-1023-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        4,
+        32,
+        2,
+        1,
+        1023
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 12.060800194740295,
+      "predicted_us": 14.787329789978603,
+      "observed_grid": [
+        2,
+        2,
+        4
+      ],
+      "predicted_grid": [
+        2,
+        2,
+        4
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ16Kv256StaticGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-16-12-2-128-1-32767-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        16,
+        12,
+        2,
+        1,
+        32767
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 82.34240214029948,
+      "predicted_us": 111.50805228167009,
+      "observed_grid": [
+        4,
+        2,
+        16
+      ],
+      "predicted_grid": [
+        4,
+        2,
+        16
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-16-12-2-128-1-32767-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        16,
+        12,
+        2,
+        1,
+        32767
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 86.01813316345215,
+      "predicted_us": 113.78745971266217,
+      "observed_grid": [
+        4,
+        2,
+        16
+      ],
+      "predicted_grid": [
+        4,
+        2,
+        16
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-64-16-2-128-1-255-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        64,
+        16,
+        2,
+        1,
+        255
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 8.180266618728638,
+      "predicted_us": 9.14115735649472,
+      "observed_grid": [
+        1,
+        2,
+        64
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        64
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-64-16-2-128-1-255-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        64,
+        16,
+        2,
+        1,
+        255
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 11.025066177050272,
+      "predicted_us": 11.578889166052003,
+      "observed_grid": [
+        1,
+        2,
+        64
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        64
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-4-4-2-128-1-2047-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        4,
+        4,
+        2,
+        1,
+        2047
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 7.641600072383881,
+      "predicted_us": 7.8743242362739965,
+      "observed_grid": [
+        1,
+        2,
+        4
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        4
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-4-4-2-128-1-2047-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        4,
+        4,
+        2,
+        1,
+        2047
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 10.218666990598043,
+      "predicted_us": 10.04029249267043,
+      "observed_grid": [
+        1,
+        2,
+        4
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        4
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-8-4-2-128-1-4095-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        8,
+        4,
+        2,
+        1,
+        4095
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 7.7162668108940125,
+      "predicted_us": 7.969332858451116,
+      "observed_grid": [
+        1,
+        2,
+        8
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        8
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-8-4-2-128-1-4095-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        8,
+        4,
+        2,
+        1,
+        4095
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 10.487467050552368,
+      "predicted_us": 10.179999542677972,
+      "observed_grid": [
+        1,
+        2,
+        8
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        8
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-512-64-8-128-1-3-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        512,
+        64,
+        8,
+        1,
+        3
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 50.067198276519775,
+      "predicted_us": 59.01859714729559,
+      "observed_grid": [
+        1,
+        8,
+        512
+      ],
+      "predicted_grid": [
+        1,
+        8,
+        512
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-512-64-8-128-1-3-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        512,
+        64,
+        8,
+        1,
+        3
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 55.27040163675944,
+      "predicted_us": 62.64704148778953,
+      "observed_grid": [
+        1,
+        8,
+        512
+      ],
+      "predicted_grid": [
+        1,
+        8,
+        512
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-128-16-2-128-1-255-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        128,
+        16,
+        2,
+        1,
+        255
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 9.191466371218363,
+      "predicted_us": 11.114410921931952,
+      "observed_grid": [
+        1,
+        2,
+        128
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        128
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-128-16-2-128-1-255-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        128,
+        16,
+        2,
+        1,
+        255
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 12.537599603335062,
+      "predicted_us": 13.593828501558738,
+      "observed_grid": [
+        1,
+        2,
+        128
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        128
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-256-4-2-128-1-1023-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        256,
+        4,
+        2,
+        1,
+        1023
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 45.13066609700521,
+      "predicted_us": 44.85739753082413,
+      "observed_grid": [
+        1,
+        2,
+        256
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        256
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-256-4-2-128-1-1023-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        256,
+        4,
+        2,
+        1,
+        1023
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 49.33226505915324,
+      "predicted_us": 47.45375402517408,
+      "observed_grid": [
+        1,
+        2,
+        256
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        256
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-64-12-4-128-1-4095-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        64,
+        12,
+        4,
+        1,
+        4095
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 80.98026911417644,
+      "predicted_us": 87.07736037582586,
+      "observed_grid": [
+        1,
+        4,
+        64
+      ],
+      "predicted_grid": [
+        1,
+        4,
+        64
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-64-12-4-128-1-4095-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        64,
+        12,
+        4,
+        1,
+        4095
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 85.15946865081787,
+      "predicted_us": 89.63542937436921,
+      "observed_grid": [
+        1,
+        4,
+        64
+      ],
+      "predicted_grid": [
+        1,
+        4,
+        64
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-128-64-8-128-1-255-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        128,
+        64,
+        8,
+        1,
+        255
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 18.39039921760559,
+      "predicted_us": 19.644600349892315,
+      "observed_grid": [
+        1,
+        8,
+        128
+      ],
+      "predicted_grid": [
+        1,
+        8,
+        128
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-128-64-8-128-1-255-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        128,
+        64,
+        8,
+        1,
+        255
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 21.833600600560505,
+      "predicted_us": 22.246991137845477,
+      "observed_grid": [
+        1,
+        8,
+        128
+      ],
+      "predicted_grid": [
+        1,
+        8,
+        128
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-256-16-4-128-1-1023-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        256,
+        16,
+        4,
+        1,
+        1023
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 18.317866325378418,
+      "predicted_us": 19.673434121065256,
+      "observed_grid": [
+        1,
+        4,
+        256
+      ],
+      "predicted_grid": [
+        1,
+        4,
+        256
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-256-16-4-128-1-1023-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        256,
+        16,
+        4,
+        1,
+        1023
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 22.221867243448894,
+      "predicted_us": 22.486620863184992,
+      "observed_grid": [
+        1,
+        4,
+        256
+      ],
+      "predicted_grid": [
+        1,
+        4,
+        256
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-32-32-8-128-1-4095-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        32,
+        32,
+        8,
+        1,
+        4095
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 9.690666198730469,
+      "predicted_us": 9.980866608919603,
+      "observed_grid": [
+        1,
+        8,
+        32
+      ],
+      "predicted_grid": [
+        1,
+        8,
+        32
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-32-32-8-128-1-4095-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        32,
+        32,
+        8,
+        1,
+        4095
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 12.703999876976013,
+      "predicted_us": 12.564866623516119,
+      "observed_grid": [
+        1,
+        8,
+        32
+      ],
+      "predicted_grid": [
+        1,
+        8,
+        32
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-4-12-12-128-1-31-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        4,
+        12,
+        12,
+        1,
+        31
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 7.562666634718577,
+      "predicted_us": 7.64266941071687,
+      "observed_grid": [
+        1,
+        12,
+        4
+      ],
+      "predicted_grid": [
+        1,
+        12,
+        4
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-4-12-12-128-1-31-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        4,
+        12,
+        12,
+        1,
+        31
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 10.125866532325745,
+      "predicted_us": 10.002669382742896,
+      "observed_grid": [
+        1,
+        12,
+        4
+      ],
+      "predicted_grid": [
+        1,
+        12,
+        4
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-1-48-48-128-1-511-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        1,
+        48,
+        48,
+        1,
+        511
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 8.32426647345225,
+      "predicted_us": 12.010034297008623,
+      "observed_grid": [
+        1,
+        48,
+        1
+      ],
+      "predicted_grid": [
+        1,
+        48,
+        1
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-1-48-48-128-1-511-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        1,
+        48,
+        48,
+        1,
+        511
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 12.253866593043009,
+      "predicted_us": 15.568256501455416,
+      "observed_grid": [
+        1,
+        48,
+        1
+      ],
+      "predicted_grid": [
+        1,
+        48,
+        1
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-32-2-2-128-1-1023-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        32,
+        2,
+        2,
+        1,
+        1023
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 10.238933563232422,
+      "predicted_us": 13.403674937268967,
+      "observed_grid": [
+        2,
+        2,
+        32
+      ],
+      "predicted_grid": [
+        2,
+        2,
+        32
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-32-2-2-128-1-1023-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        32,
+        2,
+        2,
+        1,
+        1023
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 13.050666451454163,
+      "predicted_us": 15.820563861791499,
+      "observed_grid": [
+        2,
+        2,
+        32
+      ],
+      "predicted_grid": [
+        2,
+        2,
+        32
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-1-8-8-128-1-16383-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        1,
+        8,
+        8,
+        1,
+        16383
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 15.220266580581665,
+      "predicted_us": 18.298912038270885,
+      "observed_grid": [
+        18,
+        8,
+        1
+      ],
+      "predicted_grid": [
+        18,
+        8,
+        1
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-1-8-8-128-1-16383-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        1,
+        8,
+        8,
+        1,
+        16383
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 17.871999740600586,
+      "predicted_us": 20.600245303442996,
+      "observed_grid": [
+        18,
+        8,
+        1
+      ],
+      "predicted_grid": [
+        18,
+        8,
+        1
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-32-1-1-128-1-511-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        32,
+        1,
+        1,
+        1,
+        511
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 7.762133578459422,
+      "predicted_us": 8.231194216919475,
+      "observed_grid": [
+        1,
+        1,
+        32
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        32
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-32-1-1-128-1-511-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        32,
+        1,
+        1,
+        1,
+        511
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 10.734933614730835,
+      "predicted_us": 10.577860901914569,
+      "observed_grid": [
+        1,
+        1,
+        32
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        32
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-4-2-2-128-1-2047-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        4,
+        2,
+        2,
+        1,
+        2047
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 7.6629335681597395,
+      "predicted_us": 7.9043770703580805,
+      "observed_grid": [
+        1,
+        2,
+        4
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        4
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-4-2-2-128-1-2047-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        4,
+        2,
+        2,
+        1,
+        2047
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 10.198400417963663,
+      "predicted_us": 10.070345326754515,
+      "observed_grid": [
+        1,
+        2,
+        4
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        4
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-4-1-1-128-1-16383-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        4,
+        1,
+        1,
+        1,
+        16383
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 7.479466497898102,
+      "predicted_us": 7.8651573580291,
+      "observed_grid": [
+        1,
+        1,
+        4
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        4
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-4-1-1-128-1-16383-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        4,
+        1,
+        1,
+        1,
+        16383
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 10.098133484522501,
+      "predicted_us": 9.963062151060258,
+      "observed_grid": [
+        1,
+        1,
+        4
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        4
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-16-12-12-128-1-7-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        16,
+        12,
+        12,
+        1,
+        7
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 9.39520001411438,
+      "predicted_us": 10.121139413827187,
+      "observed_grid": [
+        1,
+        12,
+        16
+      ],
+      "predicted_grid": [
+        1,
+        12,
+        16
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-16-12-12-128-1-7-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        16,
+        12,
+        12,
+        1,
+        7
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 12.513066331545511,
+      "predicted_us": 12.593139420689447,
+      "observed_grid": [
+        1,
+        12,
+        16
+      ],
+      "predicted_grid": [
+        1,
+        12,
+        16
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-64-96-96-128-1-255-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        64,
+        96,
+        96,
+        1,
+        255
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 116.24533335367839,
+      "predicted_us": 117.71259841060974,
+      "observed_grid": [
+        1,
+        96,
+        64
+      ],
+      "predicted_grid": [
+        1,
+        96,
+        64
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-64-96-96-128-1-255-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        64,
+        96,
+        96,
+        1,
+        255
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 127.45707035064697,
+      "predicted_us": 122.16280518390111,
+      "observed_grid": [
+        1,
+        96,
+        64
+      ],
+      "predicted_grid": [
+        1,
+        96,
+        64
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-4-48-48-128-1-1023-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        4,
+        48,
+        48,
+        1,
+        1023
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 17.364267508188885,
+      "predicted_us": 18.954330483683187,
+      "observed_grid": [
+        1,
+        48,
+        4
+      ],
+      "predicted_grid": [
+        1,
+        48,
+        4
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-4-48-48-128-1-1023-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        4,
+        48,
+        48,
+        1,
+        1023
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 23.53493372599284,
+      "predicted_us": 22.529314654002256,
+      "observed_grid": [
+        1,
+        48,
+        4
+      ],
+      "predicted_grid": [
+        1,
+        48,
+        4
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-32-12-12-128-1-4095-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        32,
+        12,
+        12,
+        1,
+        4095
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 118.05973052978516,
+      "predicted_us": 120.07459894190738,
+      "observed_grid": [
+        1,
+        12,
+        32
+      ],
+      "predicted_grid": [
+        1,
+        12,
+        32
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-32-12-12-128-1-4095-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        32,
+        12,
+        12,
+        1,
+        4095
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 122.32746283213298,
+      "predicted_us": 122.685265567523,
+      "observed_grid": [
+        1,
+        12,
+        32
+      ],
+      "predicted_grid": [
+        1,
+        12,
+        32
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-512-1-1-128-1-255-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        512,
+        1,
+        1,
+        1,
+        255
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 12.690132856369019,
+      "predicted_us": 13.206328974007087,
+      "observed_grid": [
+        1,
+        1,
+        512
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        512
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-512-1-1-128-1-255-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        512,
+        1,
+        1,
+        1,
+        255
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 15.926399827003479,
+      "predicted_us": 15.763662377584495,
+      "observed_grid": [
+        1,
+        1,
+        512
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        512
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-64-8-8-128-1-1023-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        64,
+        8,
+        8,
+        1,
+        1023
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 12.647466858228048,
+      "predicted_us": 13.206328974007087,
+      "observed_grid": [
+        1,
+        8,
+        64
+      ],
+      "predicted_grid": [
+        1,
+        8,
+        64
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-64-8-8-128-1-1023-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        64,
+        8,
+        8,
+        1,
+        1023
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 15.844266613324484,
+      "predicted_us": 15.796459246389151,
+      "observed_grid": [
+        1,
+        8,
+        64
+      ],
+      "predicted_grid": [
+        1,
+        8,
+        64
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-128-2-2-128-1-4095-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        128,
+        2,
+        2,
+        1,
+        4095
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 10.025599598884583,
+      "predicted_us": 10.331705940951148,
+      "observed_grid": [
+        1,
+        2,
+        128
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        128
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-128-2-2-128-1-4095-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        128,
+        2,
+        2,
+        1,
+        4095
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 13.185066978136698,
+      "predicted_us": 12.811123520577933,
+      "observed_grid": [
+        1,
+        2,
+        128
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        128
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-8-4-1-128-1-15-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        8,
+        4,
+        1,
+        1,
+        15
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 7.43146687746048,
+      "predicted_us": 6.98920271791806,
+      "observed_grid": [
+        1,
+        1,
+        8
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        8
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-8-4-1-128-1-15-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        8,
+        4,
+        1,
+        1,
+        15
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 10.114133358001709,
+      "predicted_us": 9.135869432218772,
+      "observed_grid": [
+        1,
+        1,
+        8
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        8
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-2-16-1-128-1-511-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        2,
+        16,
+        1,
+        1,
+        511
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 8.41493308544159,
+      "predicted_us": 10.918112408174041,
+      "observed_grid": [
+        1,
+        1,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        2
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ16Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-2-16-1-128-1-511-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        2,
+        16,
+        1,
+        1,
+        511
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 10.857599973678589,
+      "predicted_us": 12.991636240570424,
+      "observed_grid": [
+        1,
+        1,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        2
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ16Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-8-64-1-128-1-2047-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        8,
+        64,
+        1,
+        1,
+        2047
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 13.051733374595642,
+      "predicted_us": 11.252674993456907,
+      "observed_grid": [
+        4,
+        1,
+        8
+      ],
+      "predicted_grid": [
+        4,
+        1,
+        8
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ64Kv256StaticGroupedKeepsAbForGen"
+    },
+    {
+      "id": "generation-8-64-1-128-1-2047-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        8,
+        64,
+        1,
+        1,
+        2047
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 15.505066514015198,
+      "predicted_us": 13.39934170775762,
+      "observed_grid": [
+        4,
+        1,
+        8
+      ],
+      "predicted_grid": [
+        4,
+        1,
+        8
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ64Kv256StaticGroupedKeepsAbForGen"
+    },
+    {
+      "id": "generation-1-5-1-128-1-131071-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        1,
+        5,
+        1,
+        1,
+        131071
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 30.07146716117859,
+      "predicted_us": 24.556531370392683,
+      "observed_grid": [
+        148,
+        1,
+        1
+      ],
+      "predicted_grid": [
+        148,
+        1,
+        1
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-1-5-1-128-1-131071-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        1,
+        5,
+        1,
+        1,
+        131071
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 32.81066616376241,
+      "predicted_us": 26.617864722471676,
+      "observed_grid": [
+        148,
+        1,
+        1
+      ],
+      "predicted_grid": [
+        148,
+        1,
+        1
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-1-64-1-128-1-255-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        1,
+        64,
+        1,
+        1,
+        255
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 9.133866429328918,
+      "predicted_us": 7.313247338703535,
+      "observed_grid": [
+        1,
+        1,
+        1
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ64Kv256PersistentGroupedKeepsAbForGen"
+    },
+    {
+      "id": "generation-1-64-1-128-1-255-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        1,
+        64,
+        1,
+        1,
+        255
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 11.545600493748983,
+      "predicted_us": 9.37458069078253,
+      "observed_grid": [
+        1,
+        1,
+        1
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ64Kv256PersistentGroupedKeepsAbForGen"
+    },
+    {
+      "id": "generation-32-12-1-128-1-1023-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        32,
+        12,
+        1,
+        1,
+        1023
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 8.273066580295563,
+      "predicted_us": 7.773839772026664,
+      "observed_grid": [
+        1,
+        1,
+        32
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        32
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ16Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-32-12-1-128-1-1023-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        32,
+        12,
+        1,
+        1,
+        1023
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 11.14453375339508,
+      "predicted_us": 10.120506457021758,
+      "observed_grid": [
+        1,
+        1,
+        32
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        32
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ16Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-64-8-1-128-1-8191-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        64,
+        8,
+        1,
+        1,
+        8191
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 7.713066538174947,
+      "predicted_us": 8.31781226205402,
+      "observed_grid": [
+        1,
+        1,
+        64
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        64
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-64-8-1-128-1-8191-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        64,
+        8,
+        1,
+        1,
+        8191
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 10.572800040245056,
+      "predicted_us": 10.695375477118269,
+      "observed_grid": [
+        1,
+        1,
+        64
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        64
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-1024-24-1-128-1-127-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        1024,
+        24,
+        1,
+        1,
+        127
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 28.41599980990092,
+      "predicted_us": 22.073298653457236,
+      "observed_grid": [
+        1,
+        1,
+        1024
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        1024
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ32Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-1024-24-1-128-1-127-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        1024,
+        24,
+        1,
+        1,
+        127
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 31.487999359766643,
+      "predicted_us": 24.879520926701034,
+      "observed_grid": [
+        1,
+        1,
+        1024
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        1024
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ32Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-256-48-1-128-1-511-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        256,
+        48,
+        1,
+        1,
+        511
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 15.889066457748413,
+      "predicted_us": 13.445810840557584,
+      "observed_grid": [
+        1,
+        1,
+        256
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        256
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ64Kv256PersistentGroupedKeepsAbForGen"
+    },
+    {
+      "id": "generation-256-48-1-128-1-511-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        256,
+        48,
+        1,
+        1,
+        511
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 18.916267156600952,
+      "predicted_us": 15.933752211022636,
+      "observed_grid": [
+        1,
+        1,
+        256
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        256
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ64Kv256PersistentGroupedKeepsAbForGen"
+    },
+    {
+      "id": "generation-256-12-1-128-1-1023-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        256,
+        12,
+        1,
+        1,
+        1023
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 27.315199375152588,
+      "predicted_us": 28.14187717623737,
+      "observed_grid": [
+        1,
+        1,
+        256
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        256
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ16Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-256-12-1-128-1-1023-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        256,
+        12,
+        1,
+        1,
+        1023
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 31.00693424542745,
+      "predicted_us": 30.62981854670242,
+      "observed_grid": [
+        1,
+        1,
+        256
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        256
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ16Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-256-5-1-128-1-4095-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        256,
+        5,
+        1,
+        1,
+        4095
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 82.44266510009766,
+      "predicted_us": 86.9782671253011,
+      "observed_grid": [
+        1,
+        1,
+        256
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        256
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-256-5-1-128-1-4095-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        256,
+        5,
+        1,
+        1,
+        4095
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 86.7199977238973,
+      "predicted_us": 89.46620849576615,
+      "observed_grid": [
+        1,
+        1,
+        256
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        256
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-512-4-1-128-1-255-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        512,
+        4,
+        1,
+        1,
+        255
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 12.716799974441528,
+      "predicted_us": 12.930713549612552,
+      "observed_grid": [
+        1,
+        1,
+        512
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        512
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-512-4-1-128-1-255-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        512,
+        4,
+        1,
+        1,
+        255
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 15.963733196258545,
+      "predicted_us": 15.48804695318996,
+      "observed_grid": [
+        1,
+        1,
+        512
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        512
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-256-2-1-128-1-4095-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        256,
+        2,
+        1,
+        1,
+        4095
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 9.666132926940918,
+      "predicted_us": 10.214759496940632,
+      "observed_grid": [
+        1,
+        1,
+        256
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        256
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-256-2-1-128-1-4095-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        256,
+        2,
+        1,
+        1,
+        4095
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 13.017599781354269,
+      "predicted_us": 12.702700867405685,
+      "observed_grid": [
+        1,
+        1,
+        256
+      ],
+      "predicted_grid": [
+        1,
+        1,
+        256
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-2-4-2-128-1-15-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        2,
+        4,
+        2,
+        1,
+        15
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 7.3717330892880755,
+      "predicted_us": 7.028689034251802,
+      "observed_grid": [
+        1,
+        2,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        2
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-2-4-2-128-1-15-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        2,
+        4,
+        2,
+        1,
+        15
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 9.929600358009338,
+      "predicted_us": 9.172308076733025,
+      "observed_grid": [
+        1,
+        2,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        2
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-8-10-2-128-1-511-8192-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        8,
+        10,
+        2,
+        1,
+        511
+      ],
+      "window": 8192,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 8.291199803352356,
+      "predicted_us": 11.394141766023182,
+      "observed_grid": [
+        1,
+        2,
+        8
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        8
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-8-10-2-128-1-511-8192-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        8,
+        10,
+        2,
+        1,
+        511
+      ],
+      "window": 8192,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 10.898133118947348,
+      "predicted_us": 13.60480845025004,
+      "observed_grid": [
+        1,
+        2,
+        8
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        8
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-1-40-2-128-1-1023-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        1,
+        40,
+        2,
+        1,
+        1023
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 10.475732882817587,
+      "predicted_us": 11.057979261831143,
+      "observed_grid": [
+        2,
+        2,
+        1
+      ],
+      "predicted_grid": [
+        2,
+        2,
+        1
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ32Kv256StaticGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-1-40-2-128-1-1023-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        1,
+        40,
+        2,
+        1,
+        1023
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 13.011200229326883,
+      "predicted_us": 13.19042369735476,
+      "observed_grid": [
+        2,
+        2,
+        1
+      ],
+      "predicted_grid": [
+        2,
+        2,
+        1
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ32Kv256StaticGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-2-32-8-128-1-255-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        2,
+        32,
+        8,
+        1,
+        255
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 7.717333237330119,
+      "predicted_us": 7.881366336929593,
+      "observed_grid": [
+        1,
+        8,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        8,
+        2
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-2-32-8-128-1-255-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        2,
+        32,
+        8,
+        1,
+        255
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 10.506666700045267,
+      "predicted_us": 10.192604372903169,
+      "observed_grid": [
+        1,
+        8,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        8,
+        2
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-4-16-2-128-1-1023-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        4,
+        16,
+        2,
+        1,
+        1023
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 7.672533392906189,
+      "predicted_us": 7.6627992952615545,
+      "observed_grid": [
+        1,
+        2,
+        4
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        4
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-4-16-2-128-1-1023-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        4,
+        16,
+        2,
+        1,
+        1023
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 10.482133428255716,
+      "predicted_us": 9.828767551657988,
+      "observed_grid": [
+        1,
+        2,
+        4
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        4
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-2-4-2-128-1-131071-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        2,
+        4,
+        2,
+        1,
+        131071
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 7.549866537253062,
+      "predicted_us": 7.833314909241027,
+      "observed_grid": [
+        1,
+        2,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        2
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-2-4-2-128-1-131071-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        2,
+        4,
+        2,
+        1,
+        131071
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 10.130133231480917,
+      "predicted_us": 9.976933951722248,
+      "observed_grid": [
+        1,
+        2,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        2
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-256-24-4-128-1-15-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        256,
+        24,
+        4,
+        1,
+        15
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 17.249067624409992,
+      "predicted_us": 19.426233425393825,
+      "observed_grid": [
+        1,
+        4,
+        256
+      ],
+      "predicted_grid": [
+        1,
+        4,
+        256
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-256-24-4-128-1-15-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        256,
+        24,
+        4,
+        1,
+        15
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 20.666666825612385,
+      "predicted_us": 22.23942016751356,
+      "observed_grid": [
+        1,
+        4,
+        256
+      ],
+      "predicted_grid": [
+        1,
+        4,
+        256
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-512-48-8-128-1-255-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        512,
+        48,
+        8,
+        1,
+        255
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 83.71413548787434,
+      "predicted_us": 82.71562353617261,
+      "observed_grid": [
+        1,
+        8,
+        512
+      ],
+      "predicted_grid": [
+        1,
+        8,
+        512
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-512-48-8-128-1-255-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        512,
+        48,
+        8,
+        1,
+        255
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 89.25013542175293,
+      "predicted_us": 86.34406787666656,
+      "observed_grid": [
+        1,
+        8,
+        512
+      ],
+      "predicted_grid": [
+        1,
+        8,
+        512
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-64-40-8-128-1-2047-8192-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        64,
+        40,
+        8,
+        1,
+        2047
+      ],
+      "window": 8192,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 82.46400356292725,
+      "predicted_us": 80.9880962123008,
+      "observed_grid": [
+        1,
+        8,
+        64
+      ],
+      "predicted_grid": [
+        1,
+        8,
+        64
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-64-40-8-128-1-2047-8192-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        64,
+        40,
+        8,
+        1,
+        2047
+      ],
+      "window": 8192,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 86.59199873606364,
+      "predicted_us": 83.57822648468287,
+      "observed_grid": [
+        1,
+        8,
+        64
+      ],
+      "predicted_grid": [
+        1,
+        8,
+        64
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-64-24-4-128-1-4095-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        64,
+        24,
+        4,
+        1,
+        4095
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 80.72426319122314,
+      "predicted_us": 86.97543839389652,
+      "observed_grid": [
+        1,
+        4,
+        64
+      ],
+      "predicted_grid": [
+        1,
+        4,
+        64
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-64-24-4-128-1-4095-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        64,
+        24,
+        4,
+        1,
+        4095
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 84.55146948496501,
+      "predicted_us": 89.53350739243987,
+      "observed_grid": [
+        1,
+        4,
+        64
+      ],
+      "predicted_grid": [
+        1,
+        4,
+        64
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-256-40-8-128-1-511-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        256,
+        40,
+        8,
+        1,
+        511
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 30.70720036824544,
+      "predicted_us": 33.13434410116855,
+      "observed_grid": [
+        1,
+        8,
+        256
+      ],
+      "predicted_grid": [
+        1,
+        8,
+        256
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-256-40-8-128-1-511-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        256,
+        40,
+        8,
+        1,
+        511
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 34.980265299479164,
+      "predicted_us": 36.043862979561524,
+      "observed_grid": [
+        1,
+        8,
+        256
+      ],
+      "predicted_grid": [
+        1,
+        8,
+        256
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-128-8-2-128-1-1023-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        128,
+        8,
+        2,
+        1,
+        1023
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 9.390933314959208,
+      "predicted_us": 9.980866608919603,
+      "observed_grid": [
+        1,
+        2,
+        128
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        128
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-128-8-2-128-1-1023-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        128,
+        8,
+        2,
+        1,
+        1023
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 12.530133128166199,
+      "predicted_us": 12.460284188546389,
+      "observed_grid": [
+        1,
+        2,
+        128
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        128
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-128-16-2-128-1-4095-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        128,
+        16,
+        2,
+        1,
+        4095
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 9.409067034721375,
+      "predicted_us": 9.886823983739863,
+      "observed_grid": [
+        1,
+        2,
+        128
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        128
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-128-16-2-128-1-4095-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        128,
+        16,
+        2,
+        1,
+        4095
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 12.487467130025228,
+      "predicted_us": 12.366241563366648,
+      "observed_grid": [
+        1,
+        2,
+        128
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        128
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-16-2-2-128-1-63-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        16,
+        2,
+        2,
+        1,
+        63
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 7.27040022611618,
+      "predicted_us": 7.5423053082451545,
+      "observed_grid": [
+        1,
+        2,
+        16
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        16
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-16-2-2-128-1-63-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        16,
+        2,
+        2,
+        1,
+        63
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 9.573333462079367,
+      "predicted_us": 9.821712739237237,
+      "observed_grid": [
+        1,
+        2,
+        16
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        16
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-2-24-24-128-1-511-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        2,
+        24,
+        24,
+        1,
+        511
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 7.714133461316426,
+      "predicted_us": 12.010034297008623,
+      "observed_grid": [
+        1,
+        24,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        24,
+        2
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-2-24-24-128-1-511-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        2,
+        24,
+        24,
+        1,
+        511
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 11.096533139546713,
+      "predicted_us": 14.67555806557387,
+      "observed_grid": [
+        1,
+        24,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        24,
+        2
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-16-2-2-128-1-2047-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        16,
+        2,
+        2,
+        1,
+        2047
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 10.330667098363241,
+      "predicted_us": 14.045004360808475,
+      "observed_grid": [
+        4,
+        2,
+        16
+      ],
+      "predicted_grid": [
+        4,
+        2,
+        16
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-16-2-2-128-1-2047-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        16,
+        2,
+        2,
+        1,
+        2047
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 12.953600287437439,
+      "predicted_us": 16.324411791800557,
+      "observed_grid": [
+        4,
+        2,
+        16
+      ],
+      "predicted_grid": [
+        4,
+        2,
+        16
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-4-4-4-128-1-8191-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        4,
+        4,
+        4,
+        1,
+        8191
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 13.960533340771994,
+      "predicted_us": 17.15531795159945,
+      "observed_grid": [
+        9,
+        4,
+        4
+      ],
+      "predicted_grid": [
+        9,
+        4,
+        4
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-4-4-4-128-1-8191-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        4,
+        4,
+        4,
+        1,
+        8191
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 16.452266772588093,
+      "predicted_us": 19.457413134726433,
+      "observed_grid": [
+        9,
+        4,
+        4
+      ],
+      "predicted_grid": [
+        9,
+        4,
+        4
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-2-4-4-128-1-511-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        2,
+        4,
+        4,
+        1,
+        511
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 7.349333167076111,
+      "predicted_us": 7.9043770703580805,
+      "observed_grid": [
+        1,
+        4,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        4,
+        2
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-2-4-4-128-1-511-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        2,
+        4,
+        4,
+        1,
+        511
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 9.904000163078308,
+      "predicted_us": 10.188186533008981,
+      "observed_grid": [
+        1,
+        4,
+        2
+      ],
+      "predicted_grid": [
+        1,
+        4,
+        2
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-1-8-8-128-1-2047-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        1,
+        8,
+        8,
+        1,
+        2047
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 7.116800049940745,
+      "predicted_us": 7.9043770703580805,
+      "observed_grid": [
+        1,
+        8,
+        1
+      ],
+      "predicted_grid": [
+        1,
+        8,
+        1
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-1-8-8-128-1-2047-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        1,
+        8,
+        8,
+        1,
+        2047
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 9.788800279299418,
+      "predicted_us": 10.205710335530192,
+      "observed_grid": [
+        1,
+        8,
+        1
+      ],
+      "predicted_grid": [
+        1,
+        8,
+        1
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-8-2-2-128-1-32767-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        8,
+        2,
+        2,
+        1,
+        32767
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 7.430399954319,
+      "predicted_us": 8.013316119211877,
+      "observed_grid": [
+        1,
+        2,
+        8
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        8
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-8-2-2-128-1-32767-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        8,
+        2,
+        2,
+        1,
+        32767
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 10.054399569829306,
+      "predicted_us": 10.223982803438734,
+      "observed_grid": [
+        1,
+        2,
+        8
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        8
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvSlidingOrChunkedCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-2048-2-2-128-1-3-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        2048,
+        2,
+        2,
+        1,
+        3
+      ],
+      "window": 128,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 49.71520105997721,
+      "predicted_us": 58.88602684583559,
+      "observed_grid": [
+        1,
+        2,
+        2048
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        2048
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-2048-2-2-128-1-3-128-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        2048,
+        2,
+        2,
+        1,
+        3
+      ],
+      "window": 128,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 56.026665369669594,
+      "predicted_us": 63.52780457814164,
+      "observed_grid": [
+        1,
+        2,
+        2048
+      ],
+      "predicted_grid": [
+        1,
+        2,
+        2048
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-4-96-96-128-1-255-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        4,
+        96,
+        96,
+        1,
+        255
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 10.685867071151733,
+      "predicted_us": 11.918135742062043,
+      "observed_grid": [
+        1,
+        96,
+        4
+      ],
+      "predicted_grid": [
+        1,
+        96,
+        4
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-4-96-96-128-1-255-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        4,
+        96,
+        96,
+        1,
+        255
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 16.25920037428538,
+      "predicted_us": 16.08613581430287,
+      "observed_grid": [
+        1,
+        96,
+        4
+      ],
+      "predicted_grid": [
+        1,
+        96,
+        4
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-16-48-48-128-1-1023-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        16,
+        48,
+        48,
+        1,
+        1023
+      ],
+      "window": 0,
+      "boundary": "core",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 63.118934631347656,
+      "predicted_us": 63.034599163339486,
+      "observed_grid": [
+        1,
+        48,
+        16
+      ],
+      "predicted_grid": [
+        1,
+        48,
+        16
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    },
+    {
+      "id": "generation-16-48-48-128-1-1023-0-bfloat16-bfloat16",
+      "phase": "generation",
+      "shape": [
+        16,
+        48,
+        48,
+        1,
+        1023
+      ],
+      "window": 0,
+      "boundary": "combined",
+      "observed": "trtllm_gen_decode",
+      "predicted": "trtllm_gen_decode",
+      "actual_us": 69.90293661753337,
+      "predicted_us": 66.70956216960633,
+      "observed_grid": [
+        1,
+        48,
+        16
+      ],
+      "predicted_grid": [
+        1,
+        48,
+        16
+      ],
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen"
+    }
+  ]
+}

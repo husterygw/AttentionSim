@@ -1,0 +1,1198 @@
+{
+  "measurement_id": "3f29daefcb28ec312e16e06a3013efcbe2f28e203d8ddc8b175d4421174f3963",
+  "stats": {
+    "all": {
+      "shape": {
+        "count": 67,
+        "p50": 3.069589317487198,
+        "p90": 10.450743484024526,
+        "passed": true
+      },
+      "trace": {
+        "count": 56,
+        "p50": 2.892968119717476,
+        "p90": 12.881027821853426,
+        "passed": true
+      }
+    },
+    "sparse_long": {
+      "shape": {
+        "count": 8,
+        "p50": 10.084399231240859,
+        "p90": 16.859636586825705,
+        "passed": true
+      },
+      "trace": {
+        "count": 8,
+        "p50": 10.279339116495777,
+        "p90": 15.563316423441925,
+        "passed": true
+      }
+    },
+    "archive": {
+      "shape": {
+        "count": 58,
+        "p50": 2.9985440527485974,
+        "p90": 7.630452021963152,
+        "passed": true
+      },
+      "trace": {
+        "count": 50,
+        "p50": 2.8288677360150114,
+        "p90": 8.023431333238312,
+        "passed": true
+      }
+    },
+    "sparse_mqa": {
+      "shape": {
+        "count": 56,
+        "p50": 2.892968119717476,
+        "p90": 12.881273091669438,
+        "passed": true
+      },
+      "trace": {
+        "count": 56,
+        "p50": 2.892968119717476,
+        "p90": 12.881027821853426,
+        "passed": true
+      }
+    },
+    "dense_mha": {
+      "shape": {
+        "count": 9,
+        "p50": 4.064470233247608,
+        "p90": 7.55662367176158,
+        "passed": true
+      }
+    },
+    "masked_mha": {
+      "shape": {
+        "count": 2,
+        "p50": 1.4197052078452288,
+        "p90": 1.440982583963365,
+        "passed": true
+      }
+    }
+  },
+  "rows": [
+    {
+      "shape": [
+        1,
+        16
+      ],
+      "source": "context-1-1-1-64-16-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 12.423999607563019,
+      "predicted_us": {
+        "shape": 12.589999940246344,
+        "trace": 12.589999940246344
+      },
+      "ape": {
+        "shape": 1.3361263516321609,
+        "trace": 1.3361263516321609
+      }
+    },
+    {
+      "shape": [
+        1,
+        32
+      ],
+      "source": "context-1-1-1-64-32-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 16.008000820875168,
+      "predicted_us": {
+        "shape": 13.905846513807774,
+        "trace": 13.905846513807774
+      },
+      "ape": {
+        "shape": 13.131897796544889,
+        "trace": 13.131897796544889
+      }
+    },
+    {
+      "shape": [
+        1,
+        64
+      ],
+      "source": "context-1-1-1-64-64-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 17.880000174045563,
+      "predicted_us": {
+        "shape": 16.295826649698228,
+        "trace": 16.295826649698228
+      },
+      "ape": {
+        "shape": 8.860030810552821,
+        "trace": 8.860030810552821
+      }
+    },
+    {
+      "shape": [
+        1,
+        128
+      ],
+      "source": "context-1-1-1-64-128-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 21.808000281453133,
+      "predicted_us": {
+        "shape": 21.91275063281258,
+        "trace": 21.91275063281258
+      },
+      "ape": {
+        "shape": 0.480329924832823,
+        "trace": 0.480329924832823
+      }
+    },
+    {
+      "shape": [
+        1,
+        256
+      ],
+      "source": "context-1-1-1-64-256-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 37.087999284267426,
+      "predicted_us": {
+        "shape": 38.173750013811514,
+        "trace": 38.173750013811514
+      },
+      "ape": {
+        "shape": 2.9274987880099967,
+        "trace": 2.9274987880099967
+      }
+    },
+    {
+      "shape": [
+        1,
+        512
+      ],
+      "source": "context-1-1-1-64-512-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 77.57599651813507,
+      "predicted_us": {
+        "shape": 81.76592395175248,
+        "trace": 81.76592395175248
+      },
+      "ape": {
+        "shape": 5.401061696497744,
+        "trace": 5.401061696497744
+      }
+    },
+    {
+      "shape": [
+        1,
+        1023
+      ],
+      "source": "threshold",
+      "route": "sparse_mqa",
+      "measured_us": 184.52799320220947,
+      "predicted_us": {
+        "shape": 189.36889979147142,
+        "trace": 189.36889979147142
+      },
+      "ape": {
+        "shape": 2.6233995749128436,
+        "trace": 2.6233995749128436
+      }
+    },
+    {
+      "shape": [
+        1,
+        1024
+      ],
+      "source": "context-1-1-1-64-1024-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 184.34399366378784,
+      "predicted_us": {
+        "shape": 189.613351418126,
+        "trace": 189.613351418126
+      },
+      "ape": {
+        "shape": 2.8584374514249555,
+        "trace": 2.8584374514249555
+      }
+    },
+    {
+      "shape": [
+        1,
+        1025
+      ],
+      "source": "threshold",
+      "route": "dense_mha",
+      "measured_us": 80.38400113582611,
+      "predicted_us": {
+        "shape": 86.6343691166027
+      },
+      "ape": {
+        "shape": 7.775636808890907
+      }
+    },
+    {
+      "shape": [
+        1,
+        1536
+      ],
+      "source": "context-1-1-1-64-1536-0-0-bfloat16-bfloat16",
+      "route": "dense_mha",
+      "measured_us": 107.79999941587448,
+      "predicted_us": {
+        "shape": 115.88701564975676
+      },
+      "ape": {
+        "shape": 7.501870387479248
+      }
+    },
+    {
+      "shape": [
+        1,
+        2047
+      ],
+      "source": "threshold",
+      "route": "dense_mha",
+      "measured_us": 164.32000696659088,
+      "predicted_us": {
+        "shape": 169.3489698662946
+      },
+      "ape": {
+        "shape": 3.060469015636169
+      }
+    },
+    {
+      "shape": [
+        1,
+        2048
+      ],
+      "source": "context-1-1-1-64-2048-0-0-bfloat16-bfloat16",
+      "route": "dense_mha",
+      "measured_us": 164.09599781036377,
+      "predicted_us": {
+        "shape": 169.3489698662946
+      },
+      "ape": {
+        "shape": 3.201157935613619
+      }
+    },
+    {
+      "shape": [
+        1,
+        2049
+      ],
+      "source": "threshold",
+      "route": "sparse_mqa",
+      "measured_us": 515.5519843101501,
+      "predicted_us": {
+        "shape": 538.7120246887207,
+        "trace": 538.7120246887207
+      },
+      "ape": {
+        "shape": 4.492280329317433,
+        "trace": 4.492280329317433
+      }
+    },
+    {
+      "shape": [
+        1,
+        3072
+      ],
+      "source": "context-1-1-1-64-3072-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 938.6399984359741,
+      "predicted_us": {
+        "shape": 1069.6273545424144,
+        "trace": 1068.2226600470228
+      },
+      "ape": {
+        "shape": 13.955015375937574,
+        "trace": 13.80536327313646
+      }
+    },
+    {
+      "shape": [
+        1,
+        4095
+      ],
+      "source": "threshold",
+      "route": "sparse_mqa",
+      "measured_us": 1362.4320030212402,
+      "predicted_us": {
+        "shape": 1594.1799385473132,
+        "trace": 1576.518931306483
+      },
+      "ape": {
+        "shape": 17.00987168623196,
+        "trace": 15.713586278837965
+      }
+    },
+    {
+      "shape": [
+        1,
+        4096
+      ],
+      "source": "context-1-1-1-64-4096-0-0-bfloat16-bfloat16",
+      "route": "masked_mha",
+      "measured_us": 943.4959888458252,
+      "predicted_us": {
+        "shape": 929.8501881686124
+      },
+      "ape": {
+        "shape": 1.446301927992899
+      }
+    },
+    {
+      "shape": [
+        1,
+        4097
+      ],
+      "source": "threshold",
+      "route": "sparse_mqa",
+      "measured_us": 1365.7599687576294,
+      "predicted_us": {
+        "shape": 1595.1427714899182,
+        "trace": 1577.4379461957483
+      },
+      "ape": {
+        "shape": 16.795250115651594,
+        "trace": 15.498915056843622
+      }
+    },
+    {
+      "shape": [
+        1,
+        6144
+      ],
+      "source": "context-1-1-1-64-6144-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 2368.6718940734863,
+      "predicted_us": {
+        "shape": 2515.8560276031494,
+        "trace": 2528.635767445834
+      },
+      "ape": {
+        "shape": 6.213783086544145,
+        "trace": 6.753314959855095
+      }
+    },
+    {
+      "shape": [
+        1,
+        8192
+      ],
+      "source": "context-1-1-1-64-8192-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 3503.7600994110107,
+      "predicted_us": {
+        "shape": 3424.13773844319,
+        "trace": 3446.520281533694
+      },
+      "ape": {
+        "shape": 2.2724832382561067,
+        "trace": 1.633668295010815
+      }
+    },
+    {
+      "shape": [
+        2,
+        16
+      ],
+      "source": "context-2-1-1-64-16-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 14.7280003875494,
+      "predicted_us": {
+        "shape": 13.559999875724316,
+        "trace": 13.559999875724316
+      },
+      "ape": {
+        "shape": 7.930475835758921,
+        "trace": 7.930475835758921
+      }
+    },
+    {
+      "shape": [
+        2,
+        32
+      ],
+      "source": "context-2-1-1-64-32-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 15.159999951720238,
+      "predicted_us": {
+        "shape": 14.0643072887682,
+        "trace": 14.0643072887682
+      },
+      "ape": {
+        "shape": 7.227524184970113,
+        "trace": 7.227524184970113
+      }
+    },
+    {
+      "shape": [
+        2,
+        64
+      ],
+      "source": "context-2-1-1-64-64-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 21.159999072551727,
+      "predicted_us": {
+        "shape": 21.721564759702787,
+        "trace": 21.721564759702787
+      },
+      "ape": {
+        "shape": 2.6539022295114734,
+        "trace": 2.6539022295114734
+      }
+    },
+    {
+      "shape": [
+        2,
+        128
+      ],
+      "source": "context-2-1-1-64-128-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 34.960001707077026,
+      "predicted_us": {
+        "shape": 35.2620830720601,
+        "trace": 35.262030367775345
+      },
+      "ape": {
+        "shape": 0.8640770887660576,
+        "trace": 0.863926332810161
+      }
+    },
+    {
+      "shape": [
+        2,
+        256
+      ],
+      "source": "context-2-1-1-64-256-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 67.07999855279922,
+      "predicted_us": {
+        "shape": 69.36199881602079,
+        "trace": 69.36090777048531
+      },
+      "ape": {
+        "shape": 3.401908635143136,
+        "trace": 3.400282151006251
+      }
+    },
+    {
+      "shape": [
+        2,
+        512
+      ],
+      "source": "context-2-1-1-64-512-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 145.50399780273438,
+      "predicted_us": {
+        "shape": 149.9703729758039,
+        "trace": 149.9703729758039
+      },
+      "ape": {
+        "shape": 3.069589317487198,
+        "trace": 3.069589317487198
+      }
+    },
+    {
+      "shape": [
+        2,
+        1024
+      ],
+      "source": "context-2-1-1-64-1024-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 347.24000096321106,
+      "predicted_us": {
+        "shape": 359.1561978382449,
+        "trace": 359.1561978382449
+      },
+      "ape": {
+        "shape": 3.4316889880138923,
+        "trace": 3.4316889880138923
+      }
+    },
+    {
+      "shape": [
+        2,
+        1536
+      ],
+      "source": "context-2-1-1-64-1536-0-0-bfloat16-bfloat16",
+      "route": "dense_mha",
+      "measured_us": 204.19199764728546,
+      "predicted_us": {
+        "shape": 218.86916082111352
+      },
+      "ape": {
+        "shape": 7.187922809384983
+      }
+    },
+    {
+      "shape": [
+        2,
+        2048
+      ],
+      "source": "context-2-1-1-64-2048-0-0-bfloat16-bfloat16",
+      "route": "dense_mha",
+      "measured_us": 322.03200459480286,
+      "predicted_us": {
+        "shape": 335.1208995630892
+      },
+      "ape": {
+        "shape": 4.064470233247608
+      }
+    },
+    {
+      "shape": [
+        2,
+        3072
+      ],
+      "source": "context-2-1-1-64-3072-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 2017.8160667419434,
+      "predicted_us": {
+        "shape": 2135.1479987303414,
+        "trace": 2137.5544252543323
+      },
+      "ape": {
+        "shape": 5.814798183158865,
+        "trace": 5.934057146532878
+      }
+    },
+    {
+      "shape": [
+        2,
+        4096
+      ],
+      "source": "context-2-1-1-64-4096-0-0-bfloat16-bfloat16",
+      "route": "masked_mha",
+      "measured_us": 1886.9999647140503,
+      "predicted_us": {
+        "shape": 1860.712008042769
+      },
+      "ape": {
+        "shape": 1.3931084876975586
+      }
+    },
+    {
+      "shape": [
+        3,
+        2432
+      ],
+      "source": "supplemental",
+      "route": "sparse_mqa",
+      "measured_us": 2011.7359161376953,
+      "predicted_us": {
+        "shape": 2310.045738220215,
+        "trace": 2310.4730836216863
+      },
+      "ape": {
+        "shape": 14.828478215731256,
+        "trace": 14.849720835005641
+      }
+    },
+    {
+      "shape": [
+        4,
+        16
+      ],
+      "source": "context-4-1-1-64-16-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 16.912000253796577,
+      "predicted_us": {
+        "shape": 14.72600013948977,
+        "trace": 14.72600013948977
+      },
+      "ape": {
+        "shape": 12.925733689106778,
+        "trace": 12.925733689106778
+      }
+    },
+    {
+      "shape": [
+        4,
+        32
+      ],
+      "source": "context-4-1-1-64-32-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 22.255999967455864,
+      "predicted_us": {
+        "shape": 22.416615428832863,
+        "trace": 22.416615428832863
+      },
+      "ape": {
+        "shape": 0.7216726348484137,
+        "trace": 0.7216726348484137
+      }
+    },
+    {
+      "shape": [
+        4,
+        64
+      ],
+      "source": "context-4-1-1-64-64-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 35.46399995684624,
+      "predicted_us": {
+        "shape": 33.84730418253204,
+        "trace": 33.84730418253204
+      },
+      "ape": {
+        "shape": 4.558695511734278,
+        "trace": 4.558695511734278
+      }
+    },
+    {
+      "shape": [
+        4,
+        128
+      ],
+      "source": "context-4-1-1-64-128-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 62.431998550891876,
+      "predicted_us": {
+        "shape": 63.46483350110551,
+        "trace": 63.46483350110551
+      },
+      "ape": {
+        "shape": 1.6543358761320404,
+        "trace": 1.6543358761320404
+      }
+    },
+    {
+      "shape": [
+        4,
+        256
+      ],
+      "source": "context-4-1-1-64-256-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 126.61600112915039,
+      "predicted_us": {
+        "shape": 128.53099929634482,
+        "trace": 128.53099929634482
+      },
+      "ape": {
+        "shape": 1.5124456230781513,
+        "trace": 1.5124456230781513
+      }
+    },
+    {
+      "shape": [
+        4,
+        512
+      ],
+      "source": "context-4-1-1-64-512-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 275.272011756897,
+      "predicted_us": {
+        "shape": 285.1762709673494,
+        "trace": 285.1762577860423
+      },
+      "ape": {
+        "shape": 3.597989910866506,
+        "trace": 3.597985122400371
+      }
+    },
+    {
+      "shape": [
+        4,
+        1024
+      ],
+      "source": "context-4-1-1-64-1024-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 671.5120077133179,
+      "predicted_us": {
+        "shape": 699.8054899515644,
+        "trace": 699.8054899515644
+      },
+      "ape": {
+        "shape": 4.213399300869325,
+        "trace": 4.213399300869325
+      }
+    },
+    {
+      "shape": [
+        4,
+        1536
+      ],
+      "source": "context-4-1-1-64-1536-0-0-bfloat16-bfloat16",
+      "route": "dense_mha",
+      "measured_us": 402.46400237083435,
+      "predicted_us": {
+        "shape": 423.19041912472704
+      },
+      "ape": {
+        "shape": 5.149880891656777
+      }
+    },
+    {
+      "shape": [
+        4,
+        2048
+      ],
+      "source": "context-4-1-1-64-2048-0-0-bfloat16-bfloat16",
+      "route": "dense_mha",
+      "measured_us": 639.3439769744873,
+      "predicted_us": {
+        "shape": 665.0217269175785
+      },
+      "ape": {
+        "shape": 4.016265244978734
+      }
+    },
+    {
+      "shape": [
+        5,
+        1400
+      ],
+      "source": "supplemental",
+      "route": "dense_mha",
+      "measured_us": 514.3359899520874,
+      "predicted_us": {
+        "shape": 515.0663378353216
+      },
+      "ape": {
+        "shape": 0.14199820691183085
+      }
+    },
+    {
+      "shape": [
+        8,
+        16
+      ],
+      "source": "context-8-1-1-64-16-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 22.128000855445862,
+      "predicted_us": {
+        "shape": 21.81000029668212,
+        "trace": 21.81000029668212
+      },
+      "ape": {
+        "shape": 1.4370957450748678,
+        "trace": 1.4370957450748678
+      }
+    },
+    {
+      "shape": [
+        8,
+        32
+      ],
+      "source": "context-8-1-1-64-32-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 35.576000809669495,
+      "predicted_us": {
+        "shape": 33.825538909206024,
+        "trace": 33.825538909206024
+      },
+      "ape": {
+        "shape": 4.920344784756403,
+        "trace": 4.920344784756403
+      }
+    },
+    {
+      "shape": [
+        8,
+        64
+      ],
+      "source": "context-8-1-1-64-64-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 62.3759999871254,
+      "predicted_us": {
+        "shape": 62.004174956161044,
+        "trace": 62.004174956161044
+      },
+      "ape": {
+        "shape": 0.596102717457192,
+        "trace": 0.596102717457192
+      }
+    },
+    {
+      "shape": [
+        8,
+        128
+      ],
+      "source": "context-8-1-1-64-128-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 128.32799553871155,
+      "predicted_us": {
+        "shape": 119.85491565428674,
+        "trace": 119.85491565428674
+      },
+      "ape": {
+        "shape": 6.602674536335917,
+        "trace": 6.602674536335917
+      }
+    },
+    {
+      "shape": [
+        8,
+        256
+      ],
+      "source": "context-8-1-1-64-256-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 258.64800810813904,
+      "predicted_us": {
+        "shape": 247.20112537033856,
+        "trace": 247.1996861792452
+      },
+      "ape": {
+        "shape": 4.425660503449391,
+        "trace": 4.4262169318958655
+      }
+    },
+    {
+      "shape": [
+        8,
+        512
+      ],
+      "source": "context-8-1-1-64-512-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 533.6800217628479,
+      "predicted_us": {
+        "shape": 557.3252139613032,
+        "trace": 557.3252139613032
+      },
+      "ape": {
+        "shape": 4.430593470662569,
+        "trace": 4.430593470662569
+      }
+    },
+    {
+      "shape": [
+        8,
+        1024
+      ],
+      "source": "context-8-1-1-64-1024-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 1328.06396484375,
+      "predicted_us": {
+        "shape": 1498.5450458142066,
+        "trace": 1498.5385311341206
+      },
+      "ape": {
+        "shape": 12.836812494232097,
+        "trace": 12.836321954600072
+      }
+    },
+    {
+      "shape": [
+        16,
+        16
+      ],
+      "source": "context-16-1-1-64-16-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 35.88800132274628,
+      "predicted_us": {
+        "shape": 33.78399973735213,
+        "trace": 33.78399973735213
+      },
+      "ape": {
+        "shape": 5.8626881070153125,
+        "trace": 5.8626881070153125
+      }
+    },
+    {
+      "shape": [
+        16,
+        32
+      ],
+      "source": "context-16-1-1-64-32-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 64.28000330924988,
+      "predicted_us": {
+        "shape": 62.48061444896918,
+        "trace": 62.48061444896918
+      },
+      "ape": {
+        "shape": 2.7992980206050677,
+        "trace": 2.7992980206050677
+      }
+    },
+    {
+      "shape": [
+        16,
+        64
+      ],
+      "source": "context-16-1-1-64-64-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 119.76800113916397,
+      "predicted_us": {
+        "shape": 115.94800229953682,
+        "trace": 115.94800229953682
+      },
+      "ape": {
+        "shape": 3.1894987002317188,
+        "trace": 3.1894987002317188
+      }
+    },
+    {
+      "shape": [
+        16,
+        128
+      ],
+      "source": "context-16-1-1-64-128-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 223.82399439811707,
+      "predicted_us": {
+        "shape": 226.64325730875134,
+        "trace": 226.64325730875134
+      },
+      "ape": {
+        "shape": 1.2595892224225302,
+        "trace": 1.2595892224225302
+      }
+    },
+    {
+      "shape": [
+        16,
+        256
+      ],
+      "source": "context-16-1-1-64-256-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 469.1599905490875,
+      "predicted_us": {
+        "shape": 478.8696398027241,
+        "trace": 478.8697282273252
+      },
+      "ape": {
+        "shape": 2.0695816883858242,
+        "trace": 2.0696005358158853
+      }
+    },
+    {
+      "shape": [
+        16,
+        512
+      ],
+      "source": "context-16-1-1-64-512-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 1058.5999488830566,
+      "predicted_us": {
+        "shape": 1075.1130167515048,
+        "trace": 1075.1130167515048
+      },
+      "ape": {
+        "shape": 1.5598969077857294,
+        "trace": 1.5598969077857294
+      }
+    },
+    {
+      "shape": [
+        32,
+        16
+      ],
+      "source": "context-32-1-1-64-16-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 63.30399960279465,
+      "predicted_us": {
+        "shape": 60.99600065499544,
+        "trace": 60.99600065499544
+      },
+      "ape": {
+        "shape": 3.645897514028984,
+        "trace": 3.645897514028984
+      }
+    },
+    {
+      "shape": [
+        32,
+        32
+      ],
+      "source": "context-32-1-1-64-32-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 117.86399781703949,
+      "predicted_us": {
+        "shape": 116.52092263102531,
+        "trace": 116.52092263102531
+      },
+      "ape": {
+        "shape": 1.139512667896292,
+        "trace": 1.139512667896292
+      }
+    },
+    {
+      "shape": [
+        32,
+        64
+      ],
+      "source": "context-32-1-1-64-64-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 222.3919928073883,
+      "predicted_us": {
+        "shape": 222.57355956927591,
+        "trace": 222.57355956927591
+      },
+      "ape": {
+        "shape": 0.08164267049166618,
+        "trace": 0.08164267049166618
+      }
+    },
+    {
+      "shape": [
+        32,
+        128
+      ],
+      "source": "context-32-1-1-64-128-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 432.3840141296387,
+      "predicted_us": {
+        "shape": 443.12324095517397,
+        "trace": 443.12324095517397
+      },
+      "ape": {
+        "shape": 2.4837242993714037,
+        "trace": 2.4837242993714037
+      }
+    },
+    {
+      "shape": [
+        32,
+        256
+      ],
+      "source": "context-32-1-1-64-256-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 946.1439847946167,
+      "predicted_us": {
+        "shape": 933.2540065050125,
+        "trace": 933.2540065050125
+      },
+      "ape": {
+        "shape": 1.3623696283819098,
+        "trace": 1.3623696283819098
+      }
+    },
+    {
+      "shape": [
+        64,
+        16
+      ],
+      "source": "context-64-1-1-64-16-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 120.44800072908401,
+      "predicted_us": {
+        "shape": 117.26599745452404,
+        "trace": 117.26599745452404
+      },
+      "ape": {
+        "shape": 2.641806634646471,
+        "trace": 2.641806634646471
+      }
+    },
+    {
+      "shape": [
+        64,
+        32
+      ],
+      "source": "context-64-1-1-64-32-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 222.47199714183807,
+      "predicted_us": {
+        "shape": 222.43076620193628,
+        "trace": 222.43076620193628
+      },
+      "ape": {
+        "shape": 0.01853309199877362,
+        "trace": 0.01853309199877362
+      }
+    },
+    {
+      "shape": [
+        64,
+        64
+      ],
+      "source": "context-64-1-1-64-64-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 441.48799777030945,
+      "predicted_us": {
+        "shape": 433.16695741985154,
+        "trace": 433.16695741985154
+      },
+      "ape": {
+        "shape": 1.8847715889180439,
+        "trace": 1.8847715889180439
+      }
+    },
+    {
+      "shape": [
+        64,
+        128
+      ],
+      "source": "context-64-1-1-64-128-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 861.2160086631775,
+      "predicted_us": {
+        "shape": 863.2160318749292,
+        "trace": 863.2160318749292
+      },
+      "ape": {
+        "shape": 0.23223247032486682,
+        "trace": 0.23223247032486682
+      }
+    },
+    {
+      "shape": [
+        96,
+        48
+      ],
+      "source": "supplemental",
+      "route": "sparse_mqa",
+      "measured_us": 491.8079972267151,
+      "predicted_us": {
+        "shape": 486.07691176808794,
+        "trace": 486.07691176808794
+      },
+      "ape": {
+        "shape": 1.165309529520564,
+        "trace": 1.165309529520564
+      }
+    },
+    {
+      "shape": [
+        128,
+        16
+      ],
+      "source": "context-128-1-1-64-16-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 226.02400183677673,
+      "predicted_us": {
+        "shape": 220.36200016736984,
+        "trace": 220.36200016736984
+      },
+      "ape": {
+        "shape": 2.5050444304121733,
+        "trace": 2.5050444304121733
+      }
+    },
+    {
+      "shape": [
+        128,
+        32
+      ],
+      "source": "context-128-1-1-64-32-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 437.02399730682373,
+      "predicted_us": {
+        "shape": 433.1889141064424,
+        "trace": 433.1889141064424
+      },
+      "ape": {
+        "shape": 0.8775452204032752,
+        "trace": 0.8775452204032752
+      }
+    },
+    {
+      "shape": [
+        128,
+        64
+      ],
+      "source": "context-128-1-1-64-64-0-0-bfloat16-bfloat16",
+      "route": "sparse_mqa",
+      "measured_us": 857.5040102005005,
+      "predicted_us": {
+        "shape": 856.4248323440552,
+        "trace": 856.4248323440552
+      },
+      "ape": {
+        "shape": 0.12585105650910755,
+        "trace": 0.12585105650910755
+      }
+    }
+  ],
+  "evaluation": "offline_replay",
+  "original_forecast_id": "350a9d61c73b1f8e803b9c91919f7aae5491a4c7f7e14f1522d1adbc55f4fe3b"
+}

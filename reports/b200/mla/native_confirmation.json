@@ -1,0 +1,2042 @@
+{
+  "rows": [
+    {
+      "suite": "decode",
+      "shape": [
+        1,
+        128,
+        131
+      ],
+      "forecast": {
+        "bf16": 7.145703780569335,
+        "fp8": 5.32581139326164
+      }
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        4,
+        1089,
+        17
+      ],
+      "workspace": 512,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 44.03960359921375,
+        "forward_mha": 94.64836998605867,
+        "total": 97.12236995048121
+      },
+      "segments": 3
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        4,
+        1089,
+        17
+      ],
+      "workspace": 512,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 44.03960359921375,
+        "forward_mha": 97.27826911431,
+        "total": 99.8658523650254
+      },
+      "segments": 3
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        4,
+        1089,
+        17
+      ],
+      "workspace": 2048,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 23.999106229740377,
+        "forward_mha": 47.13008654521253,
+        "total": 49.604086509635074
+      },
+      "segments": 1
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        4,
+        1089,
+        17
+      ],
+      "workspace": 2048,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 23.999106229740377,
+        "forward_mha": 48.014729940463866,
+        "total": 50.60231319117926
+      },
+      "segments": 1
+    },
+    {
+      "suite": "gated",
+      "shape": [
+        3,
+        12,
+        89
+      ],
+      "forecast": {
+        "norm": 1.6730000206734985,
+        "q_absorb": 2.2590000880882144,
+        "pack_cache": 1.7179999558720738,
+        "v_up": 2.8089999686926603,
+        "gate_mul": 1.8120000313501805,
+        "core": 6.993312741208884,
+        "q_proj": 4.441859322636954,
+        "output_proj": 7.00809211686652,
+        "input_proj": 8.723934449711292,
+        "gate_proj": 7.745377721179386,
+        "module": 37.438198695100276
+      },
+      "mode": "parallel"
+    },
+    {
+      "suite": "decode",
+      "shape": [
+        4,
+        128,
+        131
+      ],
+      "forecast": {
+        "bf16": 8.619378290952294,
+        "fp8": 6.317212499570038
+      }
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        8,
+        1089,
+        33
+      ],
+      "workspace": 512,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 72.3807122036371,
+        "forward_mha": 156.15176890741225,
+        "total": 158.72264390372095
+      },
+      "segments": 5
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        8,
+        1089,
+        33
+      ],
+      "workspace": 512,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 72.3807122036371,
+        "forward_mha": 160.5389392974149,
+        "total": 163.1096892927718
+      },
+      "segments": 5
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        8,
+        1089,
+        33
+      ],
+      "workspace": 2048,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 38.1225161594132,
+        "forward_mha": 80.71847245245029,
+        "total": 83.28934744875899
+      },
+      "segments": 2
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        8,
+        1089,
+        33
+      ],
+      "workspace": 2048,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 38.1225161594132,
+        "forward_mha": 82.48775924295296,
+        "total": 85.05850923830985
+      },
+      "segments": 2
+    },
+    {
+      "suite": "gated",
+      "shape": [
+        3,
+        24,
+        89
+      ],
+      "forecast": {
+        "norm": 1.7159999697469175,
+        "q_absorb": 2.5049999239854515,
+        "pack_cache": 1.9960000645369291,
+        "v_up": 3.096999949775636,
+        "gate_mul": 2.047999936621636,
+        "core": 8.25858346070163,
+        "q_proj": 5.056219071478939,
+        "output_proj": 11.551132129699784,
+        "input_proj": 8.723934449711292,
+        "gate_proj": 10.975580085416835,
+        "module": 44.95186895625821
+      },
+      "mode": "parallel"
+    },
+    {
+      "suite": "decode",
+      "shape": [
+        12,
+        128,
+        131
+      ],
+      "forecast": {
+        "bf16": 9.289866298252042,
+        "fp8": 8.249997758200223
+      }
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        16,
+        1089,
+        65
+      ],
+      "workspace": 512,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 45.050851391632435,
+        "forward_mha": 101.42480774821115,
+        "total": 103.99424524448796
+      },
+      "segments": 3
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        16,
+        1089,
+        65
+      ],
+      "workspace": 512,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 45.050851391632435,
+        "forward_mha": 104.05470687646249,
+        "total": 106.62408187226339
+      },
+      "segments": 3
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        16,
+        1089,
+        65
+      ],
+      "workspace": 2048,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 24.777213009634913,
+        "forward_mha": 53.73430447482071,
+        "total": 56.303741971097516
+      },
+      "segments": 1
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        16,
+        1089,
+        65
+      ],
+      "workspace": 2048,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 24.777213009634913,
+        "forward_mha": 54.61894787007205,
+        "total": 57.18832286587295
+      },
+      "segments": 1
+    },
+    {
+      "suite": "gated",
+      "shape": [
+        3,
+        48,
+        89
+      ],
+      "forecast": {
+        "norm": 1.7190000507980585,
+        "q_absorb": 2.886999980546534,
+        "pack_cache": 1.9910000264644623,
+        "v_up": 2.7580000460147858,
+        "gate_mul": 2.044999971985817,
+        "core": 7.1965561045858495,
+        "q_proj": 7.381576799069883,
+        "output_proj": 19.090938297382134,
+        "input_proj": 8.723934449711292,
+        "gate_proj": 18.010697752414004,
+        "module": 53.79300572655882
+      },
+      "mode": "parallel"
+    },
+    {
+      "suite": "decode",
+      "shape": [
+        24,
+        128,
+        131
+      ],
+      "forecast": {
+        "bf16": 10.85067542861497,
+        "fp8": 9.72165649673314
+      }
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        32,
+        1089,
+        97
+      ],
+      "workspace": 512,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 77.16763545396515,
+        "forward_mha": 185.0012776106159,
+        "total": 187.7561526110075
+      },
+      "segments": 5
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        32,
+        1089,
+        97
+      ],
+      "workspace": 512,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 77.16763545396515,
+        "forward_mha": 189.38844800061855,
+        "total": 192.13519793914242
+      },
+      "segments": 5
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        32,
+        1089,
+        97
+      ],
+      "workspace": 2048,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 42.009302671100606,
+        "forward_mha": 109.69918715989684,
+        "total": 112.45406216028846
+      },
+      "segments": 2
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        32,
+        1089,
+        97
+      ],
+      "workspace": 2048,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 42.009302671100606,
+        "forward_mha": 111.4684739503995,
+        "total": 114.21522388892336
+      },
+      "segments": 2
+    },
+    {
+      "suite": "gated",
+      "shape": [
+        3,
+        96,
+        89
+      ],
+      "forecast": {
+        "norm": 1.7299999599345028,
+        "q_absorb": 3.5219999263063073,
+        "pack_cache": 2.045000030193478,
+        "v_up": 3.3209999673999846,
+        "gate_mul": 2.06100003561005,
+        "core": 9.581750025972724,
+        "q_proj": 11.434593228221505,
+        "output_proj": 31.586524678378527,
+        "input_proj": 8.723934449711292,
+        "gate_proj": 31.148181282971905,
+        "module": 74.00580230172837
+      },
+      "mode": "parallel"
+    },
+    {
+      "suite": "decode",
+      "shape": [
+        32,
+        128,
+        131
+      ],
+      "forecast": {
+        "bf16": 11.200295414330641,
+        "fp8": 9.96088737082031
+      }
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        4,
+        1601,
+        17
+      ],
+      "workspace": 512,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 56.41141658948185,
+        "forward_mha": 121.68121461502088,
+        "total": 124.15521457944342
+      },
+      "segments": 4
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        4,
+        1601,
+        17
+      ],
+      "workspace": 512,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 56.41141658948185,
+        "forward_mha": 125.1893907839877,
+        "total": 127.7769740347031
+      },
+      "segments": 4
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        4,
+        1601,
+        17
+      ],
+      "workspace": 2048,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 27.85164149667567,
+        "forward_mha": 51.89254058610986,
+        "total": 54.366540550532406
+      },
+      "segments": 1
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        4,
+        1601,
+        17
+      ],
+      "workspace": 2048,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 27.85164149667567,
+        "forward_mha": 52.7828331555767,
+        "total": 55.370416406292094
+      },
+      "segments": 1
+    },
+    {
+      "suite": "gated",
+      "shape": [
+        7,
+        12,
+        3073
+      ],
+      "forecast": {
+        "norm": 1.77800003439188,
+        "q_absorb": 2.3379999911412597,
+        "pack_cache": 1.9079999765381217,
+        "v_up": 2.848000032827258,
+        "gate_mul": 1.9399999873712659,
+        "core": 16.519559276645342,
+        "q_proj": 4.487906899825115,
+        "output_proj": 7.009535794829037,
+        "input_proj": 8.748923381844318,
+        "gate_proj": 7.7616564017080965,
+        "module": 47.57792537541359
+      },
+      "mode": "parallel"
+    },
+    {
+      "suite": "decode",
+      "shape": [
+        1,
+        128,
+        1013
+      ],
+      "forecast": {
+        "bf16": 14.764246285709222,
+        "fp8": 9.88799765953054
+      }
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        8,
+        1601,
+        33
+      ],
+      "workspace": 512,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 97.35316914640954,
+        "forward_mha": 212.10225829711698,
+        "total": 214.67313329342568
+      },
+      "segments": 7
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        8,
+        1601,
+        33
+      ],
+      "workspace": 512,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 97.35316914640954,
+        "forward_mha": 218.24598276855068,
+        "total": 220.81673276390757
+      },
+      "segments": 7
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        8,
+        1601,
+        33
+      ],
+      "workspace": 2048,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 49.773830070354386,
+        "forward_mha": 95.89083280776586,
+        "total": 98.46170780407456
+      },
+      "segments": 2
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        8,
+        1601,
+        33
+      ],
+      "workspace": 2048,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 49.773830070354386,
+        "forward_mha": 97.67141794669953,
+        "total": 100.24216794205643
+      },
+      "segments": 2
+    },
+    {
+      "suite": "gated",
+      "shape": [
+        7,
+        24,
+        3073
+      ],
+      "forecast": {
+        "norm": 1.854000031016767,
+        "q_absorb": 2.487999969162047,
+        "pack_cache": 2.057999954558909,
+        "v_up": 3.1080000335350633,
+        "gate_mul": 2.0299999741837382,
+        "core": 14.023666890958944,
+        "q_proj": 5.096271123424621,
+        "output_proj": 11.551174035317231,
+        "input_proj": 8.748923381844318,
+        "gate_proj": 11.007459691102902,
+        "module": 50.95803539400164
+      },
+      "mode": "parallel"
+    },
+    {
+      "suite": "decode",
+      "shape": [
+        4,
+        128,
+        1013
+      ],
+      "forecast": {
+        "bf16": 17.841375405707627,
+        "fp8": 12.993210501578632
+      }
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        16,
+        1601,
+        65
+      ],
+      "workspace": 512,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 57.80648036840488,
+        "forward_mha": 131.3494780821002,
+        "total": 133.918915578377
+      },
+      "segments": 4
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        16,
+        1601,
+        65
+      ],
+      "workspace": 512,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 57.80648036840488,
+        "forward_mha": 134.85765425106706,
+        "total": 137.42702924686796
+      },
+      "segments": 4
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        16,
+        1601,
+        65
+      ],
+      "workspace": 2048,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 28.910872606976096,
+        "forward_mha": 61.37029510187,
+        "total": 63.939732598146804
+      },
+      "segments": 1
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        16,
+        1601,
+        65
+      ],
+      "workspace": 2048,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 28.910872606976096,
+        "forward_mha": 62.260587671336836,
+        "total": 64.82996266713774
+      },
+      "segments": 1
+    },
+    {
+      "suite": "gated",
+      "shape": [
+        7,
+        48,
+        3073
+      ],
+      "forecast": {
+        "norm": 1.8560000462457538,
+        "q_absorb": 2.817999920807779,
+        "pack_cache": 2.0800000056624413,
+        "v_up": 2.7779999654740095,
+        "gate_mul": 2.1039999555796385,
+        "core": 21.34048224841017,
+        "q_proj": 7.381743974146834,
+        "output_proj": 19.174704028747747,
+        "input_proj": 8.748923381844318,
+        "gate_proj": 18.084063649855466,
+        "module": 68.2818535269187
+      },
+      "mode": "parallel"
+    },
+    {
+      "suite": "decode",
+      "shape": [
+        12,
+        128,
+        1013
+      ],
+      "forecast": {
+        "bf16": 19.56763179890791,
+        "fp8": 13.706812996735106
+      }
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        32,
+        1601,
+        97
+      ],
+      "workspace": 512,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 103.86468087745487,
+        "forward_mha": 252.8440064732943,
+        "total": 255.5988814736859
+      },
+      "segments": 7
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        32,
+        1601,
+        97
+      ],
+      "workspace": 512,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 103.86468087745487,
+        "forward_mha": 258.98773094472796,
+        "total": 261.7344808832518
+      },
+      "segments": 7
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        32,
+        1601,
+        97
+      ],
+      "workspace": 2048,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 54.78511390366534,
+        "forward_mha": 136.3383799425814,
+        "total": 139.09325494297303
+      },
+      "segments": 2
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        32,
+        1601,
+        97
+      ],
+      "workspace": 2048,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 54.78511390366534,
+        "forward_mha": 138.11896508151509,
+        "total": 140.86571502003895
+      },
+      "segments": 2
+    },
+    {
+      "suite": "gated",
+      "shape": [
+        7,
+        96,
+        3073
+      ],
+      "forecast": {
+        "norm": 1.9119999487884343,
+        "q_absorb": 3.581999917514622,
+        "pack_cache": 2.240000059828162,
+        "v_up": 3.3140000887215137,
+        "gate_mul": 2.1360000828281045,
+        "core": 16.029333462938666,
+        "q_proj": 11.434604590312718,
+        "output_proj": 31.94434313774004,
+        "input_proj": 8.748923381844318,
+        "gate_proj": 31.35045161541803,
+        "module": 81.34120467051659
+      },
+      "mode": "parallel"
+    },
+    {
+      "suite": "decode",
+      "shape": [
+        24,
+        128,
+        1013
+      ],
+      "forecast": {
+        "bf16": 33.20542592620478,
+        "fp8": 31.754605769346355
+      }
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        4,
+        2113,
+        17
+      ],
+      "workspace": 512,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 68.78322957974996,
+        "forward_mha": 148.71405924398306,
+        "total": 151.1880592084056
+      },
+      "segments": 5
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        4,
+        2113,
+        17
+      ],
+      "workspace": 512,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 68.78322957974996,
+        "forward_mha": 153.10051245366543,
+        "total": 155.68809570438083
+      },
+      "segments": 5
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        4,
+        2113,
+        17
+      ],
+      "workspace": 2048,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 43.225396409751525,
+        "forward_mha": 81.89085984979849,
+        "total": 84.36485981422103
+      },
+      "segments": 2
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        4,
+        2113,
+        17
+      ],
+      "workspace": 2048,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 43.225396409751525,
+        "forward_mha": 83.65942945998083,
+        "total": 86.24701271069623
+      },
+      "segments": 2
+    },
+    {
+      "suite": "gated",
+      "shape": [
+        31,
+        12,
+        193
+      ],
+      "forecast": {
+        "norm": 1.9744443674830512,
+        "q_absorb": 2.4994444587112716,
+        "pack_cache": 2.0482222995876023,
+        "v_up": 2.7571666836997286,
+        "gate_mul": 2.0003889642086707,
+        "core": 8.900678662251986,
+        "q_proj": 4.6306579985406735,
+        "output_proj": 7.328093994045558,
+        "input_proj": 9.701885475183074,
+        "gate_proj": 7.858836262776087,
+        "module": 41.84098290371161
+      },
+      "mode": "parallel"
+    },
+    {
+      "suite": "decode",
+      "shape": [
+        32,
+        128,
+        1013
+      ],
+      "forecast": {
+        "bf16": 38.88369518112342,
+        "fp8": 36.561991676723814
+      }
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        8,
+        2113,
+        33
+      ],
+      "workspace": 512,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 122.32562608918198,
+        "forward_mha": 268.0527476868217,
+        "total": 270.6236226831304
+      },
+      "segments": 9
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        8,
+        2113,
+        33
+      ],
+      "workspace": 512,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 122.32562608918198,
+        "forward_mha": 275.9530262396864,
+        "total": 278.5237762350433
+      },
+      "segments": 9
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        8,
+        2113,
+        33
+      ],
+      "workspace": 2048,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 71.08571552328823,
+        "forward_mha": 134.46326990753397,
+        "total": 137.03414490384267
+      },
+      "segments": 3
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        8,
+        2113,
+        33
+      ],
+      "workspace": 2048,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 71.08571552328823,
+        "forward_mha": 137.12778126139867,
+        "total": 139.69853125675556
+      },
+      "segments": 3
+    },
+    {
+      "suite": "gated",
+      "shape": [
+        31,
+        24,
+        193
+      ],
+      "forecast": {
+        "norm": 1.9250555229114577,
+        "q_absorb": 2.8574999984509,
+        "pack_cache": 2.1723332368613533,
+        "v_up": 2.8737221501715897,
+        "gate_mul": 2.2110554984667234,
+        "core": 10.733208405630043,
+        "q_proj": 5.540041929675963,
+        "output_proj": 12.297502007916824,
+        "input_proj": 9.701885475183074,
+        "gate_proj": 11.199240396526228,
+        "module": 50.31230422526793
+      },
+      "mode": "parallel"
+    },
+    {
+      "suite": "decode",
+      "shape": [
+        1,
+        128,
+        4079
+      ],
+      "forecast": {
+        "bf16": 20.287137000570365,
+        "fp8": 14.593027775714432
+      }
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        16,
+        2113,
+        65
+      ],
+      "workspace": 512,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 70.5621093451773,
+        "forward_mha": 161.27414841598926,
+        "total": 163.84358591226606
+      },
+      "segments": 5
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        16,
+        2113,
+        65
+      ],
+      "workspace": 512,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 70.5621093451773,
+        "forward_mha": 165.6606016256716,
+        "total": 168.2299766214725
+      },
+      "segments": 5
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        16,
+        2113,
+        65
+      ],
+      "workspace": 2048,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 44.69620120688356,
+        "forward_mha": 94.37852955003046,
+        "total": 96.94796704630727
+      },
+      "segments": 2
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        16,
+        2113,
+        65
+      ],
+      "workspace": 2048,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 44.69620120688356,
+        "forward_mha": 96.14709916021282,
+        "total": 98.71647415601372
+      },
+      "segments": 2
+    },
+    {
+      "suite": "gated",
+      "shape": [
+        31,
+        48,
+        193
+      ],
+      "forecast": {
+        "norm": 2.0184999351234487,
+        "q_absorb": 3.160722230354117,
+        "pack_cache": 2.4966111393748887,
+        "v_up": 3.0531110274346753,
+        "gate_mul": 2.461000031972718,
+        "core": 9.535165826524183,
+        "q_proj": 7.408199360094722,
+        "output_proj": 19.727425522461964,
+        "input_proj": 9.701885475183074,
+        "gate_proj": 18.564813449186325,
+        "module": 59.56262054852379
+      },
+      "mode": "parallel"
+    },
+    {
+      "suite": "decode",
+      "shape": [
+        4,
+        128,
+        4079
+      ],
+      "forecast": {
+        "bf16": 27.380623328243527,
+        "fp8": 19.829362636478727
+      }
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        32,
+        2113,
+        97
+      ],
+      "workspace": 512,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 130.5617263009446,
+        "forward_mha": 320.6867353359727,
+        "total": 323.4416103363643
+      },
+      "segments": 9
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        32,
+        2113,
+        97
+      ],
+      "workspace": 512,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 130.5617263009446,
+        "forward_mha": 328.5870138888374,
+        "total": 331.3337638273613
+      },
+      "segments": 9
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        32,
+        2113,
+        97
+      ],
+      "workspace": 2048,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 77.52154225776961,
+        "forward_mha": 187.75437177608657,
+        "total": 190.5092467764782
+      },
+      "segments": 3
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        32,
+        2113,
+        97
+      ],
+      "workspace": 2048,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 77.52154225776961,
+        "forward_mha": 190.41888312995127,
+        "total": 193.16563306847513
+      },
+      "segments": 3
+    },
+    {
+      "suite": "gated",
+      "shape": [
+        31,
+        96,
+        193
+      ],
+      "forecast": {
+        "norm": 2.0205000408976854,
+        "q_absorb": 3.937333253108793,
+        "pack_cache": 2.9764444754821144,
+        "v_up": 3.7030000271948262,
+        "gate_mul": 2.9968889236139753,
+        "core": 14.458208723226562,
+        "q_proj": 11.43467881726028,
+        "output_proj": 33.379922078550436,
+        "input_proj": 9.701885475183074,
+        "gate_proj": 32.62507914505387,
+        "module": 84.60886181451775
+      },
+      "mode": "parallel"
+    },
+    {
+      "suite": "decode",
+      "shape": [
+        12,
+        128,
+        4079
+      ],
+      "forecast": {
+        "bf16": 32.382453681216816,
+        "fp8": 29.567805809581138
+      }
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        4,
+        2689,
+        17
+      ],
+      "workspace": 512,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 82.10646287298499,
+        "forward_mha": 176.81408129877406,
+        "total": 179.2880812631966
+      },
+      "segments": 6
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        4,
+        2689,
+        17
+      ],
+      "workspace": 512,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 82.10646287298499,
+        "forward_mha": 182.07951769594882,
+        "total": 184.66710094666422
+      },
+      "segments": 6
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        4,
+        2689,
+        17
+      ],
+      "workspace": 2048,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 48.02935197965373,
+        "forward_mha": 87.75191092952699,
+        "total": 90.22591089394953
+      },
+      "segments": 2
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        4,
+        2689,
+        17
+      ],
+      "workspace": 2048,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 48.02935197965373,
+        "forward_mha": 89.52683586070177,
+        "total": 92.11441911141716
+      },
+      "segments": 2
+    },
+    {
+      "suite": "gated",
+      "shape": [
+        255,
+        12,
+        33
+      ],
+      "forecast": {
+        "norm": 2.262541679859472,
+        "q_absorb": 2.986958274656596,
+        "pack_cache": 2.908958306458468,
+        "v_up": 3.0042915556502217,
+        "gate_mul": 2.304333327629138,
+        "core": 14.957988951816088,
+        "q_proj": 6.386524431871073,
+        "output_proj": 9.903852207249791,
+        "input_proj": 11.474605577577032,
+        "gate_proj": 9.532811122605384,
+        "module": 56.19005431276788
+      },
+      "mode": "parallel"
+    },
+    {
+      "suite": "decode",
+      "shape": [
+        24,
+        128,
+        4079
+      ],
+      "forecast": {
+        "bf16": 49.196933292562186,
+        "fp8": 40.2675097899826
+      }
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        8,
+        2689,
+        33
+      ],
+      "workspace": 512,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 148.28464387622205,
+        "forward_mha": 325.4343402356013,
+        "total": 328.00521523191003
+      },
+      "segments": 11
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        8,
+        2689,
+        33
+      ],
+      "workspace": 512,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 148.28464387622205,
+        "forward_mha": 335.09258516345085,
+        "total": 337.66333515880774
+      },
+      "segments": 11
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        8,
+        2689,
+        33
+      ],
+      "workspace": 2048,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 76.20593596489705,
+        "forward_mha": 143.5473681533945,
+        "total": 146.1182431497032
+      },
+      "segments": 3
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        8,
+        2689,
+        33
+      ],
+      "workspace": 2048,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 76.20593596489705,
+        "forward_mha": 146.22459014924408,
+        "total": 148.79534014460097
+      },
+      "segments": 3
+    },
+    {
+      "suite": "gated",
+      "shape": [
+        255,
+        24,
+        33
+      ],
+      "forecast": {
+        "norm": 2.3187083885810957,
+        "q_absorb": 3.913791799277533,
+        "pack_cache": 3.2906666626028405,
+        "v_up": 3.337208331989435,
+        "gate_mul": 4.62004155027292,
+        "core": 28.269647469642223,
+        "q_proj": 6.5554518173783505,
+        "output_proj": 16.85402218917747,
+        "input_proj": 11.474605577577032,
+        "gate_proj": 12.863451371338407,
+        "module": 80.6341437864989
+      },
+      "mode": "parallel"
+    },
+    {
+      "suite": "decode",
+      "shape": [
+        32,
+        128,
+        4079
+      ],
+      "forecast": {
+        "bf16": 68.90042109736225,
+        "fp8": 49.016685416246766
+      }
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        16,
+        2689,
+        65
+      ],
+      "workspace": 512,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 84.30429916621739,
+        "forward_mha": 192.61049576163364,
+        "total": 195.17993325791045
+      },
+      "segments": 6
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        16,
+        2689,
+        65
+      ],
+      "workspace": 512,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 84.30429916621739,
+        "forward_mha": 197.87593215880844,
+        "total": 200.44530715460934
+      },
+      "segments": 6
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        16,
+        2689,
+        65
+      ],
+      "workspace": 2048,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 49.81642164849239,
+        "forward_mha": 103.37755519962434,
+        "total": 105.94699269590114
+      },
+      "segments": 2
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        16,
+        2689,
+        65
+      ],
+      "workspace": 2048,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 49.81642164849239,
+        "forward_mha": 105.15248013079912,
+        "total": 107.72185512660002
+      },
+      "segments": 2
+    },
+    {
+      "suite": "gated",
+      "shape": [
+        255,
+        48,
+        33
+      ],
+      "forecast": {
+        "norm": 2.4008750309197544,
+        "q_absorb": 5.096958399614475,
+        "pack_cache": 4.663291544905708,
+        "v_up": 4.614749986406726,
+        "gate_mul": 7.869166753759297,
+        "core": 15.977526955095277,
+        "q_proj": 9.905330471508218,
+        "output_proj": 25.95756566788901,
+        "input_proj": 11.474605577577032,
+        "gate_proj": 23.58335280693004,
+        "module": 87.9600703876755
+      },
+      "mode": "parallel"
+    },
+    {
+      "suite": "decode",
+      "shape": [
+        1,
+        128,
+        8129
+      ],
+      "forecast": {
+        "bf16": 22.141419270935746,
+        "fp8": 18.206706844982307
+      }
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        32,
+        2689,
+        97
+      ],
+      "workspace": 512,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 158.3858947339049,
+        "forward_mha": 391.373586655231,
+        "total": 394.12846165562263
+      },
+      "segments": 11
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        32,
+        2689,
+        97
+      ],
+      "workspace": 512,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 158.3858947339049,
+        "forward_mha": 401.0318315830806,
+        "total": 403.77858152160445
+      },
+      "segments": 11
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        32,
+        2689,
+        97
+      ],
+      "workspace": 2048,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 83.90682218620493,
+        "forward_mha": 209.74907450372416,
+        "total": 212.50394950411578
+      },
+      "segments": 3
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        32,
+        2689,
+        97
+      ],
+      "workspace": 2048,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 83.90682218620493,
+        "forward_mha": 212.4262964995737,
+        "total": 215.17304643809757
+      },
+      "segments": 3
+    },
+    {
+      "suite": "gated",
+      "shape": [
+        255,
+        96,
+        33
+      ],
+      "forecast": {
+        "norm": 2.389916645673414,
+        "q_absorb": 7.489333263947628,
+        "pack_cache": 8.215791620993212,
+        "v_up": 6.247833322656031,
+        "gate_mul": 14.154458040138707,
+        "core": 35.37544375285506,
+        "q_proj": 11.703322213525523,
+        "output_proj": 40.722710193278296,
+        "input_proj": 11.474605577577032,
+        "gate_proj": 40.01889146215474,
+        "module": 137.7734146306449
+      },
+      "mode": "parallel"
+    },
+    {
+      "suite": "decode",
+      "shape": [
+        4,
+        128,
+        8129
+      ],
+      "forecast": {
+        "bf16": 24.475984135420372,
+        "fp8": 23.644925141689523
+      }
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        4,
+        3201,
+        17
+      ],
+      "workspace": 512,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 94.4782758632531,
+        "forward_mha": 203.84692592773627,
+        "total": 206.3209258921588
+      },
+      "segments": 7
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        4,
+        3201,
+        17
+      ],
+      "workspace": 512,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 94.4782758632531,
+        "forward_mha": 209.99063936562655,
+        "total": 212.57822261634195
+      },
+      "segments": 7
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        4,
+        3201,
+        17
+      ],
+      "workspace": 2048,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 51.881887246589024,
+        "forward_mha": 92.50536773939665,
+        "total": 94.9793677038192
+      },
+      "segments": 2
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        4,
+        3201,
+        17
+      ],
+      "workspace": 2048,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 51.881887246589024,
+        "forward_mha": 94.28594184478695,
+        "total": 96.87352509550234
+      },
+      "segments": 2
+    },
+    {
+      "suite": "gated",
+      "shape": [
+        512,
+        12,
+        37
+      ],
+      "forecast": {
+        "norm": 2.7000000700354576,
+        "q_absorb": 3.792000003159046,
+        "pack_cache": 3.5039999056607485,
+        "v_up": 3.4799999557435513,
+        "gate_mul": 2.7840000111609697,
+        "core": 26.024451591067308,
+        "q_proj": 6.929617317605448,
+        "output_proj": 10.148538309644675,
+        "input_gate_proj": 25.06486391998638,
+        "module": 84.42747108406358
+      },
+      "mode": "fused"
+    },
+    {
+      "suite": "decode",
+      "shape": [
+        12,
+        128,
+        8129
+      ],
+      "forecast": {
+        "bf16": 42.53981646474777,
+        "fp8": 34.914585930236555
+      }
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        8,
+        3201,
+        33
+      ],
+      "workspace": 512,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 173.25710081899447,
+        "forward_mha": 381.384829625306,
+        "total": 383.9557046216147
+      },
+      "segments": 13
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        8,
+        3201,
+        33
+      ],
+      "workspace": 512,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 173.25710081899447,
+        "forward_mha": 392.7996286345866,
+        "total": 395.3703786299435
+      },
+      "segments": 13
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        8,
+        3201,
+        33
+      ],
+      "workspace": 2048,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 91.69870102415386,
+        "forward_mha": 176.3023958144155,
+        "total": 178.8732708107242
+      },
+      "segments": 4
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        8,
+        3201,
+        33
+      ],
+      "workspace": 2048,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 91.69870102415386,
+        "forward_mha": 179.8635440251961,
+        "total": 182.43429402055298
+      },
+      "segments": 4
+    },
+    {
+      "suite": "gated",
+      "shape": [
+        512,
+        24,
+        37
+      ],
+      "forecast": {
+        "norm": 2.7840000111609697,
+        "q_absorb": 5.46000013127923,
+        "pack_cache": 4.631999880075455,
+        "v_up": 4.323999863117933,
+        "gate_mul": 6.1160000041127205,
+        "core": 52.8613761998713,
+        "q_proj": 7.378406328746236,
+        "output_proj": 17.74831784757032,
+        "input_gate_proj": 36.78906331536295,
+        "module": 138.09316358129712
+      },
+      "mode": "fused"
+    },
+    {
+      "suite": "decode",
+      "shape": [
+        24,
+        128,
+        8129
+      ],
+      "forecast": {
+        "bf16": 80.09477709641578,
+        "fp8": 51.932799132865306
+      }
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        16,
+        3201,
+        65
+      ],
+      "workspace": 512,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 97.05992814298982,
+        "forward_mha": 222.5351660955227,
+        "total": 225.1046035917995
+      },
+      "segments": 7
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        16,
+        3201,
+        65
+      ],
+      "workspace": 512,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 97.05992814298982,
+        "forward_mha": 228.67887953341295,
+        "total": 231.24825452921385
+      },
+      "segments": 7
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        16,
+        3201,
+        65
+      ],
+      "workspace": 2048,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 53.950081245833566,
+        "forward_mha": 110.9914187905343,
+        "total": 113.5608562868111
+      },
+      "segments": 2
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        1,
+        16,
+        3201,
+        65
+      ],
+      "workspace": 2048,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 53.950081245833566,
+        "forward_mha": 112.7719928959246,
+        "total": 115.3413678917255
+      },
+      "segments": 2
+    },
+    {
+      "suite": "gated",
+      "shape": [
+        512,
+        48,
+        37
+      ],
+      "forecast": {
+        "norm": 2.767999889329076,
+        "q_absorb": 7.7760000713169575,
+        "pack_cache": 7.532000076025724,
+        "v_up": 5.71999978274107,
+        "gate_mul": 10.088000446557999,
+        "core": 27.37035903649407,
+        "q_proj": 10.351903657841781,
+        "output_proj": 32.929860537992965,
+        "input_gate_proj": 36.96660564118807,
+        "module": 141.5027291394877
+      },
+      "mode": "fused"
+    },
+    {
+      "suite": "decode",
+      "shape": [
+        32,
+        128,
+        8129
+      ],
+      "forecast": {
+        "bf16": 106.29966877798012,
+        "fp8": 73.52414264584989
+      }
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        32,
+        3201,
+        97
+      ],
+      "workspace": 512,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 185.08294015739466,
+        "forward_mha": 459.21631551790944,
+        "total": 461.97119051830106
+      },
+      "segments": 13
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        32,
+        3201,
+        97
+      ],
+      "workspace": 512,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 185.08294015739466,
+        "forward_mha": 470.63111452719,
+        "total": 473.37786446571386
+      },
+      "segments": 13
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        32,
+        3201,
+        97
+      ],
+      "workspace": 2048,
+      "dtype": "bf16",
+      "forecast": {
+        "core": 100.82413014663219,
+        "forward_mha": 255.31690414157913,
+        "total": 258.07177914197075
+      },
+      "segments": 4
+    },
+    {
+      "suite": "chunk",
+      "shape": [
+        2,
+        32,
+        3201,
+        97
+      ],
+      "workspace": 2048,
+      "dtype": "fp8",
+      "forecast": {
+        "core": 100.82413014663219,
+        "forward_mha": 258.87805235235976,
+        "total": 261.6248022908836
+      },
+      "segments": 4
+    },
+    {
+      "suite": "gated",
+      "shape": [
+        512,
+        96,
+        37
+      ],
+      "forecast": {
+        "norm": 2.7520000003278255,
+        "q_absorb": 14.631999656558037,
+        "pack_cache": 21.908000111579895,
+        "v_up": 8.13200045377016,
+        "gate_mul": 18.200000748038292,
+        "core": 70.20700024440885,
+        "q_proj": 18.832348031638425,
+        "output_proj": 63.292945918838264,
+        "input_gate_proj": 66.94062871270559,
+        "module": 284.89692387786533
+      },
+      "mode": "fused"
+    }
+  ],
+  "protocol": "Geometry held out across historical splits and precision; median of seven graph replays; informative paired change >=10% in measured time; strict P50<15%, P90<30%, direction>=85%.",
+  "id": "66d99fba2550cbef0f9517c1067856a2ee81f65df0c8669149643cd6454a2c91"
+}

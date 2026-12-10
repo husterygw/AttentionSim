@@ -1,0 +1,5726 @@
+{
+  "forecast_id": "7cd05118e6f1b8c9af864aad3cfa8dfdc8de1e10bfb36b1eeca022166f94ab0e",
+  "boundary": "prepared_mla_core",
+  "catalog_default_routes": {
+    "FLASHINFER_MLA/FLASHINFER_MLA": 72,
+    "FLASH_ATTN/FLASH_ATTN": 904
+  },
+  "device": "NVIDIA B200",
+  "uuid": "6c73cf23-7823-89b2-6935-606cdcacd19a",
+  "torch": "2.13.0+cu130",
+  "cuda": "13.0",
+  "vllm": "0.32.0",
+  "flashinfer": "0.7.0.post1",
+  "collector_sha256": "56648c6dd680184b72fd335b5e35c2558afd3d23911ead10da2f58c8c5e41d91",
+  "bench_sha256": "ce8ea66d28306b9fdab373d7f51d18b522c6316db59b37a24f805894d4d6c147",
+  "fa4_sha256": "827fc6a2d4ef8d1cc3ac991d33cab5cbe5a66ec7a82c9636ebf64b61ad780773",
+  "rows": [
+    {
+      "shape": [
+        4,
+        1,
+        64
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          192,
+          192,
+          1
+        ],
+        "k_stride": [
+          192,
+          192,
+          1
+        ],
+        "v_stride": [
+          256,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            4,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.1160000041127205,
+        6.988000124692917,
+        6.936000194400549,
+        6.86000008136034,
+        7.888000458478928,
+        6.9599999114871025,
+        6.899999920278788
+      ]
+    },
+    {
+      "shape": [
+        1,
+        1,
+        32
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          192,
+          192,
+          1
+        ],
+        "k_stride": [
+          192,
+          192,
+          1
+        ],
+        "v_stride": [
+          256,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.896000191569328,
+        6.984000094234943,
+        6.6559999249875546,
+        6.624000146985054,
+        6.6999997943639755,
+        6.852000020444393,
+        6.928000133484602
+      ]
+    },
+    {
+      "shape": [
+        4,
+        1,
+        512
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          192,
+          192,
+          1
+        ],
+        "k_stride": [
+          192,
+          192,
+          1
+        ],
+        "v_stride": [
+          256,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            11,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        13.56399990618229,
+        14.59600031375885,
+        14.580000191926956,
+        14.531999826431274,
+        14.600000344216824,
+        14.4640002399683,
+        14.547999948263168
+      ]
+    },
+    {
+      "shape": [
+        16,
+        1,
+        2048
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          192,
+          192,
+          1
+        ],
+        "k_stride": [
+          192,
+          192,
+          1
+        ],
+        "v_stride": [
+          256,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            143,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        34.81600061058998,
+        35.367999225854874,
+        35.436000674963,
+        35.09199991822243,
+        34.97200086712837,
+        34.85200181603432,
+        34.97600182890892
+      ]
+    },
+    {
+      "shape": [
+        4,
+        1,
+        16384
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          192,
+          192,
+          1
+        ],
+        "k_stride": [
+          192,
+          192,
+          1
+        ],
+        "v_stride": [
+          256,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            259,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        285.9039902687073,
+        287.03200817108154,
+        287.4079942703247,
+        287.339985370636,
+        287.6479923725128,
+        287.32800483703613,
+        287.5640094280243
+      ]
+    },
+    {
+      "shape": [
+        8,
+        1,
+        3072
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          192,
+          192,
+          1
+        ],
+        "k_stride": [
+          192,
+          192,
+          1
+        ],
+        "v_stride": [
+          256,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            103,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        45.06799951195717,
+        45.75999826192856,
+        45.78400030732155,
+        45.40000110864639,
+        45.93599960207939,
+        45.496001839637756,
+        45.57599872350693
+      ]
+    },
+    {
+      "shape": [
+        1,
+        2,
+        128
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          384,
+          192,
+          1
+        ],
+        "k_stride": [
+          384,
+          192,
+          1
+        ],
+        "v_stride": [
+          512,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            2,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.388000212609768,
+        7.368000224232674,
+        7.104000076651573,
+        8.460000157356262,
+        7.135999854654074,
+        7.127999793738127,
+        7.147999946027994
+      ]
+    },
+    {
+      "shape": [
+        128,
+        2,
+        32
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          384,
+          192,
+          1
+        ],
+        "k_stride": [
+          384,
+          192,
+          1
+        ],
+        "v_stride": [
+          512,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        9.960000403225422,
+        10.883999988436699,
+        10.80000028014183,
+        10.723999701440334,
+        10.751999914646149,
+        10.879999957978725,
+        10.727999731898308
+      ]
+    },
+    {
+      "shape": [
+        16,
+        2,
+        1536
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          384,
+          192,
+          1
+        ],
+        "k_stride": [
+          384,
+          192,
+          1
+        ],
+        "v_stride": [
+          512,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            222,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        39.68000039458275,
+        40.272001177072525,
+        40.011998265981674,
+        40.056001394987106,
+        39.86800089478493,
+        40.139999240636826,
+        39.75600004196167
+      ]
+    },
+    {
+      "shape": [
+        128,
+        2,
+        256
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          384,
+          192,
+          1
+        ],
+        "k_stride": [
+          384,
+          192,
+          1
+        ],
+        "v_stride": [
+          512,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        19.200000911951065,
+        19.804000854492188,
+        19.912000745534897,
+        19.567999988794327,
+        19.600000232458115,
+        19.711999222636223,
+        19.58400011062622
+      ]
+    },
+    {
+      "shape": [
+        1,
+        2,
+        3072
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          384,
+          192,
+          1
+        ],
+        "k_stride": [
+          384,
+          192,
+          1
+        ],
+        "v_stride": [
+          512,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            24,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        43.5199998319149,
+        44.4599986076355,
+        44.25999894738197,
+        43.97999867796898,
+        44.23600062727928,
+        43.99200156331062,
+        44.307999312877655
+      ]
+    },
+    {
+      "shape": [
+        16,
+        2,
+        8192
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          384,
+          192,
+          1
+        ],
+        "k_stride": [
+          384,
+          192,
+          1
+        ],
+        "v_stride": [
+          512,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            1054,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        489.90800976753235,
+        491.3319945335388,
+        489.6720051765442,
+        490.0279939174652,
+        489.73599076271057,
+        490.42800068855286,
+        490.3079867362976
+      ]
+    },
+    {
+      "shape": [
+        4,
+        4,
+        32
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          768,
+          192,
+          1
+        ],
+        "k_stride": [
+          768,
+          192,
+          1
+        ],
+        "v_stride": [
+          1024,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            16,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.167999934405088,
+        7.1000000461936,
+        6.940000224858522,
+        6.963999941945076,
+        6.936000194400549,
+        6.72800000756979,
+        6.868000142276287
+      ]
+    },
+    {
+      "shape": [
+        128,
+        4,
+        16
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          768,
+          192,
+          1
+        ],
+        "k_stride": [
+          768,
+          192,
+          1
+        ],
+        "v_stride": [
+          1024,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        17.907999455928802,
+        18.936000764369965,
+        18.780000507831573,
+        18.76799948513508,
+        18.503999337553978,
+        18.675999715924263,
+        18.73599924147129
+      ]
+    },
+    {
+      "shape": [
+        8,
+        4,
+        512
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          768,
+          192,
+          1
+        ],
+        "k_stride": [
+          768,
+          192,
+          1
+        ],
+        "v_stride": [
+          1024,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            92,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        14.588000252842903,
+        15.552000142633915,
+        15.479999594390392,
+        15.452000312507153,
+        15.416000038385391,
+        15.399999916553497,
+        15.200000256299973
+      ]
+    },
+    {
+      "shape": [
+        16,
+        4,
+        2048
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          768,
+          192,
+          1
+        ],
+        "k_stride": [
+          768,
+          192,
+          1
+        ],
+        "v_stride": [
+          1024,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            572,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        96.51199728250504,
+        96.19200229644775,
+        95.5279991030693,
+        95.4120010137558,
+        95.25199979543686,
+        95.43599933385849,
+        95.82799673080444
+      ]
+    },
+    {
+      "shape": [
+        8,
+        4,
+        3072
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          768,
+          192,
+          1
+        ],
+        "k_stride": [
+          768,
+          192,
+          1
+        ],
+        "v_stride": [
+          1024,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            412,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        97.28000313043594,
+        97.46800363063812,
+        96.76799923181534,
+        96.35599702596664,
+        96.44400328397751,
+        96.50000184774399,
+        96.40000015497208
+      ]
+    },
+    {
+      "shape": [
+        1,
+        4,
+        6144
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          768,
+          192,
+          1
+        ],
+        "k_stride": [
+          768,
+          192,
+          1
+        ],
+        "v_stride": [
+          1024,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            96,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        82.02800154685974,
+        82.03999698162079,
+        81.73999935388565,
+        81.63200318813324,
+        81.68800175189972,
+        81.7520022392273,
+        81.91200345754623
+      ]
+    },
+    {
+      "shape": [
+        1,
+        8,
+        16
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          1536,
+          192,
+          1
+        ],
+        "k_stride": [
+          1536,
+          192,
+          1
+        ],
+        "v_stride": [
+          2048,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            8,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.147999782115221,
+        6.972000002861023,
+        6.883999798446894,
+        7.172000128775835,
+        6.972000002861023,
+        6.9240001030266285,
+        6.787999998778105
+      ]
+    },
+    {
+      "shape": [
+        32,
+        8,
+        64
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          1536,
+          192,
+          1
+        ],
+        "k_stride": [
+          1536,
+          192,
+          1
+        ],
+        "v_stride": [
+          2048,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        10.495999827980995,
+        11.371999979019165,
+        11.327999643981457,
+        11.243999935686588,
+        11.260000057518482,
+        11.384000070393085,
+        11.144000105559826
+      ]
+    },
+    {
+      "shape": [
+        128,
+        8,
+        512
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          1536,
+          192,
+          1
+        ],
+        "k_stride": [
+          1536,
+          192,
+          1
+        ],
+        "v_stride": [
+          2048,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            3064,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        202.12799310684204,
+        203.0400037765503,
+        203.1880021095276,
+        203.8320004940033,
+        203.42400670051575,
+        203.73199880123138,
+        203.5519927740097
+      ]
+    },
+    {
+      "shape": [
+        64,
+        8,
+        1536
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          1536,
+          192,
+          1
+        ],
+        "k_stride": [
+          1536,
+          192,
+          1
+        ],
+        "v_stride": [
+          2048,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            3576,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        401.995986700058,
+        401.76400542259216,
+        402.06000208854675,
+        401.58000588417053,
+        401.41600370407104,
+        401.2199938297272,
+        401.84399485588074
+      ]
+    },
+    {
+      "shape": [
+        16,
+        8,
+        4096
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          1536,
+          192,
+          1
+        ],
+        "k_stride": [
+          1536,
+          192,
+          1
+        ],
+        "v_stride": [
+          2048,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            2168,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        521.507978439331,
+        521.2119817733765,
+        521.6760039329529,
+        519.491970539093,
+        520.4600095748901,
+        520.4319953918457,
+        570.8360075950623
+      ]
+    },
+    {
+      "shape": [
+        2,
+        8,
+        3072
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          1536,
+          192,
+          1
+        ],
+        "k_stride": [
+          1536,
+          192,
+          1
+        ],
+        "v_stride": [
+          2048,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            200,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        60.67600101232529,
+        61.36000156402588,
+        61.080001294612885,
+        60.6440007686615,
+        60.05999818444252,
+        59.97199937701225,
+        60.02800166606903
+      ]
+    },
+    {
+      "shape": [
+        8,
+        16,
+        16
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          3072,
+          192,
+          1
+        ],
+        "k_stride": [
+          3072,
+          192,
+          1
+        ],
+        "v_stride": [
+          4096,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            128,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        7.431999780237675,
+        8.22800025343895,
+        8.124000392854214,
+        8.25200043618679,
+        8.155999705195427,
+        8.13599955290556,
+        8.212000131607056
+      ]
+    },
+    {
+      "shape": [
+        1,
+        16,
+        128
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          3072,
+          192,
+          1
+        ],
+        "k_stride": [
+          3072,
+          192,
+          1
+        ],
+        "v_stride": [
+          4096,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            16,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        7.187999784946442,
+        7.911999709904194,
+        8.01599957048893,
+        8.02799966186285,
+        7.9920003190636635,
+        7.964000105857849,
+        7.899999618530273
+      ]
+    },
+    {
+      "shape": [
+        4,
+        16,
+        1536
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          3072,
+          192,
+          1
+        ],
+        "k_stride": [
+          3072,
+          192,
+          1
+        ],
+        "v_stride": [
+          4096,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            432,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        62.46799975633621,
+        63.00000101327896,
+        62.39999830722809,
+        60.759998857975006,
+        57.47599899768829,
+        57.075999677181244,
+        57.21599981188774
+      ]
+    },
+    {
+      "shape": [
+        1,
+        16,
+        256
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          3072,
+          192,
+          1
+        ],
+        "k_stride": [
+          3072,
+          192,
+          1
+        ],
+        "v_stride": [
+          4096,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            16,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        9.47600044310093,
+        10.432000271975994,
+        10.332000441849232,
+        10.515999980270863,
+        10.420000180602074,
+        10.448000393807888,
+        10.471999645233154
+      ]
+    },
+    {
+      "shape": [
+        8,
+        16,
+        4096
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          3072,
+          192,
+          1
+        ],
+        "k_stride": [
+          3072,
+          192,
+          1
+        ],
+        "v_stride": [
+          4096,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            2160,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        532.3960185050964,
+        532.4400067329407,
+        532.2440266609192,
+        532.9040288925171,
+        533.4039926528931,
+        533.1360101699829,
+        533.6199998855591
+      ]
+    },
+    {
+      "shape": [
+        1,
+        16,
+        10240
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          3072,
+          192,
+          1
+        ],
+        "k_stride": [
+          3072,
+          192,
+          1
+        ],
+        "v_stride": [
+          4096,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            640,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        361.49999499320984,
+        361.0279858112335,
+        361.3080084323883,
+        361.2239956855774,
+        364.56799507141113,
+        372.90799617767334,
+        373.3240067958832
+      ]
+    },
+    {
+      "shape": [
+        8,
+        32,
+        64
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          6144,
+          192,
+          1
+        ],
+        "k_stride": [
+          6144,
+          192,
+          1
+        ],
+        "v_stride": [
+          8192,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        12.292000465095043,
+        13.116000220179558,
+        13.240000233054161,
+        13.067999854683876,
+        13.100000098347664,
+        13.016000390052795,
+        12.96399999409914
+      ]
+    },
+    {
+      "shape": [
+        16,
+        32,
+        16
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          6144,
+          192,
+          1
+        ],
+        "k_stride": [
+          6144,
+          192,
+          1
+        ],
+        "v_stride": [
+          8192,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        18.424000591039658,
+        19.29200068116188,
+        19.71600018441677,
+        19.02800053358078,
+        19.099999219179153,
+        19.21599917113781,
+        18.94799992442131
+      ]
+    },
+    {
+      "shape": [
+        8,
+        32,
+        1536
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          6144,
+          192,
+          1
+        ],
+        "k_stride": [
+          6144,
+          192,
+          1
+        ],
+        "v_stride": [
+          8192,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            1760,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        202.87999510765076,
+        202.5880068540573,
+        202.44799554347992,
+        202.39199697971344,
+        202.35200226306915,
+        202.41999626159668,
+        202.43600010871887
+      ]
+    },
+    {
+      "shape": [
+        1,
+        32,
+        256
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          6144,
+          192,
+          1
+        ],
+        "k_stride": [
+          6144,
+          192,
+          1
+        ],
+        "v_stride": [
+          8192,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        9.479999542236328,
+        10.420000180602074,
+        10.424000211060047,
+        10.432000271975994,
+        10.456000454723835,
+        10.288000106811523,
+        10.463999584317207
+      ]
+    },
+    {
+      "shape": [
+        8,
+        32,
+        6144
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          6144,
+          192,
+          1
+        ],
+        "k_stride": [
+          6144,
+          192,
+          1
+        ],
+        "v_stride": [
+          8192,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            6368,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        2423.680067062378,
+        2461.915969848633,
+        2470.0241088867188,
+        2463.576078414917,
+        2462.60404586792,
+        2460.8240127563477,
+        2452.2440433502197
+      ]
+    },
+    {
+      "shape": [
+        1,
+        32,
+        12288
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          6144,
+          192,
+          1
+        ],
+        "k_stride": [
+          6144,
+          192,
+          1
+        ],
+        "v_stride": [
+          8192,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            1536,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        1011.2040042877197,
+        1055.3760528564453,
+        1112.3160123825073,
+        1113.6000156402588,
+        1108.9799404144287,
+        1107.975959777832,
+        1145.2800035476685
+      ]
+    },
+    {
+      "shape": [
+        256,
+        64,
+        16
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          12288,
+          192,
+          1
+        ],
+        "k_stride": [
+          12288,
+          192,
+          1
+        ],
+        "v_stride": [
+          16384,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        540.6039953231812,
+        544.0319776535034,
+        518.3079838752747,
+        510.0439786911011,
+        467.415988445282,
+        446.6400146484375,
+        446.835994720459
+      ]
+    },
+    {
+      "shape": [
+        128,
+        64,
+        128
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          12288,
+          192,
+          1
+        ],
+        "k_stride": [
+          12288,
+          192,
+          1
+        ],
+        "v_stride": [
+          16384,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        269.1839933395386,
+        270.3160047531128,
+        270.9200084209442,
+        266.98800921440125,
+        263.8480067253113,
+        264.06800746917725,
+        263.5999917984009
+      ]
+    },
+    {
+      "shape": [
+        8,
+        64,
+        256
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          12288,
+          192,
+          1
+        ],
+        "k_stride": [
+          12288,
+          192,
+          1
+        ],
+        "v_stride": [
+          16384,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        44.812001287937164,
+        45.93199864029884,
+        45.16400024294853,
+        45.155998319387436,
+        45.33600062131882,
+        45.19600048661232,
+        45.09599879384041
+      ]
+    },
+    {
+      "shape": [
+        4,
+        64,
+        1024
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          12288,
+          192,
+          1
+        ],
+        "k_stride": [
+          12288,
+          192,
+          1
+        ],
+        "v_stride": [
+          16384,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            1216,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        113.92399668693542,
+        114.82799798250198,
+        114.85599726438522,
+        114.76399749517441,
+        114.65200036764145,
+        114.95199799537659,
+        115.18000066280365
+      ]
+    },
+    {
+      "shape": [
+        2,
+        64,
+        4096
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          12288,
+          192,
+          1
+        ],
+        "k_stride": [
+          12288,
+          192,
+          1
+        ],
+        "v_stride": [
+          16384,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            2112,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        535.2439880371094,
+        534.6199870109558,
+        535.3040099143982,
+        535.0599884986877,
+        568.0000185966492,
+        593.8720107078552,
+        594.6879982948303
+      ]
+    },
+    {
+      "shape": [
+        4,
+        64,
+        8192
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          12288,
+          192,
+          1
+        ],
+        "k_stride": [
+          12288,
+          192,
+          1
+        ],
+        "v_stride": [
+          16384,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            8384,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        4285.056114196777,
+        4223.008155822754,
+        4176.331996917725,
+        4170.5641746521,
+        4227.447986602783,
+        4270.636081695557,
+        4330.215930938721
+      ]
+    },
+    {
+      "shape": [
+        16,
+        128,
+        128
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          24576,
+          192,
+          1
+        ],
+        "k_stride": [
+          24576,
+          192,
+          1
+        ],
+        "v_stride": [
+          32768,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        91.39599651098251,
+        92.31200069189072,
+        92.46800094842911,
+        92.59600192308426,
+        92.5000011920929,
+        92.73199737071991,
+        92.72400289773941
+      ]
+    },
+    {
+      "shape": [
+        1,
+        128,
+        16
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          24576,
+          192,
+          1
+        ],
+        "k_stride": [
+          24576,
+          192,
+          1
+        ],
+        "v_stride": [
+          32768,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            128,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        9.239999577403069,
+        10.05600020289421,
+        10.088000446557999,
+        10.17600018531084,
+        9.664000011980534,
+        9.895999915897846,
+        9.747999720275402
+      ]
+    },
+    {
+      "shape": [
+        16,
+        128,
+        512
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          24576,
+          192,
+          1
+        ],
+        "k_stride": [
+          24576,
+          192,
+          1
+        ],
+        "v_stride": [
+          32768,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            6016,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        474.047988653183,
+        475.9320020675659,
+        474.2160141468048,
+        473.7440049648285,
+        474.24399852752686,
+        473.4559953212738,
+        395.5079913139343
+      ]
+    },
+    {
+      "shape": [
+        1,
+        128,
+        2048
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          24576,
+          192,
+          1
+        ],
+        "k_stride": [
+          24576,
+          192,
+          1
+        ],
+        "v_stride": [
+          32768,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            1024,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        164.22399878501892,
+        165.07600247859955,
+        165.14800488948822,
+        164.9159938097,
+        164.66400027275085,
+        164.49199616909027,
+        164.50800001621246
+      ]
+    },
+    {
+      "shape": [
+        1,
+        128,
+        10240
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          24576,
+          192,
+          1
+        ],
+        "k_stride": [
+          24576,
+          192,
+          1
+        ],
+        "v_stride": [
+          32768,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            5120,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        3244.0319061279297,
+        3239.7279739379883,
+        3208.2879543304443,
+        3210.6480598449707,
+        3214.8079872131348,
+        3242.851972579956,
+        3222.6200103759766
+      ]
+    },
+    {
+      "shape": [
+        2,
+        128,
+        6144
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          24576,
+          192,
+          1
+        ],
+        "k_stride": [
+          24576,
+          192,
+          1
+        ],
+        "v_stride": [
+          32768,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            6272,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        2355.587959289551,
+        2470.0241088867188,
+        2513.256072998047,
+        2517.9600715637207,
+        2530.4598808288574,
+        2567.379951477051,
+        2544.787883758545
+      ]
+    },
+    {
+      "shape": [
+        1,
+        1,
+        8192
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          192,
+          192,
+          1
+        ],
+        "k_stride": [
+          192,
+          192,
+          1
+        ],
+        "v_stride": [
+          256,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteprepare_schedulerFlashPrepareScheduler_object_at_____tensorptri32_gmem_o_1_tensorptri32_gmem_o_1_None_None_None_None__148__FastDivmodDivisordi_0",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            32,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrf32gmemalign16oi64div41i64div_0",
+          "grid": [
+            128,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_combineFlashAttentionForwardCombine_object_at__tensorptrf32gmemalign16o128i64div41i64div4i64div4_tensorptrf32gmemo1i64i64_tensorptrb_0",
+          "grid": [
+            1024,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        100.37600249052048,
+        102.96399891376495,
+        103.04000228643417,
+        102.83999890089035,
+        102.55999863147736,
+        102.7199998497963,
+        102.94800251722336
+      ]
+    },
+    {
+      "shape": [
+        1,
+        1,
+        10240
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          192,
+          192,
+          1
+        ],
+        "k_stride": [
+          192,
+          192,
+          1
+        ],
+        "v_stride": [
+          256,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteprepare_schedulerFlashPrepareScheduler_object_at_____tensorptri32_gmem_o_1_tensorptri32_gmem_o_1_None_None_None_None__148__FastDivmodDivisordi_0",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            32,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrf32gmemalign16oi64div41i64div_0",
+          "grid": [
+            120,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_combineFlashAttentionForwardCombine_object_at__tensorptrf32gmemalign16o128i64div41i64div4i64div4_tensorptrf32gmemo1i64i64_tensorptrb_0",
+          "grid": [
+            1280,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        120.06799876689911,
+        122.48799949884415,
+        122.05199897289276,
+        122.2120001912117,
+        122.00000137090683,
+        122.19599634408951,
+        121.9479963183403
+      ]
+    },
+    {
+      "shape": [
+        1,
+        2,
+        8192
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          384,
+          192,
+          1
+        ],
+        "k_stride": [
+          384,
+          192,
+          1
+        ],
+        "v_stride": [
+          512,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteprepare_schedulerFlashPrepareScheduler_object_at_____tensorptri32_gmem_o_1_tensorptri32_gmem_o_1_None_None_None_None__148__FastDivmodDivisordi_0",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            32,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrf32gmemalign16oi64div41i64div_0",
+          "grid": [
+            128,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_combineFlashAttentionForwardCombine_object_at__tensorptrf32gmemalign16o128i64div41i64div4i64div4_tensorptrf32gmemo1i64i64_tensorptrb_0",
+          "grid": [
+            2048,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        180.2240014076233,
+        182.43199586868286,
+        182.86800384521484,
+        203.8639932870865,
+        182.559996843338,
+        183.12400579452515,
+        183.22399258613586
+      ]
+    },
+    {
+      "shape": [
+        1,
+        1,
+        32768
+      ],
+      "selector": {
+        "phase": "prefill",
+        "backend": "FLASH_ATTN",
+        "layer_backend": "FLASHINFER_MLA",
+        "fa_version": 4,
+        "pads_v": false,
+        "q_stride": [
+          192,
+          192,
+          1
+        ],
+        "k_stride": [
+          192,
+          192,
+          1
+        ],
+        "v_stride": [
+          256,
+          256,
+          1
+        ],
+        "v_storage_offset": 128,
+        "qk_width": 192,
+        "v_width": 128
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "grid": [
+            128,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        394.7559893131256,
+        408.1000089645386,
+        409.9560081958771,
+        396.6040015220642,
+        396.09599113464355,
+        396.124005317688,
+        396.12799882888794
+      ]
+    },
+    {
+      "shape": [
+        1,
+        1,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.61199989169836,
+        6.436000112444162,
+        6.6559999249875546,
+        6.364000029861927,
+        6.684000138193369,
+        6.47599995136261,
+        6.6639999859035015
+      ]
+    },
+    {
+      "shape": [
+        1,
+        2,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.632000043988228,
+        6.59599993377924,
+        6.3240001909434795,
+        6.560000125318766,
+        6.568000186234713,
+        6.560000125318766,
+        6.467999890446663
+      ]
+    },
+    {
+      "shape": [
+        1,
+        4,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.636000074446201,
+        6.471999920904636,
+        6.436000112444162,
+        6.539999973028898,
+        6.395999807864428,
+        6.3760001212358475,
+        6.515999790281057
+      ]
+    },
+    {
+      "shape": [
+        1,
+        8,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.628000013530254,
+        6.48800004273653,
+        6.947999820113182,
+        6.560000125318766,
+        6.624000146985054,
+        6.316000130027533,
+        6.523999851197004
+      ]
+    },
+    {
+      "shape": [
+        1,
+        16,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.896000191569328,
+        6.988000124692917,
+        6.719999946653843,
+        6.84799998998642,
+        6.711999885737896,
+        6.9519998505711555,
+        6.823999807238579
+      ]
+    },
+    {
+      "shape": [
+        1,
+        32,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            8,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.144000217318535,
+        6.976000033318996,
+        6.792000029236078,
+        6.756000220775604,
+        6.736000068485737,
+        6.835999898612499,
+        6.767999846488237
+      ]
+    },
+    {
+      "shape": [
+        1,
+        64,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            16,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.188000086694956,
+        7.195999845862389,
+        7.199999876320362,
+        7.031999994069338,
+        7.01199984177947,
+        7.060000207275152,
+        7.124000228941441
+      ]
+    },
+    {
+      "shape": [
+        1,
+        128,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            32,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.132000125944614,
+        6.996000185608864,
+        6.86000008136034,
+        7.079999893903732,
+        7.048000115901232,
+        7.019999902695417,
+        6.9679999724030495
+      ]
+    },
+    {
+      "shape": [
+        2,
+        1,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            2
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.880000069737434,
+        6.496000103652477,
+        6.391999777406454,
+        6.519999820739031,
+        6.300000008195639,
+        6.539999973028898,
+        6.560000125318766
+      ]
+    },
+    {
+      "shape": [
+        2,
+        2,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            2
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.888000130653381,
+        6.60800002515316,
+        6.428000051528215,
+        6.603999994695187,
+        6.467999890446663,
+        6.4559997990727425,
+        6.575999781489372
+      ]
+    },
+    {
+      "shape": [
+        2,
+        4,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            2
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.915999878197908,
+        6.459999829530716,
+        6.564000155776739,
+        6.4039998687803745,
+        6.328000221401453,
+        6.424000021070242,
+        6.3599999994039536
+      ]
+    },
+    {
+      "shape": [
+        2,
+        8,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            2
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.884000100195408,
+        6.579999811947346,
+        6.572000216692686,
+        6.572000216692686,
+        6.696000229567289,
+        6.74000009894371,
+        6.504000164568424
+      ]
+    },
+    {
+      "shape": [
+        2,
+        16,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            2
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.147999782115221,
+        7.031999994069338,
+        6.899999920278788,
+        7.01199984177947,
+        7.007999811321497,
+        6.812000181525946,
+        6.972000002861023
+      ]
+    },
+    {
+      "shape": [
+        2,
+        32,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            8,
+            2
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.128000095486641,
+        7.083999924361706,
+        6.9160000421106815,
+        6.936000194400549,
+        6.883999798446894,
+        6.9240001030266285,
+        7.127999793738127
+      ]
+    },
+    {
+      "shape": [
+        2,
+        64,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            16,
+            2
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.1519998125731945,
+        6.996000185608864,
+        7.083999924361706,
+        6.9679999724030495,
+        7.040000054985285,
+        7.164000067859888,
+        7.048000115901232
+      ]
+    },
+    {
+      "shape": [
+        2,
+        128,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            32,
+            2
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.399999838322401,
+        7.395999971777201,
+        7.1840002201497555,
+        7.124000228941441,
+        7.300000172108412,
+        7.224000059068203,
+        7.1840002201497555
+      ]
+    },
+    {
+      "shape": [
+        4,
+        1,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.85199985653162,
+        6.816000211983919,
+        6.823999807238579,
+        6.6280001774430275,
+        6.816000211983919,
+        6.843999959528446,
+        6.868000142276287
+      ]
+    },
+    {
+      "shape": [
+        4,
+        2,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.892000161111355,
+        6.75999978557229,
+        7.528000045567751,
+        6.568000186234713,
+        6.719999946653843,
+        6.792000029236078,
+        6.748000159859657
+      ]
+    },
+    {
+      "shape": [
+        4,
+        4,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.884000100195408,
+        6.767999846488237,
+        6.883999798446894,
+        6.823999807238579,
+        6.624000146985054,
+        6.767999846488237,
+        6.6639999859035015
+      ]
+    },
+    {
+      "shape": [
+        4,
+        8,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.884000100195408,
+        6.792000029236078,
+        6.748000159859657,
+        6.6999997943639755,
+        6.955999881029129,
+        6.696000229567289,
+        6.936000194400549
+      ]
+    },
+    {
+      "shape": [
+        4,
+        16,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.155999843031168,
+        7.01199984177947,
+        6.9320001639425755,
+        7.019999902695417,
+        7.015999872237444,
+        8.175999857485294,
+        7.048000115901232
+      ]
+    },
+    {
+      "shape": [
+        4,
+        32,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            8,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.163999903947115,
+        7.096000015735626,
+        8.00000037997961,
+        7.203999906778336,
+        6.996000185608864,
+        7.180000189691782,
+        7.156000006943941
+      ]
+    },
+    {
+      "shape": [
+        4,
+        64,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            16,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.4039998687803745,
+        7.420000154525042,
+        7.304000202566385,
+        7.24400021135807,
+        7.360000163316727,
+        7.168000098317862,
+        7.304000202566385
+      ]
+    },
+    {
+      "shape": [
+        4,
+        128,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            32,
+            4
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        7.451999932527542,
+        8.116000331938267,
+        8.248000405728817,
+        8.303999900817871,
+        8.179999887943268,
+        8.055999875068665,
+        8.047999814152718
+      ]
+    },
+    {
+      "shape": [
+        8,
+        1,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            8
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.888000130653381,
+        6.744000129401684,
+        6.819999776780605,
+        6.603999994695187,
+        6.75999978557229,
+        6.651999894529581,
+        6.800000090152025
+      ]
+    },
+    {
+      "shape": [
+        8,
+        2,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            8
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.876000039279461,
+        6.876000203192234,
+        6.635999772697687,
+        6.635999772697687,
+        6.6200001165270805,
+        6.688000168651342,
+        6.59599993377924
+      ]
+    },
+    {
+      "shape": [
+        8,
+        4,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            8
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.892000161111355,
+        6.783999968320131,
+        6.568000186234713,
+        6.616000086069107,
+        6.775999907404184,
+        6.60800002515316,
+        6.719999946653843
+      ]
+    },
+    {
+      "shape": [
+        8,
+        8,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            8
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.892000161111355,
+        6.955999881029129,
+        6.783999968320131,
+        6.680000107735395,
+        6.6200001165270805,
+        6.775999907404184,
+        6.767999846488237
+      ]
+    },
+    {
+      "shape": [
+        8,
+        16,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            8
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.136000156402588,
+        7.044000085443258,
+        7.075999863445759,
+        7.067999802529812,
+        6.988000124692917,
+        7.147999946027994,
+        7.036000024527311
+      ]
+    },
+    {
+      "shape": [
+        8,
+        32,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            8,
+            8
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.399999838322401,
+        7.203999906778336,
+        7.015999872237444,
+        7.079999893903732,
+        7.116000168025494,
+        7.420000154525042,
+        7.275999989360571
+      ]
+    },
+    {
+      "shape": [
+        8,
+        64,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            16,
+            8
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        7.160000037401915,
+        8.124000392854214,
+        8.100000210106373,
+        8.03999975323677,
+        8.14799964427948,
+        7.960000075399876,
+        8.187999948859215
+      ]
+    },
+    {
+      "shape": [
+        8,
+        128,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            16,
+            8
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        7.915999740362167,
+        8.775999769568443,
+        8.740000426769257,
+        8.616000413894653,
+        8.647999726235867,
+        8.675999939441681,
+        8.608000352978706
+      ]
+    },
+    {
+      "shape": [
+        16,
+        1,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            16
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.144000217318535,
+        6.940000224858522,
+        6.98000006377697,
+        6.963999941945076,
+        6.895999889820814,
+        6.827999837696552,
+        6.87999976798892
+      ]
+    },
+    {
+      "shape": [
+        16,
+        2,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            16
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.155999843031168,
+        6.9519998505711555,
+        6.899999920278788,
+        6.98000006377697,
+        6.852000020444393,
+        6.87999976798892,
+        7.01199984177947
+      ]
+    },
+    {
+      "shape": [
+        16,
+        4,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            16
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        5.915999878197908,
+        6.996000185608864,
+        6.972000002861023,
+        6.9240001030266285,
+        6.86000008136034,
+        6.839999929070473,
+        6.812000181525946
+      ]
+    },
+    {
+      "shape": [
+        16,
+        8,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            16
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.1519998125731945,
+        7.0039997808635235,
+        6.75999978557229,
+        6.9679999724030495,
+        6.839999929070473,
+        6.899999920278788,
+        6.748000159859657
+      ]
+    },
+    {
+      "shape": [
+        16,
+        16,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            16
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        6.399999838322401,
+        7.360000163316727,
+        7.2280000895261765,
+        7.1319998241961,
+        7.044000085443258,
+        7.108000107109547,
+        7.135999854654074
+      ]
+    },
+    {
+      "shape": [
+        16,
+        32,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            8,
+            16
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        7.455999962985516,
+        8.352000266313553,
+        8.204000070691109,
+        8.151999674737453,
+        8.143999613821507,
+        8.008000440895557,
+        8.092000149190426
+      ]
+    },
+    {
+      "shape": [
+        16,
+        64,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            8,
+            16
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        7.952000014483929,
+        8.840000256896019,
+        8.936000056564808,
+        8.911999873816967,
+        8.944000117480755,
+        8.791999891400337,
+        8.751999586820602
+      ]
+    },
+    {
+      "shape": [
+        16,
+        128,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            8,
+            16
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        9.232000447809696,
+        10.172000154852867,
+        10.147999972105026,
+        10.05600020289421,
+        10.147999972105026,
+        10.099999606609344,
+        10.259999893605709
+      ]
+    },
+    {
+      "shape": [
+        32,
+        1,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            32
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        7.168000098317862,
+        8.080000057816505,
+        7.923999801278114,
+        8.092000149190426,
+        7.792000193148851,
+        8.055999875068665,
+        7.876000367105007
+      ]
+    },
+    {
+      "shape": [
+        32,
+        2,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            32
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        7.168000098317862,
+        8.03999975323677,
+        7.880000397562981,
+        7.828000001609325,
+        7.8919995576143265,
+        7.952000014483929,
+        7.86800030618906
+      ]
+    },
+    {
+      "shape": [
+        32,
+        4,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            32
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        7.139999885112047,
+        8.063999935984612,
+        7.923999801278114,
+        8.051999844610691,
+        7.939999923110008,
+        7.923999801278114,
+        7.98800028860569
+      ]
+    },
+    {
+      "shape": [
+        32,
+        8,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            32
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        7.151999976485968,
+        8.112000301480293,
+        7.996000349521637,
+        7.980000227689743,
+        7.90799967944622,
+        8.063999935984612,
+        8.055999875068665
+      ]
+    },
+    {
+      "shape": [
+        32,
+        16,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta128PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            32
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        7.664000149816275,
+        8.395999670028687,
+        8.427999913692474,
+        8.48000030964613,
+        8.196000009775162,
+        8.456000126898289,
+        8.236000314354897
+      ]
+    },
+    {
+      "shape": [
+        32,
+        32,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            32
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        8.17199982702732,
+        9.039999917149544,
+        8.919999934732914,
+        8.936000056564808,
+        8.828000165522099,
+        8.875999599695206,
+        8.824000135064125
+      ]
+    },
+    {
+      "shape": [
+        32,
+        64,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            4,
+            32
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        9.460000321269035,
+        10.42800024151802,
+        10.239999741315842,
+        10.13999991118908,
+        10.156000033020973,
+        10.219999589025974,
+        9.987999685108662
+      ]
+    },
+    {
+      "shape": [
+        32,
+        128,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64VarSeqQ64Kv128Persistent2CtaKeepsAbForGen",
+          "grid": [
+            2,
+            1,
+            32
+          ],
+          "block": [
+            384,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        8.968000300228596,
+        9.948000311851501,
+        9.759999811649323,
+        9.704000316560268,
+        9.639999829232693,
+        9.568000212311745,
+        9.64799989014864
+      ]
+    },
+    {
+      "shape": [
+        64,
+        1,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            2,
+            64
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        7.648000027984381,
+        8.623999543488026,
+        8.511999621987343,
+        8.555999957025051,
+        8.320000022649765,
+        8.48000030964613,
+        8.49200040102005
+      ]
+    },
+    {
+      "shape": [
+        64,
+        2,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            2,
+            64
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        7.672000210732222,
+        8.604000322520733,
+        8.608000352978706,
+        8.65199975669384,
+        8.500000461935997,
+        8.503999561071396,
+        11.699999682605267
+      ]
+    },
+    {
+      "shape": [
+        64,
+        4,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            2,
+            64
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        7.683999836444855,
+        8.503999561071396,
+        8.608000352978706,
+        8.484000340104103,
+        8.472000248730183,
+        8.415999822318554,
+        8.344000205397606
+      ]
+    },
+    {
+      "shape": [
+        64,
+        8,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            2,
+            64
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        7.656000088900328,
+        8.828000165522099,
+        8.452000096440315,
+        8.53199977427721,
+        8.527999743819237,
+        8.407999761402607,
+        8.576000109314919
+      ]
+    },
+    {
+      "shape": [
+        64,
+        16,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            2,
+            64
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        8.187999948859215,
+        9.14399977773428,
+        8.86400043964386,
+        8.77199973911047,
+        8.883999660611153,
+        8.816000074148178,
+        8.940000087022781
+      ]
+    },
+    {
+      "shape": [
+        64,
+        32,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            2,
+            64
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        9.479999542236328,
+        10.235999710857868,
+        10.292000137269497,
+        10.33599954098463,
+        10.452000424265862,
+        10.188000276684761,
+        10.235999710857868
+      ]
+    },
+    {
+      "shape": [
+        64,
+        64,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64VarSeqQ64Kv128PersistentKeepsAbForGen",
+          "grid": [
+            1,
+            2,
+            64
+          ],
+          "block": [
+            384,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        8.456000126898289,
+        9.220000356435776,
+        9.084000252187252,
+        9.084000252187252,
+        9.119999594986439,
+        9.180000051856041,
+        9.13199968636036
+      ]
+    },
+    {
+      "shape": [
+        64,
+        128,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64VarSeqQ64Kv128Persistent2CtaKeepsAbForGen",
+          "grid": [
+            2,
+            1,
+            64
+          ],
+          "block": [
+            384,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        9.716000407934189,
+        10.648000054061413,
+        10.579999536275864,
+        10.459999553859234,
+        10.483999736607075,
+        10.70799957960844,
+        10.556000284850597
+      ]
+    },
+    {
+      "shape": [
+        128,
+        1,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            1,
+            128
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        8.72000027447939,
+        9.572000242769718,
+        9.844000451266766,
+        9.564000181853771,
+        9.684000164270401,
+        9.76799987256527,
+        9.863999672234058
+      ]
+    },
+    {
+      "shape": [
+        128,
+        2,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            1,
+            128
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        8.684000000357628,
+        9.700000286102295,
+        9.716000407934189,
+        9.739999659359455,
+        9.572000242769718,
+        9.560000151395798,
+        9.444000199437141
+      ]
+    },
+    {
+      "shape": [
+        128,
+        4,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            1,
+            128
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        8.976000361144543,
+        9.800000116229057,
+        9.735999628901482,
+        9.664000011980534,
+        9.836000390350819,
+        9.651999920606613,
+        9.668000042438507
+      ]
+    },
+    {
+      "shape": [
+        128,
+        8,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            1,
+            128
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        8.964000269770622,
+        9.603999555110931,
+        9.700000286102295,
+        9.700000286102295,
+        9.684000164270401,
+        9.775999933481216,
+        9.743999689817429
+      ]
+    },
+    {
+      "shape": [
+        128,
+        16,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            1,
+            128
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        9.444000199437141,
+        10.359999723732471,
+        10.688000358641148,
+        10.152000002563,
+        10.147999972105026,
+        10.219999589025974,
+        10.091999545693398
+      ]
+    },
+    {
+      "shape": [
+        128,
+        32,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            2,
+            128
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        15.876000747084618,
+        16.540000215172768,
+        16.7239997535944,
+        16.623999923467636,
+        16.604000702500343,
+        16.628000885248184,
+        16.620000824332237
+      ]
+    },
+    {
+      "shape": [
+        128,
+        64,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ64Kv128PersistentKeepsAbForGen",
+          "grid": [
+            1,
+            1,
+            128
+          ],
+          "block": [
+            384,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        10.772000066936016,
+        11.392000131309032,
+        11.55999954789877,
+        11.479999870061874,
+        11.45199965685606,
+        11.376000009477139,
+        11.575999669730663
+      ]
+    },
+    {
+      "shape": [
+        128,
+        128,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64VarSeqQ64Kv128Persistent2CtaKeepsAbForGen",
+          "grid": [
+            2,
+            1,
+            128
+          ],
+          "block": [
+            384,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        14.58400022238493,
+        15.363999642431736,
+        15.515999868512154,
+        15.292000025510788,
+        15.672000125050545,
+        15.688000246882439,
+        15.359999611973763
+      ]
+    },
+    {
+      "shape": [
+        256,
+        1,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            1,
+            256
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        14.856000430881977,
+        15.788000077009201,
+        15.715999528765678,
+        15.804000198841095,
+        15.760000795125961,
+        15.807999297976494,
+        15.691999346017838
+      ]
+    },
+    {
+      "shape": [
+        256,
+        2,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            1,
+            256
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        14.871999621391296,
+        15.928000211715698,
+        15.7919991761446,
+        15.615999698638916,
+        15.672000125050545,
+        15.576000325381756,
+        15.644000843167305
+      ]
+    },
+    {
+      "shape": [
+        256,
+        4,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            1,
+            256
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        14.82400018721819,
+        15.783999115228653,
+        15.699999406933784,
+        15.628000721335411,
+        15.58000035583973,
+        15.723999589681625,
+        15.448000282049179
+      ]
+    },
+    {
+      "shape": [
+        256,
+        8,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ8Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            1,
+            256
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        14.84800036996603,
+        15.796000137925148,
+        15.636000782251358,
+        15.623999759554863,
+        15.667999163269997,
+        15.560000203549862,
+        15.440000221133232
+      ]
+    },
+    {
+      "shape": [
+        256,
+        16,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            1,
+            256
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        15.876000747084618,
+        16.672000288963318,
+        16.672000288963318,
+        16.683999449014664,
+        16.53599925339222,
+        16.543999314308167,
+        16.472000628709793
+      ]
+    },
+    {
+      "shape": [
+        256,
+        32,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ16Kv256PersistentSwapsAbForGen",
+          "grid": [
+            1,
+            2,
+            256
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        25.85200034081936,
+        26.69999934732914,
+        26.38000063598156,
+        26.667999103665352,
+        26.475999504327774,
+        26.235999539494514,
+        26.607999578118324
+      ]
+    },
+    {
+      "shape": [
+        256,
+        64,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP64VarSeqQ64Kv128PersistentKeepsAbForGen",
+          "grid": [
+            1,
+            1,
+            256
+          ],
+          "block": [
+            384,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        17.123999074101448,
+        18.039999529719353,
+        17.799999564886093,
+        18.007999286055565,
+        17.980000004172325,
+        17.80400052666664,
+        17.931999638676643
+      ]
+    },
+    {
+      "shape": [
+        256,
+        128,
+        1
+      ],
+      "selector": {
+        "phase": "decode",
+        "backend": "FLASHINFER_MLA",
+        "selector": "auto"
+      },
+      "verified": true,
+      "launches": [
+        {
+          "name": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP64VarSeqQ64Kv128Persistent2CtaKeepsAbForGen",
+          "grid": [
+            2,
+            1,
+            256
+          ],
+          "block": [
+            384,
+            1,
+            1
+          ]
+        }
+      ],
+      "samples_us": [
+        24.57600086927414,
+        25.644000619649887,
+        25.299999862909317,
+        25.248000398278236,
+        24.987999349832535,
+        25.0840000808239,
+        24.847999215126038
+      ]
+    }
+  ],
+  "id": "3c5d08faa017d611247d51ac237d139c679aa4f44a05fe562d61679fc5db0869"
+}

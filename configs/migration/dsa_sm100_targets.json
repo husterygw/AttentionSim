@@ -1,0 +1,46 @@
+{
+  "targets": {
+    "b200": {
+      "sm": 148,
+      "l2_bytes": 132644864,
+      "dense_bf16_flops_s": 2250000000000000,
+      "dram_bytes_s": 7700000000000,
+      "memory": "HBM",
+      "scalar_flops_s": 75000000000000.0,
+      "scalar_source": "B200 inventory"
+    },
+    "b300": {
+      "sm": 148,
+      "l2_bytes": 132644864,
+      "dense_bf16_flops_s": 2250000000000000,
+      "dram_bytes_s": 7750000000000,
+      "memory": "HBM",
+      "scalar_flops_s": 75000000000000.0,
+      "scalar_source": "B200 proxy"
+    },
+    "dv100p": {
+      "sm": 80,
+      "l2_bytes": 67108864,
+      "memory": "LPDDR6",
+      "dense_bf16_flops_s": 600000000000000.0,
+      "dram_bytes_s": 1826000000000.0,
+      "scalar_flops_s": 33000000000000.0,
+      "scalar_source": "DV planning assumption"
+    },
+    "dv105": {
+      "sm": 80,
+      "l2_bytes": 67108864,
+      "memory": "LPDDR5X",
+      "dense_bf16_flops_s": 300000000000000.0,
+      "dram_bytes_s": 614400000000,
+      "scalar_flops_s": 33000000000000.0,
+      "scalar_source": "DV planning assumption"
+    }
+  },
+  "inventories": {
+    "b200_to_b300.json": "65f73ca0a82efa98d9ac88216d06238553df90fd60cdfa8520e45ad60ef8077f",
+    "b200.json": "f7a8662cecdca77522fda5c8acdd1931db959a719e1d3f4f78fb4f78fa2d0c02",
+    "dv100p.json": "ed5eff289133c8a105cc96e952a9060c7f162cd4348492a79193b7dbcaeae4cc",
+    "dv105.json": "7974b2ac2c3b8a1c21923479d6c1c7b1f1d531c17fd673be0fa3f0c72e5e2791"
+  }
+}

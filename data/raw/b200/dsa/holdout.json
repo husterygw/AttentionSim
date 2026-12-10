@@ -1,0 +1,4756 @@
+{
+  "forecast_id": "151fe59a61429c48af5bdb84650f17ff2bd8d15559da3f0104df138140a065f6",
+  "torch": "2.13.0+cu130",
+  "vllm": "0.32.0",
+  "device": "NVIDIA B200",
+  "uuid": "6c73cf23-7823-89b2-6935-606cdcacd19a",
+  "native_sha": "75d14da5e2b8c237f7fc0a807d2b72677660a945c70d23825da3517801d9ca10",
+  "fixture_sha": "66c2227967e9e0278b99cbb0b63c14593f2ead4f1e1faaf9181f1a159bde63d9",
+  "collector_sha": "7119c2d0b15b81f8491b5dff668bfafc93d1ebcc16dd75341d700d0fd5730834",
+  "rows": [
+    {
+      "shape": [
+        1,
+        64
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          4.867999814450741,
+          5.235999822616577,
+          5.115999840199947,
+          5.028000101447105,
+          5.115999840199947,
+          5.123999901115894,
+          5.084000062197447
+        ],
+        "scan": [
+          3.263999940827489,
+          3.5920001100748777,
+          3.640000009909272,
+          3.456000005826354,
+          3.5359999164938927,
+          3.4600000362843275,
+          3.708000062033534
+        ],
+        "topk": [
+          1.5239999629557133,
+          1.7640000442042947,
+          1.7960000550374389,
+          1.711999997496605,
+          1.787999994121492,
+          1.7559999832883477,
+          1.7800000496208668
+        ]
+      },
+      "numerics": {
+        "checked_rows": 1,
+        "score_max_abs": 2.1680595629902655e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 3.5205078125,
+          "topk": 1.4079999999999995,
+          "indexer": 4.9275078125
+        },
+        "replay_us": [
+          {
+            "scan": 3.5205078125,
+            "topk": 1.4079999999999995,
+            "indexer": 4.9285078124999995
+          },
+          {
+            "scan": 3.5205078125,
+            "topk": 1.407,
+            "indexer": 4.9275078125
+          },
+          {
+            "scan": 3.4873046875,
+            "topk": 1.4399999999999995,
+            "indexer": 4.9273046874999995
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 3.264,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 1.44,
+            "ts": 3.4873046875,
+            "grid": [
+              1,
+              16,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        1,
+        1024
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          4.863999783992767,
+          4.980000201612711,
+          5.111999809741974,
+          5.071999970823526,
+          5.096000153571367,
+          5.140000022947788,
+          5.135999992489815
+        ],
+        "scan": [
+          3.496000077575445,
+          3.6559998989105225,
+          3.6200000904500484,
+          3.5439999774098396,
+          3.759999992325902,
+          3.5520000383257866,
+          3.5920001100748777
+        ],
+        "topk": [
+          1.424000016413629,
+          1.8599999602884054,
+          1.7359999474138021,
+          1.8720000516623259,
+          1.6919999616220593,
+          1.787999994121492,
+          1.7679999582469463
+        ]
+      },
+      "numerics": {
+        "checked_rows": 1,
+        "score_max_abs": 5.040170183434611e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 3.5205078125,
+          "topk": 1.6319999999999997,
+          "indexer": 5.1525078125
+        },
+        "replay_us": [
+          {
+            "scan": 3.48828125,
+            "topk": 1.6319999999999997,
+            "indexer": 5.12028125
+          },
+          {
+            "scan": 3.5205078125,
+            "topk": 1.6319999999999997,
+            "indexer": 5.1525078125
+          },
+          {
+            "scan": 3.5205078125,
+            "topk": 1.6319999999999997,
+            "indexer": 5.1525078125
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 3.264,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 1.632,
+            "ts": 3.5205078125,
+            "grid": [
+              1,
+              16,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        1,
+        2048
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          4.82399994507432,
+          5.0039999186992645,
+          4.931999836117029,
+          4.939999897032976,
+          5.648000165820122,
+          4.947999957948923,
+          4.908000119030476
+        ],
+        "scan": [
+          3.2840000931173563,
+          3.6319999489933252,
+          3.4439999144524336,
+          3.387999953702092,
+          3.3839999232441187,
+          3.5880000796169043,
+          3.584000049158931
+        ],
+        "topk": [
+          1.4519999967887998,
+          1.6919999616220593,
+          1.8919999711215496,
+          1.6720000421628356,
+          1.6080000204965472,
+          1.7239999724552035,
+          1.9239999819546938
+        ]
+      },
+      "numerics": {
+        "checked_rows": 1,
+        "score_max_abs": 3.5398322584256903e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 3.5205078125,
+          "topk": 1.3120000000000003,
+          "indexer": 4.83153125
+        },
+        "replay_us": [
+          {
+            "scan": 3.51953125,
+            "topk": 1.3120000000000003,
+            "indexer": 4.83153125
+          },
+          {
+            "scan": 3.5205078125,
+            "topk": 1.3120000000000003,
+            "indexer": 4.8325078125
+          },
+          {
+            "scan": 3.5205078125,
+            "topk": 1.2800000000000002,
+            "indexer": 4.8005078125
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 3.264,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 1.28,
+            "ts": 3.5205078125,
+            "grid": [
+              1,
+              16,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        1,
+        4096
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          6.864000111818314,
+          7.180000189691782,
+          7.108000107109547,
+          7.135999854654074,
+          7.075999863445759,
+          7.0039997808635235,
+          7.031999994069338
+        ],
+        "scan": [
+          3.5280000884085894,
+          3.548000007867813,
+          3.7440001033246517,
+          3.6279999185353518,
+          3.515999997034669,
+          3.4839999862015247,
+          3.6440000403672457
+        ],
+        "topk": [
+          3.5200000274926424,
+          3.9400001987814903,
+          3.8640000857412815,
+          4.011999815702438,
+          3.7640000227838755,
+          3.7640000227838755,
+          4.019999876618385
+        ]
+      },
+      "numerics": {
+        "checked_rows": 1,
+        "score_max_abs": 3.9909674098836945e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 3.5205078125,
+          "topk": 3.553,
+          "indexer": 7.0735078125
+        },
+        "replay_us": [
+          {
+            "scan": 3.51953125,
+            "topk": 3.583,
+            "indexer": 7.10253125
+          },
+          {
+            "scan": 3.552734375,
+            "topk": 3.5199999999999996,
+            "indexer": 7.072734375
+          },
+          {
+            "scan": 3.5205078125,
+            "topk": 3.553,
+            "indexer": 7.0735078125
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 3.296,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 3.553,
+            "ts": 3.5205078125,
+            "grid": [
+              1,
+              16,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        1,
+        8192
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          8.191999979317188,
+          8.48000030964613,
+          8.332000114023685,
+          8.551999926567078,
+          8.368000388145447,
+          8.315999992191792,
+          8.431999944150448
+        ],
+        "scan": [
+          3.5119999665766954,
+          3.6120000295341015,
+          3.5520000383257866,
+          3.700000001117587,
+          3.496000077575445,
+          3.6720000207424164,
+          3.751999931409955
+        ],
+        "topk": [
+          4.863999783992767,
+          4.980000201612711,
+          5.160000175237656,
+          5.059999879449606,
+          5.131999962031841,
+          5.007999949157238,
+          5.032000131905079
+        ]
+      },
+      "numerics": {
+        "checked_rows": 1,
+        "score_max_abs": 3.701793076515969e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 3.552734375,
+          "topk": 4.896000000000001,
+          "indexer": 8.4477578125
+        },
+        "replay_us": [
+          {
+            "scan": 3.5537109375,
+            "topk": 4.927,
+            "indexer": 8.4807109375
+          },
+          {
+            "scan": 3.552734375,
+            "topk": 4.800000000000001,
+            "indexer": 8.352734375
+          },
+          {
+            "scan": 3.5517578125,
+            "topk": 4.896000000000001,
+            "indexer": 8.4477578125
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 3.296,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 4.896,
+            "ts": 3.5517578125,
+            "grid": [
+              1,
+              16,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        1,
+        16384
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          10.751999914646149,
+          11.188000440597534,
+          10.904000140726566,
+          11.152000166475773,
+          10.924000293016434,
+          10.916000232100487,
+          10.90800017118454
+        ],
+        "scan": [
+          3.7799999117851257,
+          4.064000211656094,
+          3.955999854952097,
+          3.800000064074993,
+          3.9920001290738583,
+          3.8999998942017555,
+          3.9679999463260174
+        ],
+        "topk": [
+          7.168000098317862,
+          7.488000206649303,
+          7.49199977144599,
+          7.271999958902597,
+          7.400000002235174,
+          7.451999932527542,
+          7.408000063151121
+        ]
+      },
+      "numerics": {
+        "checked_rows": 1,
+        "score_max_abs": 5.123459025924149e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 3.712890625,
+          "topk": 7.231999999999999,
+          "indexer": 10.944890625
+        },
+        "replay_us": [
+          {
+            "scan": 3.744140625,
+            "topk": 7.263999999999999,
+            "indexer": 11.008140625
+          },
+          {
+            "scan": 3.712890625,
+            "topk": 7.199999999999999,
+            "indexer": 10.912890625
+          },
+          {
+            "scan": 3.712890625,
+            "topk": 7.231999999999999,
+            "indexer": 10.944890625
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 3.456,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 7.232,
+            "ts": 3.712890625,
+            "grid": [
+              1,
+              16,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        1,
+        32768
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          14.592000283300877,
+          14.903999865055084,
+          14.903999865055084,
+          14.783999882638454,
+          14.883999712765217,
+          15.432000160217285,
+          14.82400018721819
+        ],
+        "scan": [
+          3.7799999117851257,
+          4.091999959200621,
+          4.1160001419484615,
+          4.040000028908253,
+          4.056000150740147,
+          4.0799998678267,
+          4.112000111490488
+        ],
+        "topk": [
+          10.495999827980995,
+          10.727999731898308,
+          10.544000193476677,
+          10.700000450015068,
+          10.552000254392624,
+          10.80000028014183,
+          10.6800002977252
+        ]
+      },
+      "numerics": {
+        "checked_rows": 1,
+        "score_max_abs": 5.815375665463307e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 3.744140625,
+          "topk": 11.072,
+          "indexer": 14.816140625
+        },
+        "replay_us": [
+          {
+            "scan": 3.806640625,
+            "topk": 11.072,
+            "indexer": 14.878640625
+          },
+          {
+            "scan": 3.744140625,
+            "topk": 11.072,
+            "indexer": 14.816140625
+          },
+          {
+            "scan": 3.744140625,
+            "topk": 11.008,
+            "indexer": 14.752140625
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 3.488,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 11.008,
+            "ts": 3.744140625,
+            "grid": [
+              1,
+              16,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        1,
+        65536
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          15.87199978530407,
+          16.095999628305435,
+          16.047999262809753,
+          16.119999811053276,
+          16.155999153852463,
+          16.068000346422195,
+          16.063999384641647
+        ],
+        "scan": [
+          4.035999998450279,
+          4.33199992403388,
+          4.443999845534563,
+          4.296000115573406,
+          4.207999911159277,
+          4.228000063449144,
+          4.259999841451645
+        ],
+        "topk": [
+          11.264000087976456,
+          11.284000240266323,
+          11.26800011843443,
+          11.239999905228615,
+          11.239999905228615,
+          11.491999961435795,
+          11.28000020980835
+        ]
+      },
+      "numerics": {
+        "checked_rows": 1,
+        "score_max_abs": 9.105816416443702e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 4.1923828125,
+          "topk": 12.064,
+          "indexer": 16.2563828125
+        },
+        "replay_us": [
+          {
+            "scan": 4.2236328125,
+            "topk": 12.064,
+            "indexer": 16.2876328125
+          },
+          {
+            "scan": 4.16015625,
+            "topk": 12.096,
+            "indexer": 16.25615625
+          },
+          {
+            "scan": 4.1923828125,
+            "topk": 12.064,
+            "indexer": 16.2563828125
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 3.968,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 12.064,
+            "ts": 4.1923828125,
+            "grid": [
+              1,
+              16,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        4,
+        64
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          5.119999870657921,
+          5.212000105530024,
+          5.392000079154968,
+          5.276000127196312,
+          5.379999987781048,
+          5.375999957323074,
+          5.140000022947788
+        ],
+        "scan": [
+          3.3279999624937773,
+          3.6639999598264694,
+          3.599999938160181,
+          3.6120000295341015,
+          3.5600000992417336,
+          3.5959999077022076,
+          3.8079998921602964
+        ],
+        "topk": [
+          1.7480000387877226,
+          1.9920000340789557,
+          2.116000046953559,
+          2.088000066578388,
+          2.0520000252872705,
+          2.1639999467879534,
+          2.0039998926222324
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 3.3518080311267795e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 3.5205078125,
+          "topk": 1.6310000000000002,
+          "indexer": 5.1525078125
+        },
+        "replay_us": [
+          {
+            "scan": 3.552734375,
+            "topk": 1.6310000000000002,
+            "indexer": 5.183734375
+          },
+          {
+            "scan": 3.5205078125,
+            "topk": 1.5999999999999996,
+            "indexer": 5.1205078125
+          },
+          {
+            "scan": 3.5205078125,
+            "topk": 1.6319999999999997,
+            "indexer": 5.1525078125
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 3.296,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 1.632,
+            "ts": 3.5205078125,
+            "grid": [
+              4,
+              16,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        4,
+        1024
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          5.119999870657921,
+          5.483999848365784,
+          5.412000231444836,
+          5.415999796241522,
+          5.379999987781048,
+          5.303999874740839,
+          5.46000013127923
+        ],
+        "scan": [
+          3.5200000274926424,
+          3.648000070825219,
+          3.5800000187009573,
+          3.81199992261827,
+          3.7320000119507313,
+          3.5800000187009573,
+          3.5039999056607485
+        ],
+        "topk": [
+          1.787999994121492,
+          2.1639999467879534,
+          2.0719999447464943,
+          2.0039998926222324,
+          2.0959998946636915,
+          2.099999925121665,
+          2.0359999034553766
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 3.8306313410174653e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 3.48828125,
+          "topk": 1.5999999999999996,
+          "indexer": 5.08828125
+        },
+        "replay_us": [
+          {
+            "scan": 3.5205078125,
+            "topk": 1.5999999999999996,
+            "indexer": 5.1205078125
+          },
+          {
+            "scan": 3.48828125,
+            "topk": 1.5999999999999996,
+            "indexer": 5.08828125
+          },
+          {
+            "scan": 3.4873046875,
+            "topk": 1.5999999999999996,
+            "indexer": 5.0873046875
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 3.264,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 1.6,
+            "ts": 3.4873046875,
+            "grid": [
+              4,
+              16,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        4,
+        2048
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          5.071999970823526,
+          5.412000231444836,
+          5.251999944448471,
+          5.423999857157469,
+          5.235999822616577,
+          5.520000122487545,
+          5.408000200986862
+        ],
+        "scan": [
+          3.5359999164938927,
+          3.708000062033534,
+          3.719999920576811,
+          3.6559998989105225,
+          3.599999938160181,
+          3.6319999489933252,
+          3.6520001012831926
+        ],
+        "topk": [
+          1.7920000245794654,
+          2.1200000774115324,
+          2.124000107869506,
+          1.8599999602884054,
+          1.9120000069960952,
+          1.8599999602884054,
+          1.8479999853298068
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 4.869567060694635e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 3.5185546875,
+          "topk": 1.5999999999999996,
+          "indexer": 5.1185546875
+        },
+        "replay_us": [
+          {
+            "scan": 3.552734375,
+            "topk": 1.5999999999999996,
+            "indexer": 5.152734375
+          },
+          {
+            "scan": 3.48828125,
+            "topk": 1.5999999999999996,
+            "indexer": 5.08828125
+          },
+          {
+            "scan": 3.5185546875,
+            "topk": 1.5999999999999996,
+            "indexer": 5.1185546875
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 3.263,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 1.6,
+            "ts": 3.5185546875,
+            "grid": [
+              4,
+              16,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        4,
+        4096
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          7.424000184983015,
+          7.747999858111143,
+          7.4720000848174095,
+          7.443999871611595,
+          7.4800001457333565,
+          7.459999993443489,
+          7.552000228315592
+        ],
+        "scan": [
+          3.7960000336170197,
+          3.980000037699938,
+          3.6800000816583633,
+          3.851999994367361,
+          3.9840000681579113,
+          3.8159999530762434,
+          3.708000062033534
+        ],
+        "topk": [
+          3.584000049158931,
+          3.776000114157796,
+          3.7559999618679285,
+          3.892000066116452,
+          4.019999876618385,
+          3.963999915868044,
+          3.700000001117587
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 4.7330567642944743e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 3.7763671875,
+          "topk": 3.872,
+          "indexer": 7.6483671875
+        },
+        "replay_us": [
+          {
+            "scan": 3.7763671875,
+            "topk": 3.9030000000000005,
+            "indexer": 7.6793671875000005
+          },
+          {
+            "scan": 3.775390625,
+            "topk": 3.872,
+            "indexer": 7.647390625
+          },
+          {
+            "scan": 3.7763671875,
+            "topk": 3.872,
+            "indexer": 7.6483671875
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 3.52,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 3.872,
+            "ts": 3.7763671875,
+            "grid": [
+              4,
+              16,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        4,
+        8192
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          8.708000183105469,
+          9.1559998691082,
+          9.027999825775623,
+          9.01199970394373,
+          9.039999917149544,
+          8.991999551653862,
+          9.056000038981438
+        ],
+        "scan": [
+          3.7879999727010727,
+          3.8960000965744257,
+          3.8799999747425318,
+          3.836000105366111,
+          3.94799979403615,
+          3.8880000356584787,
+          3.8399999029934406
+        ],
+        "topk": [
+          5.119999870657921,
+          5.247999913990498,
+          5.276000127196312,
+          5.200000014156103,
+          5.231999792158604,
+          5.179999861866236,
+          5.200000014156103
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 4.2190614024661954e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 3.8076171875,
+          "topk": 5.344000000000001,
+          "indexer": 9.151617187500001
+        },
+        "replay_us": [
+          {
+            "scan": 3.8076171875,
+            "topk": 5.344000000000001,
+            "indexer": 9.151617187500001
+          },
+          {
+            "scan": 3.8076171875,
+            "topk": 5.344000000000001,
+            "indexer": 9.151617187500001
+          },
+          {
+            "scan": 3.80859375,
+            "topk": 5.312000000000001,
+            "indexer": 9.120593750000001
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 3.552,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 5.312,
+            "ts": 3.80859375,
+            "grid": [
+              4,
+              16,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        4,
+        16384
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          12.032000347971916,
+          12.404000386595726,
+          12.347999960184097,
+          12.467999942600727,
+          12.171999551355839,
+          12.368000112473965,
+          12.32799980789423
+        ],
+        "scan": [
+          4.095999989658594,
+          4.4639999978244305,
+          4.43200021982193,
+          4.308000206947327,
+          4.468000028282404,
+          4.344000015407801,
+          4.4200001284480095
+        ],
+        "topk": [
+          7.939999923110008,
+          8.059999905526638,
+          8.047999814152718,
+          8.008000440895557,
+          8.14799964427948,
+          8.104000240564346,
+          8.047999814152718
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 8.499224231073299e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 4.255859375,
+          "topk": 8.128,
+          "indexer": 12.4160859375
+        },
+        "replay_us": [
+          {
+            "scan": 4.2880859375,
+            "topk": 8.128,
+            "indexer": 12.4160859375
+          },
+          {
+            "scan": 4.255859375,
+            "topk": 8.127,
+            "indexer": 12.382859375
+          },
+          {
+            "scan": 4.255859375,
+            "topk": 8.224,
+            "indexer": 12.479859375
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 4.0,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 8.224,
+            "ts": 4.255859375,
+            "grid": [
+              4,
+              16,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        4,
+        32768
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          16.383999958634377,
+          16.604000702500343,
+          16.53200015425682,
+          16.53200015425682,
+          16.499999910593033,
+          16.459999606013298,
+          16.440000385046005
+        ],
+        "scan": [
+          4.860000219196081,
+          5.084000062197447,
+          4.972000140696764,
+          4.912000149488449,
+          5.183999892324209,
+          5.187999922782183,
+          5.187999922782183
+        ],
+        "topk": [
+          11.012000031769276,
+          11.176000349223614,
+          11.168000288307667,
+          11.04000024497509,
+          11.107999831438065,
+          11.07999961823225,
+          10.983999818563461
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 5.644014144934317e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 5.1201171875,
+          "topk": 11.744,
+          "indexer": 16.8321171875
+        },
+        "replay_us": [
+          {
+            "scan": 5.087890625,
+            "topk": 11.744,
+            "indexer": 16.831890625
+          },
+          {
+            "scan": 5.1201171875,
+            "topk": 11.712,
+            "indexer": 16.8321171875
+          },
+          {
+            "scan": 5.1201171875,
+            "topk": 11.744,
+            "indexer": 16.8641171875
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 4.864,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 11.744,
+            "ts": 5.1201171875,
+            "grid": [
+              4,
+              16,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        4,
+        65536
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          18.17600056529045,
+          18.44000071287155,
+          18.451999872922897,
+          18.41999962925911,
+          18.411999568343163,
+          18.476000055670738,
+          18.355999141931534
+        ],
+        "scan": [
+          6.140000186860561,
+          6.380000151693821,
+          6.279999855905771,
+          6.395999807864428,
+          6.34399987757206,
+          6.444000173360109,
+          6.328000221401453
+        ],
+        "topk": [
+          11.52000017464161,
+          11.864000000059605,
+          11.739999987185001,
+          11.752000078558922,
+          11.748000048100948,
+          11.81199960410595,
+          11.756000109016895
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 5.608560096348469e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 6.3037109375,
+          "topk": 12.416,
+          "indexer": 18.7197109375
+        },
+        "replay_us": [
+          {
+            "scan": 6.3037109375,
+            "topk": 12.416,
+            "indexer": 18.7197109375
+          },
+          {
+            "scan": 6.3037109375,
+            "topk": 12.384,
+            "indexer": 18.6877109375
+          },
+          {
+            "scan": 6.3046875,
+            "topk": 12.448,
+            "indexer": 18.7526875
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 6.08,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 12.448,
+            "ts": 6.3046875,
+            "grid": [
+              4,
+              16,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        16,
+        64
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          5.324000027030706,
+          5.547999870032072,
+          5.427999887615442,
+          5.5160000920295715,
+          5.464000161737204,
+          5.5240001529455185,
+          5.456000100821257
+        ],
+        "scan": [
+          3.548000007867813,
+          3.6879999097436666,
+          3.7120000924915075,
+          3.6520001012831926,
+          3.67600005120039,
+          3.607999999076128,
+          3.6359999794512987
+        ],
+        "topk": [
+          1.7920000245794654,
+          1.955999992787838,
+          2.0800000056624413,
+          2.471999963745475,
+          2.1359999664127827,
+          1.8840000266209245,
+          1.8919999711215496
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 1.7478093994327537e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 3.5517578125,
+          "topk": 1.8239999999999998,
+          "indexer": 5.3757578125
+        },
+        "replay_us": [
+          {
+            "scan": 3.5205078125,
+            "topk": 1.8239999999999998,
+            "indexer": 5.3445078125
+          },
+          {
+            "scan": 3.5517578125,
+            "topk": 1.8239999999999998,
+            "indexer": 5.3757578125
+          },
+          {
+            "scan": 3.5517578125,
+            "topk": 1.8239999999999998,
+            "indexer": 5.3757578125
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 3.296,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 1.824,
+            "ts": 3.5517578125,
+            "grid": [
+              16,
+              4,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        16,
+        1024
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          5.3400001488626,
+          5.607999861240387,
+          5.5240001529455185,
+          5.512000061571598,
+          5.675999913364649,
+          5.491999909281731,
+          5.692000035196543
+        ],
+        "scan": [
+          3.783999942243099,
+          4.044000059366226,
+          3.9760000072419643,
+          3.8640000857412815,
+          3.828000044450164,
+          3.7960000336170197,
+          3.971999976783991
+        ],
+        "topk": [
+          1.7920000245794654,
+          1.9399999873712659,
+          1.9600000232458115,
+          1.964000053703785,
+          1.9480000482872128,
+          1.9280000124126673,
+          1.9519999623298645
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 4.5467452514103e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 3.7119140625,
+          "topk": 1.8559999999999999,
+          "indexer": 5.5679140625
+        },
+        "replay_us": [
+          {
+            "scan": 3.7119140625,
+            "topk": 1.8559999999999999,
+            "indexer": 5.5679140625
+          },
+          {
+            "scan": 3.7119140625,
+            "topk": 1.8550000000000004,
+            "indexer": 5.5669140625
+          },
+          {
+            "scan": 3.7119140625,
+            "topk": 1.8559999999999999,
+            "indexer": 5.5679140625
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 3.456,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 1.856,
+            "ts": 3.7119140625,
+            "grid": [
+              16,
+              4,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        16,
+        2048
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          5.375999957323074,
+          5.716000217944384,
+          5.756000056862831,
+          5.723999813199043,
+          5.764000117778778,
+          5.5959997698664665,
+          5.628000013530254
+        ],
+        "scan": [
+          3.776000114157796,
+          4.056000150740147,
+          3.8960000965744257,
+          4.06000018119812,
+          3.9760000072419643,
+          3.8960000965744257,
+          3.94799979403615
+        ],
+        "topk": [
+          1.7960000550374389,
+          1.955999992787838,
+          1.803999999538064,
+          1.9160000374540687,
+          2.0600000862032175,
+          2.0959998946636915,
+          1.9079999765381217
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 5.307611967708681e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 3.8076171875,
+          "topk": 1.888,
+          "indexer": 5.69659375
+        },
+        "replay_us": [
+          {
+            "scan": 3.8076171875,
+            "topk": 1.888,
+            "indexer": 5.6956171875
+          },
+          {
+            "scan": 3.80859375,
+            "topk": 1.888,
+            "indexer": 5.69659375
+          },
+          {
+            "scan": 3.8076171875,
+            "topk": 1.92,
+            "indexer": 5.7276171875
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 3.584,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 1.92,
+            "ts": 3.8076171875,
+            "grid": [
+              16,
+              4,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        16,
+        4096
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          8.448000065982342,
+          8.635999634861946,
+          8.564000017940998,
+          8.49200040102005,
+          8.403999730944633,
+          8.511999621987343,
+          8.452000096440315
+        ],
+        "scan": [
+          4.352000076323748,
+          4.608000162988901,
+          4.259999841451645,
+          4.4479998759925365,
+          4.244000185281038,
+          4.480000119656324,
+          4.567999858409166
+        ],
+        "topk": [
+          4.056000150740147,
+          4.271999932825565,
+          4.507999867200851,
+          4.263999871909618,
+          4.327999893575907,
+          4.19999985024333,
+          4.344000015407801
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 5.317591158515711e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 4.224609375,
+          "topk": 4.416,
+          "indexer": 8.6408359375
+        },
+        "replay_us": [
+          {
+            "scan": 4.224609375,
+            "topk": 4.448,
+            "indexer": 8.672609375
+          },
+          {
+            "scan": 4.2568359375,
+            "topk": 4.384,
+            "indexer": 8.6408359375
+          },
+          {
+            "scan": 4.224609375,
+            "topk": 4.416,
+            "indexer": 8.640609375
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 4.0,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 4.416,
+            "ts": 4.224609375,
+            "grid": [
+              16,
+              4,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        16,
+        8192
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          10.239999741315842,
+          10.452000424265862,
+          10.367999784648418,
+          10.339999571442604,
+          10.452000424265862,
+          10.552000254392624,
+          10.263999924063683
+        ],
+        "scan": [
+          5.119999870657921,
+          5.216000135987997,
+          5.204000044614077,
+          5.179999861866236,
+          5.200000014156103,
+          5.148000083863735,
+          5.131999962031841
+        ],
+        "topk": [
+          5.119999870657921,
+          5.5519999004900455,
+          5.444000009447336,
+          5.408000200986862,
+          5.295999813824892,
+          5.396000109612942,
+          5.427999887615442
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 5.193006877846074e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 4.9921875,
+          "topk": 5.472000000000001,
+          "indexer": 10.464187500000001
+        },
+        "replay_us": [
+          {
+            "scan": 4.9921875,
+            "topk": 5.440000000000001,
+            "indexer": 10.432187500000001
+          },
+          {
+            "scan": 4.9931640625,
+            "topk": 5.503,
+            "indexer": 10.4961640625
+          },
+          {
+            "scan": 4.9921875,
+            "topk": 5.472000000000001,
+            "indexer": 10.464187500000001
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 4.768,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 5.472,
+            "ts": 4.9921875,
+            "grid": [
+              16,
+              4,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        16,
+        16384
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          14.59600031375885,
+          14.832000248134136,
+          14.7280003875494,
+          14.763999730348587,
+          14.75599966943264,
+          14.64799977838993,
+          14.932000078260899
+        ],
+        "scan": [
+          6.399999838322401,
+          6.560000125318766,
+          6.535999942570925,
+          6.440000142902136,
+          6.616000086069107,
+          6.527999881654978,
+          6.484000012278557
+        ],
+        "topk": [
+          7.935999892652035,
+          8.12000036239624,
+          8.02799966186285,
+          8.100000210106373,
+          8.01599957048893,
+          8.008000440895557,
+          8.139999583363533
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 6.692466776314632e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 6.4326171875,
+          "topk": 8.608,
+          "indexer": 15.0406171875
+        },
+        "replay_us": [
+          {
+            "scan": 6.3681640625,
+            "topk": 8.64,
+            "indexer": 15.0081640625
+          },
+          {
+            "scan": 6.4326171875,
+            "topk": 8.608,
+            "indexer": 15.0406171875
+          },
+          {
+            "scan": 6.49609375,
+            "topk": 8.575,
+            "indexer": 15.07109375
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 6.272,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 8.575,
+            "ts": 6.49609375,
+            "grid": [
+              16,
+              4,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        16,
+        32768
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          21.503999829292297,
+          21.544000133872032,
+          21.555999293923378,
+          21.484000608325005,
+          21.539999172091484,
+          21.38799987733364,
+          21.452000364661217
+        ],
+        "scan": [
+          8.960000239312649,
+          8.999999612569809,
+          9.228000417351723,
+          9.176000021398067,
+          9.28799994289875,
+          9.003999643027782,
+          9.208000265061855
+        ],
+        "topk": [
+          11.52000017464161,
+          11.859999969601631,
+          11.979999952018261,
+          11.756000109016895,
+          11.9439996778965,
+          11.843999847769737,
+          11.975999921560287
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 5.827337576924663e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 9.5029296875,
+          "topk": 12.256,
+          "indexer": 21.8549296875
+        },
+        "replay_us": [
+          {
+            "scan": 9.599609375,
+            "topk": 12.256,
+            "indexer": 21.855609375
+          },
+          {
+            "scan": 9.5029296875,
+            "topk": 12.352,
+            "indexer": 21.8549296875
+          },
+          {
+            "scan": 9.34375,
+            "topk": 12.222999999999999,
+            "indexer": 21.56675
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 9.12,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 12.223,
+            "ts": 9.34375,
+            "grid": [
+              16,
+              4,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        16,
+        65536
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          40.95999896526337,
+          41.044000536203384,
+          41.627999395132065,
+          41.42000153660774,
+          41.439998894929886,
+          41.52800142765045,
+          41.31200164556503
+        ],
+        "scan": [
+          26.11199952661991,
+          26.308000087738037,
+          26.08400024473667,
+          26.11199952661991,
+          26.35199949145317,
+          26.32400020956993,
+          26.43200010061264
+        ],
+        "topk": [
+          13.824000023305416,
+          14.124000445008278,
+          14.139999635517597,
+          14.047999866306782,
+          14.124000445008278,
+          14.2639996483922,
+          14.108000323176384
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 7.153944467930273e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 26.431640625,
+          "topk": 15.167000000000002,
+          "indexer": 41.56809375
+        },
+        "replay_us": [
+          {
+            "scan": 26.333984375,
+            "topk": 15.167000000000002,
+            "indexer": 41.500984375
+          },
+          {
+            "scan": 26.431640625,
+            "topk": 15.296,
+            "indexer": 41.727640625
+          },
+          {
+            "scan": 26.49609375,
+            "topk": 15.072000000000003,
+            "indexer": 41.56809375
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 26.24,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 15.072,
+            "ts": 26.49609375,
+            "grid": [
+              16,
+              4,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        64,
+        64
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          5.5519999004900455,
+          6.027999799698591,
+          5.739999935030937,
+          5.911999847739935,
+          5.872000008821487,
+          5.867999978363514,
+          5.880000069737434
+        ],
+        "scan": [
+          3.8399999029934406,
+          4.064000211656094,
+          3.9679999463260174,
+          4.027999937534332,
+          4.052000120282173,
+          4.215999972075224,
+          4.044000059366226
+        ],
+        "topk": [
+          2.0439999643713236,
+          2.400000113993883,
+          2.219999907538295,
+          2.268000040203333,
+          2.2799998987466097,
+          2.283999929204583,
+          2.2640000097453594
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 2.107043464150138e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 3.8720703125,
+          "topk": 1.92,
+          "indexer": 5.7920703125
+        },
+        "replay_us": [
+          {
+            "scan": 3.8720703125,
+            "topk": 1.92,
+            "indexer": 5.7920703125
+          },
+          {
+            "scan": 3.8408203125,
+            "topk": 1.952,
+            "indexer": 5.7928203125
+          },
+          {
+            "scan": 3.8720703125,
+            "topk": 1.92,
+            "indexer": 5.7920703125
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 3.616,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 1.92,
+            "ts": 3.8720703125,
+            "grid": [
+              64,
+              2,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        64,
+        1024
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          6.09199982136488,
+          6.527999881654978,
+          6.428000051528215,
+          6.328000221401453,
+          6.448000203818083,
+          6.364000029861927,
+          6.331999786198139
+        ],
+        "scan": [
+          4.308000206947327,
+          4.639999940991402,
+          4.608000162988901,
+          4.548000171780586,
+          5.204000044614077,
+          4.532000049948692,
+          4.515999928116798
+        ],
+        "topk": [
+          1.7920000245794654,
+          2.240000059828162,
+          2.2640000097453594,
+          2.03999993391335,
+          2.1959999576210976,
+          2.27600010111928,
+          2.2960000205785036
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 4.97222643502937e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 4.3837890625,
+          "topk": 1.8870000000000005,
+          "indexer": 6.2405390625
+        },
+        "replay_us": [
+          {
+            "scan": 4.3837890625,
+            "topk": 1.8559999999999999,
+            "indexer": 6.2397890625
+          },
+          {
+            "scan": 4.384765625,
+            "topk": 1.8870000000000005,
+            "indexer": 6.2717656250000005
+          },
+          {
+            "scan": 4.3525390625,
+            "topk": 1.888,
+            "indexer": 6.2405390625
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 4.128,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 1.888,
+            "ts": 4.3525390625,
+            "grid": [
+              64,
+              2,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        64,
+        2048
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          6.912000011652708,
+          7.356000132858753,
+          7.056000176817179,
+          7.271999958902597,
+          7.191999815404415,
+          7.075999863445759,
+          7.156000006943941
+        ],
+        "scan": [
+          5.119999870657921,
+          5.468000192195177,
+          5.495999939739704,
+          5.2280002273619175,
+          5.164000205695629,
+          5.444000009447336,
+          5.216000135987997
+        ],
+        "topk": [
+          1.7920000245794654,
+          2.1800000686198473,
+          2.1359999664127827,
+          2.1879998967051506,
+          2.1279999054968357,
+          2.0280000753700733,
+          2.1720000077039003
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 4.6411842191673713e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 5.2470703125,
+          "topk": 1.92,
+          "indexer": 7.1670703125
+        },
+        "replay_us": [
+          {
+            "scan": 5.2470703125,
+            "topk": 1.92,
+            "indexer": 7.1670703125
+          },
+          {
+            "scan": 5.3125,
+            "topk": 1.92,
+            "indexer": 7.2325
+          },
+          {
+            "scan": 5.1513671875,
+            "topk": 1.952,
+            "indexer": 7.1033671875
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 4.928,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 1.952,
+            "ts": 5.1513671875,
+            "grid": [
+              64,
+              2,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        64,
+        4096
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          10.747999884188175,
+          10.859999805688858,
+          10.81200037151575,
+          10.579999536275864,
+          10.77600009739399,
+          10.619999840855598,
+          10.579999536275864
+        ],
+        "scan": [
+          6.395999807864428,
+          6.616000086069107,
+          6.448000203818083,
+          6.647999864071608,
+          6.676000077277422,
+          6.515999790281057,
+          6.444000173360109
+        ],
+        "topk": [
+          4.095999989658594,
+          4.315999802201986,
+          4.259999841451645,
+          4.259999841451645,
+          4.435999784618616,
+          4.408000037074089,
+          4.443999845534563
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 6.163630743571957e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 6.52734375,
+          "topk": 4.32,
+          "indexer": 10.87934375
+        },
+        "replay_us": [
+          {
+            "scan": 6.52734375,
+            "topk": 4.286999999999999,
+            "indexer": 10.814343749999999
+          },
+          {
+            "scan": 6.52734375,
+            "topk": 4.352,
+            "indexer": 10.87934375
+          },
+          {
+            "scan": 6.560546875,
+            "topk": 4.32,
+            "indexer": 10.880546875
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 6.336,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 4.32,
+            "ts": 6.560546875,
+            "grid": [
+              64,
+              2,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        64,
+        8192
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          15.104000456631184,
+          15.332000330090523,
+          15.24799969047308,
+          15.131999738514423,
+          15.212000347673893,
+          15.172000043094158,
+          15.080000273883343
+        ],
+        "scan": [
+          9.212000295519829,
+          9.440000168979168,
+          9.308000095188618,
+          9.436000138521194,
+          9.259999729692936,
+          9.031999856233597,
+          9.232000447809696
+        ],
+        "topk": [
+          5.375999957323074,
+          5.61199989169836,
+          5.7760002091526985,
+          5.727999843657017,
+          5.840000230818987,
+          5.739999935030937,
+          5.747999995946884
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 5.414382524548955e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 9.3447265625,
+          "topk": 6.08,
+          "indexer": 15.4239765625
+        },
+        "replay_us": [
+          {
+            "scan": 9.3759765625,
+            "topk": 6.048,
+            "indexer": 15.4239765625
+          },
+          {
+            "scan": 9.3447265625,
+            "topk": 6.08,
+            "indexer": 15.4247265625
+          },
+          {
+            "scan": 9.2158203125,
+            "topk": 6.08,
+            "indexer": 15.2958203125
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 8.992,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 6.08,
+            "ts": 9.2158203125,
+            "grid": [
+              64,
+              2,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        64,
+        16384
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          34.81600061058998,
+          35.07599979639053,
+          36.06399893760681,
+          35.360001027584076,
+          35.11599823832512,
+          35.19200161099434,
+          35.204000771045685
+        ],
+        "scan": [
+          26.367999613285065,
+          26.43599919974804,
+          26.30000002682209,
+          26.56400017440319,
+          26.30000002682209,
+          26.551999151706696,
+          26.551999151706696
+        ],
+        "topk": [
+          7.935999892652035,
+          8.283999748528004,
+          8.21600016206503,
+          8.299999870359898,
+          8.38799960911274,
+          8.4239998832345,
+          8.208000101149082
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 5.22982893436108e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 25.953125,
+          "topk": 9.375,
+          "indexer": 35.553125
+        },
+        "replay_us": [
+          {
+            "scan": 25.953125,
+            "topk": 9.600000000000001,
+            "indexer": 35.553125
+          },
+          {
+            "scan": 26.271484375,
+            "topk": 9.375,
+            "indexer": 35.646484375
+          },
+          {
+            "scan": 25.7919921875,
+            "topk": 9.247999999999998,
+            "indexer": 35.0399921875
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 25.568,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 9.248,
+            "ts": 25.7919921875,
+            "grid": [
+              64,
+              2,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        64,
+        32768
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          63.231997191905975,
+          63.791997730731964,
+          63.71200084686279,
+          63.5640025138855,
+          63.38399648666382,
+          63.628003001213074,
+          63.09200078248978
+        ],
+        "scan": [
+          47.10400104522705,
+          47.600001096725464,
+          47.58000001311302,
+          47.568000853061676,
+          47.43200168013573,
+          47.492001205682755,
+          47.35599830746651
+        ],
+        "topk": [
+          14.336000196635723,
+          14.759999699890614,
+          14.612000435590744,
+          14.680000022053719,
+          14.680000022053719,
+          14.627999626100063,
+          14.659999869763851
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 5.812950831796115e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 47.9990234375,
+          "topk": 16.096000000000004,
+          "indexer": 63.934867187500004
+        },
+        "replay_us": [
+          {
+            "scan": 48.3505859375,
+            "topk": 16.126999999999995,
+            "indexer": 64.4775859375
+          },
+          {
+            "scan": 47.9990234375,
+            "topk": 15.935000000000002,
+            "indexer": 63.9340234375
+          },
+          {
+            "scan": 47.8388671875,
+            "topk": 16.096000000000004,
+            "indexer": 63.934867187500004
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 47.615,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 16.096,
+            "ts": 47.8388671875,
+            "grid": [
+              64,
+              2,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        64,
+        65536
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          110.07999628782272,
+          109.65599864721298,
+          110.28800159692764,
+          110.02799868583679,
+          110.20799726247787,
+          110.31600087881088,
+          109.87599939107895
+        ],
+        "scan": [
+          89.60399776697159,
+          89.33199942111969,
+          89.06400203704834,
+          89.31999653577805,
+          89.26399797201157,
+          90.1160016655922,
+          89.19599652290344
+        ],
+        "topk": [
+          18.94400082528591,
+          19.204000011086464,
+          19.044000655412674,
+          19.152000546455383,
+          19.192000851035118,
+          19.152000546455383,
+          19.192000851035118
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 6.907382292808961e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 90.62109375,
+          "topk": 21.534999999999997,
+          "indexer": 112.15609375
+        },
+        "replay_us": [
+          {
+            "scan": 90.3974609375,
+            "topk": 21.087999999999994,
+            "indexer": 111.4854609375
+          },
+          {
+            "scan": 91.51953125,
+            "topk": 21.662999999999997,
+            "indexer": 113.18253125
+          },
+          {
+            "scan": 90.62109375,
+            "topk": 21.534999999999997,
+            "indexer": 112.15609375
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 90.397,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 21.535,
+            "ts": 90.62109375,
+            "grid": [
+              64,
+              2,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        128,
+        64
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "indexer": [
+          5.888000130653381,
+          6.031999830156565,
+          5.948000121861696,
+          5.888000130653381,
+          5.892000161111355,
+          5.884000100195408,
+          5.903999786823988
+        ],
+        "scan": [
+          4.0480000898242,
+          4.139999859035015,
+          3.936000168323517,
+          4.095999989658594,
+          3.980000037699938,
+          4.139999859035015,
+          4.095999989658594
+        ],
+        "topk": [
+          2.047999994829297,
+          2.1639999467879534,
+          2.131999935954809,
+          2.1559998858720064,
+          2.0840000361204147,
+          2.1720000077039003,
+          2.1520000882446766
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 1.9208319379515615e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 3.83984375,
+          "topk": 1.952,
+          "indexer": 5.79184375
+        },
+        "replay_us": [
+          {
+            "scan": 3.83984375,
+            "topk": 1.92,
+            "indexer": 5.75984375
+          },
+          {
+            "scan": 3.83984375,
+            "topk": 1.952,
+            "indexer": 5.79184375
+          },
+          {
+            "scan": 3.8408203125,
+            "topk": 1.952,
+            "indexer": 5.7928203125
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 3.648,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+            "stream": 7,
+            "us": 1.952,
+            "ts": 3.8408203125,
+            "grid": [
+              128,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        128,
+        1024
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "indexer": [
+          6.912000011652708,
+          7.1000000461936,
+          7.280000019818544,
+          7.2639998979866505,
+          7.195999845862389,
+          7.24400021135807,
+          7.240000180900097
+        ],
+        "scan": [
+          5.119999870657921,
+          5.20800007507205,
+          5.183999892324209,
+          5.404000170528889,
+          5.408000200986862,
+          5.260000005364418,
+          5.171999800950289
+        ],
+        "topk": [
+          2.047999994829297,
+          2.2640000097453594,
+          2.124000107869506,
+          2.107999986037612,
+          2.199999988079071,
+          2.116000046953559,
+          2.131999935954809
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 3.6561610450291937e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 5.119140625,
+          "topk": 2.0150000000000006,
+          "indexer": 7.167140625
+        },
+        "replay_us": [
+          {
+            "scan": 5.119140625,
+            "topk": 2.048,
+            "indexer": 7.167140625
+          },
+          {
+            "scan": 5.0888671875,
+            "topk": 1.9830000000000005,
+            "indexer": 7.0718671875000005
+          },
+          {
+            "scan": 5.185546875,
+            "topk": 2.0150000000000006,
+            "indexer": 7.200546875000001
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 4.992,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+            "stream": 7,
+            "us": 2.015,
+            "ts": 5.185546875,
+            "grid": [
+              128,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        128,
+        2048
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "indexer": [
+          8.448000065982342,
+          8.580000139772892,
+          8.576000109314919,
+          8.751999586820602,
+          8.431999944150448,
+          8.572000078856945,
+          8.551999926567078
+        ],
+        "scan": [
+          6.659999955445528,
+          6.500000134110451,
+          6.395999807864428,
+          6.668000016361475,
+          6.484000012278557,
+          6.4119999296963215,
+          6.639999803155661
+        ],
+        "topk": [
+          2.047999994829297,
+          2.2319999989122152,
+          2.116000046953559,
+          2.007999923080206,
+          2.0719999447464943,
+          2.216000109910965,
+          2.148000057786703
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 3.9124151118841155e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 6.52734375,
+          "topk": 2.08,
+          "indexer": 8.6075703125
+        },
+        "replay_us": [
+          {
+            "scan": 6.49609375,
+            "topk": 2.1129999999999995,
+            "indexer": 8.60909375
+          },
+          {
+            "scan": 6.52734375,
+            "topk": 2.08,
+            "indexer": 8.60734375
+          },
+          {
+            "scan": 6.5595703125,
+            "topk": 2.048,
+            "indexer": 8.6075703125
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 6.368,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+            "stream": 7,
+            "us": 2.048,
+            "ts": 6.5595703125,
+            "grid": [
+              128,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        128,
+        4096
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "indexer": [
+          14.084000140428543,
+          14.2000000923872,
+          14.171999879181385,
+          13.927999883890152,
+          14.183999970555305,
+          13.876000419259071,
+          13.919999822974205
+        ],
+        "scan": [
+          9.216000325977802,
+          9.548000060021877,
+          9.379999712109566,
+          9.403999894857407,
+          9.304000064730644,
+          9.340000338852406,
+          9.40799992531538
+        ],
+        "topk": [
+          4.356000106781721,
+          4.503999836742878,
+          4.70399996265769,
+          4.495999775826931,
+          4.668000154197216,
+          4.660000093281269,
+          4.7519998624920845
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 6.160013299449929e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 9.4384765625,
+          "topk": 4.704000000000001,
+          "indexer": 14.0799765625
+        },
+        "replay_us": [
+          {
+            "scan": 9.630859375,
+            "topk": 4.704000000000001,
+            "indexer": 14.334859375
+          },
+          {
+            "scan": 9.3759765625,
+            "topk": 4.704000000000001,
+            "indexer": 14.0799765625
+          },
+          {
+            "scan": 9.4384765625,
+            "topk": 4.640000000000001,
+            "indexer": 14.0784765625
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 9.247,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+            "stream": 7,
+            "us": 4.64,
+            "ts": 9.4384765625,
+            "grid": [
+              128,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        128,
+        8192
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "indexer": [
+          32.763998955488205,
+          32.70399942994118,
+          32.82399848103523,
+          32.83999860286713,
+          32.87599980831146,
+          32.58400037884712,
+          32.95600041747093
+        ],
+        "scan": [
+          26.367999613285065,
+          26.208000257611275,
+          26.172000914812088,
+          26.348000392317772,
+          26.572000235319138,
+          26.45600028336048,
+          26.176000013947487
+        ],
+        "topk": [
+          5.888000130653381,
+          6.252000108361244,
+          5.979999899864197,
+          6.000000052154064,
+          6.163999903947115,
+          6.000000052154064,
+          6.1599998734891415
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 6.881475087539002e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 26.5908203125,
+          "topk": 6.847999999999999,
+          "indexer": 33.5043203125
+        },
+        "replay_us": [
+          {
+            "scan": 26.5908203125,
+            "topk": 6.847999999999999,
+            "indexer": 33.4388203125
+          },
+          {
+            "scan": 26.8486328125,
+            "topk": 6.8160000000000025,
+            "indexer": 33.6646328125
+          },
+          {
+            "scan": 26.5283203125,
+            "topk": 6.975999999999999,
+            "indexer": 33.5043203125
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 26.304,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+            "stream": 7,
+            "us": 6.976,
+            "ts": 26.5283203125,
+            "grid": [
+              128,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        128,
+        16384
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "indexer": [
+          56.832000613212585,
+          57.01199918985367,
+          57.05200135707855,
+          56.85599893331528,
+          56.71599879860878,
+          56.71200156211853,
+          57.03200027346611
+        ],
+        "scan": [
+          47.61600121855736,
+          47.9080006480217,
+          48.01600053906441,
+          47.864001244306564,
+          47.75200039148331,
+          47.887999564409256,
+          48.11999946832657
+        ],
+        "topk": [
+          8.448000065982342,
+          8.740000426769257,
+          8.631999604403973,
+          8.688000030815601,
+          8.712000213563442,
+          8.671999908983707,
+          8.608000352978706
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 7.696844157578653e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 47.9345703125,
+          "topk": 9.759999999999998,
+          "indexer": 57.664296875
+        },
+        "replay_us": [
+          {
+            "scan": 48.19140625,
+            "topk": 9.823999999999998,
+            "indexer": 58.01540625
+          },
+          {
+            "scan": 47.9345703125,
+            "topk": 9.664000000000001,
+            "indexer": 57.5985703125
+          },
+          {
+            "scan": 47.904296875,
+            "topk": 9.759999999999998,
+            "indexer": 57.664296875
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 47.712,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+            "stream": 7,
+            "us": 9.76,
+            "ts": 47.904296875,
+            "grid": [
+              128,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        128,
+        32768
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "indexer": [
+          106.75200074911118,
+          106.74799978733063,
+          106.8359985947609,
+          106.8279966711998,
+          106.58399760723114,
+          106.34399950504303,
+          107.15200006961823
+        ],
+        "scan": [
+          89.34400230646133,
+          89.76399898529053,
+          89.91199731826782,
+          89.48799967765808,
+          89.77600187063217,
+          89.51999992132187,
+          89.81599658727646
+        ],
+        "topk": [
+          15.359999611973763,
+          15.820000320672989,
+          15.572000294923782,
+          15.839999541640282,
+          15.84400050342083,
+          15.728000551462173,
+          15.71200042963028
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 7.067745606548215e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 89.4716796875,
+          "topk": 17.439999999999998,
+          "indexer": 106.9116796875
+        },
+        "replay_us": [
+          {
+            "scan": 89.4716796875,
+            "topk": 17.439999999999998,
+            "indexer": 106.9116796875
+          },
+          {
+            "scan": 88.607421875,
+            "topk": 17.408,
+            "indexer": 106.015421875
+          },
+          {
+            "scan": 89.9169921875,
+            "topk": 17.47200000000001,
+            "indexer": 107.38899218750001
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 89.693,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+            "stream": 7,
+            "us": 17.472,
+            "ts": 89.9169921875,
+            "grid": [
+              128,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        128,
+        65536
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "indexer": [
+          198.0160027742386,
+          198.2399970293045,
+          197.84800708293915,
+          197.4640041589737,
+          197.8760063648224,
+          197.77600467205048,
+          198.40799272060394
+        ],
+        "scan": [
+          173.95199835300446,
+          173.95199835300446,
+          173.7319976091385,
+          173.92799258232117,
+          174.0799993276596,
+          174.112007021904,
+          174.21600222587585
+        ],
+        "topk": [
+          20.99199965596199,
+          21.172000095248222,
+          21.28800004720688,
+          21.051999181509018,
+          21.107999607920647,
+          21.051999181509018,
+          21.0960004478693
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 6.293117138511661e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 173.0537109375,
+          "topk": 24.831999999999994,
+          "indexer": 197.8857109375
+        },
+        "replay_us": [
+          {
+            "scan": 173.1474609375,
+            "topk": 24.99199999999999,
+            "indexer": 198.1394609375
+          },
+          {
+            "scan": 173.0537109375,
+            "topk": 24.831999999999994,
+            "indexer": 197.8857109375
+          },
+          {
+            "scan": 172.9912109375,
+            "topk": 24.73599999999999,
+            "indexer": 197.7272109375
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::sampled_topk::sampled_topk_kernel<2048>(float const*, int const*, int*, long, int)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 172.798,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::sampled_topk::sampled_topk_kernel<2048>(float const*, int const*, int*, long, int)",
+            "stream": 7,
+            "us": 24.736,
+            "ts": 172.9912109375,
+            "grid": [
+              128,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        3,
+        2046
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          5.092000123113394,
+          5.295999813824892,
+          5.400000140070915,
+          5.224000196903944,
+          5.435999948531389,
+          5.235999822616577,
+          5.336000118404627
+        ],
+        "scan": [
+          3.5359999164938927,
+          3.69199994020164,
+          3.575999988242984,
+          3.5800000187009573,
+          3.5719999577850103,
+          3.567999927327037,
+          3.607999999076128
+        ],
+        "topk": [
+          1.711999997496605,
+          1.8759999657049775,
+          1.8159999744966626,
+          1.8479999853298068,
+          2.056000055745244,
+          1.9440000178292394,
+          1.8319999799132347
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 5.273743104439177e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 3.5517578125,
+          "topk": 1.7279999999999998,
+          "indexer": 5.2797578125
+        },
+        "replay_us": [
+          {
+            "scan": 3.5517578125,
+            "topk": 1.7279999999999998,
+            "indexer": 5.2797578125
+          },
+          {
+            "scan": 3.552734375,
+            "topk": 1.7599999999999998,
+            "indexer": 5.312734375
+          },
+          {
+            "scan": 3.5517578125,
+            "topk": 1.7279999999999998,
+            "indexer": 5.2797578125
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 3.296,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 1.728,
+            "ts": 3.5517578125,
+            "grid": [
+              3,
+              16,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        6,
+        2050
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          8.191999979317188,
+          8.328000083565712,
+          8.320000022649765,
+          8.29199980944395,
+          8.27999971807003,
+          8.236000314354897,
+          8.21600016206503
+        ],
+        "scan": [
+          4.348000045865774,
+          4.19999985024333,
+          4.395999945700169,
+          4.304000176489353,
+          4.315999802201986,
+          4.344000015407801,
+          4.1680000722408295
+        ],
+        "topk": [
+          3.8399999029934406,
+          3.8880000356584787,
+          3.8759999442845583,
+          3.911999985575676,
+          3.8560000248253345,
+          3.9160000160336494,
+          3.963999915868044
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 4.82900699871891e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 3.6796875,
+          "topk": 3.6159999999999997,
+          "indexer": 7.2956875
+        },
+        "replay_us": [
+          {
+            "scan": 3.6796875,
+            "topk": 3.6159999999999997,
+            "indexer": 7.2956875
+          },
+          {
+            "scan": 3.6796875,
+            "topk": 3.6159999999999997,
+            "indexer": 7.2956875
+          },
+          {
+            "scan": 3.7119140625,
+            "topk": 3.583,
+            "indexer": 7.2949140625
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs8<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 3.456,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs8<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 3.583,
+            "ts": 3.7119140625,
+            "grid": [
+              6,
+              8,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        12,
+        3072
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          8.196000009775162,
+          8.356000296771526,
+          8.484000340104103,
+          8.25200043618679,
+          8.51999968290329,
+          8.364000357687473,
+          8.527999743819237
+        ],
+        "scan": [
+          4.352000076323748,
+          4.395999945700169,
+          4.4280001893639565,
+          4.372000228613615,
+          4.356000106781721,
+          4.404000006616116,
+          4.344000015407801
+        ],
+        "topk": [
+          4.095999989658594,
+          4.947999957948923,
+          4.19999985024333,
+          4.083999898284674,
+          4.131999798119068,
+          4.004000220447779,
+          4.083999898284674
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 5.786532808471634e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 3.904296875,
+          "topk": 4.032,
+          "indexer": 7.936296875
+        },
+        "replay_us": [
+          {
+            "scan": 3.904296875,
+            "topk": 4.032,
+            "indexer": 7.936296875
+          },
+          {
+            "scan": 4.0,
+            "topk": 4.032,
+            "indexer": 8.032
+          },
+          {
+            "scan": 3.904296875,
+            "topk": 3.968,
+            "indexer": 7.872296875
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 3.68,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 3.968,
+            "ts": 3.904296875,
+            "grid": [
+              12,
+              4,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        24,
+        10240
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          13.824000023305416,
+          13.907999731600285,
+          13.779999688267708,
+          13.880000449717045,
+          13.69599997997284,
+          13.803999871015549,
+          13.819999992847443
+        ],
+        "scan": [
+          6.659999955445528,
+          6.752000190317631,
+          6.72800000756979,
+          6.752000190317631,
+          6.643999833613634,
+          6.539999973028898,
+          6.651999894529581
+        ],
+        "topk": [
+          6.399999838322401,
+          6.84799998998642,
+          6.696000229567289,
+          6.748000159859657,
+          6.535999942570925,
+          6.748000159859657,
+          6.763999816030264
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 4.395283208502576e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 6.431640625,
+          "topk": 6.559999999999999,
+          "indexer": 12.992617187499999
+        },
+        "replay_us": [
+          {
+            "scan": 6.431640625,
+            "topk": 6.591999999999999,
+            "indexer": 13.023640624999999
+          },
+          {
+            "scan": 6.431640625,
+            "topk": 6.559999999999999,
+            "indexer": 12.991640624999999
+          },
+          {
+            "scan": 6.4326171875,
+            "topk": 6.559999999999999,
+            "indexer": 12.992617187499999
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 6.208,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 6.56,
+            "ts": 6.4326171875,
+            "grid": [
+              24,
+              4,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        40,
+        24576
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          39.16800022125244,
+          39.211999624967575,
+          39.56000134348869,
+          39.131999015808105,
+          39.340000599622726,
+          39.32400047779083,
+          39.076000452041626
+        ],
+        "scan": [
+          24.831999093294144,
+          25.07999911904335,
+          24.91999976336956,
+          24.776000529527664,
+          25.13200044631958,
+          24.73199926316738,
+          24.76000040769577
+        ],
+        "topk": [
+          13.055999763309956,
+          13.508000411093235,
+          13.460000045597553,
+          13.419999741017818,
+          13.427999801933765,
+          13.451999984681606,
+          13.403999619185925
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 9.371140503589004e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 25.21484375,
+          "topk": 14.624000000000002,
+          "indexer": 39.83884375
+        },
+        "replay_us": [
+          {
+            "scan": 24.5107421875,
+            "topk": 15.070999999999998,
+            "indexer": 39.5817421875
+          },
+          {
+            "scan": 25.375,
+            "topk": 14.622999999999998,
+            "indexer": 39.998
+          },
+          {
+            "scan": 25.21484375,
+            "topk": 14.624000000000002,
+            "indexer": 39.83884375
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 24.96,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 14.624,
+            "ts": 25.21484375,
+            "grid": [
+              40,
+              2,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        63,
+        8192
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "indexer": [
+          15.104000456631184,
+          15.24799969047308,
+          15.227999538183212,
+          15.180000104010105,
+          15.212000347673893,
+          15.192000195384026,
+          15.135999768972397
+        ],
+        "scan": [
+          8.956000208854675,
+          9.056000038981438,
+          9.212000295519829,
+          9.255999699234962,
+          8.976000361144543,
+          9.027999825775623,
+          9.212000295519829
+        ],
+        "topk": [
+          5.632000043988228,
+          5.723999813199043,
+          5.747999995946884,
+          5.8479998260736465,
+          5.760000087320805,
+          5.716000217944384,
+          5.8479998260736465
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 7.853181962502731e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 9.408203125,
+          "topk": 6.144,
+          "indexer": 15.552203125
+        },
+        "replay_us": [
+          {
+            "scan": 9.50390625,
+            "topk": 6.24,
+            "indexer": 15.74390625
+          },
+          {
+            "scan": 9.3759765625,
+            "topk": 6.144,
+            "indexer": 15.5199765625
+          },
+          {
+            "scan": 9.408203125,
+            "topk": 6.144,
+            "indexer": 15.552203125
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 9.184,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+            "stream": 7,
+            "us": 6.144,
+            "ts": 9.408203125,
+            "grid": [
+              63,
+              2,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        65,
+        8192
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "indexer": [
+          15.359999611973763,
+          15.564000234007835,
+          15.15199989080429,
+          15.163999982178211,
+          15.123999677598476,
+          15.227999538183212,
+          15.15199989080429
+        ],
+        "scan": [
+          9.212000295519829,
+          9.291999973356724,
+          9.460000321269035,
+          9.304000064730644,
+          9.332000277936459,
+          9.16799996048212,
+          9.340000338852406
+        ],
+        "topk": [
+          5.632000043988228,
+          5.975999869406223,
+          6.000000052154064,
+          5.8639999479055405,
+          5.98399993032217,
+          5.915999878197908,
+          5.95200015231967
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 4.796487864666688e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 9.53515625,
+          "topk": 6.208,
+          "indexer": 15.8088125
+        },
+        "replay_us": [
+          {
+            "scan": 9.6328125,
+            "topk": 6.176,
+            "indexer": 15.8088125
+          },
+          {
+            "scan": 9.3759765625,
+            "topk": 6.208,
+            "indexer": 15.5839765625
+          },
+          {
+            "scan": 9.53515625,
+            "topk": 6.368,
+            "indexer": 15.90315625
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 9.343,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+            "stream": 7,
+            "us": 6.368,
+            "ts": 9.53515625,
+            "grid": [
+              65,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        80,
+        49152
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "indexer": [
+          111.87200248241425,
+          112.14800179004669,
+          112.20400035381317,
+          111.79599910974503,
+          112.30400204658508,
+          111.73199862241745,
+          112.21600323915482
+        ],
+        "scan": [
+          83.83599668741226,
+          84.24399793148041,
+          84.20400321483612,
+          83.93999934196472,
+          84.19200032949448,
+          84.44400131702423,
+          83.9880034327507
+        ],
+        "topk": [
+          26.87999978661537,
+          27.2039994597435,
+          27.140000835061073,
+          27.195999398827553,
+          27.079999446868896,
+          27.303999289870262,
+          27.235999703407288
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 7.198624167870094e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 84.3486328125,
+          "topk": 29.150999999999996,
+          "indexer": 113.469359375
+        },
+        "replay_us": [
+          {
+            "scan": 84.3486328125,
+            "topk": 29.375,
+            "indexer": 113.7236328125
+          },
+          {
+            "scan": 84.318359375,
+            "topk": 29.150999999999996,
+            "indexer": 113.469359375
+          },
+          {
+            "scan": 84.478515625,
+            "topk": 28.766999999999996,
+            "indexer": 113.245515625
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 84.286,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+            "stream": 7,
+            "us": 28.767,
+            "ts": 84.478515625,
+            "grid": [
+              80,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        112,
+        2048
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "indexer": [
+          8.191999979317188,
+          8.340000174939632,
+          8.232000283896923,
+          8.224000222980976,
+          8.29199980944395,
+          8.303999900817871,
+          8.200000040233135
+        ],
+        "scan": [
+          6.140000186860561,
+          6.496000103652477,
+          6.211999803781509,
+          6.384000182151794,
+          6.432000081986189,
+          6.163999903947115,
+          6.180000025779009
+        ],
+        "topk": [
+          2.047999994829297,
+          2.0600000862032175,
+          2.148000057786703,
+          2.116000046953559,
+          2.0840000361204147,
+          2.0359999034553766,
+          2.0920000970363617
+        ]
+      },
+      "numerics": {
+        "checked_rows": 2,
+        "score_max_abs": 5.026073885971982e-07
+      },
+      "graph": {
+        "median_us": {
+          "scan": 6.1435546875,
+          "topk": 2.048,
+          "indexer": 8.1915546875
+        },
+        "replay_us": [
+          {
+            "scan": 6.080078125,
+            "topk": 2.08,
+            "indexer": 8.160078125
+          },
+          {
+            "scan": 6.1435546875,
+            "topk": 2.048,
+            "indexer": 8.1915546875
+          },
+          {
+            "scan": 6.2080078125,
+            "topk": 2.048,
+            "indexer": 8.2560078125
+          }
+        ],
+        "scan_kernels": [
+          "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+        ],
+        "topk_kernels": [
+          "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)"
+        ],
+        "timeline": [
+          {
+            "name": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "stream": 7,
+            "us": 6.016,
+            "ts": 0.0,
+            "grid": [
+              148,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+            "stream": 7,
+            "us": 2.048,
+            "ts": 6.2080078125,
+            "grid": [
+              112,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "tied_checks": [
+    {
+      "batch": 1,
+      "length": 127,
+      "route": "cooperative",
+      "unique_valid_per_row": 127,
+      "padding_per_row": 1921
+    },
+    {
+      "batch": 1,
+      "length": 2048,
+      "route": "cooperative",
+      "unique_valid_per_row": 2048,
+      "padding_per_row": 0
+    },
+    {
+      "batch": 1,
+      "length": 2061,
+      "route": "cooperative",
+      "unique_valid_per_row": 2048,
+      "padding_per_row": 0
+    },
+    {
+      "batch": 65,
+      "length": 127,
+      "route": "persistent",
+      "unique_valid_per_row": 127,
+      "padding_per_row": 1921
+    },
+    {
+      "batch": 65,
+      "length": 2048,
+      "route": "persistent",
+      "unique_valid_per_row": 2048,
+      "padding_per_row": 0
+    },
+    {
+      "batch": 65,
+      "length": 2061,
+      "route": "persistent",
+      "unique_valid_per_row": 2048,
+      "padding_per_row": 0
+    }
+  ],
+  "timing_control": {
+    "shape": [
+      1,
+      1024
+    ],
+    "start": {
+      "indexer": [
+        4.863999783992767,
+        5.096000153571367,
+        5.123999901115894,
+        5.171999800950289,
+        5.152000114321709,
+        5.164000205695629,
+        5.167999770492315
+      ],
+      "scan": [
+        3.3319999929517508,
+        3.7320000119507313,
+        3.7040000315755606,
+        3.5920001100748777,
+        3.6039999686181545,
+        3.751999931409955,
+        3.5920001100748777
+      ],
+      "topk": [
+        1.6400000313296914,
+        1.9160000374540687,
+        1.8439999548718333,
+        1.8520000157877803,
+        1.8599999602884054,
+        1.8400000408291817,
+        1.9600000232458115
+      ]
+    },
+    "pre_trace": {
+      "indexer": [
+        4.819999914616346,
+        5.080000031739473,
+        5.0559998489916325,
+        4.900000058114529,
+        4.995999857783318,
+        4.935999866575003,
+        4.964000079780817
+      ],
+      "scan": [
+        3.5359999164938927,
+        3.6319999489933252,
+        3.4719998948276043,
+        3.4360000863671303,
+        3.5920001100748777,
+        3.6879999097436666,
+        3.6279999185353518
+      ],
+      "topk": [
+        1.5320000238716602,
+        1.9000000320374966,
+        1.8520000157877803,
+        1.6759999562054873,
+        1.9000000320374966,
+        1.8720000516623259,
+        1.6479999758303165
+      ]
+    },
+    "post_trace": {
+      "indexer": [
+        4.860000219196081,
+        6.4119999296963215,
+        7.592000067234039,
+        6.579999811947346,
+        6.415999960154295,
+        6.4119999296963215,
+        6.583999842405319
+      ],
+      "scan": [
+        3.4839999862015247,
+        4.4120000675320625,
+        4.435999784618616,
+        4.327999893575907,
+        4.360000137239695,
+        4.404000006616116,
+        4.375999793410301
+      ],
+      "topk": [
+        2.6400000788271427,
+        2.6199999265372753,
+        2.552000107243657,
+        2.704000100493431,
+        2.604000037536025,
+        2.739999908953905,
+        2.6839999482035637
+      ]
+    }
+  },
+  "id": "e159b1d29f7d4783705844784eafd92bc6e2192deadf60f22cd014510044c17a"
+}

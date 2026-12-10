@@ -1,0 +1,4327 @@
+{
+  "suite_id": "2787b93ca1388712ebd277b0b96bcc3925b073e2a19ea651f4be66377f3bcb13",
+  "profile_id": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be",
+  "rows": [
+    {
+      "shape": [
+        32,
+        1,
+        64
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 6.9842008557750335,
+            "convert": 0.0,
+            "kv_update": 6.185333554943402,
+            "prepare_core": 6.9842008557750335,
+            "total": 13.169534410718436
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 32,
+            "grid": [
+              32,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 32,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 6.9842008557750335,
+            "convert": 0.0,
+            "kv_update": 6.7399997885028515,
+            "prepare_core": 6.9842008557750335,
+            "total": 13.724200644277886
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 32,
+            "grid": [
+              32,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 32,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 7.197623183086445,
+            "convert": 5.795999895781279,
+            "kv_update": 6.7399997885028515,
+            "prepare_core": 12.993623078867724,
+            "total": 19.733622867370578
+          },
+          "schedule": {
+            "grid": [
+              1,
+              1,
+              32
+            ],
+            "workers": 32,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 32,
+            "max_depth": 1,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        256,
+        1,
+        128
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 12.127019614354598,
+            "convert": 0.0,
+            "kv_update": 73.21999967098236,
+            "prepare_core": 12.127019614354598,
+            "total": 85.34701928533696
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 256,
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 256,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 12.127019614354598,
+            "convert": 0.0,
+            "kv_update": 70.41600346565247,
+            "prepare_core": 12.127019614354598,
+            "total": 82.54302308000706
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 256,
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 256,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 13.147226686231768,
+            "convert": 17.287999391555786,
+            "kv_update": 70.41600346565247,
+            "prepare_core": 30.435226077787554,
+            "total": 100.85122954344001
+          },
+          "schedule": {
+            "grid": [
+              1,
+              1,
+              256
+            ],
+            "workers": 256,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 256,
+            "max_depth": 1,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 34.42029126497027,
+            "convert": 0.0,
+            "kv_update": 6.185333554943402,
+            "prepare_core": 34.42029126497027,
+            "total": 40.60562481991367
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 8,
+            "grid": [
+              8,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 72,
+            "max_serial_tiles": 16,
+            "query_blocks_per_head": 8
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 34.42029126497027,
+            "convert": 0.0,
+            "kv_update": 6.7399997885028515,
+            "prepare_core": 34.42029126497027,
+            "total": 41.16029105347312
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 8,
+            "grid": [
+              8,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 72,
+            "max_serial_tiles": 16,
+            "query_blocks_per_head": 8
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 30.186865268839416,
+            "convert": 5.795999895781279,
+            "kv_update": 6.7399997885028515,
+            "prepare_core": 35.98286516462069,
+            "total": 42.72286495312354
+          },
+          "schedule": {
+            "grid": [
+              8,
+              1,
+              1
+            ],
+            "workers": 8,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 72,
+            "max_depth": 16,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        256,
+        1,
+        256
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 20.37333487277027,
+            "convert": 0.0,
+            "kv_update": 208.25999975204468,
+            "prepare_core": 20.37333487277027,
+            "total": 228.63333462481495
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 256,
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 512,
+            "max_serial_tiles": 2,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 20.37333487277027,
+            "convert": 0.0,
+            "kv_update": 213.6320024728775,
+            "prepare_core": 20.37333487277027,
+            "total": 234.00533734564777
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 256,
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 512,
+            "max_serial_tiles": 2,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 18.502302099425698,
+            "convert": 37.23999857902527,
+            "kv_update": 213.6320024728775,
+            "prepare_core": 55.74230067845097,
+            "total": 269.3743031513285
+          },
+          "schedule": {
+            "grid": [
+              1,
+              1,
+              256
+            ],
+            "workers": 256,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 512,
+            "max_depth": 2,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        1,
+        32768
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 497.8884903227324,
+            "convert": 0.0,
+            "kv_update": 208.25999975204468,
+            "prepare_core": 497.8884903227324,
+            "total": 706.1484900747771
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 256,
+            "grid": [
+              257,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 33024,
+            "max_serial_tiles": 256,
+            "query_blocks_per_head": 128
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 497.8884903227324,
+            "convert": 0.0,
+            "kv_update": 213.6320024728775,
+            "prepare_core": 497.8884903227324,
+            "total": 711.5204927956099
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 256,
+            "grid": [
+              257,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 33024,
+            "max_serial_tiles": 256,
+            "query_blocks_per_head": 128
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 590.794334274464,
+            "convert": 37.23999857902527,
+            "kv_update": 213.6320024728775,
+            "prepare_core": 628.0343328534892,
+            "total": 841.6663353263667
+          },
+          "schedule": {
+            "grid": [
+              128,
+              1,
+              2
+            ],
+            "workers": 256,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 33024,
+            "max_depth": 256,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        4,
+        1,
+        3072
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 48.71897923697027,
+            "convert": 0.0,
+            "kv_update": 25.49466583877802,
+            "prepare_core": 48.71897923697027,
+            "total": 74.21364507574829
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 48,
+            "grid": [
+              51,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 624,
+            "max_serial_tiles": 24,
+            "query_blocks_per_head": 12
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 48.71897923697027,
+            "convert": 0.0,
+            "kv_update": 28.075999580323696,
+            "prepare_core": 48.71897923697027,
+            "total": 76.79497881729397
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 48,
+            "grid": [
+              51,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 624,
+            "max_serial_tiles": 24,
+            "query_blocks_per_head": 12
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 42.938798834209464,
+            "convert": 9.051333259170255,
+            "kv_update": 28.075999580323696,
+            "prepare_core": 51.99013209337972,
+            "total": 80.06613167370341
+          },
+          "schedule": {
+            "grid": [
+              12,
+              1,
+              4
+            ],
+            "workers": 48,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 624,
+            "max_depth": 24,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        2,
+        128
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 7.434180795908244,
+            "convert": 0.0,
+            "kv_update": 10.060000233352184,
+            "prepare_core": 7.434180795908244,
+            "total": 17.494181029260428
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 64,
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 64,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 7.434180795908244,
+            "convert": 0.0,
+            "kv_update": 10.979999788105488,
+            "prepare_core": 7.434180795908244,
+            "total": 18.41418058401373
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 64,
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 64,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 7.7844247421998345,
+            "convert": 7.404000032693148,
+            "kv_update": 10.979999788105488,
+            "prepare_core": 15.188424774892983,
+            "total": 26.16842456299847
+          },
+          "schedule": {
+            "grid": [
+              1,
+              2,
+              32
+            ],
+            "workers": 64,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 64,
+            "max_depth": 1,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        256,
+        2,
+        32
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 17.55922621671108,
+            "convert": 0.0,
+            "kv_update": 17.7773330360651,
+            "prepare_core": 17.55922621671108,
+            "total": 35.33655925277618
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 512,
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 512,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 17.55922621671108,
+            "convert": 0.0,
+            "kv_update": 19.527999684214592,
+            "prepare_core": 17.55922621671108,
+            "total": 37.087225900925674
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 512,
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 512,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 16.587045085140208,
+            "convert": 10.69866648564736,
+            "kv_update": 19.527999684214592,
+            "prepare_core": 27.28571157078757,
+            "total": 46.81371125500216
+          },
+          "schedule": {
+            "grid": [
+              1,
+              2,
+              256
+            ],
+            "workers": 512,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 512,
+            "max_depth": 1,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        2,
+        1536
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 28.066569098148648,
+            "convert": 0.0,
+            "kv_update": 8.122666894147793,
+            "prepare_core": 28.066569098148648,
+            "total": 36.18923599229644
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 24,
+            "grid": [
+              26,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 168,
+            "max_serial_tiles": 12,
+            "query_blocks_per_head": 6
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 28.066569098148648,
+            "convert": 0.0,
+            "kv_update": 8.859999788304169,
+            "prepare_core": 28.066569098148648,
+            "total": 36.92656888645281
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 24,
+            "grid": [
+              26,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 168,
+            "max_serial_tiles": 12,
+            "query_blocks_per_head": 6
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 24.325678066475,
+            "convert": 6.867999987055858,
+            "kv_update": 8.859999788304169,
+            "prepare_core": 31.193678053530856,
+            "total": 40.053677841835025
+          },
+          "schedule": {
+            "grid": [
+              6,
+              2,
+              2
+            ],
+            "workers": 24,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 168,
+            "max_depth": 12,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        256,
+        2,
+        256
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 37.75182193624054,
+            "convert": 0.0,
+            "kv_update": 208.25999975204468,
+            "prepare_core": 37.75182193624054,
+            "total": 246.0118216882852
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 512,
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 1024,
+            "max_serial_tiles": 2,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 37.75182193624054,
+            "convert": 0.0,
+            "kv_update": 213.6320024728775,
+            "prepare_core": 37.75182193624054,
+            "total": 251.38382440911803
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 512,
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 1024,
+            "max_serial_tiles": 2,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 32.6431359670514,
+            "convert": 70.4440027475357,
+            "kv_update": 213.6320024728775,
+            "prepare_core": 103.0871387145871,
+            "total": 316.71914118746463
+          },
+          "schedule": {
+            "grid": [
+              1,
+              2,
+              256
+            ],
+            "workers": 512,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 1024,
+            "max_depth": 2,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        2,
+        16384
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 234.75792715124052,
+            "convert": 0.0,
+            "kv_update": 33.211998641490936,
+            "prepare_core": 234.75792715124052,
+            "total": 267.9699257927315
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 128,
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 8320,
+            "max_serial_tiles": 128,
+            "query_blocks_per_head": 64
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 234.75792715124052,
+            "convert": 0.0,
+            "kv_update": 36.6239994764328,
+            "prepare_core": 234.75792715124052,
+            "total": 271.38192662767335
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 128,
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 8320,
+            "max_serial_tiles": 128,
+            "query_blocks_per_head": 64
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 202.90466337355497,
+            "convert": 17.287999391555786,
+            "kv_update": 36.6239994764328,
+            "prepare_core": 220.19266276511075,
+            "total": 256.81666224154355
+          },
+          "schedule": {
+            "grid": [
+              64,
+              2,
+              1
+            ],
+            "workers": 128,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 8320,
+            "max_depth": 128,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        16,
+        2,
+        6144
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 331.79323943135944,
+            "convert": 0.0,
+            "kv_update": 312.53400444984436,
+            "prepare_core": 331.79323943135944,
+            "total": 644.3272438812038
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 768,
+            "grid": [
+              798,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 19200,
+            "max_serial_tiles": 48,
+            "query_blocks_per_head": 24
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 331.79323943135944,
+            "convert": 0.0,
+            "kv_update": 321.2439939379692,
+            "prepare_core": 331.79323943135944,
+            "total": 653.0372333693286
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 768,
+            "grid": [
+              798,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 19200,
+            "max_serial_tiles": 48,
+            "query_blocks_per_head": 24
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 272.83979466923523,
+            "convert": 101.81999951601028,
+            "kv_update": 321.2439939379692,
+            "prepare_core": 374.6597941852455,
+            "total": 695.9037881232148
+          },
+          "schedule": {
+            "grid": [
+              24,
+              2,
+              16
+            ],
+            "workers": 768,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 19200,
+            "max_depth": 48,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        4,
+        32
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 7.21154605914196,
+            "convert": 0.0,
+            "kv_update": 4.248000215739012,
+            "prepare_core": 7.21154605914196,
+            "total": 11.45954627488097
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 128,
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 128,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 7.21154605914196,
+            "convert": 0.0,
+            "kv_update": 4.619999788701534,
+            "prepare_core": 7.21154605914196,
+            "total": 11.831545847843493
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 128,
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 128,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 7.176047841918836,
+            "convert": 6.331999941418569,
+            "kv_update": 4.619999788701534,
+            "prepare_core": 13.508047783337403,
+            "total": 18.128047572038938
+          },
+          "schedule": {
+            "grid": [
+              1,
+              4,
+              32
+            ],
+            "workers": 128,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 128,
+            "max_depth": 1,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        128,
+        4,
+        128
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 20.927010067809196,
+            "convert": 0.0,
+            "kv_update": 33.211998641490936,
+            "prepare_core": 20.927010067809196,
+            "total": 54.13900870930013
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 512,
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 512,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 20.927010067809196,
+            "convert": 0.0,
+            "kv_update": 36.6239994764328,
+            "prepare_core": 20.927010067809196,
+            "total": 57.55100954424199
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 512,
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 512,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 21.932985140663536,
+            "convert": 37.23999857902527,
+            "kv_update": 36.6239994764328,
+            "prepare_core": 59.1729837196888,
+            "total": 95.7969831961216
+          },
+          "schedule": {
+            "grid": [
+              1,
+              4,
+              128
+            ],
+            "workers": 512,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 512,
+            "max_depth": 1,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        4,
+        256
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 10.112880136816216,
+            "convert": 0.0,
+            "kv_update": 2.8440000023692846,
+            "prepare_core": 10.112880136816216,
+            "total": 12.9568801391855
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 4,
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 8,
+            "max_serial_tiles": 2,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 10.112880136816216,
+            "convert": 0.0,
+            "kv_update": 2.831999910995364,
+            "prepare_core": 10.112880136816216,
+            "total": 12.94488004781158
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 4,
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 8,
+            "max_serial_tiles": 2,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 8.62388791374052,
+            "convert": 5.561333304891984,
+            "kv_update": 2.831999910995364,
+            "prepare_core": 14.185221218632503,
+            "total": 17.017221129627867
+          },
+          "schedule": {
+            "grid": [
+              1,
+              4,
+              1
+            ],
+            "workers": 4,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 8,
+            "max_depth": 2,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        16,
+        4,
+        1024
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 40.01527128198919,
+            "convert": 0.0,
+            "kv_update": 33.211998641490936,
+            "prepare_core": 40.01527128198919,
+            "total": 73.22726992348012
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 256,
+            "grid": [
+              316,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 1280,
+            "max_serial_tiles": 8,
+            "query_blocks_per_head": 4
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 40.01527128198919,
+            "convert": 0.0,
+            "kv_update": 36.6239994764328,
+            "prepare_core": 40.01527128198919,
+            "total": 76.63927075842199
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 256,
+            "grid": [
+              316,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 1280,
+            "max_serial_tiles": 8,
+            "query_blocks_per_head": 4
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 32.663438124199125,
+            "convert": 37.23999857902527,
+            "kv_update": 36.6239994764328,
+            "prepare_core": 69.9034367032244,
+            "total": 106.5274361796572
+          },
+          "schedule": {
+            "grid": [
+              4,
+              4,
+              16
+            ],
+            "workers": 256,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 1280,
+            "max_depth": 8,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        4,
+        4096
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 62.799261219391894,
+            "convert": 0.0,
+            "kv_update": 10.060000233352184,
+            "prepare_core": 62.799261219391894,
+            "total": 72.85926145274408
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 64,
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 1088,
+            "max_serial_tiles": 32,
+            "query_blocks_per_head": 16
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 62.799261219391894,
+            "convert": 0.0,
+            "kv_update": 10.979999788105488,
+            "prepare_core": 62.799261219391894,
+            "total": 73.77926100749738
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 64,
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 1088,
+            "max_serial_tiles": 32,
+            "query_blocks_per_head": 16
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 55.362782179509914,
+            "convert": 10.69866648564736,
+            "kv_update": 10.979999788105488,
+            "prepare_core": 66.06144866515727,
+            "total": 77.04144845326276
+          },
+          "schedule": {
+            "grid": [
+              16,
+              4,
+              1
+            ],
+            "workers": 64,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 1088,
+            "max_depth": 32,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        4,
+        6144
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 100.97471339356485,
+            "convert": 0.0,
+            "kv_update": 25.49466583877802,
+            "prepare_core": 100.97471339356485,
+            "total": 126.46937923234287
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 192,
+            "grid": [
+              196,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 4800,
+            "max_serial_tiles": 48,
+            "query_blocks_per_head": 24
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 100.97471339356485,
+            "convert": 0.0,
+            "kv_update": 28.075999580323696,
+            "prepare_core": 100.97471339356485,
+            "total": 129.05071297388855
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 192,
+            "grid": [
+              196,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 4800,
+            "max_serial_tiles": 48,
+            "query_blocks_per_head": 24
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 105.3994825398838,
+            "convert": 27.263998985290527,
+            "kv_update": 28.075999580323696,
+            "prepare_core": 132.66348152517435,
+            "total": 160.73948110549804
+          },
+          "schedule": {
+            "grid": [
+              24,
+              4,
+              2
+            ],
+            "workers": 192,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 4800,
+            "max_depth": 48,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        16,
+        8,
+        16
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 7.071221732012872,
+            "convert": 0.0,
+            "kv_update": 2.8440000023692846,
+            "prepare_core": 7.071221732012872,
+            "total": 9.915221734382158
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 128,
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 128,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 7.071221732012872,
+            "convert": 0.0,
+            "kv_update": 2.831999910995364,
+            "prepare_core": 7.071221732012872,
+            "total": 9.903221643008237
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 128,
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 128,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 6.953300339605364,
+            "convert": 5.795999895781279,
+            "kv_update": 2.831999910995364,
+            "prepare_core": 12.749300235386642,
+            "total": 15.581300146382006
+          },
+          "schedule": {
+            "grid": [
+              1,
+              8,
+              16
+            ],
+            "workers": 128,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 128,
+            "max_depth": 1,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        8,
+        32
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 10.443127688805541,
+            "convert": 0.0,
+            "kv_update": 4.248000215739012,
+            "prepare_core": 10.443127688805541,
+            "total": 14.691127904544553
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 256,
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 256,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 10.443127688805541,
+            "convert": 0.0,
+            "kv_update": 4.619999788701534,
+            "prepare_core": 10.443127688805541,
+            "total": 15.063127477507075
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 256,
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 256,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 10.474256658470104,
+            "convert": 7.404000032693148,
+            "kv_update": 4.619999788701534,
+            "prepare_core": 17.87825669116325,
+            "total": 22.498256479864786
+          },
+          "schedule": {
+            "grid": [
+              1,
+              8,
+              32
+            ],
+            "workers": 256,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 256,
+            "max_depth": 1,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        8,
+        2048
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 35.51232121286216,
+            "convert": 0.0,
+            "kv_update": 6.185333554943402,
+            "prepare_core": 35.51232121286216,
+            "total": 41.69765476780557
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 64,
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 576,
+            "max_serial_tiles": 16,
+            "query_blocks_per_head": 8
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 35.51232121286216,
+            "convert": 0.0,
+            "kv_update": 6.7399997885028515,
+            "prepare_core": 35.51232121286216,
+            "total": 42.25232100136501
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 64,
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 576,
+            "max_serial_tiles": 16,
+            "query_blocks_per_head": 8
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 30.980523293715322,
+            "convert": 10.69866648564736,
+            "kv_update": 6.7399997885028515,
+            "prepare_core": 41.67918977936268,
+            "total": 48.41918956786553
+          },
+          "schedule": {
+            "grid": [
+              8,
+              8,
+              1
+            ],
+            "workers": 64,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 576,
+            "max_depth": 16,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        128,
+        8,
+        256
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 67.01253055618108,
+            "convert": 0.0,
+            "kv_update": 73.21999967098236,
+            "prepare_core": 67.01253055618108,
+            "total": 140.23253022716344
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 1024,
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 2048,
+            "max_serial_tiles": 2,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 67.01253055618108,
+            "convert": 0.0,
+            "kv_update": 70.41600346565247,
+            "prepare_core": 67.01253055618108,
+            "total": 137.42853402183354
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 1024,
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 2048,
+            "max_serial_tiles": 2,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 54.9557360420028,
+            "convert": 133.19599628448486,
+            "kv_update": 70.41600346565247,
+            "prepare_core": 188.15173232648766,
+            "total": 258.5677357921401
+          },
+          "schedule": {
+            "grid": [
+              1,
+              8,
+              128
+            ],
+            "workers": 1024,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 2048,
+            "max_depth": 2,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        8,
+        4096
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 65.04572282648378,
+            "convert": 0.0,
+            "kv_update": 10.060000233352184,
+            "prepare_core": 65.04572282648378,
+            "total": 75.10572305983597
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 128,
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 2176,
+            "max_serial_tiles": 32,
+            "query_blocks_per_head": 16
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 65.04572282648378,
+            "convert": 0.0,
+            "kv_update": 10.979999788105488,
+            "prepare_core": 65.04572282648378,
+            "total": 76.02572261458927
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 128,
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 2176,
+            "max_serial_tiles": 32,
+            "query_blocks_per_head": 16
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 56.31857565601983,
+            "convert": 17.287999391555786,
+            "kv_update": 10.979999788105488,
+            "prepare_core": 73.60657504757562,
+            "total": 84.5865748356811
+          },
+          "schedule": {
+            "grid": [
+              16,
+              8,
+              1
+            ],
+            "workers": 128,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 2176,
+            "max_depth": 32,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        4,
+        8,
+        3072
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 101.19317200356217,
+            "convert": 0.0,
+            "kv_update": 25.49466583877802,
+            "prepare_core": 101.19317200356217,
+            "total": 126.68783784234019
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 384,
+            "grid": [
+              408,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 4992,
+            "max_serial_tiles": 24,
+            "query_blocks_per_head": 12
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 101.19317200356217,
+            "convert": 0.0,
+            "kv_update": 28.075999580323696,
+            "prepare_core": 101.19317200356217,
+            "total": 129.26917158388585
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 384,
+            "grid": [
+              408,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 4992,
+            "max_serial_tiles": 24,
+            "query_blocks_per_head": 12
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 89.97291675251626,
+            "convert": 53.84200066328049,
+            "kv_update": 28.075999580323696,
+            "prepare_core": 143.81491741579674,
+            "total": 171.89091699612044
+          },
+          "schedule": {
+            "grid": [
+              12,
+              8,
+              4
+            ],
+            "workers": 384,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 4992,
+            "max_depth": 24,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        8,
+        16,
+        64
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 7.492194713400136,
+            "convert": 0.0,
+            "kv_update": 3.312000073492527,
+            "prepare_core": 7.492194713400136,
+            "total": 10.804194786892662
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 128,
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 128,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 7.492194713400136,
+            "convert": 0.0,
+            "kv_update": 3.4279998702307544,
+            "prepare_core": 7.492194713400136,
+            "total": 10.92019458363089
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 128,
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 128,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 7.62154284654578,
+            "convert": 7.404000032693148,
+            "kv_update": 3.4279998702307544,
+            "prepare_core": 15.025542879238927,
+            "total": 18.45354274946968
+          },
+          "schedule": {
+            "grid": [
+              1,
+              16,
+              8
+            ],
+            "workers": 128,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 128,
+            "max_depth": 1,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        16,
+        16,
+        16
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 10.162479034547365,
+            "convert": 0.0,
+            "kv_update": 2.8440000023692846,
+            "prepare_core": 10.162479034547365,
+            "total": 13.00647903691665
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 256,
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 256,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 10.162479034547365,
+            "convert": 0.0,
+            "kv_update": 2.831999910995364,
+            "prepare_core": 10.162479034547365,
+            "total": 12.99447894554273
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 256,
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 256,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 10.02876165384316,
+            "convert": 6.331999941418569,
+            "kv_update": 2.831999910995364,
+            "prepare_core": 16.360761595261728,
+            "total": 19.192761506257092
+          },
+          "schedule": {
+            "grid": [
+              1,
+              16,
+              16
+            ],
+            "workers": 256,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 256,
+            "max_depth": 1,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        16,
+        1024
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 21.868851209597295,
+            "convert": 0.0,
+            "kv_update": 4.248000215739012,
+            "prepare_core": 21.868851209597295,
+            "total": 26.116851425336307
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 64,
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 320,
+            "max_serial_tiles": 8,
+            "query_blocks_per_head": 4
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 21.868851209597295,
+            "convert": 0.0,
+            "kv_update": 4.619999788701534,
+            "prepare_core": 21.868851209597295,
+            "total": 26.48885099829883
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 64,
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 320,
+            "max_serial_tiles": 8,
+            "query_blocks_per_head": 4
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 18.789393850818026,
+            "convert": 10.69866648564736,
+            "kv_update": 4.619999788701534,
+            "prepare_core": 29.488060336465388,
+            "total": 34.10806012516692
+          },
+          "schedule": {
+            "grid": [
+              4,
+              16,
+              1
+            ],
+            "workers": 64,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 320,
+            "max_depth": 8,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        256,
+        16,
+        256
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 259.0655787968243,
+            "convert": 0.0,
+            "kv_update": 208.25999975204468,
+            "prepare_core": 259.0655787968243,
+            "total": 467.325578548869
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 4096,
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 8192,
+            "max_serial_tiles": 2,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 259.0655787968243,
+            "convert": 0.0,
+            "kv_update": 213.6320024728775,
+            "prepare_core": 259.0655787968243,
+            "total": 472.6975812697018
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 4096,
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 8192,
+            "max_serial_tiles": 2,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 206.73853947261117,
+            "convert": 501.26397609710693,
+            "kv_update": 213.6320024728775,
+            "prepare_core": 708.0025155697181,
+            "total": 921.6345180425956
+          },
+          "schedule": {
+            "grid": [
+              1,
+              16,
+              256
+            ],
+            "workers": 4096,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 8192,
+            "max_depth": 2,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        16,
+        10240
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 749.3502492021216,
+            "convert": 0.0,
+            "kv_update": 43.21399889886379,
+            "prepare_core": 749.3502492021216,
+            "total": 792.5642481009854
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 1280,
+            "grid": [
+              1296,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 52480,
+            "max_serial_tiles": 80,
+            "query_blocks_per_head": 40
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 749.3502492021216,
+            "convert": 0.0,
+            "kv_update": 45.07200047373772,
+            "prepare_core": 749.3502492021216,
+            "total": 794.4222496758593
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 1280,
+            "grid": [
+              1296,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 52480,
+            "max_serial_tiles": 80,
+            "query_blocks_per_head": 40
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 659.4735460941091,
+            "convert": 163.97299617528915,
+            "kv_update": 45.07200047373772,
+            "prepare_core": 823.4465422693983,
+            "total": 868.518542743136
+          },
+          "schedule": {
+            "grid": [
+              40,
+              16,
+              2
+            ],
+            "workers": 1280,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 52480,
+            "max_depth": 80,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        8,
+        16,
+        12288
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 4226.246362610838,
+            "convert": 0.0,
+            "kv_update": 312.53400444984436,
+            "prepare_core": 4226.246362610838,
+            "total": 4538.780367060683
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 6144,
+            "grid": [
+              6256,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 301056,
+            "max_serial_tiles": 96,
+            "query_blocks_per_head": 48
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 4226.246362610838,
+            "convert": 0.0,
+            "kv_update": 321.2439939379692,
+            "prepare_core": 4226.246362610838,
+            "total": 4547.4903565488075
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 6144,
+            "grid": [
+              6256,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 301056,
+            "max_serial_tiles": 96,
+            "query_blocks_per_head": 48
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 3380.8197150750248,
+            "convert": 746.6279864311218,
+            "kv_update": 321.2439939379692,
+            "prepare_core": 4127.447701506147,
+            "total": 4448.691695444116
+          },
+          "schedule": {
+            "grid": [
+              48,
+              16,
+              8
+            ],
+            "workers": 6144,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 301056,
+            "max_depth": 96,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        4,
+        32,
+        64
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 7.492194713400136,
+            "convert": 0.0,
+            "kv_update": 2.8440000023692846,
+            "prepare_core": 7.492194713400136,
+            "total": 10.33619471576942
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 128,
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 128,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 7.492194713400136,
+            "convert": 0.0,
+            "kv_update": 2.831999910995364,
+            "prepare_core": 7.492194713400136,
+            "total": 10.3241946243955
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 128,
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 128,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 7.62154284654578,
+            "convert": 7.404000032693148,
+            "kv_update": 2.831999910995364,
+            "prepare_core": 15.025542879238927,
+            "total": 17.85754279023429
+          },
+          "schedule": {
+            "grid": [
+              1,
+              32,
+              4
+            ],
+            "workers": 128,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 128,
+            "max_depth": 1,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        64,
+        32,
+        32
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 54.53271437154433,
+            "convert": 0.0,
+            "kv_update": 6.185333554943402,
+            "prepare_core": 54.53271437154433,
+            "total": 60.718047926487735
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 2048,
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 2048,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 54.53271437154433,
+            "convert": 0.0,
+            "kv_update": 6.7399997885028515,
+            "prepare_core": 54.53271437154433,
+            "total": 61.27271416004718
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 2048,
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 2048,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 44.29522272396083,
+            "convert": 37.23999857902527,
+            "kv_update": 6.7399997885028515,
+            "prepare_core": 81.5352213029861,
+            "total": 88.27522109148896
+          },
+          "schedule": {
+            "grid": [
+              1,
+              32,
+              64
+            ],
+            "workers": 2048,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 2048,
+            "max_depth": 1,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        4,
+        32,
+        256
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 11.84106020131892,
+            "convert": 0.0,
+            "kv_update": 4.248000215739012,
+            "prepare_core": 11.84106020131892,
+            "total": 16.08906041705793
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 128,
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 256,
+            "max_serial_tiles": 2,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 11.84106020131892,
+            "convert": 0.0,
+            "kv_update": 4.619999788701534,
+            "prepare_core": 11.84106020131892,
+            "total": 16.461059990020452
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 128,
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 256,
+            "max_serial_tiles": 2,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 11.190070562396633,
+            "convert": 17.287999391555786,
+            "kv_update": 4.619999788701534,
+            "prepare_core": 28.47806995395242,
+            "total": 33.098069742653955
+          },
+          "schedule": {
+            "grid": [
+              1,
+              32,
+              4
+            ],
+            "workers": 128,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 256,
+            "max_depth": 2,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        8,
+        32,
+        512
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 49.81116704611892,
+            "convert": 0.0,
+            "kv_update": 10.060000233352184,
+            "prepare_core": 49.81116704611892,
+            "total": 59.8711672794711
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 512,
+            "grid": [
+              736,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 1536,
+            "max_serial_tiles": 4,
+            "query_blocks_per_head": 2
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 49.81116704611892,
+            "convert": 0.0,
+            "kv_update": 10.979999788105488,
+            "prepare_core": 49.81116704611892,
+            "total": 60.791166834224406
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 512,
+            "grid": [
+              736,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 1536,
+            "max_serial_tiles": 4,
+            "query_blocks_per_head": 2
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 37.099050923709065,
+            "convert": 70.4440027475357,
+            "kv_update": 10.979999788105488,
+            "prepare_core": 107.54305367124476,
+            "total": 118.52305345935025
+          },
+          "schedule": {
+            "grid": [
+              2,
+              32,
+              8
+            ],
+            "workers": 512,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 1536,
+            "max_depth": 4,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        32,
+        8192
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 493.3028667197216,
+            "convert": 0.0,
+            "kv_update": 17.7773330360651,
+            "prepare_core": 493.3028667197216,
+            "total": 511.0801997557867
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 1024,
+            "grid": [
+              1024,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 33792,
+            "max_serial_tiles": 64,
+            "query_blocks_per_head": 32
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 493.3028667197216,
+            "convert": 0.0,
+            "kv_update": 19.527999684214592,
+            "prepare_core": 493.3028667197216,
+            "total": 512.8308664039362
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 1024,
+            "grid": [
+              1024,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 33792,
+            "max_serial_tiles": 64,
+            "query_blocks_per_head": 32
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 444.9271061389938,
+            "convert": 133.19599628448486,
+            "kv_update": 19.527999684214592,
+            "prepare_core": 578.1231024234787,
+            "total": 597.6511021076933
+          },
+          "schedule": {
+            "grid": [
+              32,
+              32,
+              1
+            ],
+            "workers": 1024,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 33792,
+            "max_depth": 64,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        32,
+        12288
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 2128.877473722519,
+            "convert": 0.0,
+            "kv_update": 53.21599915623665,
+            "prepare_core": 2128.877473722519,
+            "total": 2182.0934728787556
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 3072,
+            "grid": [
+              3104,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 150528,
+            "max_serial_tiles": 96,
+            "query_blocks_per_head": 48
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 2128.877473722519,
+            "convert": 0.0,
+            "kv_update": 53.52000147104263,
+            "prepare_core": 2128.877473722519,
+            "total": 2182.3974751935616
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 3072,
+            "grid": [
+              3104,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 150528,
+            "max_serial_tiles": 96,
+            "query_blocks_per_head": 48
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 1739.4544252470623,
+            "convert": 378.7839859724045,
+            "kv_update": 53.52000147104263,
+            "prepare_core": 2118.238411219467,
+            "total": 2171.7584126905094
+          },
+          "schedule": {
+            "grid": [
+              48,
+              32,
+              2
+            ],
+            "workers": 3072,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 150528,
+            "max_depth": 96,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        64,
+        128
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 7.434180795908244,
+            "convert": 0.0,
+            "kv_update": 2.6599999982863665,
+            "prepare_core": 7.434180795908244,
+            "total": 10.09418079419461
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 64,
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 64,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 7.434180795908244,
+            "convert": 0.0,
+            "kv_update": 2.655999967828393,
+            "prepare_core": 7.434180795908244,
+            "total": 10.090180763736637
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 64,
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 64,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 7.7844247421998345,
+            "convert": 7.404000032693148,
+            "kv_update": 2.655999967828393,
+            "prepare_core": 15.188424774892983,
+            "total": 17.844424742721376
+          },
+          "schedule": {
+            "grid": [
+              1,
+              64,
+              1
+            ],
+            "workers": 64,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 64,
+            "max_depth": 1,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        4,
+        64,
+        32
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 10.443127688805541,
+            "convert": 0.0,
+            "kv_update": 2.6599999982863665,
+            "prepare_core": 10.443127688805541,
+            "total": 13.103127687091908
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 256,
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 256,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 10.443127688805541,
+            "convert": 0.0,
+            "kv_update": 2.655999967828393,
+            "prepare_core": 10.443127688805541,
+            "total": 13.099127656633934
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 256,
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 256,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 10.474256658470104,
+            "convert": 7.404000032693148,
+            "kv_update": 2.655999967828393,
+            "prepare_core": 17.87825669116325,
+            "total": 20.534256658991644
+          },
+          "schedule": {
+            "grid": [
+              1,
+              64,
+              4
+            ],
+            "workers": 256,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 256,
+            "max_depth": 1,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        64,
+        512
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 15.546329898429729,
+            "convert": 0.0,
+            "kv_update": 3.312000073492527,
+            "prepare_core": 15.546329898429729,
+            "total": 18.858329971922256
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 128,
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 384,
+            "max_serial_tiles": 4,
+            "query_blocks_per_head": 2
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 15.546329898429729,
+            "convert": 0.0,
+            "kv_update": 3.4279998702307544,
+            "prepare_core": 15.546329898429729,
+            "total": 18.974329768660482
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 128,
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 384,
+            "max_serial_tiles": 4,
+            "query_blocks_per_head": 2
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 13.564300071738753,
+            "convert": 17.287999391555786,
+            "kv_update": 3.4279998702307544,
+            "prepare_core": 30.85229946329454,
+            "total": 34.28029933352529
+          },
+          "schedule": {
+            "grid": [
+              2,
+              64,
+              1
+            ],
+            "workers": 128,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 384,
+            "max_depth": 4,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        64,
+        1024
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 896.1709165668541,
+            "convert": 0.0,
+            "kv_update": 73.21999967098236,
+            "prepare_core": 896.1709165668541,
+            "total": 969.3909162378364
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 8192,
+            "grid": [
+              10176,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 40960,
+            "max_serial_tiles": 8,
+            "query_blocks_per_head": 4
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 896.1709165668541,
+            "convert": 0.0,
+            "kv_update": 70.41600346565247,
+            "prepare_core": 896.1709165668541,
+            "total": 966.5869200325066
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 8192,
+            "grid": [
+              10176,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 40960,
+            "max_serial_tiles": 8,
+            "query_blocks_per_head": 4
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 654.851672970272,
+            "convert": 991.9919967651367,
+            "kv_update": 70.41600346565247,
+            "prepare_core": 1646.8436697354086,
+            "total": 1717.259673201061
+          },
+          "schedule": {
+            "grid": [
+              4,
+              64,
+              32
+            ],
+            "workers": 8192,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 40960,
+            "max_depth": 8,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        64,
+        3072
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 175.80685529022432,
+            "convert": 0.0,
+            "kv_update": 8.122666894147793,
+            "prepare_core": 175.80685529022432,
+            "total": 183.9295221843721
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 768,
+            "grid": [
+              768,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 9984,
+            "max_serial_tiles": 24,
+            "query_blocks_per_head": 12
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 175.80685529022432,
+            "convert": 0.0,
+            "kv_update": 8.859999788304169,
+            "prepare_core": 175.80685529022432,
+            "total": 184.6668550785285
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 768,
+            "grid": [
+              768,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 9984,
+            "max_serial_tiles": 24,
+            "query_blocks_per_head": 12
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 153.3363635949325,
+            "convert": 101.81999951601028,
+            "kv_update": 8.859999788304169,
+            "prepare_core": 255.15636311094278,
+            "total": 264.01636289924693
+          },
+          "schedule": {
+            "grid": [
+              12,
+              64,
+              1
+            ],
+            "workers": 768,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 9984,
+            "max_depth": 24,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        64,
+        10240
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 2969.1268857955865,
+            "convert": 0.0,
+            "kv_update": 43.21399889886379,
+            "prepare_core": 2969.1268857955865,
+            "total": 3012.3408846944503
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 5120,
+            "grid": [
+              5184,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 209920,
+            "max_serial_tiles": 80,
+            "query_blocks_per_head": 40
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 2969.1268857955865,
+            "convert": 0.0,
+            "kv_update": 45.07200047373772,
+            "prepare_core": 2969.1268857955865,
+            "total": 3014.1988862693242
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 5120,
+            "grid": [
+              5184,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 209920,
+            "max_serial_tiles": 80,
+            "query_blocks_per_head": 40
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 2394.3291762711365,
+            "convert": 623.9459812641144,
+            "kv_update": 45.07200047373772,
+            "prepare_core": 3018.275157535251,
+            "total": 3063.3471580089886
+          },
+          "schedule": {
+            "grid": [
+              40,
+              64,
+              2
+            ],
+            "workers": 5120,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 209920,
+            "max_depth": 80,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        128,
+        128
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 8.053492021916488,
+            "convert": 0.0,
+            "kv_update": 2.6599999982863665,
+            "prepare_core": 8.053492021916488,
+            "total": 10.713492020202855
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 128,
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 128,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 8.053492021916488,
+            "convert": 0.0,
+            "kv_update": 2.655999967828393,
+            "prepare_core": 8.053492021916488,
+            "total": 10.709491989744881
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 128,
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 128,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 8.512532855799668,
+            "convert": 10.69866648564736,
+            "kv_update": 2.655999967828393,
+            "prepare_core": 19.211199341447028,
+            "total": 21.86719930927542
+          },
+          "schedule": {
+            "grid": [
+              1,
+              128,
+              1
+            ],
+            "workers": 128,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 128,
+            "max_depth": 1,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        128,
+        16
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 101.24802111405785,
+            "convert": 0.0,
+            "kv_update": 3.312000073492527,
+            "prepare_core": 101.24802111405785,
+            "total": 104.56002118755038
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 4096,
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 4096,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 101.24802111405785,
+            "convert": 0.0,
+            "kv_update": 3.4279998702307544,
+            "prepare_core": 101.24802111405785,
+            "total": 104.6760209842886
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 1,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 4096,
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 4096,
+            "max_serial_tiles": 1,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 77.10105714209055,
+            "convert": 37.23999857902527,
+            "kv_update": 3.4279998702307544,
+            "prepare_core": 114.34105572111582,
+            "total": 117.76905559134657
+          },
+          "schedule": {
+            "grid": [
+              1,
+              128,
+              32
+            ],
+            "workers": 4096,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 4096,
+            "max_depth": 1,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        128,
+        256
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 11.84106020131892,
+            "convert": 0.0,
+            "kv_update": 2.8440000023692846,
+            "prepare_core": 11.84106020131892,
+            "total": 14.685060203688204
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 128,
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 256,
+            "max_serial_tiles": 2,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 11.84106020131892,
+            "convert": 0.0,
+            "kv_update": 2.831999910995364,
+            "prepare_core": 11.84106020131892,
+            "total": 14.673060112314284
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 128,
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "mode": "static_persistent",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 256,
+            "max_serial_tiles": 2,
+            "query_blocks_per_head": 1
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 11.190070562396633,
+            "convert": 17.287999391555786,
+            "kv_update": 2.831999910995364,
+            "prepare_core": 28.47806995395242,
+            "total": 31.310069864947785
+          },
+          "schedule": {
+            "grid": [
+              1,
+              128,
+              1
+            ],
+            "workers": 128,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 256,
+            "max_depth": 2,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        16,
+        128,
+        1024
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 896.1709165668541,
+            "convert": 0.0,
+            "kv_update": 33.211998641490936,
+            "prepare_core": 896.1709165668541,
+            "total": 929.382915208345
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 8192,
+            "grid": [
+              10112,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 40960,
+            "max_serial_tiles": 8,
+            "query_blocks_per_head": 4
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 896.1709165668541,
+            "convert": 0.0,
+            "kv_update": 36.6239994764328,
+            "prepare_core": 896.1709165668541,
+            "total": 932.7949160432869
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 8192,
+            "grid": [
+              10112,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 40960,
+            "max_serial_tiles": 8,
+            "query_blocks_per_head": 4
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 654.851672970272,
+            "convert": 991.9919967651367,
+            "kv_update": 36.6239994764328,
+            "prepare_core": 1646.8436697354086,
+            "total": 1683.4676692118414
+          },
+          "schedule": {
+            "grid": [
+              4,
+              128,
+              16
+            ],
+            "workers": 8192,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 40960,
+            "max_depth": 8,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        128,
+        8192
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 1947.6930580184865,
+            "convert": 0.0,
+            "kv_update": 17.7773330360651,
+            "prepare_core": 1947.6930580184865,
+            "total": 1965.4703910545516
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 4096,
+            "grid": [
+              4096,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 135168,
+            "max_serial_tiles": 64,
+            "query_blocks_per_head": 32
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 1947.6930580184865,
+            "convert": 0.0,
+            "kv_update": 19.527999684214592,
+            "prepare_core": 1947.6930580184865,
+            "total": 1967.221057702701
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 4096,
+            "grid": [
+              4096,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 135168,
+            "max_serial_tiles": 64,
+            "query_blocks_per_head": 32
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 1578.2124990656753,
+            "convert": 501.26397609710693,
+            "kv_update": 19.527999684214592,
+            "prepare_core": 2079.476475162782,
+            "total": 2099.004474846997
+          },
+          "schedule": {
+            "grid": [
+              32,
+              128,
+              1
+            ],
+            "workers": 4096,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 135168,
+            "max_depth": 64,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        128,
+        4096
+      ],
+      "forecast": {
+        "bf16": {
+          "us": {
+            "core": 1092.0311599381812,
+            "convert": 0.0,
+            "kv_update": 17.7773330360651,
+            "prepare_core": 1092.0311599381812,
+            "total": 1109.8084929742463
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 4096,
+            "grid": [
+              4224,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 69632,
+            "max_serial_tiles": 32,
+            "query_blocks_per_head": 16
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_cache": {
+          "us": {
+            "core": 1092.0311599381812,
+            "convert": 0.0,
+            "kv_update": 19.527999684214592,
+            "prepare_core": 1092.0311599381812,
+            "total": 1111.5591596223958
+          },
+          "schedule": {
+            "status": "source_derived",
+            "q_tile": 128,
+            "q_stages": 2,
+            "token_tile": 128,
+            "splits": 1,
+            "workers": 4096,
+            "grid": [
+              4224,
+              1,
+              1
+            ],
+            "mode": "single_tile_varlen",
+            "prepare_grid": null,
+            "combine_grid": null,
+            "causal_k_tiles": 69632,
+            "max_serial_tiles": 32,
+            "query_blocks_per_head": 16
+          },
+          "core_profile": "8116773c713b8550df3c4e94ca5a2c6a9b684fdbedd0e8a3ee8d5d38de5e8de3"
+        },
+        "fp8_compute": {
+          "us": {
+            "core": 866.3001737319671,
+            "convert": 501.26397609710693,
+            "kv_update": 19.527999684214592,
+            "prepare_core": 1367.564149829074,
+            "total": 1387.0921495132886
+          },
+          "schedule": {
+            "grid": [
+              16,
+              128,
+              2
+            ],
+            "workers": 4096,
+            "q_tile": 256,
+            "kv_tile": 128,
+            "issued_kv_tiles": 69632,
+            "max_depth": 32,
+            "splits": 1
+          },
+          "core_profile": "ee7346c99781079be7b0ef1ddf14b8c242e72b41ed01a91be005c22d796bc0be"
+        }
+      }
+    }
+  ],
+  "id": "fefdb94161088ad3adb46fa6e938f7affb4e89acdae6ff775e162cc200e91e05"
+}

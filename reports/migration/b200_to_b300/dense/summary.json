@@ -1,0 +1,589 @@
+{
+  "specs": [
+    {
+      "sku": "b200",
+      "sources": {
+        "nominal_hbm_and_bf16": "B200/B300 transfer specification (b300_specs.json)",
+        "dense_fp8": [
+          "aiconfigurator/src/aiconfigurator/systems/b200_sxm.yaml",
+          "aiconfigurator/src/aiconfigurator/systems/b300_sxm.yaml"
+        ],
+        "dense_nvfp4": "https://resources.nvidia.com/en-us-gpu-resources/blackwell-ultra-datasheet",
+        "inventory": "device.json / hardware in the calibration input directory (default: data/raw/b200/calibration)",
+        "tmem_columns_per_sm": "fixed kernel SM100 capacity model"
+      },
+      "compute": {
+        "dense_flops_per_s": {
+          "bf16": 2250000000000000,
+          "fp8": 4500000000000000,
+          "nvfp4": 9000000000000000
+        },
+        "sm_count": 148,
+        "limits": {
+          "compute_major": 10,
+          "compute_minor": 0,
+          "max_blocks_per_sm": 32,
+          "max_threads_per_sm": 2048
+        }
+      },
+      "on_chip": {
+        "l2_bytes": 132644864,
+        "tmem_columns_per_sm": 512,
+        "limits": {
+          "registers_per_sm": 65536,
+          "smem_per_block": 232448,
+          "smem_per_sm": 233472
+        }
+      },
+      "hbm": {
+        "nominal_bytes_per_s": 7700000000000,
+        "capacity_bytes": 191495471104
+      },
+      "name": "NVIDIA B200",
+      "inventory": {
+        "role": "inventory",
+        "driver": 13020,
+        "runtime": 13000
+      }
+    },
+    {
+      "sku": "b300",
+      "sources": {
+        "nominal_hbm_and_bf16": "B200/B300 transfer specification (b300_specs.json)",
+        "dense_fp8": [
+          "aiconfigurator/src/aiconfigurator/systems/b200_sxm.yaml",
+          "aiconfigurator/src/aiconfigurator/systems/b300_sxm.yaml"
+        ],
+        "dense_nvfp4": "https://resources.nvidia.com/en-us-gpu-resources/blackwell-ultra-datasheet",
+        "target_inventory": "https://raw.githubusercontent.com/NVIDIA/trt-samples-for-hackathon-cn/fe36094390a4c9293e0ed398dbb29ac336853ffa/cookbook/90-Misc/DeviceInfo/output/b300.txt"
+      },
+      "compute": {
+        "dense_flops_per_s": {
+          "bf16": 2250000000000000,
+          "fp8": 4500000000000000,
+          "nvfp4": 14000000000000000
+        },
+        "sm_count": 148
+      },
+      "on_chip": {
+        "l2_bytes": 132644864
+      },
+      "hbm": {
+        "nominal_bytes_per_s": 7750000000000
+      },
+      "name": "NVIDIA B300 SXM6 AC"
+    }
+  ],
+  "evaluator_sha256": "061c782f5b97c75a6ff3fb272dba061d054cf30fe7e4ae7e4f91f34436b10bc9",
+  "source_solver_sha256": {
+    "attention_sim.vllm_b200": "92e1bd7e1ff5bb09079c2abc8d15022df01e3bfdf0ef2d18ff764fdd9e71e207",
+    "attention_sim.fp8_kv": "617d6a195422ccdb973066ce8afa5723f3ff3637db5166dc4ec38a1134239a59",
+    "attention_sim.grouped_merge": "ecd4aaa84f5ccabf4ff644b08336bca4ad31f759097696d70d2bf33491c5a7d0",
+    "attention_sim.paired_split": "b0c564f3f69088d0698ad12ffeb392c9d42fabc53c75628908f317abc25b4e0a",
+    "attention_sim.page_pipeline": "2bab818f868ca944bf90112552eec75ab9afaee31844e01ccda4a72b9c1744fd"
+  },
+  "target_capacity": 288400343040,
+  "scenario_profile_ids": [
+    [
+      "e8e6682c7284322efbdce66b1d2c47fb2950b9c9aebe23820042f0bd1d31fb65",
+      "c86575051a51db31114b9df19b01193cce1f604384b21e4acb45621b0f5c9516",
+      "b6e161933b4775de0b46053c9a50ea777a716773c0e5e39066687d96f79cbca1",
+      "a17412dc24c48fe719c2e53eacfc46198198322b36767fd7e2d23f21e21792f9",
+      "283d6d63c5a343955c76337e95060a19b45d8526b6e79513d53e116969063f2d",
+      "0444aae35f0324fc078cda56029fedf4f88ba82ffd4f5b75f30483ce6dc00729"
+    ],
+    [
+      "f46035e025308a44540f84382d88214985630a427ed29674ea47d4f60cb436b5",
+      "8c52762fdd11ce6da3c77730c23a5661da690391839376ca88bbbc26d52ba104",
+      "fddaf25f6582c010235b3e3d9d59870366ba18700b7c0849e43660f15bc7d38a",
+      "afa8c8d1c1e2da2f5ad46c21b801db3f9f58b3e8f20f9596be3e9d43632c13c1",
+      "e1b7cc8e34293fcbf3b8db37ccec6fea579bc08174c354510f21cecc1937f85f",
+      "09f4fb6cdb038f91a64bd16c1b1e9baa76361b0d16257357400f8c17fb6ecf25"
+    ]
+  ],
+  "archive_sha256": [
+    {
+      "context": "e91cf72ac82f1605367203c1aed86750234d49fd2633befb7d9e364db8f44a76",
+      "generation": "2a8405b0736f442d4f931499546f1864d3fe5e7361068b06ac13dc83ded2bb55"
+    },
+    {
+      "context": "e83d02034e362b07460403657b30aeb0143344739760aa3fc6b25462e336e1b7",
+      "generation": "1b038a3ef0f9de49e831148a649de8a75c955f2507815491e6b34dec99fd9daa"
+    }
+  ],
+  "skipped": {},
+  "filtered_before_scoring": [
+    {
+      "context": 27200,
+      "generation": 34336
+    },
+    {
+      "context": 27200,
+      "generation": 34336
+    }
+  ],
+  "in_scope_rows": [
+    50254,
+    48978
+  ],
+  "paired_archive_rows": 48978,
+  "measured_speedups": {
+    "context/bfloat16": 1.1325494771110995,
+    "context/fp8": 1.1682539287034517,
+    "generation/bfloat16": 1.0295893154357434,
+    "generation/fp8": 1.0414784698579924
+  },
+  "groups": {
+    "all": {
+      "n": 48978,
+      "source_ape": [
+        8.628739047843037,
+        18.620785172891633
+      ],
+      "target_ape": [
+        10.083024277670543,
+        25.77645156872585
+      ],
+      "speedup_ape": [
+        8.847802605450493,
+        18.066964221349284
+      ],
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.096168479383587,
+      "target_signed_error_median_pct": 8.20790289358797
+    },
+    "context/bfloat16": {
+      "n": 11288,
+      "source_ape": [
+        8.643810504727561,
+        17.49382446541488
+      ],
+      "target_ape": [
+        8.581407795724738,
+        26.38952798676801
+      ],
+      "speedup_ape": [
+        11.734043543541045,
+        18.180446683719808
+      ],
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.1325494771110995,
+      "target_signed_error_median_pct": 6.610721300744471
+    },
+    "kernel/decode/bfloat16": {
+      "n": 14061,
+      "source_ape": [
+        8.66124940927202,
+        20.580306725365315
+      ],
+      "target_ape": [
+        11.587308668159924,
+        25.976744518796167
+      ],
+      "speedup_ape": [
+        3.4058695128542094,
+        14.371251501955228
+      ],
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.0299328183324332,
+      "target_signed_error_median_pct": 9.391284113621978
+    },
+    "context/bfloat16/MHA": {
+      "n": 2244,
+      "source_ape": [
+        8.846658926857154,
+        19.82658688867554
+      ],
+      "target_ape": [
+        10.441179071561386,
+        23.09911006695878
+      ],
+      "speedup_ape": [
+        8.834668929128842,
+        16.08789923909592
+      ],
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.0958375191294363,
+      "target_signed_error_median_pct": 5.564607488085915
+    },
+    "context/fp8": {
+      "n": 11288,
+      "source_ape": [
+        8.982079567266599,
+        18.87491559219991
+      ],
+      "target_ape": [
+        10.120287035880065,
+        39.48365068630924
+      ],
+      "speedup_ape": [
+        14.40389066163485,
+        23.49032882499134
+      ],
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.1682539287034517,
+      "target_signed_error_median_pct": 9.581514862173934
+    },
+    "kernel/decode/fp8": {
+      "n": 14061,
+      "source_ape": [
+        7.932212357706203,
+        17.192824990055378
+      ],
+      "target_ape": [
+        9.837654291438103,
+        20.32818530207141
+      ],
+      "speedup_ape": [
+        4.175823979010462,
+        15.794674177312606
+      ],
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.0407331509572375,
+      "target_signed_error_median_pct": 7.277363790057434
+    },
+    "context/fp8/MHA": {
+      "n": 2244,
+      "source_ape": [
+        6.858626200493978,
+        16.434107363033153
+      ],
+      "target_ape": [
+        9.589438626608683,
+        27.65630013429567
+      ],
+      "speedup_ape": [
+        10.352734387105382,
+        18.930867410588352
+      ],
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.115447928480553,
+      "target_signed_error_median_pct": 9.202256149459508
+    },
+    "kernel/prefill/bfloat16": {
+      "n": 10428,
+      "source_ape": [
+        8.878604674099622,
+        17.518568392668644
+      ],
+      "target_ape": [
+        8.661422633657711,
+        27.085865219119594
+      ],
+      "speedup_ape": [
+        12.050964244162838,
+        18.337057881555918
+      ],
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.136829532131415,
+      "target_signed_error_median_pct": 6.769227082997054
+    },
+    "kernel/prefill/fp8": {
+      "n": 10428,
+      "source_ape": [
+        9.216137054613721,
+        19.159786034930118
+      ],
+      "target_ape": [
+        10.300566646039922,
+        41.68451453070737
+      ],
+      "speedup_ape": [
+        14.779035000080409,
+        23.798924431102048
+      ],
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.1734201789852627,
+      "target_signed_error_median_pct": 9.959999943595355
+    },
+    "local128/context/bfloat16": {
+      "n": 64,
+      "source_ape": [
+        8.199780604076073,
+        17.566474259956816
+      ],
+      "target_ape": [
+        7.8387291287429886,
+        18.673650625173536
+      ],
+      "speedup_ape": [
+        10.12209725550951,
+        15.51650074829479
+      ],
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.1126209283940312,
+      "target_signed_error_median_pct": 7.125959583469621
+    },
+    "local128/context/fp8": {
+      "n": 64,
+      "source_ape": [
+        6.897617373923865,
+        16.769541001095323
+      ],
+      "target_ape": [
+        9.26301388227544,
+        21.50685935325496
+      ],
+      "speedup_ape": [
+        13.086350324610724,
+        19.40044212468794
+      ],
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.1505678395878647,
+      "target_signed_error_median_pct": 8.825478017971289
+    },
+    "context/bfloat16/MQA": {
+      "n": 2856,
+      "source_ape": [
+        8.759645367752672,
+        16.956193299010096
+      ],
+      "target_ape": [
+        8.417117467817924,
+        27.84150943418424
+      ],
+      "speedup_ape": [
+        12.624155333352782,
+        18.929053020718545
+      ],
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.144381533376949,
+      "target_signed_error_median_pct": 7.248588760958996
+    },
+    "context/fp8/MQA": {
+      "n": 2856,
+      "source_ape": [
+        10.220811400824314,
+        19.782568558454443
+      ],
+      "target_ape": [
+        9.89413169026901,
+        43.10051321615103
+      ],
+      "speedup_ape": [
+        16.35809041377536,
+        25.243085276352232
+      ],
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.1955334603043306,
+      "target_signed_error_median_pct": 8.934855959336097
+    },
+    "context/bfloat16/GQA": {
+      "n": 6188,
+      "source_ape": [
+        8.502748356949507,
+        16.79686848193283
+      ],
+      "target_ape": [
+        7.967616357284224,
+        26.46968800107459
+      ],
+      "speedup_ape": [
+        12.184902655512374,
+        18.27170046400087
+      ],
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.1385322532558804,
+      "target_signed_error_median_pct": 6.61325539263744
+    },
+    "context/fp8/GQA": {
+      "n": 6188,
+      "source_ape": [
+        9.333887493503246,
+        19.16430991447645
+      ],
+      "target_ape": [
+        10.48023526215346,
+        42.1547422386022
+      ],
+      "speedup_ape": [
+        14.880579870418277,
+        23.70596702799743
+      ],
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.174800893031069,
+      "target_signed_error_median_pct": 9.93017189140366
+    },
+    "generation/bfloat16": {
+      "n": 13201,
+      "source_ape": [
+        8.980128446625535,
+        20.989788425383217
+      ],
+      "target_ape": [
+        11.880505646178063,
+        26.663587900024254
+      ],
+      "speedup_ape": [
+        3.389833262609754,
+        14.313924191447924
+      ],
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.0295893154357434,
+      "target_signed_error_median_pct": 9.829929839543826
+    },
+    "generation/bfloat16/MHA": {
+      "n": 1400,
+      "source_ape": [
+        9.675045992318477,
+        20.890820881107857
+      ],
+      "target_ape": [
+        15.372887579993854,
+        28.30534009981144
+      ],
+      "speedup_ape": [
+        3.1752264596474733,
+        13.541059329264264
+      ],
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.0261004289039972,
+      "target_signed_error_median_pct": 15.34334249150724
+    },
+    "generation/fp8": {
+      "n": 13201,
+      "source_ape": [
+        8.02772893303425,
+        17.249600462294957
+      ],
+      "target_ape": [
+        9.893453127853103,
+        20.429600573198815
+      ],
+      "speedup_ape": [
+        4.267536461595112,
+        15.802473772778958
+      ],
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.0414784698579924,
+      "target_signed_error_median_pct": 7.341619660437448
+    },
+    "generation/fp8/MHA": {
+      "n": 1400,
+      "source_ape": [
+        7.236335356442003,
+        16.360664601444416
+      ],
+      "target_ape": [
+        11.632887195155284,
+        23.22374998236676
+      ],
+      "speedup_ape": [
+        3.8957220215711463,
+        15.8276249430282
+      ],
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.0382916518160108,
+      "target_signed_error_median_pct": 11.510381166058226
+    },
+    "generation/bfloat16/MQA": {
+      "n": 3871,
+      "source_ape": [
+        9.437581274558548,
+        21.63919200334807
+      ],
+      "target_ape": [
+        9.769483150926694,
+        23.996419042905547
+      ],
+      "speedup_ape": [
+        3.083037913810327,
+        14.730730252297942
+      ],
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.0257769477410577,
+      "target_signed_error_median_pct": 4.447522616446276
+    },
+    "generation/fp8/MQA": {
+      "n": 3871,
+      "source_ape": [
+        9.167506126369274,
+        18.759152306217807
+      ],
+      "target_ape": [
+        9.311328075536785,
+        20.014684212084212
+      ],
+      "speedup_ape": [
+        2.9902203094733015,
+        14.350518698652447
+      ],
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.026993928476567,
+      "target_signed_error_median_pct": 3.4254708017126045
+    },
+    "local128/generation/bfloat16": {
+      "n": 62,
+      "source_ape": [
+        6.5809471475534504,
+        19.042380900731754
+      ],
+      "target_ape": [
+        9.309560523198984,
+        22.323343506243457
+      ],
+      "speedup_ape": [
+        2.854937835637678,
+        13.635421638180722
+      ],
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.027255944860797,
+      "target_signed_error_median_pct": 6.21159894198664
+    },
+    "local128/generation/fp8": {
+      "n": 62,
+      "source_ape": [
+        6.626669783147654,
+        15.99943279745634
+      ],
+      "target_ape": [
+        8.944334139520615,
+        19.890849636244994
+      ],
+      "speedup_ape": [
+        4.887226232225322,
+        12.794898849570773
+      ],
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.0491755385929937,
+      "target_signed_error_median_pct": 5.533673105798531
+    },
+    "generation/bfloat16/GQA": {
+      "n": 7930,
+      "source_ape": [
+        8.611339140020739,
+        20.477854029216513
+      ],
+      "target_ape": [
+        12.184256497813317,
+        26.77123272122353
+      ],
+      "speedup_ape": [
+        3.634737896651985,
+        14.22433884075143
+      ],
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.0329378172542563,
+      "target_signed_error_median_pct": 10.972373759505437
+    },
+    "generation/fp8/GQA": {
+      "n": 7930,
+      "source_ape": [
+        7.823863185923496,
+        16.4555877629583
+      ],
+      "target_ape": [
+        9.788470185643561,
+        20.098029798045918
+      ],
+      "speedup_ape": [
+        5.314894836794948,
+        16.252849759775817
+      ],
+      "predicted_speedup_median": 1.0,
+      "measured_speedup_median": 1.0548830742191804,
+      "target_signed_error_median_pct": 7.686945417346358
+    }
+  },
+  "rows_sha256": "19b78717f5f6fe8f48136ab036a868b9d2abb97e22b4b172fd1da184390fd785"
+}
