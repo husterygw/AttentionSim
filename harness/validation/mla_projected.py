@@ -5,7 +5,7 @@ from math import isfinite
 from pathlib import Path
 from statistics import median
 from attention_sim.hardware.loader import digest
-from attention_sim.paths.mla import shape_spec
+from attention_sim.paths.mla.decode import shape_spec
 from attention_sim.runtime import predict
 from harness.native import persist
 from harness.validation.mla_eval import verified

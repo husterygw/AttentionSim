@@ -1,0 +1,1420 @@
+{
+  "compounds": {
+    "n": 108,
+    "p50": 1.2524496594759738,
+    "p90": 12.759468343345885,
+    "median_absolute_us": 0.263652241379309,
+    "worst": {
+      "route": "prefill",
+      "probe": "common",
+      "ctas": 64,
+      "steps": 24,
+      "geometry": 128,
+      "predicted_us": 28.951403349753697,
+      "actual_us": 36.3051
+    }
+  },
+  "isolated": {
+    "n": 32,
+    "p50": 3.2621268440686912,
+    "p90": 9.511227514661073,
+    "median_absolute_us": 0.0015678187403994001,
+    "worst": {
+      "route": "prefill",
+      "probe": "kv_wait",
+      "ctas": 80,
+      "geometry": 256,
+      "predicted_us": 0.052758292282430216,
+      "actual_us": 0.040819047619047616
+    }
+  },
+  "by_probe": {
+    "pipe": {
+      "n": 36,
+      "p50": 2.3602739490400593,
+      "p90": 17.794014669547572,
+      "median_absolute_us": 0.3336604081632668,
+      "worst": {
+        "route": "prefill",
+        "probe": "pipe",
+        "ctas": 64,
+        "steps": 24,
+        "geometry": 64,
+        "predicted_us": 36.50837142857142,
+        "actual_us": 45.3568
+      }
+    },
+    "stats": {
+      "n": 36,
+      "p50": 1.2524496594759738,
+      "p90": 5.532913976788551,
+      "median_absolute_us": 0.3380821768707474,
+      "worst": {
+        "route": "decode",
+        "probe": "stats",
+        "ctas": 4,
+        "steps": 8,
+        "geometry": 4,
+        "predicted_us": 11.066476326530614,
+        "actual_us": 12.288
+      }
+    },
+    "common": {
+      "n": 36,
+      "p50": 0.7126522961646731,
+      "p90": 13.079853659900753,
+      "median_absolute_us": 0.07115476190476144,
+      "worst": {
+        "route": "prefill",
+        "probe": "common",
+        "ctas": 64,
+        "steps": 24,
+        "geometry": 128,
+        "predicted_us": 28.951403349753697,
+        "actual_us": 36.3051
+      }
+    },
+    "qk": {
+      "n": 4,
+      "p50": 0.03487963455168219,
+      "p90": 0.16449552595021236,
+      "median_absolute_us": 9.977753058953986e-05,
+      "worst": {
+        "route": "prefill",
+        "probe": "qk",
+        "ctas": 80,
+        "geometry": 256,
+        "predicted_us": 0.35912742200328407,
+        "actual_us": 0.3599142857142857
+      }
+    },
+    "pv": {
+      "n": 4,
+      "p50": 0.34577469735158073,
+      "p90": 0.8380205013567944,
+      "median_absolute_us": 0.0007279914190370315,
+      "worst": {
+        "route": "decode",
+        "probe": "pv",
+        "ctas": 80,
+        "geometry": 1,
+        "predicted_us": 0.12099178981937603,
+        "actual_us": 0.1222
+      }
+    },
+    "barrier": {
+      "n": 4,
+      "p50": 3.483022536083624,
+      "p90": 3.821782190238452,
+      "median_absolute_us": 0.0012419129720853857,
+      "worst": {
+        "route": "prefill",
+        "probe": "barrier",
+        "ctas": 8,
+        "geometry": 256,
+        "predicted_us": 0.0397900153609831,
+        "actual_us": 0.038285714285714284
+      }
+    },
+    "copy_issue": {
+      "n": 4,
+      "p50": 3.4308303951290586,
+      "p90": 7.107905124041514,
+      "median_absolute_us": 0.002080184331797238,
+      "worst": {
+        "route": "prefill",
+        "probe": "copy_issue",
+        "ctas": 80,
+        "geometry": 256,
+        "predicted_us": 0.044639080459770115,
+        "actual_us": 0.04860952380952381
+      }
+    },
+    "kv_wait": {
+      "n": 4,
+      "p50": 10.041190433079606,
+      "p90": 23.61107954563489,
+      "median_absolute_us": 0.004116436251920121,
+      "worst": {
+        "route": "prefill",
+        "probe": "kv_wait",
+        "ctas": 80,
+        "geometry": 256,
+        "predicted_us": 0.052758292282430216,
+        "actual_us": 0.040819047619047616
+      }
+    },
+    "score_read": {
+      "n": 4,
+      "p50": 4.597629706400502,
+      "p90": 8.251282166951846,
+      "median_absolute_us": 0.001401920122887864,
+      "worst": {
+        "route": "decode",
+        "probe": "score_read",
+        "ctas": 8,
+        "geometry": 1,
+        "predicted_us": 0.01751490015360983,
+        "actual_us": 0.01940952380952381
+      }
+    },
+    "online_to_p": {
+      "n": 4,
+      "p50": 2.682041130156676,
+      "p90": 4.923469795158913,
+      "median_absolute_us": 0.03091982758620687,
+      "worst": {
+        "route": "prefill",
+        "probe": "online_to_p",
+        "ctas": 8,
+        "geometry": 256,
+        "predicted_us": 1.2964354070660522,
+        "actual_us": 1.2354785714285714
+      }
+    },
+    "final_stats": {
+      "n": 4,
+      "p50": 3.2090106329801693,
+      "p90": 6.384388430423649,
+      "median_absolute_us": 0.012014614121510642,
+      "worst": {
+        "route": "prefill",
+        "probe": "final_stats",
+        "ctas": 8,
+        "geometry": 256,
+        "predicted_us": 0.634512980030722,
+        "actual_us": 0.5919214285714286
+      }
+    }
+  },
+  "rows": [
+    {
+      "route": "prefill",
+      "probe": "pipe",
+      "ctas": 4,
+      "steps": 8,
+      "geometry": 64,
+      "predicted_us": 14.193933469387755,
+      "actual_us": 17.1915
+    },
+    {
+      "route": "prefill",
+      "probe": "pipe",
+      "ctas": 4,
+      "steps": 24,
+      "geometry": 64,
+      "predicted_us": 31.860187346938776,
+      "actual_us": 38.9259
+    },
+    {
+      "route": "prefill",
+      "probe": "pipe",
+      "ctas": 16,
+      "steps": 8,
+      "geometry": 64,
+      "predicted_us": 14.351836190476188,
+      "actual_us": 17.5552
+    },
+    {
+      "route": "prefill",
+      "probe": "pipe",
+      "ctas": 16,
+      "steps": 24,
+      "geometry": 64,
+      "predicted_us": 32.049367619047615,
+      "actual_us": 39.4731
+    },
+    {
+      "route": "prefill",
+      "probe": "pipe",
+      "ctas": 64,
+      "steps": 8,
+      "geometry": 64,
+      "predicted_us": 15.527928078817732,
+      "actual_us": 16.0523
+    },
+    {
+      "route": "prefill",
+      "probe": "pipe",
+      "ctas": 64,
+      "steps": 24,
+      "geometry": 64,
+      "predicted_us": 36.50837142857142,
+      "actual_us": 45.3568
+    },
+    {
+      "route": "prefill",
+      "probe": "pipe",
+      "ctas": 4,
+      "steps": 8,
+      "geometry": 128,
+      "predicted_us": 14.296682448979592,
+      "actual_us": 14.672
+    },
+    {
+      "route": "prefill",
+      "probe": "pipe",
+      "ctas": 4,
+      "steps": 24,
+      "geometry": 128,
+      "predicted_us": 31.995417959183673,
+      "actual_us": 32.2976
+    },
+    {
+      "route": "prefill",
+      "probe": "pipe",
+      "ctas": 16,
+      "steps": 8,
+      "geometry": 128,
+      "predicted_us": 14.41298857142857,
+      "actual_us": 14.5429
+    },
+    {
+      "route": "prefill",
+      "probe": "pipe",
+      "ctas": 16,
+      "steps": 24,
+      "geometry": 128,
+      "predicted_us": 32.14606285714286,
+      "actual_us": 32.4107
+    },
+    {
+      "route": "prefill",
+      "probe": "pipe",
+      "ctas": 64,
+      "steps": 8,
+      "geometry": 128,
+      "predicted_us": 15.67933694581281,
+      "actual_us": 14.8149
+    },
+    {
+      "route": "prefill",
+      "probe": "pipe",
+      "ctas": 64,
+      "steps": 24,
+      "geometry": 128,
+      "predicted_us": 36.77438128078818,
+      "actual_us": 43.0763
+    },
+    {
+      "route": "prefill",
+      "probe": "pipe",
+      "ctas": 4,
+      "steps": 8,
+      "geometry": 256,
+      "predicted_us": 14.976338775510204,
+      "actual_us": 14.6112
+    },
+    {
+      "route": "prefill",
+      "probe": "pipe",
+      "ctas": 4,
+      "steps": 24,
+      "geometry": 256,
+      "predicted_us": 33.38666530612245,
+      "actual_us": 32.3051
+    },
+    {
+      "route": "prefill",
+      "probe": "pipe",
+      "ctas": 16,
+      "steps": 8,
+      "geometry": 256,
+      "predicted_us": 15.11637619047619,
+      "actual_us": 14.7488
+    },
+    {
+      "route": "prefill",
+      "probe": "pipe",
+      "ctas": 16,
+      "steps": 24,
+      "geometry": 256,
+      "predicted_us": 33.14001428571429,
+      "actual_us": 32.4939
+    },
+    {
+      "route": "prefill",
+      "probe": "pipe",
+      "ctas": 64,
+      "steps": 8,
+      "geometry": 256,
+      "predicted_us": 16.334391625615762,
+      "actual_us": 15.088
+    },
+    {
+      "route": "prefill",
+      "probe": "pipe",
+      "ctas": 64,
+      "steps": 24,
+      "geometry": 256,
+      "predicted_us": 38.14401330049261,
+      "actual_us": 44.4971
+    },
+    {
+      "route": "prefill",
+      "probe": "stats",
+      "ctas": 4,
+      "steps": 8,
+      "geometry": 64,
+      "predicted_us": 22.41127142857143,
+      "actual_us": 23.0731
+    },
+    {
+      "route": "prefill",
+      "probe": "stats",
+      "ctas": 4,
+      "steps": 24,
+      "geometry": 64,
+      "predicted_us": 49.702014285714284,
+      "actual_us": 51.0603
+    },
+    {
+      "route": "prefill",
+      "probe": "stats",
+      "ctas": 16,
+      "steps": 8,
+      "geometry": 64,
+      "predicted_us": 22.604880952380952,
+      "actual_us": 22.9376
+    },
+    {
+      "route": "prefill",
+      "probe": "stats",
+      "ctas": 16,
+      "steps": 24,
+      "geometry": 64,
+      "predicted_us": 49.984271428571425,
+      "actual_us": 50.6507
+    },
+    {
+      "route": "prefill",
+      "probe": "stats",
+      "ctas": 64,
+      "steps": 8,
+      "geometry": 64,
+      "predicted_us": 23.42834039408867,
+      "actual_us": 23.4133
+    },
+    {
+      "route": "prefill",
+      "probe": "stats",
+      "ctas": 64,
+      "steps": 24,
+      "geometry": 64,
+      "predicted_us": 51.20527438423645,
+      "actual_us": 51.5872
+    },
+    {
+      "route": "prefill",
+      "probe": "stats",
+      "ctas": 4,
+      "steps": 8,
+      "geometry": 128,
+      "predicted_us": 21.405038775510207,
+      "actual_us": 21.4613
+    },
+    {
+      "route": "prefill",
+      "probe": "stats",
+      "ctas": 4,
+      "steps": 24,
+      "geometry": 128,
+      "predicted_us": 48.72416530612245,
+      "actual_us": 48.7467
+    },
+    {
+      "route": "prefill",
+      "probe": "stats",
+      "ctas": 16,
+      "steps": 8,
+      "geometry": 128,
+      "predicted_us": 21.533004761904763,
+      "actual_us": 21.7728
+    },
+    {
+      "route": "prefill",
+      "probe": "stats",
+      "ctas": 16,
+      "steps": 24,
+      "geometry": 128,
+      "predicted_us": 48.93009047619048,
+      "actual_us": 49.1509
+    },
+    {
+      "route": "prefill",
+      "probe": "stats",
+      "ctas": 64,
+      "steps": 8,
+      "geometry": 128,
+      "predicted_us": 22.403610344827587,
+      "actual_us": 22.2251
+    },
+    {
+      "route": "prefill",
+      "probe": "stats",
+      "ctas": 64,
+      "steps": 24,
+      "geometry": 128,
+      "predicted_us": 50.31002413793104,
+      "actual_us": 50.8171
+    },
+    {
+      "route": "prefill",
+      "probe": "stats",
+      "ctas": 4,
+      "steps": 8,
+      "geometry": 256,
+      "predicted_us": 22.36672448979592,
+      "actual_us": 22.4043
+    },
+    {
+      "route": "prefill",
+      "probe": "stats",
+      "ctas": 4,
+      "steps": 24,
+      "geometry": 256,
+      "predicted_us": 51.53470816326531,
+      "actual_us": 51.7109
+    },
+    {
+      "route": "prefill",
+      "probe": "stats",
+      "ctas": 16,
+      "steps": 8,
+      "geometry": 256,
+      "predicted_us": 22.547338095238096,
+      "actual_us": 22.7061
+    },
+    {
+      "route": "prefill",
+      "probe": "stats",
+      "ctas": 16,
+      "steps": 24,
+      "geometry": 256,
+      "predicted_us": 51.858557142857144,
+      "actual_us": 51.9819
+    },
+    {
+      "route": "prefill",
+      "probe": "stats",
+      "ctas": 64,
+      "steps": 8,
+      "geometry": 256,
+      "predicted_us": 23.530494088669954,
+      "actual_us": 23.3035
+    },
+    {
+      "route": "prefill",
+      "probe": "stats",
+      "ctas": 64,
+      "steps": 24,
+      "geometry": 256,
+      "predicted_us": 53.4168842364532,
+      "actual_us": 54.1771
+    },
+    {
+      "route": "prefill",
+      "probe": "common",
+      "ctas": 4,
+      "steps": 8,
+      "geometry": 64,
+      "predicted_us": 10.83692081632653,
+      "actual_us": 10.8
+    },
+    {
+      "route": "prefill",
+      "probe": "common",
+      "ctas": 4,
+      "steps": 24,
+      "geometry": 64,
+      "predicted_us": 21.728678367346937,
+      "actual_us": 21.7568
+    },
+    {
+      "route": "prefill",
+      "probe": "common",
+      "ctas": 16,
+      "steps": 8,
+      "geometry": 64,
+      "predicted_us": 11.069050476190476,
+      "actual_us": 11.0016
+    },
+    {
+      "route": "prefill",
+      "probe": "common",
+      "ctas": 16,
+      "steps": 24,
+      "geometry": 64,
+      "predicted_us": 22.41370571428571,
+      "actual_us": 21.9307
+    },
+    {
+      "route": "prefill",
+      "probe": "common",
+      "ctas": 64,
+      "steps": 8,
+      "geometry": 64,
+      "predicted_us": 12.581186502463053,
+      "actual_us": 11.2053
+    },
+    {
+      "route": "prefill",
+      "probe": "common",
+      "ctas": 64,
+      "steps": 24,
+      "geometry": 64,
+      "predicted_us": 28.835124236453204,
+      "actual_us": 35.4005
+    },
+    {
+      "route": "prefill",
+      "probe": "common",
+      "ctas": 4,
+      "steps": 8,
+      "geometry": 128,
+      "predicted_us": 10.933397551020409,
+      "actual_us": 10.9216
+    },
+    {
+      "route": "prefill",
+      "probe": "common",
+      "ctas": 4,
+      "steps": 24,
+      "geometry": 128,
+      "predicted_us": 21.850827755102042,
+      "actual_us": 21.9061
+    },
+    {
+      "route": "prefill",
+      "probe": "common",
+      "ctas": 16,
+      "steps": 8,
+      "geometry": 128,
+      "predicted_us": 11.162209523809523,
+      "actual_us": 11.1499
+    },
+    {
+      "route": "prefill",
+      "probe": "common",
+      "ctas": 16,
+      "steps": 24,
+      "geometry": 128,
+      "predicted_us": 22.47984761904762,
+      "actual_us": 22.0501
+    },
+    {
+      "route": "prefill",
+      "probe": "common",
+      "ctas": 64,
+      "steps": 8,
+      "geometry": 128,
+      "predicted_us": 12.678210049261084,
+      "actual_us": 11.3387
+    },
+    {
+      "route": "prefill",
+      "probe": "common",
+      "ctas": 64,
+      "steps": 24,
+      "geometry": 128,
+      "predicted_us": 28.951403349753697,
+      "actual_us": 36.3051
+    },
+    {
+      "route": "prefill",
+      "probe": "common",
+      "ctas": 4,
+      "steps": 8,
+      "geometry": 256,
+      "predicted_us": 11.275038775510204,
+      "actual_us": 11.2608
+    },
+    {
+      "route": "prefill",
+      "probe": "common",
+      "ctas": 4,
+      "steps": 24,
+      "geometry": 256,
+      "predicted_us": 22.16262244897959,
+      "actual_us": 22.2016
+    },
+    {
+      "route": "prefill",
+      "probe": "common",
+      "ctas": 16,
+      "steps": 8,
+      "geometry": 256,
+      "predicted_us": 11.570442857142858,
+      "actual_us": 11.4379
+    },
+    {
+      "route": "prefill",
+      "probe": "common",
+      "ctas": 16,
+      "steps": 24,
+      "geometry": 256,
+      "predicted_us": 23.074614285714283,
+      "actual_us": 22.3925
+    },
+    {
+      "route": "prefill",
+      "probe": "common",
+      "ctas": 64,
+      "steps": 8,
+      "geometry": 256,
+      "predicted_us": 13.238075566502463,
+      "actual_us": 11.6245
+    },
+    {
+      "route": "prefill",
+      "probe": "common",
+      "ctas": 64,
+      "steps": 24,
+      "geometry": 256,
+      "predicted_us": 30.17897921182266,
+      "actual_us": 37.6277
+    },
+    {
+      "route": "prefill",
+      "probe": "qk",
+      "ctas": 8,
+      "geometry": 256,
+      "predicted_us": 0.3524254992319508,
+      "actual_us": 0.3523142857142857
+    },
+    {
+      "route": "prefill",
+      "probe": "pv",
+      "ctas": 8,
+      "geometry": 256,
+      "predicted_us": 0.33702181259600617,
+      "actual_us": 0.3353904761904762
+    },
+    {
+      "route": "prefill",
+      "probe": "barrier",
+      "ctas": 8,
+      "geometry": 256,
+      "predicted_us": 0.0397900153609831,
+      "actual_us": 0.038285714285714284
+    },
+    {
+      "route": "prefill",
+      "probe": "copy_issue",
+      "ctas": 8,
+      "geometry": 256,
+      "predicted_us": 0.043350537634408604,
+      "actual_us": 0.045457142857142856
+    },
+    {
+      "route": "prefill",
+      "probe": "kv_wait",
+      "ctas": 8,
+      "geometry": 256,
+      "predicted_us": 0.046144086021505375,
+      "actual_us": 0.041776190476190474
+    },
+    {
+      "route": "prefill",
+      "probe": "qk",
+      "ctas": 80,
+      "geometry": 256,
+      "predicted_us": 0.35912742200328407,
+      "actual_us": 0.3599142857142857
+    },
+    {
+      "route": "prefill",
+      "probe": "pv",
+      "ctas": 80,
+      "geometry": 256,
+      "predicted_us": 0.3433648604269294,
+      "actual_us": 0.34355714285714284
+    },
+    {
+      "route": "prefill",
+      "probe": "barrier",
+      "ctas": 80,
+      "geometry": 256,
+      "predicted_us": 0.040529885057471265,
+      "actual_us": 0.0393
+    },
+    {
+      "route": "prefill",
+      "probe": "copy_issue",
+      "ctas": 80,
+      "geometry": 256,
+      "predicted_us": 0.044639080459770115,
+      "actual_us": 0.04860952380952381
+    },
+    {
+      "route": "prefill",
+      "probe": "kv_wait",
+      "ctas": 80,
+      "geometry": 256,
+      "predicted_us": 0.052758292282430216,
+      "actual_us": 0.040819047619047616
+    },
+    {
+      "route": "prefill",
+      "probe": "score_read",
+      "ctas": 8,
+      "geometry": 256,
+      "predicted_us": 0.03918663594470046,
+      "actual_us": 0.040160714285714286
+    },
+    {
+      "route": "prefill",
+      "probe": "online_to_p",
+      "ctas": 8,
+      "geometry": 256,
+      "predicted_us": 1.2964354070660522,
+      "actual_us": 1.2354785714285714
+    },
+    {
+      "route": "prefill",
+      "probe": "final_stats",
+      "ctas": 8,
+      "geometry": 256,
+      "predicted_us": 0.634512980030722,
+      "actual_us": 0.5919214285714286
+    },
+    {
+      "route": "prefill",
+      "probe": "score_read",
+      "ctas": 80,
+      "geometry": 256,
+      "predicted_us": 0.03912857142857143,
+      "actual_us": 0.04095833333333333
+    },
+    {
+      "route": "prefill",
+      "probe": "online_to_p",
+      "ctas": 80,
+      "geometry": 256,
+      "predicted_us": 1.2972636288998358,
+      "actual_us": 1.2366761904761905
+    },
+    {
+      "route": "prefill",
+      "probe": "final_stats",
+      "ctas": 80,
+      "geometry": 256,
+      "predicted_us": 0.6323314449917897,
+      "actual_us": 0.6244690476190476
+    },
+    {
+      "route": "decode",
+      "probe": "pipe",
+      "ctas": 4,
+      "steps": 8,
+      "geometry": 1,
+      "predicted_us": 9.145970204081634,
+      "actual_us": 9.14987
+    },
+    {
+      "route": "decode",
+      "probe": "pipe",
+      "ctas": 4,
+      "steps": 24,
+      "geometry": 1,
+      "predicted_us": 18.028199591836735,
+      "actual_us": 18.0139
+    },
+    {
+      "route": "decode",
+      "probe": "pipe",
+      "ctas": 16,
+      "steps": 8,
+      "geometry": 1,
+      "predicted_us": 9.270453333333336,
+      "actual_us": 9.3568
+    },
+    {
+      "route": "decode",
+      "probe": "pipe",
+      "ctas": 16,
+      "steps": 24,
+      "geometry": 1,
+      "predicted_us": 18.173773333333337,
+      "actual_us": 18.2539
+    },
+    {
+      "route": "decode",
+      "probe": "pipe",
+      "ctas": 64,
+      "steps": 8,
+      "geometry": 1,
+      "predicted_us": 9.801383842364533,
+      "actual_us": 9.58293
+    },
+    {
+      "route": "decode",
+      "probe": "pipe",
+      "ctas": 64,
+      "steps": 24,
+      "geometry": 1,
+      "predicted_us": 19.50499231527094,
+      "actual_us": 18.4949
+    },
+    {
+      "route": "decode",
+      "probe": "pipe",
+      "ctas": 4,
+      "steps": 8,
+      "geometry": 4,
+      "predicted_us": 9.177247346938774,
+      "actual_us": 9.14133
+    },
+    {
+      "route": "decode",
+      "probe": "pipe",
+      "ctas": 4,
+      "steps": 24,
+      "geometry": 4,
+      "predicted_us": 18.063311020408165,
+      "actual_us": 18.0213
+    },
+    {
+      "route": "decode",
+      "probe": "pipe",
+      "ctas": 16,
+      "steps": 8,
+      "geometry": 4,
+      "predicted_us": 9.303161904761904,
+      "actual_us": 9.36853
+    },
+    {
+      "route": "decode",
+      "probe": "pipe",
+      "ctas": 16,
+      "steps": 24,
+      "geometry": 4,
+      "predicted_us": 18.206476190476188,
+      "actual_us": 18.2635
+    },
+    {
+      "route": "decode",
+      "probe": "pipe",
+      "ctas": 64,
+      "steps": 8,
+      "geometry": 4,
+      "predicted_us": 9.79696157635468,
+      "actual_us": 9.5648
+    },
+    {
+      "route": "decode",
+      "probe": "pipe",
+      "ctas": 64,
+      "steps": 24,
+      "geometry": 4,
+      "predicted_us": 19.51788374384236,
+      "actual_us": 18.496
+    },
+    {
+      "route": "decode",
+      "probe": "pipe",
+      "ctas": 4,
+      "steps": 8,
+      "geometry": 32,
+      "predicted_us": 9.183126122448979,
+      "actual_us": 9.152
+    },
+    {
+      "route": "decode",
+      "probe": "pipe",
+      "ctas": 4,
+      "steps": 24,
+      "geometry": 32,
+      "predicted_us": 18.0908706122449,
+      "actual_us": 18.0864
+    },
+    {
+      "route": "decode",
+      "probe": "pipe",
+      "ctas": 16,
+      "steps": 8,
+      "geometry": 32,
+      "predicted_us": 9.325921904761906,
+      "actual_us": 9.39947
+    },
+    {
+      "route": "decode",
+      "probe": "pipe",
+      "ctas": 16,
+      "steps": 24,
+      "geometry": 32,
+      "predicted_us": 18.25199619047619,
+      "actual_us": 18.2944
+    },
+    {
+      "route": "decode",
+      "probe": "pipe",
+      "ctas": 64,
+      "steps": 8,
+      "geometry": 32,
+      "predicted_us": 9.848522561576354,
+      "actual_us": 9.62773
+    },
+    {
+      "route": "decode",
+      "probe": "pipe",
+      "ctas": 64,
+      "steps": 24,
+      "geometry": 32,
+      "predicted_us": 19.618250049261086,
+      "actual_us": 18.5685
+    },
+    {
+      "route": "decode",
+      "probe": "stats",
+      "ctas": 4,
+      "steps": 8,
+      "geometry": 1,
+      "predicted_us": 9.527271020408165,
+      "actual_us": 10.2421
+    },
+    {
+      "route": "decode",
+      "probe": "stats",
+      "ctas": 4,
+      "steps": 24,
+      "geometry": 1,
+      "predicted_us": 19.016166530612246,
+      "actual_us": 19.7792
+    },
+    {
+      "route": "decode",
+      "probe": "stats",
+      "ctas": 16,
+      "steps": 8,
+      "geometry": 1,
+      "predicted_us": 10.300749523809525,
+      "actual_us": 10.4075
+    },
+    {
+      "route": "decode",
+      "probe": "stats",
+      "ctas": 16,
+      "steps": 24,
+      "geometry": 1,
+      "predicted_us": 20.08542761904762,
+      "actual_us": 21.0987
+    },
+    {
+      "route": "decode",
+      "probe": "stats",
+      "ctas": 64,
+      "steps": 8,
+      "geometry": 1,
+      "predicted_us": 10.905150246305418,
+      "actual_us": 10.992
+    },
+    {
+      "route": "decode",
+      "probe": "stats",
+      "ctas": 64,
+      "steps": 24,
+      "geometry": 1,
+      "predicted_us": 21.366247783251232,
+      "actual_us": 21.2117
+    },
+    {
+      "route": "decode",
+      "probe": "stats",
+      "ctas": 4,
+      "steps": 8,
+      "geometry": 4,
+      "predicted_us": 11.066476326530614,
+      "actual_us": 12.288
+    },
+    {
+      "route": "decode",
+      "probe": "stats",
+      "ctas": 4,
+      "steps": 24,
+      "geometry": 4,
+      "predicted_us": 22.09747306122449,
+      "actual_us": 23.1381
+    },
+    {
+      "route": "decode",
+      "probe": "stats",
+      "ctas": 16,
+      "steps": 8,
+      "geometry": 4,
+      "predicted_us": 11.27116380952381,
+      "actual_us": 11.8763
+    },
+    {
+      "route": "decode",
+      "probe": "stats",
+      "ctas": 16,
+      "steps": 24,
+      "geometry": 4,
+      "predicted_us": 22.663365714285714,
+      "actual_us": 24.1024
+    },
+    {
+      "route": "decode",
+      "probe": "stats",
+      "ctas": 64,
+      "steps": 8,
+      "geometry": 4,
+      "predicted_us": 11.84080315270936,
+      "actual_us": 12.6848
+    },
+    {
+      "route": "decode",
+      "probe": "stats",
+      "ctas": 64,
+      "steps": 24,
+      "geometry": 4,
+      "predicted_us": 24.116424039408866,
+      "actual_us": 24.8533
+    },
+    {
+      "route": "decode",
+      "probe": "stats",
+      "ctas": 4,
+      "steps": 8,
+      "geometry": 32,
+      "predicted_us": 12.623063265306124,
+      "actual_us": 12.9664
+    },
+    {
+      "route": "decode",
+      "probe": "stats",
+      "ctas": 4,
+      "steps": 24,
+      "geometry": 32,
+      "predicted_us": 29.412916326530613,
+      "actual_us": 29.9979
+    },
+    {
+      "route": "decode",
+      "probe": "stats",
+      "ctas": 16,
+      "steps": 8,
+      "geometry": 32,
+      "predicted_us": 12.887472380952381,
+      "actual_us": 13.2203
+    },
+    {
+      "route": "decode",
+      "probe": "stats",
+      "ctas": 16,
+      "steps": 24,
+      "geometry": 32,
+      "predicted_us": 30.149001904761906,
+      "actual_us": 30.3957
+    },
+    {
+      "route": "decode",
+      "probe": "stats",
+      "ctas": 64,
+      "steps": 8,
+      "geometry": 32,
+      "predicted_us": 13.286500098522168,
+      "actual_us": 13.4464
+    },
+    {
+      "route": "decode",
+      "probe": "stats",
+      "ctas": 64,
+      "steps": 24,
+      "geometry": 32,
+      "predicted_us": 30.58145635467981,
+      "actual_us": 31.2501
+    },
+    {
+      "route": "decode",
+      "probe": "common",
+      "ctas": 4,
+      "steps": 8,
+      "geometry": 1,
+      "predicted_us": 8.429390612244898,
+      "actual_us": 8.43307
+    },
+    {
+      "route": "decode",
+      "probe": "common",
+      "ctas": 4,
+      "steps": 24,
+      "geometry": 1,
+      "predicted_us": 17.083930204081632,
+      "actual_us": 17.0677
+    },
+    {
+      "route": "decode",
+      "probe": "common",
+      "ctas": 16,
+      "steps": 8,
+      "geometry": 1,
+      "predicted_us": 8.553653333333333,
+      "actual_us": 8.608
+    },
+    {
+      "route": "decode",
+      "probe": "common",
+      "ctas": 16,
+      "steps": 24,
+      "geometry": 1,
+      "predicted_us": 17.213773333333336,
+      "actual_us": 17.2683
+    },
+    {
+      "route": "decode",
+      "probe": "common",
+      "ctas": 64,
+      "steps": 8,
+      "geometry": 1,
+      "predicted_us": 9.022727684729064,
+      "actual_us": 8.72853
+    },
+    {
+      "route": "decode",
+      "probe": "common",
+      "ctas": 64,
+      "steps": 24,
+      "geometry": 1,
+      "predicted_us": 18.549973596059115,
+      "actual_us": 17.4048
+    },
+    {
+      "route": "decode",
+      "probe": "common",
+      "ctas": 4,
+      "steps": 8,
+      "geometry": 4,
+      "predicted_us": 8.452205714285714,
+      "actual_us": 8.4
+    },
+    {
+      "route": "decode",
+      "probe": "common",
+      "ctas": 4,
+      "steps": 24,
+      "geometry": 4,
+      "predicted_us": 17.098668571428572,
+      "actual_us": 17.0656
+    },
+    {
+      "route": "decode",
+      "probe": "common",
+      "ctas": 16,
+      "steps": 8,
+      "geometry": 4,
+      "predicted_us": 8.569044761904761,
+      "actual_us": 8.64213
+    },
+    {
+      "route": "decode",
+      "probe": "common",
+      "ctas": 16,
+      "steps": 24,
+      "geometry": 4,
+      "predicted_us": 17.221037142857142,
+      "actual_us": 17.2683
+    },
+    {
+      "route": "decode",
+      "probe": "common",
+      "ctas": 64,
+      "steps": 8,
+      "geometry": 4,
+      "predicted_us": 9.000797339901478,
+      "actual_us": 8.73813
+    },
+    {
+      "route": "decode",
+      "probe": "common",
+      "ctas": 64,
+      "steps": 24,
+      "geometry": 4,
+      "predicted_us": 18.515192216748765,
+      "actual_us": 17.4037
+    },
+    {
+      "route": "decode",
+      "probe": "common",
+      "ctas": 4,
+      "steps": 8,
+      "geometry": 32,
+      "predicted_us": 8.531882448979593,
+      "actual_us": 8.512
+    },
+    {
+      "route": "decode",
+      "probe": "common",
+      "ctas": 4,
+      "steps": 24,
+      "geometry": 32,
+      "predicted_us": 17.18130367346939,
+      "actual_us": 17.1776
+    },
+    {
+      "route": "decode",
+      "probe": "common",
+      "ctas": 16,
+      "steps": 8,
+      "geometry": 32,
+      "predicted_us": 8.649705714285716,
+      "actual_us": 8.71893
+    },
+    {
+      "route": "decode",
+      "probe": "common",
+      "ctas": 16,
+      "steps": 24,
+      "geometry": 32,
+      "predicted_us": 17.301501904761906,
+      "actual_us": 17.4005
+    },
+    {
+      "route": "decode",
+      "probe": "common",
+      "ctas": 64,
+      "steps": 8,
+      "geometry": 32,
+      "predicted_us": 9.143784334975368,
+      "actual_us": 8.87253
+    },
+    {
+      "route": "decode",
+      "probe": "common",
+      "ctas": 64,
+      "steps": 24,
+      "geometry": 32,
+      "predicted_us": 18.734180985221673,
+      "actual_us": 17.5253
+    },
+    {
+      "route": "decode",
+      "probe": "qk",
+      "ctas": 8,
+      "geometry": 1,
+      "predicted_us": 0.22878463901689708,
+      "actual_us": 0.22883809523809523
+    },
+    {
+      "route": "decode",
+      "probe": "pv",
+      "ctas": 8,
+      "geometry": 1,
+      "predicted_us": 0.1205284178187404,
+      "actual_us": 0.12077619047619048
+    },
+    {
+      "route": "decode",
+      "probe": "barrier",
+      "ctas": 8,
+      "geometry": 1,
+      "predicted_us": 0.036094623655913975,
+      "actual_us": 0.03490952380952381
+    },
+    {
+      "route": "decode",
+      "probe": "copy_issue",
+      "ctas": 8,
+      "geometry": 1,
+      "predicted_us": 0.09425852534562212,
+      "actual_us": 0.0922047619047619
+    },
+    {
+      "route": "decode",
+      "probe": "kv_wait",
+      "ctas": 8,
+      "geometry": 1,
+      "predicted_us": 0.04401259600614439,
+      "actual_us": 0.04014761904761905
+    },
+    {
+      "route": "decode",
+      "probe": "qk",
+      "ctas": 80,
+      "geometry": 1,
+      "predicted_us": 0.23121642036124795,
+      "actual_us": 0.2313047619047619
+    },
+    {
+      "route": "decode",
+      "probe": "pv",
+      "ctas": 80,
+      "geometry": 1,
+      "predicted_us": 0.12099178981937603,
+      "actual_us": 0.1222
+    },
+    {
+      "route": "decode",
+      "probe": "barrier",
+      "ctas": 80,
+      "geometry": 1,
+      "predicted_us": 0.03636584564860427,
+      "actual_us": 0.03511190476190476
+    },
+    {
+      "route": "decode",
+      "probe": "copy_issue",
+      "ctas": 80,
+      "geometry": 1,
+      "predicted_us": 0.09296896551724138,
+      "actual_us": 0.09202619047619047
+    },
+    {
+      "route": "decode",
+      "probe": "kv_wait",
+      "ctas": 80,
+      "geometry": 1,
+      "predicted_us": 0.0441008210180624,
+      "actual_us": 0.04065714285714286
+    },
+    {
+      "route": "decode",
+      "probe": "score_read",
+      "ctas": 8,
+      "geometry": 1,
+      "predicted_us": 0.01751490015360983,
+      "actual_us": 0.01940952380952381
+    },
+    {
+      "route": "decode",
+      "probe": "online_to_p",
+      "ctas": 8,
+      "geometry": 1,
+      "predicted_us": 0.26290967741935484,
+      "actual_us": 0.2641142857142857
+    },
+    {
+      "route": "decode",
+      "probe": "final_stats",
+      "ctas": 8,
+      "geometry": 1,
+      "predicted_us": 0.3105010752688172,
+      "actual_us": 0.3046333333333333
+    },
+    {
+      "route": "decode",
+      "probe": "score_read",
+      "ctas": 80,
+      "geometry": 1,
+      "predicted_us": 0.01782495894909688,
+      "actual_us": 0.018709523809523808
+    },
+    {
+      "route": "decode",
+      "probe": "online_to_p",
+      "ctas": 80,
+      "geometry": 1,
+      "predicted_us": 0.270623645320197,
+      "actual_us": 0.2693714285714286
+    },
+    {
+      "route": "decode",
+      "probe": "final_stats",
+      "ctas": 80,
+      "geometry": 1,
+      "predicted_us": 0.3760811165845649,
+      "actual_us": 0.3599142857142857
+    }
+  ]
+}

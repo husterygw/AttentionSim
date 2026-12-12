@@ -16,21 +16,21 @@ from attention_sim.runtime import predict
 
 request = {"id": "prompt", "past_tokens": 0, "query_tokens": 3072}
 spec = {"family": "dsa", "boundary": "core", "requests": [request]}
-shape_estimate = predict(spec)  # selection="ordered_curve", near_slot_fraction=None（geometry 内）
+shape_estimate = predict(spec)  # selection="ordered_causal_suffix", near_slot_fraction=None（geometry 内）
 with np.load("data/raw/b200/dsa/prefill_index_selection.npz") as trace:
     request.update(selected_ids=trace["ids"], page_table=trace["page_table"][0])
     trace_estimate = predict(spec)  # selection="explicit"
 ```
 
-稀疏 MQA 只传形状时，模拟器直接按 B 和 N 查有序访问探针的曲线，返回 `selection="ordered_curve"` 和 `geometry.near_slot_fraction=null`。提供真实选区时，返回 `selection="explicit"`，逐行检查因果性、唯一性和有效长度，根据实际页表计算相邻 ID 的物理距离不超过 8 个 token slot 的比例。可以传变长行，或用 -1 在右侧补齐的矩阵。[选区与局部性计算](../attention_sim/paths/dsa_prefill_selection.py)
+稀疏 MQA 只传形状时，模拟器按每行最近的因果可见位置构造选区，最多 2048 项，返回 `selection="ordered_causal_suffix"` 和 `geometry.near_slot_fraction=null`。提供真实选区时，返回 `selection="explicit"`，逐行检查因果性、唯一性和有效长度，根据实际页表计算相邻 ID 的物理距离不超过 8 个 token slot 的比例。可以传变长行，或用 -1 在右侧补齐的矩阵。[选区与局部性计算](../attention_sim/paths/dsa/prefill_selection.py)
 
-稀疏 MQA 还提供显式选择的 SM100 资源模型，用于检查实际执行的 tile、Tensor 运算量及 L2/HBM 流量。调用时指定 `model="resource"`。[资源模型、独立计数与同形状对照](dsa_prefill_resource.md)
+稀疏 MQA 默认使用 [SM100 资源模型](resource_dsa.md)计算流水和物理流量。以下曲线用于原整层实验和历史对照，独立稀疏 core 预测已不再执行这套模型。
 
 ## 参数如何得到
 
 在独立的 105 个稀疏 (B,N) 上，以连续有序和随机两个选区分别计时索引映射、融合 attention 及两者连跑。在 6 个额外的 (B,N) 上直接调用掩码与 FA4 原语，测量各阶段和连跑耗时。掩码探针使用 3504、3856、4032 三个长度和 B=1、2，将最后一段曲线外推 64 个 token 到原生路由长度 4096。稠密路径直接使用已冻结的 expanded MLA 参数。[原语样本](../data/raw/b200/dsa/prefill_core_primitives.json) · [固定参数](../data/profiles/b200/dsa_prefill_core.json)
 
-CPU 预测先按 N 和 B 对每个工作阶段的采样曲线插值。稀疏路径默认使用有序探针；显式选区按物理局部性在有序和随机两组探针之间插值。对 B=1、N=3072 的默认预测，core 连跑耗时只依赖 N=2720 和 3488 两个有序探针的连跑时间。返回的 `latency_us` 使用连跑曲线，`service_us` 给出各阶段独立服务时间，`composition_us` 给出连跑与逐项求和的差值。这个局部性统计刻画行内相邻访问，对跨行复用、缓存命中和后端调度只有间接反映。固定参数的测量对象是本机 vLLM 0.32.0 及 B200。
+原实验先按 N 和 B 对每个工作阶段的采样曲线插值。稀疏路径默认使用有序探针；显式选区按物理局部性在有序和随机两组探针之间插值。对 B=1、N=3072 的默认预测，core 连跑耗时只依赖 N=2720 和 3488 两个有序探针的连跑时间。返回的 `latency_us` 使用连跑曲线，`service_us` 给出各阶段独立服务时间，`composition_us` 给出连跑与逐项求和的差值。这个局部性统计刻画行内相邻访问，对跨行复用、缓存命中和后端调度只有间接反映。固定参数的测量对象是本机 vLLM 0.32.0 及 B200。
 
 ## 既有 B200 实测的离线回放
 

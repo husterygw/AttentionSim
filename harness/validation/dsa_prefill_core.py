@@ -7,8 +7,8 @@ from pathlib import Path
 from statistics import median
 import numpy as np
 from attention_sim.hardware.loader import digest
-from attention_sim.paths.dsa_prefill_core import estimate
-from attention_sim.runtime import predict
+from attention_sim.paths.dsa.prefill_core import estimate
+from attention_sim.paths.dsa.prefill_core import predict
 from harness.calibration.dsa_prefill_core import build
 from harness.native import persist
 from harness.validation.dsa_prefill_indexer import RAW, REPORT, ROOT

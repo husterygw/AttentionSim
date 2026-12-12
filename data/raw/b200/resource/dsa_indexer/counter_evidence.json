@@ -1,0 +1,899 @@
+{
+  "rows": [
+    {
+      "shape": [
+        1,
+        65
+      ],
+      "cache": "warm",
+      "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+      "stages": [
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1, 64, 128, 64, 0, 1, 0, 3, 5, 256, 16, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, T15 *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "dram_read": 768,
+          "dram_write": 2048,
+          "l2_read": 209728,
+          "l2_write": 2208,
+          "tensor_flops": 8388608
+        },
+        {
+          "kernel": "void cooperative::cooperative_topk_cs16<2048>(cooperative::CooperativeTopKParams<T1>)",
+          "grid": [
+            1,
+            16,
+            1
+          ],
+          "dram_read": 0,
+          "dram_write": 7168,
+          "l2_read": 532800,
+          "l2_write": 19104,
+          "tensor_flops": 0
+        }
+      ]
+    },
+    {
+      "shape": [
+        1,
+        2049
+      ],
+      "cache": "warm",
+      "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+      "stages": [
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1, 64, 128, 64, 0, 1, 0, 3, 5, 256, 16, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, T15 *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "dram_read": 0,
+          "dram_write": 512,
+          "l2_read": 356000,
+          "l2_write": 23040,
+          "tensor_flops": 75497472
+        },
+        {
+          "kernel": "void cooperative::cooperative_topk_cs16<2048>(cooperative::CooperativeTopKParams<T1>)",
+          "grid": [
+            1,
+            16,
+            1
+          ],
+          "dram_read": 0,
+          "dram_write": 5888,
+          "l2_read": 23584,
+          "l2_write": 18144,
+          "tensor_flops": 0
+        }
+      ]
+    },
+    {
+      "shape": [
+        1,
+        16385
+      ],
+      "cache": "warm",
+      "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+      "stages": [
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1, 64, 128, 64, 0, 1, 0, 3, 5, 256, 16, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, T15 *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "dram_read": 0,
+          "dram_write": 67840,
+          "l2_read": 2522432,
+          "l2_write": 107520,
+          "tensor_flops": 545259520
+        },
+        {
+          "kernel": "void cooperative::cooperative_topk_cs16<2048>(cooperative::CooperativeTopKParams<T1>)",
+          "grid": [
+            1,
+            16,
+            1
+          ],
+          "dram_read": 0,
+          "dram_write": 59904,
+          "l2_read": 94112,
+          "l2_write": 328928,
+          "tensor_flops": 0
+        }
+      ]
+    },
+    {
+      "shape": [
+        1,
+        16385
+      ],
+      "cache": "cold",
+      "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+      "stages": [
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1, 64, 128, 64, 0, 1, 0, 3, 5, 256, 16, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, T15 *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "dram_read": 2164224,
+          "dram_write": 13056,
+          "l2_read": 4319168,
+          "l2_write": 105696,
+          "tensor_flops": 545259520
+        }
+      ]
+    },
+    {
+      "shape": [
+        8,
+        257
+      ],
+      "cache": "warm",
+      "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+      "stages": [
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1, 64, 128, 64, 0, 1, 0, 3, 5, 256, 16, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, T15 *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "dram_read": 0,
+          "dram_write": 0,
+          "l2_read": 548736,
+          "l2_write": 28960,
+          "tensor_flops": 134217728
+        },
+        {
+          "kernel": "void cooperative::cooperative_topk_cs8<2048>(cooperative::CooperativeTopKParams<T1>)",
+          "grid": [
+            8,
+            8,
+            1
+          ],
+          "dram_read": 2048,
+          "dram_write": 0,
+          "l2_read": 40672,
+          "l2_write": 100480,
+          "tensor_flops": 0
+        }
+      ]
+    },
+    {
+      "shape": [
+        16,
+        2049
+      ],
+      "cache": "warm",
+      "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+      "stages": [
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1, 64, 128, 64, 0, 1, 0, 3, 5, 256, 16, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, T15 *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "dram_read": 0,
+          "dram_write": 0,
+          "l2_read": 5421568,
+          "l2_write": 227616,
+          "tensor_flops": 1207959552
+        },
+        {
+          "kernel": "void cooperative::cooperative_topk_cs4<2048>(cooperative::CooperativeTopKParams<T1>)",
+          "grid": [
+            16,
+            4,
+            1
+          ],
+          "dram_read": 0,
+          "dram_write": 0,
+          "l2_read": 156448,
+          "l2_write": 220480,
+          "tensor_flops": 0
+        }
+      ]
+    },
+    {
+      "shape": [
+        16,
+        16385
+      ],
+      "cache": "warm",
+      "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+      "stages": [
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1, 64, 128, 64, 0, 1, 0, 3, 5, 256, 16, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, T15 *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "dram_read": 0,
+          "dram_write": 798720,
+          "l2_read": 36100640,
+          "l2_write": 1609856,
+          "tensor_flops": 8724152320
+        },
+        {
+          "kernel": "void cooperative::cooperative_topk_cs4<2048>(cooperative::CooperativeTopKParams<T1>)",
+          "grid": [
+            16,
+            4,
+            1
+          ],
+          "dram_read": 256,
+          "dram_write": 40192,
+          "l2_read": 1236032,
+          "l2_write": 1847808,
+          "tensor_flops": 0
+        }
+      ]
+    },
+    {
+      "shape": [
+        16,
+        16385
+      ],
+      "cache": "cold",
+      "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+      "stages": [
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1, 64, 128, 64, 0, 1, 0, 3, 5, 256, 16, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, T15 *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "dram_read": 34826752,
+          "dram_write": 69376,
+          "l2_read": 62132032,
+          "l2_write": 1609856,
+          "tensor_flops": 8724152320
+        }
+      ]
+    },
+    {
+      "shape": [
+        40,
+        8193
+      ],
+      "cache": "warm",
+      "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+      "stages": [
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1, 64, 128, 64, 0, 1, 0, 3, 5, 256, 16, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, T15 *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "dram_read": 0,
+          "dram_write": 321792,
+          "l2_read": 45683296,
+          "l2_write": 2035904,
+          "tensor_flops": 11072962560
+        },
+        {
+          "kernel": "void cooperative::cooperative_topk_cs2<2048>(cooperative::CooperativeTopKParams<T1>)",
+          "grid": [
+            40,
+            2,
+            1
+          ],
+          "dram_read": 0,
+          "dram_write": 68352,
+          "l2_read": 1561024,
+          "l2_write": 685856,
+          "tensor_flops": 0
+        }
+      ]
+    },
+    {
+      "shape": [
+        64,
+        65
+      ],
+      "cache": "warm",
+      "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+      "stages": [
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1, 64, 128, 64, 0, 1, 0, 3, 5, 256, 16, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, T15 *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "dram_read": 0,
+          "dram_write": 41728,
+          "l2_read": 2238080,
+          "l2_write": 107776,
+          "tensor_flops": 536870912
+        },
+        {
+          "kernel": "void cooperative::cooperative_topk_cs2<2048>(cooperative::CooperativeTopKParams<T1>)",
+          "grid": [
+            64,
+            2,
+            1
+          ],
+          "dram_read": 0,
+          "dram_write": 25088,
+          "l2_read": 14336,
+          "l2_write": 790144,
+          "tensor_flops": 0
+        }
+      ]
+    },
+    {
+      "shape": [
+        64,
+        8193
+      ],
+      "cache": "warm",
+      "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+      "stages": [
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1, 64, 128, 64, 0, 1, 0, 3, 5, 256, 16, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, T15 *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "dram_read": 46848,
+          "dram_write": 809216,
+          "l2_read": 73163936,
+          "l2_write": 3260288,
+          "tensor_flops": 17716740096
+        },
+        {
+          "kernel": "void cooperative::cooperative_topk_cs2<2048>(cooperative::CooperativeTopKParams<T1>)",
+          "grid": [
+            64,
+            2,
+            1
+          ],
+          "dram_read": 126464,
+          "dram_write": 109824,
+          "l2_read": 2637568,
+          "l2_write": 1082112,
+          "tensor_flops": 0
+        }
+      ]
+    },
+    {
+      "shape": [
+        64,
+        8193
+      ],
+      "cache": "cold",
+      "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+      "stages": [
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1, 64, 128, 64, 0, 1, 0, 3, 5, 256, 16, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, T15 *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "dram_read": 70250496,
+          "dram_write": 179456,
+          "l2_read": 124875424,
+          "l2_write": 3257696,
+          "tensor_flops": 17716740096
+        }
+      ]
+    },
+    {
+      "shape": [
+        65,
+        2049
+      ],
+      "cache": "warm",
+      "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+      "stages": [
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1, 64, 128, 64, 0, 1, 0, 3, 5, 256, 16, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, T15 *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "dram_read": 512,
+          "dram_write": 164352,
+          "l2_read": 21325728,
+          "l2_write": 902528,
+          "tensor_flops": 4907335680
+        },
+        {
+          "kernel": "void filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048, 0>(const T1 *, T2 *, const T2 *, unsigned int, unsigned int, unsigned int)",
+          "grid": [
+            65,
+            1,
+            1
+          ],
+          "dram_read": 0,
+          "dram_write": 49408,
+          "l2_read": 625568,
+          "l2_write": 846592,
+          "tensor_flops": 0
+        }
+      ]
+    },
+    {
+      "shape": [
+        65,
+        49153
+      ],
+      "cache": "warm",
+      "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+      "stages": [
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1, 64, 128, 64, 0, 1, 0, 3, 5, 256, 16, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, T15 *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "dram_read": 423031552,
+          "dram_write": 13258240,
+          "l2_read": 741927200,
+          "l2_write": 19276800,
+          "tensor_flops": 105235087360
+        },
+        {
+          "kernel": "void filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048, 0>(const T1 *, T2 *, const T2 *, unsigned int, unsigned int, unsigned int)",
+          "grid": [
+            65,
+            1,
+            1
+          ],
+          "dram_read": 12813568,
+          "dram_write": 411904,
+          "l2_read": 34021920,
+          "l2_write": 824256,
+          "tensor_flops": 0
+        }
+      ]
+    },
+    {
+      "shape": [
+        96,
+        32769
+      ],
+      "cache": "warm",
+      "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+      "stages": [
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1, 64, 128, 64, 0, 1, 0, 3, 5, 256, 16, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, T15 *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "dram_read": 417063936,
+          "dram_write": 14027520,
+          "l2_read": 732346400,
+          "l2_write": 19051968,
+          "tensor_flops": 103884521472
+        },
+        {
+          "kernel": "void filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048, 0>(const T1 *, T2 *, const T2 *, unsigned int, unsigned int, unsigned int)",
+          "grid": [
+            96,
+            1,
+            1
+          ],
+          "dram_read": 12617216,
+          "dram_write": 391936,
+          "l2_read": 32203520,
+          "l2_write": 1191712,
+          "tensor_flops": 0
+        }
+      ]
+    },
+    {
+      "shape": [
+        96,
+        65533
+      ],
+      "cache": "warm",
+      "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+      "stages": [
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1, 64, 128, 64, 0, 1, 0, 3, 5, 256, 16, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, T15 *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "dram_read": 831689728,
+          "dram_write": 26210304,
+          "l2_read": 1456069056,
+          "l2_write": 37768416,
+          "tensor_flops": 206158430208
+        },
+        {
+          "kernel": "void filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048, 0>(const T1 *, T2 *, const T2 *, unsigned int, unsigned int, unsigned int)",
+          "grid": [
+            96,
+            1,
+            1
+          ],
+          "dram_read": 25198080,
+          "dram_write": 766464,
+          "l2_read": 66793152,
+          "l2_write": 1201120,
+          "tensor_flops": 0
+        }
+      ]
+    },
+    {
+      "shape": [
+        128,
+        65
+      ],
+      "cache": "warm",
+      "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+      "stages": [
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1, 64, 128, 64, 0, 1, 0, 3, 5, 256, 16, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, T15 *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "dram_read": 0,
+          "dram_write": 6656,
+          "l2_read": 4292128,
+          "l2_write": 209920,
+          "tensor_flops": 1073741824
+        },
+        {
+          "kernel": "void filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048, 0>(const T1 *, T2 *, const T2 *, unsigned int, unsigned int, unsigned int)",
+          "grid": [
+            128,
+            1,
+            1
+          ],
+          "dram_read": 0,
+          "dram_write": 1792,
+          "l2_read": 7520,
+          "l2_write": 1576576,
+          "tensor_flops": 0
+        }
+      ]
+    },
+    {
+      "shape": [
+        128,
+        8193
+      ],
+      "cache": "warm",
+      "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+      "stages": [
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1, 64, 128, 64, 0, 1, 0, 3, 5, 256, 16, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, T15 *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "dram_read": 137460736,
+          "dram_write": 5117696,
+          "l2_read": 246030144,
+          "l2_write": 6506752,
+          "tensor_flops": 35433480192
+        },
+        {
+          "kernel": "void filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048, 0>(const T1 *, T2 *, const T2 *, unsigned int, unsigned int, unsigned int)",
+          "grid": [
+            128,
+            1,
+            1
+          ],
+          "dram_read": 4123904,
+          "dram_write": 92672,
+          "l2_read": 6282048,
+          "l2_write": 2198880,
+          "tensor_flops": 0
+        }
+      ]
+    },
+    {
+      "shape": [
+        128,
+        49153
+      ],
+      "cache": "warm",
+      "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+      "stages": [
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1, 64, 128, 64, 0, 1, 0, 3, 5, 256, 16, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, T15 *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "dram_read": 833036288,
+          "dram_write": 26301440,
+          "l2_read": 1461046400,
+          "l2_write": 37960992,
+          "tensor_flops": 207232172032
+        },
+        {
+          "kernel": "void filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048, 0>(const T1 *, T2 *, const T2 *, unsigned int, unsigned int, unsigned int)",
+          "grid": [
+            128,
+            1,
+            1
+          ],
+          "dram_read": 25205248,
+          "dram_write": 763904,
+          "l2_read": 66385792,
+          "l2_write": 1612224,
+          "tensor_flops": 0
+        }
+      ]
+    },
+    {
+      "shape": [
+        128,
+        65535
+      ],
+      "cache": "warm",
+      "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+      "stages": [
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1, 64, 128, 64, 0, 1, 0, 3, 5, 256, 16, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, T15 *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "dram_read": 1108915968,
+          "dram_write": 34452224,
+          "l2_read": 1941234240,
+          "l2_write": 50349792,
+          "tensor_flops": 274877906944
+        },
+        {
+          "kernel": "void filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048, 0>(const T1 *, T2 *, const T2 *, unsigned int, unsigned int, unsigned int)",
+          "grid": [
+            128,
+            1,
+            1
+          ],
+          "dram_read": 33586176,
+          "dram_write": 1033728,
+          "l2_read": 88911904,
+          "l2_write": 1598752,
+          "tensor_flops": 0
+        }
+      ]
+    },
+    {
+      "shape": [
+        128,
+        65535
+      ],
+      "cache": "cold",
+      "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+      "stages": [
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1, 64, 128, 64, 0, 1, 0, 3, 5, 256, 16, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, T15 *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "dram_read": 1108944640,
+          "dram_write": 30612480,
+          "l2_read": 1941330432,
+          "l2_write": 50360896,
+          "tensor_flops": 274877906944
+        }
+      ]
+    },
+    {
+      "shape": [
+        65,
+        32767
+      ],
+      "cache": "warm",
+      "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+      "stages": [
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1, 64, 128, 64, 0, 1, 0, 3, 5, 256, 16, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, T15 *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "dram_read": 281857792,
+          "dram_write": 26050048,
+          "l2_read": 494000032,
+          "l2_write": 12788480,
+          "tensor_flops": 69793218560
+        },
+        {
+          "kernel": "void filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048, 0>(const T1 *, T2 *, const T2 *, unsigned int, unsigned int, unsigned int)",
+          "grid": [
+            65,
+            1,
+            1
+          ],
+          "dram_read": 8590848,
+          "dram_write": 171520,
+          "l2_read": 13387584,
+          "l2_write": 1994176,
+          "tensor_flops": 0
+        }
+      ]
+    },
+    {
+      "shape": [
+        65,
+        32771
+      ],
+      "cache": "warm",
+      "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+      "stages": [
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1, 64, 128, 64, 0, 1, 0, 3, 5, 256, 16, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, T15 *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "dram_read": 282386176,
+          "dram_write": 9384448,
+          "l2_read": 496132224,
+          "l2_write": 12907904,
+          "tensor_flops": 70338478080
+        },
+        {
+          "kernel": "void filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048, 0>(const T1 *, T2 *, const T2 *, unsigned int, unsigned int, unsigned int)",
+          "grid": [
+            65,
+            1,
+            1
+          ],
+          "dram_read": 8539392,
+          "dram_write": 231168,
+          "l2_read": 21680768,
+          "l2_write": 822688,
+          "tensor_flops": 0
+        }
+      ]
+    },
+    {
+      "shape": [
+        65,
+        65536
+      ],
+      "cache": "warm",
+      "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+      "stages": [
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1, 64, 128, 64, 0, 1, 0, 3, 5, 256, 16, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, T15 *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "dram_read": 563124480,
+          "dram_write": 17810432,
+          "l2_read": 985872192,
+          "l2_write": 25586912,
+          "tensor_flops": 139586437120
+        },
+        {
+          "kernel": "void sampled_topk::sampled_topk_kernel<2048>(const float *, const int *, int *, long, int)",
+          "grid": [
+            65,
+            1,
+            1
+          ],
+          "dram_read": 17051904,
+          "dram_write": 400640,
+          "l2_read": 26254336,
+          "l2_write": 1009344,
+          "tensor_flops": 0
+        }
+      ]
+    },
+    {
+      "shape": [
+        96,
+        8193
+      ],
+      "cache": "warm",
+      "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+      "stages": [
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1, 64, 128, 64, 0, 1, 0, 3, 5, 256, 16, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, T15 *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "dram_read": 88644864,
+          "dram_write": 5231360,
+          "l2_read": 177179200,
+          "l2_write": 4863552,
+          "tensor_flops": 26575110144
+        },
+        {
+          "kernel": "void filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048, 0>(const T1 *, T2 *, const T2 *, unsigned int, unsigned int, unsigned int)",
+          "grid": [
+            96,
+            1,
+            1
+          ],
+          "dram_read": 3037952,
+          "dram_write": 86784,
+          "l2_read": 4711648,
+          "l2_write": 1652608,
+          "tensor_flops": 0
+        }
+      ]
+    },
+    {
+      "shape": [
+        112,
+        65536
+      ],
+      "cache": "warm",
+      "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+      "stages": [
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1, 64, 128, 64, 0, 1, 0, 3, 5, 256, 16, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, T15 *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "dram_read": 970298624,
+          "dram_write": 29827328,
+          "l2_read": 1699323776,
+          "l2_write": 44061024,
+          "tensor_flops": 240518168576
+        },
+        {
+          "kernel": "void sampled_topk::sampled_topk_kernel<2048>(const float *, const int *, int *, long, int)",
+          "grid": [
+            112,
+            1,
+            1
+          ],
+          "dram_read": 29383168,
+          "dram_write": 782080,
+          "l2_read": 45210400,
+          "l2_write": 1735968,
+          "tensor_flops": 0
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "csv": "eec9a1ab04d4fc5534827a2d9fa71cc5d7adb6508d13a9f2f35fb447608fc766",
+      "markers": "54e31d849e644a4327d4033555857b1011bd0010faa72b7b8e2324183700a811"
+    },
+    {
+      "csv": "2a1925647d605ecec1677f7f171111524f9a7c69fbed4ab18c749f2a110d4bdc",
+      "markers": "e559f1c5b975f1c36d1980ac1399cbc735abd468ae4b4aeabedbabea17aec0e7"
+    }
+  ],
+  "id": "15a603a4f202c906bd7c3e875e3629e466663080ff13d67b2b23bcfffb28bd38"
+}

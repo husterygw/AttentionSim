@@ -1,5 +1,7 @@
 # B200 Attention 仿真的发布边界、参数与迁移证据
 
+本页记录兼容路径的验收口径。使用 `Options(model="resource")` 时，请查看[资源模型实测与限制](resource_closure.md)。
+
 DeepSeek-V3 MLA 的单独验收覆盖完整模块、128 头 decode、带历史 prefill 和 Kimi K3。完整模块以本机 vLLM 0.32.0 为 B200 主验收，vLLM 0.24 数据用于历史及跨卡对照。逐精度误差见 [MLA 验收报告](mla_acceptance.md)。
 
 本文对应设计文档第 5.3、5.4 节。接口面向推理仿真中的单个 attention 调用，输入包括请求、执行阶段、后端和状态布局。主要计时单位为 GPU µs。已有 dense、MLA、DSA 的验证集与结果列在工程首页。本页详细列出后续的 V4、KDA、GDN、双卡工作以及 DSA 物理地址复用实验。[原设计](../../Attention_Sim_Design.md) · [已有算子验收](../README.md) · [B200 分项原始评分索引](../reports/design_acceptance.json)
@@ -31,7 +33,7 @@ DeepSeek-V3 MLA 的单独验收覆盖完整模块、128 头 decode、带历史 p
 
 ### 从 GPU 工作量到预测
 
-- **DSA 物理地址复用** 在 `physical_sparse_core` 边界，输入真实调度的 query 行数、每行有效槽数与不同物理 KV 行数。相同 K/V 数值可共享地址，也可给每个 query 一份私有副本；算术量相同，L2 工作集不同。用独立 gather/overlap worker 找到 L2 开始发生明显置换的工作集比例，以及不能被计算隐藏的传输比例，共增加 2 项。新留出集 32 对中方向判对 29 对，其中超过噪声阈值的 21 对全部判对。这个时间不含逻辑索引 remap，旧 shape-only 接口继续使用原有证据。[模型与参数](../attention_sim/paths/dsa_reuse.py) · [逐对证据](../reports/b200/dsa/reuse_score.json)
+- **DSA 物理地址复用** 在 `physical_sparse_core` 边界，输入真实调度的 query 行数、每行有效槽数与不同物理 KV 行数。相同 K/V 数值可共享地址，也可给每个 query 一份私有副本；算术量相同，L2 工作集不同。用独立 gather/overlap worker 找到 L2 开始发生明显置换的工作集比例，以及不能被计算隐藏的传输比例，共增加 2 项。新留出集 32 对中方向判对 29 对，其中超过噪声阈值的 21 对全部判对。这个时间不含逻辑索引 remap，旧 shape-only 接口继续使用原有证据。[模型与参数](../attention_sim/paths/dsa/reuse.py) · [逐对证据](../reports/b200/dsa/reuse_score.json)
 - **V4.0** 每个 query 只访问窗口和已提交的压缩条目。HCA 每 128 个 token 提交一次，CSA 每 4 个 token 提交一次且读取相邻组的状态。decode 将选中行转换为物理槽，根据 FlashMLA 的调度计主 kernel 与可选 split 合并。prefill 按实际请求划分 workspace，计 paged gather、压缩长度转换、索引合并、稀疏 QK/PV 和一次含 sink 的归一化。独立 FP64 参考检查真实页表、提交内容、RoPE 和输出。单卡整层调用 AIConfigurator 构造的 vLLM 0.24.0 V4-Flash wrapper，输入、准备、core 和输出之间的权重竞争单独测量。该组是 TP1、FP8 block 投影、测试权重和 warm graph。整层核验有限值与重复输出，各组件另做数值验证。[压缩器样本](../data/raw/b200/v4/timing_holdout.json) · [CSA indexer 实测与同分数 Top-K 核查](../microbench/v4_indexer.py) · [整体调用](../benchmarks/vllm/v4_module.py) · [权重干预](../microbench/v4_weight_reuse.py)
 - **V4.1** B200 的局部窗口每行 528 B，压缩行 288 B。解包、索引和 BF16 sparse MMA 分别计费。SWA-only prefill 的短窗口按可并行 query 的 CTA 波次数计费。Full 发布候选块时原生 kernel 按块内最大值排序并保留最新块，Reindex 消费候选掩码，Reuse 可引用有效的同版本 ID。发布和掩码的计时从已有 logits 开始，完整 Q 投影、打分、最终 token Top-K 与多层执行另有成本。状态回放跟踪 request、share group、主 KV 版本、索引版本和每个消费层的窗口驻留。拒绝草稿后，已被覆盖的历史行按需重放。[原生候选算子对照](../benchmarks/vllm/v41_candidates.py) · [V4.1 prefill 实测](../benchmarks/vllm/v41_prefill.py) · [部分接受示例](../configs/cases/v41_state.json)
 - **KDA / GDN** 每个请求、每个 value head 维护一个 `128 × 128` FP32 矩阵。普通 recurrence 读取一个起始状态并按 token 更新；chunk 另外计算三角解与跨 chunk 传播。投机路径将每一步写入独立槽，读哪个旧槽由已接受的前缀决定。原生实验连续执行两轮，逐 checkpoint 与 FP64 对照，并核查空槽。KDA 调用 vLLM 0.32 的 `fused_recurrent_kda_fwd`，外层 `fused_recurrent_kda` 在该包内把 accepted-token 参数固定成 None。完整投影路径使用 gemm-sim 的 B200 BF16 模型；GDN packed decode 支持 16 个 K head 与 16/32/48/64 个 V head。当前整层不含 TP collective。[递归与 checkpoint 数值检查](../benchmarks/vllm/delta_draft.py) · [整层预填充](../benchmarks/vllm/delta_prefill_module.py) · [GEMM 入口](../attention_sim/microarch/projections.py)

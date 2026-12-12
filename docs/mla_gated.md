@@ -11,7 +11,7 @@
 3. 分页 core 完成 QK、online softmax、PV 以及实际需要的 split 归并。12/48 头在本轮 trace 中走 TRT-LLM generation kernel，24/96 头走 FlashInfer CuTe DSL。V-up 将归并后的每头输出从 512 维投影到 128 维。
 4. 等待 gate 分支完成，在每个输出通道上执行融合的 sigmoid 和乘法，再做跨头输出投影 `o_proj`，得到本 rank 的 7168 维结果。
 
-`service_us` 列出各组件的服务时间，并行分支的数值不可直接相加。`boundary_us.projected_body` 覆盖 Q absorb、拼接和 cache 写入、core、V-up。`latency_us` 是整个模块。之前的普通 MLA `projected_decode` 有自己独立的拼接和 cache 写入路径，K3 内部分段使用 K3 的融合实现。[CPU 预测器](../attention_sim/paths/mla_gated.py) · [原生模块测量入口](../benchmarks/flashinfer/mla_gated.py)
+`service_us` 列出各组件的服务时间，并行分支的数值不可直接相加。`boundary_us.projected_body` 覆盖 Q absorb、拼接和 cache 写入、core、V-up。`latency_us` 是整个模块。之前的普通 MLA `projected_decode` 有自己独立的拼接和 cache 写入路径，K3 内部分段使用 K3 的融合实现。[CPU 预测器](../attention_sim/paths/mla/gated.py) · [原生模块测量入口](../benchmarks/flashinfer/mla_gated.py)
 
 ## 固定参数和分支估计
 

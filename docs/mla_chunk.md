@@ -27,9 +27,57 @@ Q 由调用方决定。后端历史工作区默认取本次 B200 配置实际使
 
 `latency_us` 对应所选边界，`boundary_us` 同时给出三者。服务模拟器若已单独计入 cache 更新，可选 `forward_mha`；若将本步 cache 更新一起交给 attention-sim，可选 `total`。这些时间均从上游 Q、latent 和位置分量就绪开始。metadata 在计时前准备；测试没有运行模型权重加载、服务调度器或外部输出投影。
 
-CPU 复用首次 prefill 的因果 FA4 服务和 BF16 cache 写入曲线。非因果历史 attention 根据每段长度、有效工作块数、KV tile 深度以及 split 并行度估时。GEMM-Sim 的 B200 预测在校准时导出为 M 轴网格，并以固定单权重、实际 576 行跨度的 BF16 视图做独立微基准校正。常规预测只读取随包提供的固定 profile。gather、拼接及最终归并各自使用独立部件计时。新增与历史都需投影和拼接，每次只计一次。[CPU 实现](../attention_sim/paths/mla_chunk.py) · [固定参数](../data/profiles/b200/mla_chunk.json)
+CPU 复用首次 prefill 的因果 FA4 服务和 BF16 cache 写入曲线。非因果历史 attention 根据每段长度、有效工作块数、KV tile 深度以及 split 并行度估时。GEMM-Sim 的 B200 预测在校准时导出为 M 轴网格，并以固定单权重、实际 576 行跨度的 BF16 视图做独立微基准校正。常规预测只读取随包提供的固定 profile。gather、拼接及最终归并各自使用独立部件计时。新增与历史都需投影和拼接，每次只计一次。[CPU 实现](../attention_sim/paths/mla/chunk.py) · [固定参数](../data/profiles/b200/mla_chunk.json)
 
 ## 本机验证
+
+### 本机 worker 的 expanded MLA 资源模型
+
+资源路径使用 B200 的 vLLM 0.32.0、TP1、128 个 Q 头与 BF16 latent KV。首次 prefill 和历史 chunk 均调用 `FLASH_ATTN` 的 SM100 FA4。两条路径的 QK 维度为 192，PV 维度为 128。每个请求的 `query_tokens` 指定当步新增长度，`past_tokens` 指定历史长度。当前 worker 发布范围为 B=1、2、4、8 的均匀私有缓存，`B × Q ≤ 8192` 且 `P + Q ≤ 16384`。[原生分派、页表和历史 metadata](../data/raw/b200/resource/worker_mla_expanded/native_dispatch.json)
+
+资源模型按实际 Q/K tile 和因果边界生成发射工作量。当前段每头有 `Q(Q+1)/2` 个有效对，历史段每头有 `QP` 个有效对。FA4 复用 B200 的 L2/HBM 服务，主核的 Tensor 与在线归一化使用同后端独立探针校准。12 次硬件计数器测量均匹配推导的启动网格和 Tensor FLOPs。在验收范围内，历史分段由 vLLM 的 65,536 行工作区和 32-token 页对齐决定。[FA4 计数器](../data/raw/b200/resource/worker_mla_expanded/counters.json) · [资源实现](../attention_sim/paths/mla/worker_expanded.py)
+
+`core` 计当前 FA4、历史 FA4、跨段 partial 处理与最终 LSE 归并。`forward_mha` 还计出现在真实时间线中的历史 gather、K/V 展开、K 拼接和首次 prefill 输出拷贝。投影每次使用一项 GEMM-Sim 导出的服务，并加上独立的 576 元素输入行跨度对照所测得的差值。`kv_update` 独立估计 `concat_and_cache_mla`。这些边界共用同一份冻结预测。[独立首轮 prefill 探针](../data/raw/b200/resource/worker_mla_expanded/first_probe.json) · [独立历史探针](../data/raw/b200/resource/worker_mla_expanded/history_probe.json.gz)
+
+```python
+from attention_sim import Options, predict
+
+spec = {
+    "family": "mla",
+    "execution": "vllm_worker",
+    "boundary": "forward_mha",
+    "requests": [{"id": "r0", "query_tokens": 129, "past_tokens": 1536}],
+}
+result = predict(spec, options=Options(model="resource", trace=True))
+```
+
+从 `ops_simu` 的 MLA 分布各选 24 个新 shape。首次 prefill 覆盖 128、256 的 Q tile 边界，历史组有 6 个形状跨默认工作区。每个 shape 在本机 worker 测三次，逐次核对 Q/P、物理页表、历史分段、阶段顺序和 FA4 网格。
+
+| 路径和计时边界 | 资源模型 P50 / P90 | 旧模型 P50 / P90 |
+| --- | ---: | ---: |
+| 首次 prefill `core` | 5.77% / 14.35% | 4.86% / 13.98% |
+| 首次 prefill `forward_mha` | 5.13% / 9.03% | 5.14% / 9.34% |
+| 历史 chunk `core` | 5.74% / 20.14% | 15.43% / 23.87% |
+| 历史 chunk `forward_mha` | 4.37% / 17.88% | 9.81% / 14.57% |
+
+固定 Q/P 改变历史工作区时，可区分方向为 `core` **12/12**、`forward_mha` **11/12**。对于 B=8、Q=53、P=5120，缩小工作区后整个 `forward_mha` 实测增加 91.69 µs，预测增加 56.06 µs，低于该对照的判定阈值。历史 FA4 的阶段 P50/P90 为 7.82% / 22.44%，跨段 copy 为 24.94% / 35.08%。KV 写入仍标记为诊断，首次与历史 prefill 的 P90 分别为 39.72% 和 52.26%。[阶段与工作区逐例评分](../reports/b200/resource/worker_mla_expanded/score.json) · [发布参数](../data/profiles/b200/worker_mla_expanded.json)
+
+在源码目录使用归档证据复现已发布 profile。GPU 重采使用 `native --phase prefill`、`native --phase chunk` 和 `controls` 子命令。
+
+```bash
+raw=data/raw/b200/resource/worker_mla_expanded
+out=$(mktemp -d)
+python -m harness.calibration.worker_mla_expanded build \
+  "$raw/first_probe.json" "$raw/history_probe.json" "$raw/counters.json" "$raw/native_dispatch.json" "$out/candidate.json"
+python -m harness.validation.worker_mla_expanded freeze \
+  "$out/candidate.json" "$raw/first_probe.json" "$raw/history_probe.json" "$raw/native_dispatch.json" "$out/frozen.json"
+python -m harness.validation.worker_mla_expanded score \
+  "$out/frozen.json" "$raw/native_first.json" "$raw/native_history.json" "$raw/controls.json" "$out/score.json"
+python -m harness.validation.worker_mla_expanded publish \
+  "$out/frozen.json" "$out/score.json" "$out/worker_mla_expanded.json"
+```
+
+### 独立 forward 回放
 
 48 个 (B,H,P,Q) 在校准前锁定。39 个样本的 (B,H,Q) 命中 ops_simu context 目录，41 个的 (B,H,P) 长度组合命中 decode KV 长度目录。四维组合均作为本轮带历史的工作负载构造。误差分母为本机 B200 GPU 2、vLLM 0.32.0 的热 CUDA Graph 计时，每形状每边界取 7 组，每组 8 次。预测在整段计时前冻结。真实 forward 调用使用 vLLM BF16 无量化 linear、同一份权重和随机排列的私有物理页。
 

@@ -2,7 +2,7 @@ import json
 import pytest
 
 from attention_sim.runtime import predict
-from attention_sim.paths.dsa_sparse_core import geometry
+from attention_sim.paths.dsa.sparse_core import geometry
 from harness.calibration.dsa_sparse_core import build
 from harness.suites.dsa_sparse_core import problem
 from harness.validation.mla_eval import verified

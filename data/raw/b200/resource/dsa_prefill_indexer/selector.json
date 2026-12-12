@@ -1,0 +1,235 @@
+{
+  "device": "NVIDIA B200",
+  "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+  "vllm": "0.32.0",
+  "torch": "2.13.0+cu130",
+  "protocol": "matched_topk_score_distribution",
+  "collector": "e8a3ce62e6b5199f5c08af78a3be2a67278a5d11dcb806acf8cb8c845ea90417",
+  "rows": [
+    {
+      "shape": [
+        1,
+        2055
+      ],
+      "original": {
+        "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+        "us": 10.144,
+        "launch": {
+          "grid": [
+            2055,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "shared memory": 24592,
+          "registers per thread": 40
+        },
+        "samples_us": [
+          10.688,
+          10.144,
+          10.368,
+          10.08,
+          9.952
+        ]
+      },
+      "tied": {
+        "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+        "us": 17.088,
+        "launch": {
+          "grid": [
+            2055,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "shared memory": 24592,
+          "registers per thread": 40
+        },
+        "samples_us": [
+          17.024,
+          17.056,
+          17.088,
+          17.12,
+          17.28
+        ]
+      }
+    },
+    {
+      "shape": [
+        1,
+        3971
+      ],
+      "original": {
+        "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+        "us": 36.798,
+        "launch": {
+          "grid": [
+            3971,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "shared memory": 24592,
+          "registers per thread": 40
+        },
+        "samples_us": [
+          36.959,
+          36.798,
+          36.799,
+          36.606,
+          36.222
+        ]
+      },
+      "tied": {
+        "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+        "us": 82.941,
+        "launch": {
+          "grid": [
+            3971,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "shared memory": 24592,
+          "registers per thread": 40
+        },
+        "samples_us": [
+          83.421,
+          82.973,
+          82.941,
+          82.813,
+          82.462
+        ]
+      }
+    },
+    {
+      "shape": [
+        1,
+        5635
+      ],
+      "original": {
+        "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+        "us": 71.84,
+        "launch": {
+          "grid": [
+            5635,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "shared memory": 24592,
+          "registers per thread": 40
+        },
+        "samples_us": [
+          72.063,
+          71.84,
+          72.0,
+          71.103,
+          71.519
+        ]
+      },
+      "tied": {
+        "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+        "us": 168.032,
+        "launch": {
+          "grid": [
+            5635,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "shared memory": 24592,
+          "registers per thread": 40
+        },
+        "samples_us": [
+          168.896,
+          168.704,
+          168.032,
+          167.04,
+          167.425
+        ]
+      }
+    },
+    {
+      "shape": [
+        2,
+        4081
+      ],
+      "original": {
+        "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+        "us": 82.623,
+        "launch": {
+          "grid": [
+            8162,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "shared memory": 24592,
+          "registers per thread": 40
+        },
+        "samples_us": [
+          82.015,
+          82.719,
+          82.847,
+          82.111,
+          82.623
+        ]
+      },
+      "tied": {
+        "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+        "us": 178.59,
+        "launch": {
+          "grid": [
+            8162,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "shared memory": 24592,
+          "registers per thread": 40
+        },
+        "samples_us": [
+          180.317,
+          180.094,
+          178.59,
+          178.143,
+          177.534
+        ]
+      }
+    }
+  ],
+  "id": "7b613137ff2df338403454e29b98c3dbea0a77c0bbcd3e30eb103a5350cd5f60"
+}

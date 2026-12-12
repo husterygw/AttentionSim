@@ -6,7 +6,7 @@ from pathlib import Path
 from statistics import median
 import numpy as np
 from attention_sim.hardware.loader import digest
-from attention_sim.paths.cp import predict
+from attention_sim.paths.parallel.cp import predict
 from harness.native import persist, sha
 from harness.scoring import summary
 
@@ -43,7 +43,7 @@ def freeze():
                 ranks=2,
             )
             cases.append(dict(rows=n, value_dim=d, prediction=predict(s)))
-    return dict(cases=cases, model_sha256=sha(ROOT / "attention_sim/paths/cp.py"))
+    return dict(cases=cases, model_sha256=sha(ROOT / "attention_sim/paths/parallel/cp.py"))
 
 
 def score(lock=LOCK, raw=RAW / "holdout.json"):

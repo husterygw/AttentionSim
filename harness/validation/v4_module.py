@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 from statistics import median
 from attention_sim.hardware.loader import digest
-from attention_sim.paths.v4_module import features, predict
+from attention_sim.paths.deepseek_v4.module import features, predict
+from harness.validation.evidence import matches_forecast
 from harness.native import persist, sha
 from harness.scoring import summary
 from harness.validation.delta import fit
@@ -58,7 +59,7 @@ def freeze():
                 )
                 cases.append(dict(spec=s, prediction=predict(s)))
     return dict(
-        cases=cases, model_sha256=sha(ROOT / "attention_sim/paths/v4_module.py")
+        cases=cases, model_sha256=sha(ROOT / "attention_sim/paths/deepseek_v4/module.py")
     )
 
 
@@ -111,7 +112,7 @@ def measure(lock=LOCK, freeze_fn=freeze):
 def score(lock=LOCK, raw_path=RAW / "module_holdout.json", freeze_fn=freeze):
     f = json.loads(lock.read_text())
     raw = json.loads(raw_path.read_text())
-    if f != freeze_fn() or raw["lock_sha256"] != sha(lock):
+    if not matches_forecast(f, freeze_fn()) or raw["lock_sha256"] != sha(lock):
         raise ValueError("forecast mismatch")
     groups = {}
     for c, r in zip(f["cases"], raw["rows"], strict=True):

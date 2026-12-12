@@ -4,7 +4,7 @@ import hashlib
 import pytest
 
 from attention_sim.hardware.loader import profile_path
-from attention_sim.paths.mla_prefill import shape_spec
+from attention_sim.paths.mla.prefill import shape_spec
 from attention_sim.runtime import predict
 from harness.validation.mla_eval import verified
 from harness.validation.mla_prefill import catalog, freeze, REPORT, SUITE, RAW, score

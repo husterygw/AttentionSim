@@ -9,14 +9,18 @@ from vllm.models.deepseek_v4.sparse_mla import build_c128a_topk_metadata
 from vllm.v1.attention.ops.flashmla import get_mla_metadata
 
 
-def pool(counts, offsets, block, width):
+def pool(counts, offsets, block, width, stride=None):
     """Assign disjoint, shuffled physical pages; pack data then scales within each page."""
     pages = [max(1, ceil((n + o) / block)) for n, o in zip(counts, offsets)]
     num_pages = sum(pages)
-    stride = ceil((584 * block) / 576) * 576
-    storage = torch.zeros((num_pages, stride), dtype=torch.uint8, device="cuda")
+    minimum = ceil((584 * block) / 576) * 576
+    if stride is not None and (stride < minimum or stride % 576):
+        raise ValueError("invalid packed-page stride")
+    stride = minimum if stride is None else stride
+    storage = torch.empty((num_pages, stride), dtype=torch.uint8, device="cuda")
     data = storage[:, : block * 576].view(num_pages, block, 576)
     scales = storage[:, block * 576 : block * 584].view(num_pages, block, 8)
+    scales.zero_()
     values = (
         torch.randn((num_pages, block, 512), device="cuda", dtype=torch.bfloat16) * 0.35
     )
@@ -52,6 +56,7 @@ class Case:
         seed=1701,
         probe_width=None,
         past=None,
+        page_strides=(None, None),
     ):
         torch.manual_seed(seed)
         b = len(raw_counts)
@@ -64,7 +69,7 @@ class Case:
         self.q = torch.randn(b, 64, 512, dtype=torch.bfloat16, device="cuda")
         self.out = torch.empty_like(self.q)
         self.sink = torch.linspace(-2, 6, 64, device="cuda", dtype=torch.float32)
-        cache, ids, vals, self.window_table = pool(raw_counts, offsets, 64, 128)
+        cache, ids, vals, self.window_table = pool(raw_counts, offsets, 64, 128, page_strides[0])
         raw_lens = torch.tensor(raw_counts, device="cuda", dtype=torch.int32)
         self.inputs = [(ids, vals, raw_counts)]
         self.sched = get_mla_metadata()[0]
@@ -82,7 +87,8 @@ class Case:
             width = probe_width or max(
                 128, 1 << (max(1, max(comp_counts)) - 1).bit_length()
             )
-            self.extra, expected, vals, table = pool(comp_counts, [0] * b, 2, width)
+            self.extra, expected, vals, table = pool(comp_counts, [0] * b, 2, width, page_strides[1])
+            self.compressed_table = table
             counts = torch.tensor(comp_counts, device="cuda", dtype=torch.int32)
             # Primitive probes choose a position yielding the requested entry count.
             positions = (

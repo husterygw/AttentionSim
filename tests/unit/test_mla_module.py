@@ -1,7 +1,7 @@
 import pytest
 
 from attention_sim.runtime import predict
-from attention_sim.paths.mla import shape_spec
+from attention_sim.paths.mla.decode import shape_spec
 from harness.validation.mla_eval import verified
 from harness.validation.mla_release import LOCK, spec
 from harness.validation.mla_gated_fork import LOCK as GATED

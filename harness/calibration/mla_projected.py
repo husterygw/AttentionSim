@@ -5,7 +5,7 @@ from pathlib import Path
 from statistics import median
 from attention_sim.hardware.loader import digest, load
 from attention_sim.microarch.service_curve import curve
-from attention_sim.paths.mla_projected import projection_times
+from attention_sim.paths.mla.projected import projection_times
 from harness.native import persist
 from harness.validation.mla_eval import verified
 from harness.validation.mla_workers import metrics

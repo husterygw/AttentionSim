@@ -1,9 +1,51 @@
 # DeepSeek-V3.2 首次 prefill 的 indexer
 
-在 B200 上，给定已准备好的 FP8 index Q、每头权重和已写好的分页 index cache，预测本步所有 query 完成候选打分和 Top-K 的 GPU 时间。每个请求填入整段 prompt，已有历史长度为零。预测结果同时给出 vLLM 选择的主 attention 路径，主 attention 耗时属于后续 core 边界。[CPU 预测器](../attention_sim/paths/dsa_prefill_indexer.py) · [原生入口](../benchmarks/vllm/dsa_prefill_indexer.py)
+在 B200 上，给定已准备好的 FP8 index Q、每头权重和已写好的分页 index cache，预测本步所有 query 完成候选打分和 Top-K 的 GPU 时间。每个请求填入整段 prompt，已有历史长度为零。预测结果同时给出 vLLM 选择的主 attention 路径，主 attention 耗时属于后续 core 边界。[CPU 预测器](../attention_sim/paths/dsa/prefill_indexer.py) · [原生入口](../benchmarks/vllm/dsa_prefill_indexer.py)
 
 ```bash
 attention-sim predict --backend vllm --problem configs/cases/dsa_prefill_indexer.json
+```
+
+## 默认 worker 资源路径
+
+用 `predict`、`Options(model="resource")`、`family="dsa"`、`boundary="indexer"` 和 `phase="prefill"` 选择本机默认 worker 的资源边界。输入合同覆盖 B200、vLLM 0.32.0、等长首次 prompt、每步至多 8192 个 token 及 64-token 私有页。`logits_workspace_mib` 默认 512。这里的计时边界是 indexer 的 GPU 活动区间并集，原生 CPU 提交和 kernel 之间的间隔另外记录。
+
+worker 配置使用 `FULL_AND_PIECEWISE`。小输入可以在同一步看到分段图，大输入也可以直接提交 indexer kernels。路由探针在 1025–2048 的 dense MHA 路由中确认没有启动这三个 indexer kernels，边界耗时返回零。4096-token 请求先执行 indexer，再用索引构造主 attention 掩码。原语 CUDA Graph 只用于隔离 GPU 工作和读取计数器。 [默认 worker 轨迹](../data/raw/b200/resource/dsa_prefill_indexer/worker.json)
+
+| 阶段 | 资源工作 |
+|---|---|
+| Gather | 按原生工作块的请求列表读取 E4M3 index K 及 FP32 scale，写到连续 K 工作区。按 token 数和实际 gather CTA 布局估算流量服务。 |
+| FP8 打分 | 同一 CTA 的两个相邻 Q 行共享 K 范围，按原生 scheduler 的 4-token 起点对齐、256-token split 及 CTA 轮转统计工作。区分有效分数、全 tile 发射量、L2 请求和实际占用的 logits 工作区。 |
+| Top-K | 每个 Q 行一个 CTA，根据可见长度区分直接填 ID 与有竞争的候选选择。候选最长 2048 时仍会启动选择 kernel，原生读取的 logits 量取决于是否需要排序。 |
+
+这三段使用一套固定标量和共用的 B200 L2/HBM 速率。离散的执行顺序、分块、跳过和尾块按工作区约束推导。15 组独立 Nsight 样本核对了完整 Tensor 发射量。 [校准原语](../data/raw/b200/resource/dsa_prefill_indexer/probe.json) · [硬件计数器](../data/raw/b200/resource/dsa_prefill_indexer/counter_evidence.json)
+
+### 本机验收与复现
+
+32 个独立形状分别取三次原生 worker GPU 轨迹，使用单层 DSA 模型和合成权重。其中 28 个执行 indexer，4 个 dense MHA 形状跳过。另有 6 组相同 prompt 的工作区配对，以 512 MiB 和 4 MiB 分别运行。所有逐块启动网格、路径及分块都匹配，独立原生数值采样核对了因果边界、Top-K 集合、重复 ID 和 `-1` 填充。长度方向 8/8，工作区方向 6/6。 [冻结预测](../reports/b200/resource/dsa_prefill_indexer/frozen.json) · [逐形状评分](../reports/b200/resource/dsa_prefill_indexer/score.json) · [数值采样](../data/raw/b200/resource/dsa_prefill_indexer/numeric.json)
+
+| GPU 活跃耗时 | 资源模型 P50 / P90 | 同批旧曲线 P50 / P90 |
+|---|---:|---:|
+| Indexer 整段 | 13.16% / 29.08% | 12.72% / 20.85% |
+| Gather | 36.09% / 46.68% | 27.16% / 30.26% |
+| FP8 打分 | 6.64% / 20.09% | 3.42% / 11.06% |
+| Top-K | 4.84% / 52.70% | 12.53% / 54.34% |
+
+资源档案有 17 个专用标量。整段通过发布门槛，长 prompt 的 Top-K 仍存在明显低估。B=1、N=3971 的独立探针固定了 kernel、网格、输入地址和因果边界，将 logits 变为相同分数后，Top-K 从 36.80 µs 增至 82.94 µs。当前接口仅由形状估算该阶段耗时，实际候选分数分布会影响结果。 [固定档案](../data/profiles/b200/dsa_prefill_indexer_resource.json) · [分数分布对照](../data/raw/b200/resource/dsa_prefill_indexer/selector.json)
+
+```bash
+raw=data/raw/b200/resource/dsa_prefill_indexer
+out=$(mktemp -d)
+python -m harness.calibration.dsa_prefill_indexer_resource counters \
+  "$raw/counters.csv" "$raw/counter_markers.txt" "$out/counters.json"
+python -m harness.calibration.dsa_prefill_indexer_resource build \
+  "$raw/probe.json" "$out/counters.json" "$raw/worker.json" "$out/profile_candidate.json"
+python -m harness.validation.dsa_prefill_indexer_resource freeze \
+  "$out/profile_candidate.json" "$raw/probe.json" "$raw/worker.json" "$out/frozen.json"
+python -m harness.validation.dsa_prefill_indexer_resource score \
+  "$out/frozen.json" "$raw/default.json" "$raw/workspace.json" "$raw/numeric.json" "$out/score.json"
+python -m harness.validation.dsa_prefill_indexer_resource publish \
+  "$out/frozen.json" "$out/score.json" "$out/profile.json"
 ```
 
 ## 主 attention 和索引怎样分派

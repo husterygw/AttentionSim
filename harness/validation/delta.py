@@ -8,7 +8,7 @@ from pathlib import Path
 from statistics import median
 
 import numpy as np
-from attention_sim.paths.delta import features, predict
+from attention_sim.paths.delta.prepared import features, predict
 from attention_sim.hardware.loader import digest, read_profile
 from harness.native import persist, sha
 from harness.scoring import summary
@@ -70,7 +70,7 @@ def freeze(family):
                         requests=[dict(id=str(i), query_tokens=q) for i in range(b)],
                     )
                     cases.append(dict(spec=s, prediction=predict(s)))
-    return dict(cases=cases, model_sha256=sha(ROOT / "attention_sim/paths/delta.py"))
+    return dict(cases=cases, model_sha256=sha(ROOT / "attention_sim/paths/delta/prepared.py"))
 
 
 def measure(family, lock):

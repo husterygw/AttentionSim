@@ -1,7 +1,7 @@
 """Per-query ownership and exact distributed sparse-selection semantics."""
 
 from math import isfinite
-from attention_sim.paths.cp import owned_keys
+from attention_sim.paths.parallel.cp import owned_keys
 
 
 def local_intervals(past, query, window, ranks, interleave):

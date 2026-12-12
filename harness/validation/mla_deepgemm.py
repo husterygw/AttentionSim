@@ -8,7 +8,7 @@ from statistics import median
 import numpy as np
 
 from attention_sim.hardware.loader import digest
-from attention_sim.paths import mla_deepgemm, mla_resident
+from attention_sim.paths.mla import deepgemm as mla_deepgemm, resident as mla_resident
 from harness.native import persist
 from harness.validation.mla_confirmation import RAW, ROOT
 from harness.validation.mla_eval import verified

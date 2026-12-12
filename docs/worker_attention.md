@@ -2,6 +2,114 @@
 
 本轮使用本机 B200、vLLM 0.32.0 的 V1 worker，由实际的 scheduler、模型层和默认编译配置执行。模型加载 dummy 权重，保留影响 dispatch 的层结构、头数、精度和 KV 配置。Decode 在最终生成步取 CUDA Graph 内的 kernel，prefill 则按真实调度步取 kernel。测试范围包括单卡核心算子及双卡路由诊断。[采集入口](../harness/collect/worker_attention.py)
 
+## BF16 GQA 分页 decode 资源模型
+
+本机 B200 的 vLLM 0.32.0 使用 V1 engine 和 V2 model runner。实测固定 32 个 Q 头、8 个 KV 头、头维度 128，Q 和 KV 均为 BF16。每个请求只有一个 query token，批内可见 KV 长度相同，HND 页有 16 个 token。CUDA Graph 的配置上限为 8192，接口覆盖可见长度 2–8191。采集器把 worker 的实际 block table 与最终 decode 步的 GPU kernel 对齐。[采集器](../harness/collect/worker_attention.py) · [原始 worker 样本](../data/raw/b200/resource/worker_paged/confirmation_native.json.gz)
+
+| Batch | FlashInfer `trtllm-gen` 分派 | Grid | Cluster 大小 |
+| ---: | --- | --- | ---: |
+| 1 | 全局 split | `16 × 8 × 1` | 1 |
+| 4 | CTA cluster split | `4 × 8 × 4` | 4 |
+| 8 | CTA cluster split | `2 × 8 × 8` | 2 |
+| 16 | persistent | `1 × 8 × 16` | 1 |
+
+`core` 计 FlashInfer attention 主核的 GPU 活动时间。三个启动方式均使用 Q8 × KV256 tile，两种 split 的归并都在主核内完成。接口分别返回实际发射的 Tensor FLOPs 和逻辑 FLOPs。`kv_update` 计 `reshape_and_cache_flash` 写入 K/V 的 GPU 活动时间。每个请求追加一个 token，写入 `2 × 8 × 128 × 2 = 4096 B`，新写入的数据可影响后续首读。[计数器](../data/raw/b200/resource/worker_paged/probe_counters.json) · [资源实现](../attention_sim/paths/dense/paged.py)
+
+模型依次计入启动及融合开销、页表读取和首次 TMA 就绪，再重叠 HBM、L2 与 Tensor/在线归一化服务，最后处理 cluster 的分片尾部等待。每个 HND 页占 64 KiB，页表按 4 B/条计。多个请求引用同一物理页时，HBM 流量按唯一页估算，L2 服务计入每个请求的访问。新增 core 校准标量共六个，分别是三种启动方式的固定开销、有效 L2 驻留容量、每个未命中字节产生的额外 L2 请求比例，以及追加后约 0.752 µs 的首读就绪差。带宽、首读、稳态计算和 cluster 尾部复用现有 B200 探针。KV 写入按每个已发布 batch 独立校准一项。[固定参数](../data/profiles/b200/worker_paged_decode.json) · [独立首读对照](../data/raw/b200/resource/worker_paged/readiness_probe.json)
+
+输入省略 `requests[].pages` 时，模型假定各请求的页互相独立。提供页号时须覆盖整个可见 KV。请求可共享历史前缀页，执行追加的末页须由该请求独占。`cache` 默认为 `after_kv_write`，可选 `warm` 和 `cold`。`trace` 返回仿真时间区间。接口用 `isolated_cache_control` 标记 `warm` 和 `cold` 的独立算子对照范围，用 `shared_pages_scenario` 标记尚待实测的物理页共享情景。
+
+```python
+from attention_sim import Options, predict
+
+spec = {
+    "family": "dense",
+    "execution": "vllm_worker",
+    "kv_heads": 8,
+    "requests": [{"id": "r0", "query_tokens": 1, "past_tokens": 2047}],
+    "cache": "after_kv_write",
+}
+options = Options(model="resource", trace=True)
+core = predict(spec, options=options)
+writer = predict({**spec, "boundary": "kv_update"}, options=options)
+```
+
+从 `ops_simu` 的 B200 GQA 目录取 batch 和 KV 长度分布，首轮和确认轮分别冻结 24 个互异的 shape。校准使用独立原生算子和微基准，评分使用本机 worker。确认轮 72 次测量全部匹配预测的页表流量、kernel 和启动网格。
+
+| 确认轮，24 个新 worker 形状 | P50 / P90 绝对百分比误差 | 可区分 shape 方向 |
+| --- | --- | --- |
+| 资源模型 core | 8.75% / 17.48% | 32/34 |
+| 原 worker core 模型 | 6.44% / 18.04% | 31/34 |
+| KV 写入独立估计 | 31.54% / 36.75% | 单独报告 |
+
+确认轮在同一 CUDA Graph 中轮换各状态的测量顺序，以控制顺序效应。14 对可区分干预全部来自缓存状态，方向均判对。4 个页边界变化都落在判定噪声内。缓存状态的耗时差仍存在偏差，例如 B=8、KV=2752 的 warm→cold 实测约增加 6.11 µs，预测增加 2.40 µs。`core` 通过耗时和方向门槛，`kv_update` 返回 `validation_scope="detached_writer_diagnostic"`。本次发布范围是表中的 B200 BF16 路径。[确认轮逐例评分](../reports/b200/resource/worker_paged/confirmation_score.json)
+
+以下命令在源码目录从归档证据重建确认轮 profile 和评分。GPU 重采使用验证模块的 `native` 和 `controls --read-eviction --balanced` 子命令。
+
+```bash
+raw=data/raw/b200/resource/worker_paged
+out=$(mktemp -d)
+python -m harness.calibration.worker_paged_decode build \
+  "$raw/dispatch_probe.json" "$raw/cache_probe.json" "$raw/probe_counters.json" "$out/base.json"
+python -m harness.calibration.worker_paged_decode extend \
+  "$out/base.json" "$raw/readiness_probe.json" "$out/candidate.json"
+python -m harness.validation.worker_paged_decode freeze \
+  "$out/candidate.json" "$raw/dispatch_probe.json" "$out/frozen.json" --confirmation
+python -m harness.validation.worker_paged_decode score \
+  "$out/frozen.json" "$raw/confirmation_native.json" "$raw/confirmation_controlled.json" "$out/score.json"
+python -m harness.validation.worker_paged_decode publish \
+  "$out/frozen.json" "$out/score.json" "$out/worker_paged_decode.json"
+```
+
+## FP8 GQA 分页 decode 资源模型
+
+当前资源入口直接使用共用带宽，流式倍率固定为 1。24 个新 worker 样本的 core 误差 P50 / P90 为 **5.01% / 18.24%**，同一批样本用旧倍率为 9.14% / 23.21%。BF16→FP8 方向判对 24/24，形状变化判对 30/32。见[当前评分](resource_closure.md)。
+
+### 执行边界与冻结基线
+
+同一条 vLLM 0.32.0 路径在 B200 上使用 BF16 投影输出、E4M3 Q/K/V 与 BF16 attention 输出。32 个 Q 头、8 个 KV 头、128 头维度、HND16 页和单 token decode 沿用 BF16 的范围。确认的 batch 为 1、4、8、16，分别保留 BF16 章节对应的启动网格。实际 FP8 主核使用 Q8 × KV256，计数器记录的低精度 Tensor 工作量与发射 tile 数相符，BF16 Tensor 运算为零。[启动与计数器证据](../data/raw/b200/resource/worker_paged_fp8/probe_counters.json)
+
+| 边界 | 本机执行 | 仿真处理 |
+| --- | --- | --- |
+| Q 准备 | 上游编译图计算 RoPE、静态 scale、截断和 E4M3 转换 | 记录融合边界，独立 Q 量化耗时作为诊断 |
+| KV 写入 | `reshape_and_cache_flash` 将 BF16 的 K/V 转为 E4M3 后直接写入物理页 | `kv_update` 单独计时，每请求写 2048 B |
+| Attention 主核 | FlashInfer `trtllm-gen` 从页表读取 E4M3 K/V，执行 Tensor 运算、在线归一化和归并 | `core` 计主核 GPU 活动时间，split 归并计入主核 |
+
+FP8 每页占 32 KiB，页表仍为每项 4 B。三个启动开销来自单页暖态探针，流式服务比例来自独立冷态回放中同分派不同 KV 长度的耗时差。L2 有效驻留量与未命中请求比例来自 Nsight Compute application replay 下的暖冷流量差。追加后的首读差由同一 CUDA Graph 中的配对对照测得。冻结基线包含七个主核校准项，其中流式倍率只供旧实验重放。稳态 Tensor 与在线归一化的融合耗时继续使用 B200 BF16 探针代理，发射工作量按 FP8 计数器核对。[缓存与首读探针](../data/raw/b200/resource/worker_paged_fp8/cache_probe.json) · [计算计数器](../data/raw/b200/resource/worker_paged_fp8/probe_counters.json)
+
+Q、K、V 各使用静态量化尺度。主核的 `bmm1_scale` 合并 attention 的归一化系数与 Q、K 的尺度，`bmm2_scale` 使用 V 的尺度。独立回放用非单位 Q/K/V scale 核对了 attention 输出和 KV 写回后的数值。[编译图和 worker 轨迹](../data/raw/b200/resource/worker_paged_fp8/compiled_worker.json) · [写入探针](../data/raw/b200/resource/worker_paged_fp8/writer_probe.json)
+
+资源入口在 BF16 示例上增加 `kv_dtype="fp8_e4m3"`。`input_dtype`、`kv_dtype`、`fmha_q_dtype`、`tensor_dtype` 和 `output_dtype` 分开返回。`query_prepare_reference_us` 表示独立静态 Q 量化核的微基准，实际 worker 的 Q 准备随上游融合核计量。[FP8 资源实现](../attention_sim/paths/dense/paged_fp8.py)
+
+从 `ops_simu` 的 FP8 GQA 目录取 batch 和 KV 长度分布。预测冻结后，在同一块 B200 上对 24 个新 shape 分别采 FP8 和 BF16，每个精度重复三次，144 次测量均匹配页表、kernel 和启动网格。
+
+| 冻结基线留出集 | P50 / P90 绝对百分比误差 | P50 / P90 绝对时间误差 |
+| --- | ---: | ---: |
+| FP8 资源模型 core | 8.22% / 21.38% | 0.77 / 3.28 µs |
+| FP8 原 worker core 模型 | 4.98% / 16.78% | 0.46 / 2.37 µs |
+| FP8 KV 写入独立估计 | 26.12% / 28.54% | 1.12 / 1.27 µs |
+
+主核判对 30/32 个可区分的 shape 变化、24/24 个 BF16→FP8 精度切换和 19/19 个缓存状态对照。4 个独立页边界变化均落在测量噪声内。在 B=16、KV=8137 上，主核从 BF16 的 80.32 µs 降到 FP8 的 45.73 µs。B=1、KV=4123 的 FP8 主核实测 10.85 µs，模型预测 7.52 µs，是本组最大的相对误差。[逐例评分](../reports/b200/resource/worker_paged_fp8/score.json)
+
+KV 写入对照将 V 保持为 QKV 输出的跨行视图，并在同图中加入生产 K/V 的前序 kernel。BF16 新探针对同一组 worker 的 P50/P90 达到 1.23% / 5.84%。FP8 对应估计约 3.01–3.20 µs，实际 worker 的各 batch 中位数约 4.08–4.32 µs。输入布局和前序生产解释了部分差距，FP8 写入仍保留 `detached_writer_diagnostic` 标记。[写入分项评分](../reports/b200/resource/worker_paged_fp8/score.json) · [已发布 FP8 参数](../data/profiles/b200/worker_paged_decode_fp8.json)
+
+在源码目录用归档证据复算 FP8 profile、冻结预测和评分。重新采集时用 `native --precision fp8`、`native --precision bf16` 和 `controls` 子命令。
+
+```bash
+raw=data/raw/b200/resource/worker_paged_fp8
+out=$(mktemp -d)
+python -m harness.calibration.worker_paged_fp8 build \
+  "$raw/dispatch_probe.json" "$raw/cache_probe.json" "$raw/probe_counters.json" \
+  "$raw/writer_probe.json" "$out/candidate.json"
+python -m harness.validation.worker_paged_fp8 freeze \
+  "$out/candidate.json" "$raw/dispatch_probe.json" "$raw/cache_probe.json" "$out/frozen.json"
+python -m harness.validation.worker_paged_fp8 score \
+  "$out/frozen.json" "$raw/native_fp8.json" "$raw/native_bf16.json" "$raw/controls.json" \
+  "$raw/writer_probe.json" "$out/score.json"
+python -m harness.validation.worker_paged_fp8 publish \
+  "$out/frozen.json" "$out/score.json" "$out/worker_paged_decode_fp8.json"
+```
+
 ## 计时与建模
 
 单卡数值验收以 **core 的 GPU 活动时间**为准。采集器按 scheduler 的 CPU step 和 CUDA correlation ID 找到 GPU kernel，并对其时间区间求并集。独立算子回放提供校准数据，worker 只提供验收和路径诊断。三个 worker 重复取中位数。误差按每例的 `abs(预测 / 实测 − 1)` 计算。每组有 24 个冻结用例，阈值为 P50 < 15%、P90 < 30%。方向统计采用只变动一项的相邻形状，三次实测时间区间互不重叠时才计入，要求至少 85% 命中。Dense 首次 prefill 和 decode 使用 ops_simu 的 shape 目录，MHA decode 沿用 GQA 的 batch 和长度分布，历史 chunk 补充了显式的当前段和前缀组合。[冻结形状](../configs/suites/worker_attention.json) · [完整分数](../reports/b200/worker_attention/score.json)
@@ -116,7 +224,7 @@ V4.1 首次 prefill 的解包 gather 从 MXFP8 或 NVFP4 分页缓存读取唯�
 | V4.1 C2 首次 prefill 融合 core | 24 | 3.74% / 18.79% | 35/35 |
 | V4.1 SWA 历史 chunk 融合 core | 24 | 6.42% / 13.34% | 18/18 |
 
-V4.1 的历史 chunk 以 worker 实际执行步为准。72 个测试形状都比请求计划多执行 128 个新 token，评分使用实际新 token 数和由此得到的历史长度，保持总可见长度一致。SWA 历史 chunk 复用首次 prefill 的同一组 3 个系数。C1、C2 复用后的 P90 为 62.10%、57.64%，仍保留诊断。Decode 用各自独立的暖态和冷态算子校准后，三条路由的方向均低于 85%。[V4.1 分组评分与实际调度范围](../reports/b200/worker_attention/resource_score.json)
+V4.1 的历史 chunk 以 worker 实际执行步为准。72 个测试形状都比请求计划多执行 128 个新 token，评分使用实际新 token 数和由此得到的历史长度，保持总可见长度一致。SWA 历史 chunk 复用首次 prefill 的同一组 3 个系数。C1、C2 复用后的 P90 为 62.10%、57.64%，仍保留诊断。上述 worker 评分中的 decode 三条路由方向均低于 85%。独立的 MegaAttention prepared decode 资源入口已通过本机固定边界验收，按缓存驻留与 tile 干预验证。 [V4.1 worker 分组评分](../reports/b200/worker_attention/resource_score.json) · [prepared decode 验收](v41_decode.md)
 
 - **Dense MQA** 在原已发布长度范围内，FP8 KV 复测的 P50/P90 为 2.00% / 3.29%，方向 8/8。扩到可见长度 126 后，24 个形状的方向为 14/17，继续沿用已发布范围。BF16 KV 的 TRT-LLM 重试在整组 24 个形状上为 16.44% / 21.34%，方向 13/18，仍保留诊断。第一次 BF16 采集在本机 cubin 仓库探测超时后切到了 FlashInfer native，报告单列这次分派变动。
 - **MLA** 固定几何，分别用 1024、4096、65536 token 工作区运行，24 次历史分块数全部与时间线一致。Gated MLA 重跑了冻结的并行/融合样本。保留已有争用项后，并行整层 P90 从 25.34% 降到 19.22%。

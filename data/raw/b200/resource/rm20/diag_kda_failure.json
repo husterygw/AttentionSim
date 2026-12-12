@@ -1,0 +1,16 @@
+{
+  "device":"b200",
+  "vllm":"0.32.0",
+  "family":"kda",
+  "phase":"chunk",
+  "b":8,
+  "p":6144,
+  "q":384,
+  "max_num_batched_tokens":52232,
+  "kv_cache_memory_bytes":926941184,
+  "cuda_launch_blocking":true,
+  "failed_during":"prefix primer (p+1), before timed replay",
+  "stack":"vllm/model_executor/layers/mamba/kda_checkpoint.py:42 FlashKDAPrefillCheckpointExporter.export -> store_cache_checkpoints_kernel",
+  "error":"RuntimeError: Triton Error [CUDA]: an illegal memory access was encountered",
+  "latency_us":null
+}

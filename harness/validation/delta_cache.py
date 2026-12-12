@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 from statistics import median
 from attention_sim.hardware.loader import digest, read_profile
-from attention_sim.paths.delta_cache import predict
+from attention_sim.paths.delta.cache import predict
+from harness.validation.evidence import matches_forecast
 from harness.native import persist, sha
 from harness.scoring import summary
 from harness.validation.delta import ROOT, fit
@@ -45,7 +46,7 @@ def freeze():
                 )
     return dict(
         cases=cases,
-        model_sha256=sha(ROOT / "attention_sim/paths/delta_cache.py"),
+        model_sha256=sha(ROOT / "attention_sim/paths/delta/cache.py"),
         direction_rule="sign(delta), neutral if abs(delta)<=max(0.25us,3*MAD of paired differences)",
     )
 
@@ -53,7 +54,7 @@ def freeze():
 def score():
     f = json.loads(LOCK.read_text())
     r = json.loads((RAW / "cache_holdout.json").read_text())
-    if f != freeze() or r["lock_sha256"] != sha(LOCK):
+    if not matches_forecast(f, freeze()) or r["lock_sha256"] != sha(LOCK):
         raise ValueError("forecast mismatch")
     groups = {}
     pairs = []

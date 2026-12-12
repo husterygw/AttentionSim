@@ -75,7 +75,7 @@ def ties(cfg, b, n):
     )
 
 
-def collect(lock, out, work):
+def collect(lock, out, work, *, sampled_ties=False):
     locked = verified(lock)
     meta = dict(
         forecast_id=locked["id"],
@@ -92,6 +92,8 @@ def collect(lock, out, work):
     rows = []
     with bench.environment() as cfg:
         cases = [ties(cfg, b, n) for b in (1, 65) for n in (127, 2048, 2061)]
+        if sampled_ties:
+            cases.append(ties(cfg, 70, bench.CAPACITY))
         # Inspect the same short control before and after profiler use. All release
         # timings precede the first CUPTI capture in this process.
         control = bench.Case(cfg, 1, 1024, 712)
@@ -153,5 +155,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     for name in ("lock", "out", "work"):
         ap.add_argument(name, type=Path)
+    ap.add_argument("--sampled-ties", action="store_true")
     a = ap.parse_args()
-    collect(a.lock, a.out, a.work)
+    collect(a.lock, a.out, a.work, sampled_ties=a.sampled_ties)

@@ -1,0 +1,3991 @@
+{
+  "device": "NVIDIA B200",
+  "uuid": "9dd60cf4-71b0-6341-d053-338daf8ea7d6",
+  "vllm": "0.32.0",
+  "torch": "2.13.0+cu130",
+  "rows": [
+    {
+      "batch": 1,
+      "query": 17,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.0067433619406074286,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_256x24_64x6_4x1_v_bz_TNT",
+          "us": 5.088,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 231712,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            5.312,
+            5.024,
+            5.088,
+            5.088,
+            5.056
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 6.048,
+          "launch": {
+            "grid": [
+              5,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            6.048,
+            5.984,
+            6.112,
+            6.016,
+            6.048
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 5.888,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 182272,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            5.984,
+            5.888,
+            5.824,
+            5.856,
+            5.888
+          ]
+        },
+        {
+          "kernel": "memcpy32_post",
+          "us": 2.048,
+          "launch": {
+            "grid": [
+              544,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 16
+          },
+          "samples_us": [
+            2.048,
+            2.048,
+            2.048,
+            2.08,
+            2.048
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 2.016,
+          "launch": {
+            "grid": [
+              17,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            2.016,
+            1.984,
+            2.016,
+            2.016,
+            2.016
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 1,
+      "query": 65,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.007309442386031151,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_256x72_64x5_4x1_v_bz_TNT",
+          "us": 5.664,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 226568,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            5.632,
+            5.632,
+            5.664,
+            5.696,
+            5.664
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 6.176,
+          "launch": {
+            "grid": [
+              17,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            6.176,
+            6.144,
+            6.24,
+            6.176,
+            6.208
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 6.24,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 182272,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            6.208,
+            6.24,
+            6.272,
+            6.272,
+            6.24
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 2.304,
+          "launch": {},
+          "samples_us": [
+            2.304,
+            2.304,
+            2.304,
+            2.304,
+            2.304
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 2.049,
+          "launch": {
+            "grid": [
+              65,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            2.015,
+            2.047,
+            2.049,
+            2.049,
+            2.049
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 1,
+      "query": 128,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.007204039022326469,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_448x64_64x3_1x2_h_bz_TNT",
+          "us": 7.936,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 213200,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            7.808,
+            7.872,
+            7.968,
+            7.936,
+            7.967
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 6.207,
+          "launch": {
+            "grid": [
+              32,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            6.272,
+            6.208,
+            6.176,
+            6.176,
+            6.207
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 6.848,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 182272,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            6.783,
+            6.848,
+            6.848,
+            6.848,
+            6.815
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 2.624,
+          "launch": {},
+          "samples_us": [
+            2.752,
+            2.624,
+            2.624,
+            2.592,
+            2.592
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 2.048,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            2.048,
+            2.048,
+            2.048,
+            2.048,
+            2.048
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 1,
+      "query": 129,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.007088333368301392,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_256x136_64x4_4x1_v_bz_TNT",
+          "us": 7.008,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 217312,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            6.816,
+            7.008,
+            7.008,
+            6.976,
+            7.04
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 6.176,
+          "launch": {
+            "grid": [
+              33,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            6.112,
+            6.24,
+            6.272,
+            6.144,
+            6.176
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 9.632,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 232448,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            9.664,
+            9.6,
+            9.6,
+            9.632,
+            9.632
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 2.528,
+          "launch": {},
+          "samples_us": [
+            2.528,
+            2.528,
+            2.528,
+            2.496,
+            2.496
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 2.08,
+          "launch": {
+            "grid": [
+              129,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            2.08,
+            2.048,
+            2.08,
+            2.08,
+            2.048
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 1,
+      "query": 256,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.007173128891736269,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_256x128_64x5_2x2_2cta_h_bz_TNT",
+          "us": 10.591,
+          "launch": {
+            "grid": [
+              256,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 221448,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            10.56,
+            10.591,
+            10.816,
+            10.464,
+            10.688
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 6.464,
+          "launch": {
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            6.464,
+            6.56,
+            6.464,
+            6.368,
+            6.368
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 11.616,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 232448,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            11.904,
+            11.647,
+            11.456,
+            11.616,
+            11.295
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 3.328,
+          "launch": {},
+          "samples_us": [
+            3.391,
+            3.328,
+            3.104,
+            3.296,
+            3.328
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 2.272,
+          "launch": {
+            "grid": [
+              256,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            2.272,
+            2.304,
+            2.272,
+            2.304,
+            2.271
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 1,
+      "query": 257,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.007484117057174444,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_256x136_64x4_2x2_h_bz_TNT",
+          "us": 12.479,
+          "launch": {
+            "grid": [
+              256,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 217312,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            12.32,
+            12.64,
+            12.512,
+            12.352,
+            12.479
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 6.528,
+          "launch": {
+            "grid": [
+              65,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            6.496,
+            6.528,
+            6.495,
+            6.528,
+            6.591
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 23.583,
+          "launch": {
+            "grid": [
+              256,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 232448,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            24.224,
+            23.808,
+            23.264,
+            23.2,
+            23.583
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 3.519,
+          "launch": {},
+          "samples_us": [
+            3.552,
+            3.488,
+            3.552,
+            3.488,
+            3.519
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 2.303,
+          "launch": {
+            "grid": [
+              257,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            2.303,
+            2.304,
+            2.272,
+            2.304,
+            2.272
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 1,
+      "query": 511,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.007762952707707882,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_128x256_64x6_2x2_2cta_h_bz_TNT",
+          "us": 17.376,
+          "launch": {
+            "grid": [
+              512,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 213280,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            17.12,
+            17.408,
+            17.312,
+            17.376,
+            17.408
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 6.784,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            6.944,
+            6.719,
+            6.72,
+            6.88,
+            6.784
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 31.999,
+          "launch": {
+            "grid": [
+              256,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 232448,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            32.384,
+            31.967,
+            32.415,
+            31.711,
+            31.999
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 5.536,
+          "launch": {},
+          "samples_us": [
+            5.344,
+            5.536,
+            5.76,
+            5.409,
+            5.696
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 2.688,
+          "launch": {
+            "grid": [
+              511,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            2.688,
+            2.656,
+            2.688,
+            2.688,
+            2.687
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 1,
+      "query": 1024,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.005807889625430107,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_128x256_64x6_2x1_2cta_v_bz_TNT",
+          "us": 25.696,
+          "launch": {
+            "grid": [
+              1024,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 213280,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            26.24,
+            26.143,
+            25.696,
+            25.472,
+            25.217
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 13.984,
+          "launch": {
+            "grid": [
+              256,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            13.984,
+            13.505,
+            14.112,
+            14.144,
+            13.696
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 68.673,
+          "launch": {
+            "grid": [
+              512,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 232448,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            69.344,
+            68.673,
+            69.377,
+            68.128,
+            67.264
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 9.28,
+          "launch": {},
+          "samples_us": [
+            9.28,
+            9.408,
+            9.343,
+            9.216,
+            9.248
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 3.904,
+          "launch": {
+            "grid": [
+              1024,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            3.936,
+            3.968,
+            3.904,
+            3.904,
+            3.872
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "query": 17,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.006805056182201952,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_256x40_64x5_4x1_v_bz_TNT",
+          "us": 5.248,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 206080,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            5.247,
+            5.311,
+            5.248,
+            5.248,
+            5.312
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 6.112,
+          "launch": {
+            "grid": [
+              9,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            6.047,
+            6.08,
+            6.272,
+            6.112,
+            6.272
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 9.247,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 182272,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            9.119,
+            9.248,
+            9.28,
+            9.152,
+            9.247
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 2.048,
+          "launch": {},
+          "samples_us": [
+            2.047,
+            2.048,
+            2.048,
+            2.08,
+            2.047
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 2.015,
+          "launch": {
+            "grid": [
+              34,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            2.015,
+            1.985,
+            2.015,
+            2.016,
+            2.016
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "query": 65,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.007806917652487755,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_256x136_64x4_4x1_v_bz_TNT",
+          "us": 7.135,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 217312,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            7.008,
+            7.04,
+            7.264,
+            7.135,
+            7.168
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 6.368,
+          "launch": {
+            "grid": [
+              33,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            6.368,
+            6.432,
+            6.335,
+            6.304,
+            6.528
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 10.4,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 182272,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            10.08,
+            10.432,
+            10.4,
+            10.368,
+            10.4
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 2.816,
+          "launch": {},
+          "samples_us": [
+            2.784,
+            2.912,
+            2.816,
+            2.88,
+            2.688
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 2.08,
+          "launch": {
+            "grid": [
+              130,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            2.047,
+            2.08,
+            2.08,
+            2.08,
+            2.08
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "query": 128,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.007683005649596453,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_256x128_64x5_2x2_2cta_h_bz_TNT",
+          "us": 10.816,
+          "launch": {
+            "grid": [
+              256,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 221448,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            10.816,
+            10.976,
+            10.752,
+            10.816,
+            10.816
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 6.432,
+          "launch": {
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            6.304,
+            6.432,
+            6.496,
+            6.433,
+            6.336
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 11.52,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 182272,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            11.52,
+            11.488,
+            11.424,
+            11.52,
+            11.808
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 3.392,
+          "launch": {},
+          "samples_us": [
+            3.392,
+            3.424,
+            3.328,
+            3.392,
+            3.328
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 2.272,
+          "launch": {
+            "grid": [
+              256,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            2.272,
+            2.272,
+            2.272,
+            2.272,
+            2.24
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "query": 129,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.007784057408571243,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_256x136_64x4_2x2_h_bz_TNT",
+          "us": 12.768,
+          "launch": {
+            "grid": [
+              256,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 217312,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            12.832,
+            12.864,
+            12.768,
+            12.512,
+            12.48
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 6.528,
+          "launch": {
+            "grid": [
+              65,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            6.496,
+            6.593,
+            6.528,
+            6.464,
+            6.528
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 18.656,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 232448,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            18.656,
+            19.264,
+            18.624,
+            18.176,
+            18.816
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 3.648,
+          "launch": {},
+          "samples_us": [
+            3.712,
+            3.68,
+            3.616,
+            3.648,
+            3.648
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 2.272,
+          "launch": {
+            "grid": [
+              258,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            2.271,
+            2.272,
+            2.24,
+            2.272,
+            2.272
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "query": 256,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.007529583934228867,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_128x256_64x6_2x2_2cta_h_bz_TNT",
+          "us": 17.311,
+          "launch": {
+            "grid": [
+              512,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 213280,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            17.311,
+            17.216,
+            17.696,
+            17.472,
+            17.28
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 7.072,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            6.977,
+            7.072,
+            7.136,
+            7.135,
+            6.912
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 22.912,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 232448,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            23.04,
+            22.88,
+            22.399,
+            22.944,
+            22.912
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 4.832,
+          "launch": {},
+          "samples_us": [
+            4.832,
+            4.896,
+            4.895,
+            4.832,
+            4.832
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 2.688,
+          "launch": {
+            "grid": [
+              512,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            2.688,
+            2.687,
+            2.688,
+            2.688,
+            2.688
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "query": 257,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.007216351106762886,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_128x192_64x5_4x1_v_bz_TNT",
+          "us": 20.992,
+          "launch": {
+            "grid": [
+              768,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 221448,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            20.895,
+            20.992,
+            21.568,
+            21.247,
+            20.96
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 7.264,
+          "launch": {
+            "grid": [
+              129,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            7.552,
+            7.264,
+            7.264,
+            7.232,
+            7.135
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 46.303,
+          "launch": {
+            "grid": [
+              512,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 232448,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            46.624,
+            46.752,
+            46.175,
+            45.504,
+            46.303
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 5.44,
+          "launch": {},
+          "samples_us": [
+            5.44,
+            5.313,
+            5.44,
+            5.792,
+            5.76
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 2.656,
+          "launch": {
+            "grid": [
+              514,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            2.656,
+            2.657,
+            2.689,
+            2.656,
+            2.655
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "query": 511,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.007002556696534157,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_128x256_64x6_2x1_2cta_v_bz_TNT",
+          "us": 26.206,
+          "launch": {
+            "grid": [
+              1024,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 213280,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            26.656,
+            26.206,
+            26.239,
+            26.111,
+            25.599
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 14.079,
+          "launch": {
+            "grid": [
+              256,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            14.079,
+            14.239,
+            14.079,
+            14.175,
+            13.824
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 57.31,
+          "launch": {
+            "grid": [
+              640,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 232448,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            57.822,
+            57.758,
+            57.31,
+            56.542,
+            56.447
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 9.6,
+          "launch": {},
+          "samples_us": [
+            9.44,
+            9.504,
+            9.6,
+            9.663,
+            9.695
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 3.872,
+          "launch": {
+            "grid": [
+              1022,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            3.936,
+            3.872,
+            3.871,
+            4.128,
+            3.871
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "query": 1024,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.007446080446243286,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_128x256_64x6_2x1_2cta_v_bz_TNT",
+          "us": 47.456,
+          "launch": {
+            "grid": [
+              2048,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 213280,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            48.064,
+            47.775,
+            47.456,
+            46.687,
+            46.24
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 28.032,
+          "launch": {
+            "grid": [
+              512,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            27.52,
+            27.648,
+            28.288,
+            28.447,
+            28.032
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 121.567,
+          "launch": {
+            "grid": [
+              1152,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 232448,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            125.919,
+            124.159,
+            121.567,
+            120.96,
+            120.351
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 20.608,
+          "launch": {},
+          "samples_us": [
+            20.576,
+            20.608,
+            20.8,
+            20.543,
+            20.608
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 6.208,
+          "launch": {
+            "grid": [
+              2048,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            6.368,
+            6.176,
+            6.208,
+            6.208,
+            6.08
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "query": 17,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.007598837837576866,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_256x72_64x5_4x1_v_bz_TNT",
+          "us": 5.792,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 226568,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            5.76,
+            5.792,
+            5.792,
+            5.793,
+            5.792
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 6.113,
+          "launch": {
+            "grid": [
+              17,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            6.145,
+            6.113,
+            6.048,
+            6.144,
+            6.048
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 15.553,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 182272,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            15.392,
+            15.585,
+            15.489,
+            15.585,
+            15.553
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 2.24,
+          "launch": {},
+          "samples_us": [
+            2.24,
+            2.24,
+            2.24,
+            2.209,
+            2.24
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 2.016,
+          "launch": {
+            "grid": [
+              68,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            2.016,
+            2.016,
+            2.016,
+            1.983,
+            1.984
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "query": 65,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.006091710063628852,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_256x136_64x4_2x2_h_bz_TNT",
+          "us": 12.545,
+          "launch": {
+            "grid": [
+              256,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 217312,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            12.416,
+            12.448,
+            12.576,
+            12.545,
+            12.608
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 6.4,
+          "launch": {
+            "grid": [
+              65,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            6.4,
+            6.495,
+            6.464,
+            6.368,
+            6.4
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 18.304,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 182272,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            18.369,
+            18.304,
+            18.24,
+            18.688,
+            18.176
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 3.424,
+          "launch": {},
+          "samples_us": [
+            3.329,
+            3.424,
+            3.424,
+            3.456,
+            3.424
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 2.272,
+          "launch": {
+            "grid": [
+              260,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            2.272,
+            2.272,
+            2.272,
+            2.24,
+            2.272
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "query": 128,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.006752297282218933,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_128x256_64x6_2x2_2cta_h_bz_TNT",
+          "us": 17.249,
+          "launch": {
+            "grid": [
+              512,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 213280,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            16.929,
+            17.505,
+            17.409,
+            17.249,
+            17.185
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 7.073,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            7.456,
+            7.136,
+            6.784,
+            7.073,
+            6.848
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 23.873,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 182272,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            24.45,
+            23.873,
+            24.352,
+            23.745,
+            23.681
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 5.216,
+          "launch": {},
+          "samples_us": [
+            5.217,
+            5.184,
+            5.216,
+            5.216,
+            5.184
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 2.656,
+          "launch": {
+            "grid": [
+              512,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            2.688,
+            2.688,
+            2.656,
+            2.656,
+            2.656
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "query": 129,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.007669429644010961,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_128x192_64x5_4x1_v_bz_TNT",
+          "us": 21.28,
+          "launch": {
+            "grid": [
+              768,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 221448,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            21.344,
+            21.376,
+            20.992,
+            21.28,
+            21.056
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 7.169,
+          "launch": {
+            "grid": [
+              129,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            7.072,
+            7.488,
+            7.169,
+            7.264,
+            6.944
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 36.416,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 232448,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            36.607,
+            36.671,
+            36.384,
+            36.159,
+            36.416
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 5.248,
+          "launch": {},
+          "samples_us": [
+            5.344,
+            5.248,
+            5.216,
+            5.216,
+            5.376
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 2.688,
+          "launch": {
+            "grid": [
+              516,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            2.688,
+            2.688,
+            2.687,
+            2.656,
+            2.688
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "query": 256,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.005446418188512325,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_128x256_64x6_2x1_2cta_v_bz_TNT",
+          "us": 25.631,
+          "launch": {
+            "grid": [
+              1024,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 213280,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            25.823,
+            25.631,
+            25.855,
+            25.343,
+            25.44
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 14.112,
+          "launch": {
+            "grid": [
+              256,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            13.824,
+            14.304,
+            13.952,
+            14.112,
+            14.208
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 46.079,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 232448,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            45.983,
+            45.983,
+            46.623,
+            46.079,
+            46.142
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 9.76,
+          "launch": {},
+          "samples_us": [
+            9.92,
+            9.696,
+            9.76,
+            9.76,
+            9.951
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 3.936,
+          "launch": {
+            "grid": [
+              1024,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            4.16,
+            3.936,
+            3.936,
+            3.872,
+            3.904
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "query": 257,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.007687270175665617,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_256x128_64x5_2x1_2cta_v_bz_TNT",
+          "us": 31.871,
+          "launch": {
+            "grid": [
+              1152,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 221448,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            31.871,
+            31.935,
+            32.191,
+            31.743,
+            31.23
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 13.344,
+          "launch": {
+            "grid": [
+              257,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            13.344,
+            13.888,
+            13.344,
+            13.151,
+            13.215
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 83.452,
+          "launch": {
+            "grid": [
+              1024,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 232448,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            85.725,
+            84.86,
+            83.452,
+            83.357,
+            83.005
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 9.855,
+          "launch": {},
+          "samples_us": [
+            9.887,
+            9.791,
+            9.92,
+            9.792,
+            9.855
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 3.935,
+          "launch": {
+            "grid": [
+              1028,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            3.935,
+            3.968,
+            4.064,
+            3.904,
+            3.904
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "query": 511,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.0038938187062740326,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_128x256_64x6_2x1_2cta_v_bz_TNT",
+          "us": 47.2,
+          "launch": {
+            "grid": [
+              2048,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 213280,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            47.585,
+            47.744,
+            47.2,
+            46.688,
+            46.432
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 28.0,
+          "launch": {
+            "grid": [
+              511,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            27.711,
+            27.84,
+            28.192,
+            28.0,
+            28.032
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 99.776,
+          "launch": {
+            "grid": [
+              1408,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 232448,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            102.305,
+            101.344,
+            99.776,
+            99.393,
+            98.88
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 21.184,
+          "launch": {},
+          "samples_us": [
+            20.864,
+            21.184,
+            21.056,
+            21.28,
+            21.248
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 6.08,
+          "launch": {
+            "grid": [
+              2044,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            6.272,
+            6.08,
+            6.048,
+            6.08,
+            6.08
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "query": 1024,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.007777486927807331,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_128x256_64x6_2x1_2cta_v_bz_TNT",
+          "us": 90.237,
+          "launch": {
+            "grid": [
+              4096,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 213280,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            91.741,
+            90.557,
+            90.109,
+            90.237,
+            89.694
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 57.214,
+          "launch": {
+            "grid": [
+              1024,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            57.214,
+            57.438,
+            57.694,
+            57.118,
+            57.023
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 224.281,
+          "launch": {
+            "grid": [
+              2432,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 232448,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            232.665,
+            227.033,
+            224.281,
+            222.394,
+            221.081
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 41.727,
+          "launch": {},
+          "samples_us": [
+            41.663,
+            41.727,
+            41.727,
+            42.047,
+            42.175
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 10.496,
+          "launch": {
+            "grid": [
+              4096,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            10.623,
+            10.752,
+            10.496,
+            10.432,
+            10.367
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 8,
+      "query": 17,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.007724222944301751,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_256x136_64x4_4x1_v_bz_TNT",
+          "us": 7.615,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 217312,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            7.712,
+            7.615,
+            7.327,
+            7.295,
+            7.616
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 6.24,
+          "launch": {
+            "grid": [
+              34,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            6.272,
+            6.24,
+            6.239,
+            6.271,
+            6.208
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 26.622,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 182272,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            26.622,
+            26.846,
+            26.91,
+            26.335,
+            26.59
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 2.848,
+          "launch": {},
+          "samples_us": [
+            2.848,
+            2.848,
+            2.847,
+            2.912,
+            2.848
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 2.08,
+          "launch": {
+            "grid": [
+              136,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            2.08,
+            2.08,
+            2.08,
+            2.08,
+            2.08
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 8,
+      "query": 65,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.007601344957947731,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_128x192_64x5_4x1_v_bz_TNT",
+          "us": 20.896,
+          "launch": {
+            "grid": [
+              768,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 221448,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            20.767,
+            20.896,
+            20.96,
+            20.991,
+            20.832
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 7.392,
+          "launch": {
+            "grid": [
+              130,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            7.392,
+            7.456,
+            7.199,
+            7.424,
+            7.328
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 34.559,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 182272,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            34.496,
+            34.559,
+            34.207,
+            34.752,
+            34.879
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 5.345,
+          "launch": {},
+          "samples_us": [
+            5.345,
+            5.376,
+            5.28,
+            5.6,
+            5.312
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 2.688,
+          "launch": {
+            "grid": [
+              520,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            2.688,
+            2.688,
+            2.688,
+            2.688,
+            2.689
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 8,
+      "query": 128,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.007093454711139202,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_128x256_64x6_2x1_2cta_v_bz_TNT",
+          "us": 25.729,
+          "launch": {
+            "grid": [
+              1024,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 213280,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            25.728,
+            25.952,
+            25.729,
+            25.696,
+            26.271
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 14.08,
+          "launch": {
+            "grid": [
+              256,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            14.08,
+            14.24,
+            13.984,
+            14.272,
+            14.016
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 42.367,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 182272,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            43.072,
+            43.136,
+            42.367,
+            42.305,
+            42.272
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 9.888,
+          "launch": {},
+          "samples_us": [
+            10.048,
+            10.592,
+            9.888,
+            9.824,
+            9.824
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 3.872,
+          "launch": {
+            "grid": [
+              1024,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            3.872,
+            4.032,
+            3.872,
+            3.872,
+            3.872
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 8,
+      "query": 129,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.007673937827348709,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_256x128_64x5_2x1_2cta_v_bz_TNT",
+          "us": 31.744,
+          "launch": {
+            "grid": [
+              1152,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 221448,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            31.744,
+            31.905,
+            31.808,
+            31.552,
+            31.232
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 13.472,
+          "launch": {
+            "grid": [
+              258,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            14.271,
+            13.472,
+            13.344,
+            13.28,
+            13.536
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 63.168,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 232448,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            63.999,
+            64.32,
+            63.168,
+            62.624,
+            62.625
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 9.888,
+          "launch": {},
+          "samples_us": [
+            10.081,
+            9.92,
+            9.728,
+            9.664,
+            9.888
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 3.905,
+          "launch": {
+            "grid": [
+              1032,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            4.031,
+            3.904,
+            3.905,
+            3.936,
+            3.904
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 8,
+      "query": 256,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.006804969161748886,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_128x256_64x6_2x1_2cta_v_bz_TNT",
+          "us": 47.358,
+          "launch": {
+            "grid": [
+              2048,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 213280,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            48.062,
+            47.742,
+            47.358,
+            46.878,
+            47.326
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 27.839,
+          "launch": {
+            "grid": [
+              512,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            27.903,
+            27.871,
+            27.839,
+            27.679,
+            27.806
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 75.773,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 232448,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            76.317,
+            75.997,
+            75.58,
+            74.397,
+            75.773
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 20.927,
+          "launch": {},
+          "samples_us": [
+            20.96,
+            20.927,
+            20.831,
+            20.991,
+            20.863
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 6.24,
+          "launch": {
+            "grid": [
+              2048,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            6.304,
+            6.08,
+            6.336,
+            6.24,
+            6.048
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 8,
+      "query": 257,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.007790755480527878,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_256x128_64x5_2x1_2cta_v_bz_TNT",
+          "us": 56.223,
+          "launch": {
+            "grid": [
+              2176,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 221448,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            57.631,
+            56.895,
+            56.095,
+            56.223,
+            55.967
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 27.903,
+          "launch": {
+            "grid": [
+              514,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            27.903,
+            28.32,
+            27.68,
+            27.392,
+            27.936
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 155.326,
+          "launch": {
+            "grid": [
+              2048,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 232448,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            159.166,
+            157.758,
+            155.326,
+            155.102,
+            154.398
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 20.736,
+          "launch": {},
+          "samples_us": [
+            20.608,
+            20.736,
+            21.056,
+            20.736,
+            20.704
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 6.24,
+          "launch": {
+            "grid": [
+              2056,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            6.432,
+            6.4,
+            6.24,
+            6.079,
+            6.079
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 8,
+      "query": 511,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.007725673262029886,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_128x256_64x6_2x1_2cta_v_bz_TNT",
+          "us": 90.815,
+          "launch": {
+            "grid": [
+              4096,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 213280,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            92.863,
+            92.702,
+            90.815,
+            90.75,
+            89.886
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 57.407,
+          "launch": {
+            "grid": [
+              1022,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            57.534,
+            56.927,
+            57.119,
+            57.44,
+            57.407
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 190.013,
+          "launch": {
+            "grid": [
+              2944,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 232448,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            196.381,
+            193.405,
+            190.013,
+            189.181,
+            188.253
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 41.6,
+          "launch": {},
+          "samples_us": [
+            41.888,
+            41.471,
+            41.439,
+            41.6,
+            41.887
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 10.527,
+          "launch": {
+            "grid": [
+              4088,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            10.527,
+            10.624,
+            10.432,
+            10.751,
+            10.464
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 8,
+      "query": 1024,
+      "past": 0,
+      "workspace": 65536,
+      "chunks": [],
+      "reference_max_abs": 0.006757629103958607,
+      "stages": [
+        {
+          "kernel": "nvjet_sm100_tst_128x256_64x6_2x1_2cta_v_bz_TNT",
+          "us": 176.354,
+          "launch": {
+            "grid": [
+              8192,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 213280,
+            "registers per thread": 255
+          },
+          "samples_us": [
+            183.585,
+            179.714,
+            176.354,
+            174.434,
+            175.841
+          ]
+        },
+        {
+          "kernel": "void flashinfer::ConcatMLAKKernel<__nv_bfloat16>(__nv_bfloat16*, __nv_bfloat16 const*, __nv_bfloat16 const*, int, long, int, long, int, long)",
+          "us": 111.937,
+          "launch": {
+            "grid": [
+              2048,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            112.161,
+            111.937,
+            111.52,
+            111.649,
+            112.096
+          ]
+        },
+        {
+          "kernel": "kernel_cutlass_kernel_vllmvllm_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor000o111012_tensor000o111012_tensor000o101112_tensorptrbf16gmemalign16oi64div81i64di_0",
+          "us": 437.699,
+          "launch": {
+            "grid": [
+              4992,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 232448,
+            "registers per thread": 128
+          },
+          "samples_us": [
+            463.844,
+            445.284,
+            437.699,
+            432.771,
+            434.5
+          ]
+        },
+        {
+          "kernel": "Memcpy DtoD (Device -> Device)",
+          "us": 84.513,
+          "launch": {},
+          "samples_us": [
+            84.544,
+            84.513,
+            84.513,
+            84.609,
+            84.096
+          ]
+        }
+      ],
+      "writer": [
+        {
+          "kernel": "void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long const*, int, int, int, int, int, int, int, float const*)",
+          "us": 19.039,
+          "launch": {
+            "grid": [
+              8192,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 24
+          },
+          "samples_us": [
+            19.135,
+            19.039,
+            19.039,
+            19.104,
+            18.975
+          ]
+        }
+      ]
+    }
+  ],
+  "collector": "25d596a3937f2b8ae08b39e5a604a841fa8dff17ff9d5aeeab20e27b2a60b8c4",
+  "id": "7946f14b0a08a75a0e928fe927b7b56742ae1c6e84bc9a033b422062132c869c"
+}

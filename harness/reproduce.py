@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from attention_sim.hardware.loader import load
+from attention_sim.hardware.loader import load, read_profile
 from harness import profile_builder
 from harness.calibration import (
     mla_profile,
@@ -186,10 +186,53 @@ def rebuild(out):
         persist(out / f"{name}.json", profile)
     persist(out / "worker_attention.json", worker_attention_result()[0])
     persist(out / "worker_attention_services.json", worker_native()[0])
-    for release in sorted((ROOT / "data/profiles/b200").glob("*.json")):
+    from harness.resource_profile import build as build_resource
+
+    raw = RAW / "resource"
+    persist(out / "resource_profile.json", build_resource(
+        raw / "probes.json", raw / "inventory.json", raw / "kv_bandwidth.csv", raw / "kv_ready.csv"
+    ))
+    # These profiles have independent release procedures. Do not silently
+    # substitute a release file when an expected rebuild is missing.
+    frozen = {
+        "chunk_resource",
+        "delta_module_resource",
+        "dense_steady",
+        "dsa_indexer_resource",
+        "dsa_prefill_indexer_resource",
+        "dsa_resource",
+        "recurrent_cache",
+        "recurrent_resource",
+        "recurrent_warp",
+        "speculative_resource",
+        "v41_compressor_resource",
+        "v41_decode_resource",
+        "v41_indexer_resource",
+        "v41_module_resource",
+        "v41_replay_resource",
+        "v4_compressor_resource",
+        "v4_csa_indexer_resource",
+        "v4_csa_resource",
+        "v4_decode_resource",
+        "v4_worker_module",
+        "worker_mla_decode",
+        "worker_mla_expanded",
+        "worker_paged_decode",
+        "worker_paged_decode_fp8",
+    }
+    releases = ROOT / "data/profiles/b200"
+    for name in sorted(frozen):
+        release = releases / f"{name}.json"
+        profile = read_profile(release.name, release)
+        with (out / release.name).open("xb") as dest:
+            dest.write(release.read_bytes())
+        print("frozen", release.name, profile["id"])
+    for release in sorted(releases.glob("*.json")):
+        if release.stem in frozen:
+            continue
         if release.read_bytes() != (out / release.name).read_bytes():
             raise ValueError(f"rebuilt profile differs from release: {release.name}")
-        print(release.name, json.loads(release.read_text())["id"])
+        print("rebuilt", release.name, json.loads(release.read_text())["id"])
 
 
 def replay(out):

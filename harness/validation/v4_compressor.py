@@ -6,9 +6,10 @@ from pathlib import Path
 from statistics import median
 
 import numpy as np
+from harness.validation.evidence import matches_forecast
 from harness.native import persist, sha
 from attention_sim.hardware.loader import digest
-from attention_sim.paths.v4_compressor import predict
+from attention_sim.paths.deepseek_v4.prepared_compressor import predict
 from harness.validation.v4_decode import ROOT, SUITE
 
 
@@ -81,7 +82,7 @@ def freeze():
     unique = {digest(c): c for c in cases}
     return {
         "cases": [{"spec": s, "prediction": predict(s)} for s in unique.values()],
-        "model_sha256": sha(ROOT / "attention_sim/paths/v4_compressor.py"),
+        "model_sha256": sha(ROOT / "attention_sim/paths/deepseek_v4/prepared_compressor.py"),
     }
 
 
@@ -154,7 +155,7 @@ def measure(lock, make_lock=freeze):
 def score(lock, raw, make_lock=freeze):
     f = json.loads(lock.read_text())
     obs = json.loads(raw.read_text())
-    if f != make_lock() or obs["lock_sha256"] != sha(lock):
+    if not matches_forecast(f, make_lock()) or obs["lock_sha256"] != sha(lock):
         raise ValueError("lock mismatch")
     groups = {}
     for c, o in zip(f["cases"], obs["rows"], strict=True):

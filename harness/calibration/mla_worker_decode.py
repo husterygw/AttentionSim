@@ -4,7 +4,7 @@ from collections import defaultdict
 from statistics import median
 
 from attention_sim.hardware.loader import digest
-from attention_sim.paths import mla_worker_decode as model
+from attention_sim.paths.mla import worker_services as model
 from harness.calibration.mla_worker_module import fit
 from harness.validation.mla_eval import verified
 

@@ -2,7 +2,7 @@
 
 import argparse
 from pathlib import Path
-from attention_sim.paths.v4_lengths import predict
+from attention_sim.paths.deepseek_v4.lengths import predict
 from harness.native import persist, sha
 from harness.validation import v4_core_timing as validation
 
@@ -27,7 +27,7 @@ def freeze():
                     cases.append(dict(spec=s, prediction=predict(s)))
     return dict(
         cases=cases,
-        model_sha256=sha(ROOT / "attention_sim/paths/v4_lengths.py"),
+        model_sha256=sha(ROOT / "attention_sim/paths/deepseek_v4/lengths.py"),
         length_control_sha256=sha(validation.RAW / "length_probes.json"),
     )
 

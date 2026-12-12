@@ -1,5 +1,66 @@
 # B200 上的 FP8 MLA decode
 
+**当前范围**　吸收式 FP8 Decode 的缓存方向复测为 9/12，资源入口暂未开放。已发布的展开式 FP8 Prefill 和 Chunk 使用不同的计算过程，详见[补测与适用范围](resource_closure.md)。
+
+## 本机 worker 的 P32 资源模型
+
+这组实验使用本机 B200、vLLM 0.32.0 的 `FLASHINFER_MLA`。测试范围为 TP1、128 个 Q 头、BF16 投影权重、单 token decode 和 32-token 私有页。每批请求等长，B 取 1、2、4、8、16、32，单请求可见 KV 小于 8192，批内可见 token 总数不超过 8192。B=1、2 在主核内部归并，B=4 起使用独立归并。分派探针中，B=3 由原生 CUDA Graph 补到 B=4。[本机分派与物理页表](../data/raw/b200/resource/worker_mla_fp8/native_dispatch.json.gz)
+
+Q 在 absorb 后由一个 Triton kernel 融合拼接 512 维内容和 64 维 RoPE 分量，并按静态 scale 转成 E4M3。cache 每 token 写入 576 B，每页 18 KiB。模型按实际 split 网格和每个 CTA 的 tile 数计算 E4M3 Tensor 发射工作量，用物理页容量计算 HBM 流量。latent 输出与独立归并的 partial O 使用 BF16，softmax 统计量使用 FP32，因此这部分流量沿用 BF16 字节数。数值探针使用两个不同的非单位 scale 检查 Q 转换、KV 写回和 latent 输出。19 组独立硬件计数器核对了主核的 Tensor 指令和网格。[独立数值与缓存探针](../data/raw/b200/resource/worker_mla_fp8/cache_probe.json.gz) · [Tensor 计数器](../data/raw/b200/resource/worker_mla_fp8/counters.json)
+
+`core` 计主核及可见归并，`q_core` 再计 Q 拼接量化，`kv_update` 单独计 latent 写入。`warm` 和 `cold` 是独立缓存对照，`after_kv_write` 对应本机 worker 的计时条件。Q absorb BMM、V-up 和输出投影属于现有整层模型。[资源实现](../attention_sim/paths/mla/worker_fp8.py)
+
+两轮各使用 24 个不同的留出形状，在本机 worker 的 CUDA Graph 中以 BF16 和 FP8 各测 3 次。形状以 `ops_simu` 的 128-head MLA 分布为起点，排除校准、分派和此前验证使用的组合。延迟预测在各轮采集前冻结。发布要求 P50 < 15%、P90 < 30%，同时缓存和精度切换的可判别方向各达到 85%。缓存对照的预测还要超过该用例的测量噪声阈值。[确认轮冻结预测](../reports/b200/resource/worker_mla_fp8/frozen.json)
+
+| 确认轮边界 | 形状数 | FP8 P50 / P90 | BF16 P50 / P90 |
+|---|---:|---:|---:|
+| 主核 | 24 | 4.89% / 7.13% | 2.70% / 6.07% |
+| 外部归并 | 16 | 7.03% / 12.82% | 6.80% / 15.76% |
+| `core` | 24 | 3.32% / 6.12% | 4.18% / 7.78% |
+| `q_core` | 24 | 3.63% / 6.70% | 4.59% / 6.85% |
+| `kv_update` | 24 | 22.48% / 30.81% | 24.53% / 31.94% |
+
+确认轮 `core` 与 `q_core` 的 BF16→FP8 精度切换方向均为 24/24。旧 P32 估算器在同批 FP8 `core` 的 P50 / P90 为 9.07% / 20.05%。独立 KV 写入仍用于诊断。[确认轮报告](../reports/b200/resource/worker_mla_fp8/score.json) · [FP8 原生采样](../data/raw/b200/resource/worker_mla_fp8/native_fp8.json.gz) · [BF16 原生采样](../data/raw/b200/resource/worker_mla_fp8/native_bf16.json.gz)
+
+首轮有两个缓存对照的预测幅度低于噪声阈值，得到 11/13。随后增加 20 组互不重叠的独立探针，用原有参数重新估计外部归并的缓存等待和主核首读。确认轮 14 个可判别对照的符号均正确，其中 9 个预测差值超过测量噪声阈值。B=8 的归并在相同形状、相同网格、同一缓存状态的重复中可落在约 4.4 µs 或 5.4–5.7 µs。两轮未达到缓存门槛，P32 FP8 资源模型保留为实验结果，公开接口暂不启用该路径。[补充探针](../data/raw/b200/resource/worker_mla_fp8/cache_readiness.json) · [确认轮缓存对照](../data/raw/b200/resource/worker_mla_fp8/controls.json)
+
+### 复现确认轮
+
+```bash
+raw=data/raw/b200/resource/worker_mla_fp8
+out=$(mktemp -d)
+python -m harness.calibration.worker_mla build --fp8 --readiness "$raw/cache_readiness.json" \
+  "$raw/cache_probe.json" "$raw/counters.json" "$raw/native_dispatch.json" "$out/candidate.json"
+python -m harness.validation.worker_mla_fp8 freeze --confirmation --readiness "$raw/cache_readiness.json" \
+  "$out/candidate.json" "$raw/cache_probe.json" "$raw/native_dispatch.json" "$raw/bf16_query.json" "$out/frozen.json"
+python -m harness.validation.worker_mla_fp8 score "$out/frozen.json" \
+  "$raw/native_fp8.json" "$raw/native_bf16.json" "$raw/controls.json" "$out/score.json"
+```
+
+### 追加与归并诊断
+
+使用确认轮的七个锚点复测，B=1、2 提供核内归并对照。每个 shape 的固定 CUDA Graph 覆盖暖态、只读驱逐后的冷态和追加态的全部六种排列。真实追加和写入独立缓冲区使用相同 KV 写入 kernel、slot 和数据。两种写入目的地均执行全部排列，每个位置回放五次。以两个各自平衡的排列组来核验差值，另外保留两核耗时之和与 GPU 活动区间并集，便于与确认轮的两种计时口径核对。
+
+七个形状的暖态→冷态主核增量都在两个排列组中超过噪声阈值。以 B=8、KV=595 为例，主核 DRAM 读量从 0 增至 2.82 MB，主核耗时增加 0.80 µs。真实追加和写入独立缓冲区的主核 DRAM 读量只差约 3 KiB，归并时长中位数只差 0.03 µs。全部七个形状的追加目的地对照均未提供超阈值的主核或完整 core 差异。[逐形状诊断报告](../reports/b200/resource/worker_mla_fp8/cache_trace/report.json) · [硬件计数器](../data/raw/b200/resource/worker_mla_fp8/cache_trace/counters.json)
+
+默认 PDL 下，900 次外部归并均在主核结束前启动，两核重叠中位数为 0.83 µs。关闭 PDL 后，核间偏移的中位数变为主核结束后 0.13 µs。两个 B=8 形状中，默认 PDL 有 125/360 次归并超过 5.15 µs，关闭 PDL 后为 0/360，最大归并耗时为 4.64 µs。关闭 PDL 仅用于诊断，缓存收益仍按原生路径验收。由于追加目的地没有形成稳定的缓存效应，沿用原参数和发布状态，这一轮无需再采 24 组配对验收。[默认 PDL 轨迹](../data/raw/b200/resource/worker_mla_fp8/cache_trace/timing.json) · [关闭 PDL 轨迹](../data/raw/b200/resource/worker_mla_fp8/cache_trace/no_pdl.json)
+
+```bash
+out=$(mktemp -d)
+frozen=reports/b200/resource/worker_mla_fp8/frozen.json
+python -m microbench.worker_mla_cache_trace "$out/timing.json"
+python -m microbench.worker_mla_cache_trace --no-pdl "$out/no_pdl.json"
+metrics=dram__bytes_read.sum,dram__bytes_write.sum,lts__t_sectors_op_read.sum,lts__t_sectors_op_write.sum,sm__ops_path_tensor_src_fp4_fp6_fp8_dst_fp32.sum,sm__ops_path_tensor_src_bf16_dst_fp32.sum,launch__cluster_size
+ncu --profile-from-start off --replay-mode application --cache-control none --clock-control none \
+  --kernel-name-base demangled --kernel-name 'regex:(PagedKvDenseP32.*ForGen|fmhaReduction)' \
+  --metrics "$metrics" --csv --page raw --print-units base --log-file "$out/counters.csv" \
+  python -m microbench.worker_mla_cache_trace --counters > "$out/counters.log"
+python -m harness.validation.worker_mla_cache_trace --no-pdl-timings "$out/no_pdl.json" \
+  "$out/timing.json" "$out/counters.csv" "$out/counters.log" "$frozen" "$out/counters.json" "$out/report.json"
+```
+
+## P64 独立回放
+
 从已完成 RoPE 的 Q 到每头 128 维输出的仿真见[含两次投影的 decode](mla_projected_decode.md)。
 
 这条路径模拟 DeepSeek-V3 维度的单卡 absorbed MLA decode。每个请求生成一个 token，使用独占的 64-token 物理页。每个可见 token 在 cache 中存放 512 个 latent 元素和 64 个 RoPE 元素。BF16 每个 token 占 1,152 字节，E4M3 占 576 字节。score 计算和加权求和共用这份 cache。每个 head 的 latent 输出在两种路径中都是 512 个 BF16 元素。

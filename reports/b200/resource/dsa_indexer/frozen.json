@@ -1,0 +1,4405 @@
+{
+  "rows": [
+    {
+      "shape": [
+        1,
+        129
+      ],
+      "catalog_shape": [
+        1,
+        128
+      ],
+      "catalog_id": "generation-1-1-1-64-1-127-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 5.7959405115274905,
+        "service_us": {
+          "scan": 3.9905824405210146,
+          "topk": 1.8053580710064758
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative",
+          "topk_kernel": "cooperative"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 1,
+          "split_tokens": 256,
+          "splits": 1,
+          "max_splits_per_cta": 1,
+          "one_query_tiles": 1,
+          "valid_candidates": 129,
+          "issued_candidate_slots": 256,
+          "logical_tensor_flops": 2113536,
+          "issued_tensor_flops": 8388608,
+          "selected_per_request": 129,
+          "index_output_shape": [
+            1,
+            2048
+          ],
+          "topk_grid": [
+            1,
+            16,
+            1
+          ],
+          "topk_cluster_ctas": 16
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 25344,
+          "requested_index_cache_bytes": 33792,
+          "page_table_bytes": 12,
+          "q_weight_bytes": 16896,
+          "logits_valid_bytes": 516,
+          "logits_tile_bytes": 1024,
+          "scan_l2_bytes": 52237.675,
+          "index_hbm_read_bytes": 0.0,
+          "scan_hbm_bytes": 0.0,
+          "topk_logit_payload_bytes": 0,
+          "index_output_bytes": 8192,
+          "topk_l2_bytes": 16908.0
+        },
+        "scan_critical_service": "l2",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 5.531884642237777,
+        "service_us": {
+          "scan": 3.6636382629976536,
+          "topk": 1.8682463792401238
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative"
+        },
+        "geometry": {
+          "batch": 1,
+          "candidates_per_request": 129,
+          "selected_per_request": 129,
+          "index_key_bytes": 17028,
+          "score_elements": 129,
+          "index_dot_flops": 2113536,
+          "logical_indices_shape": [
+            1,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        1,
+        2045
+      ],
+      "catalog_shape": [
+        1,
+        2048
+      ],
+      "catalog_id": "generation-1-1-1-64-1-2047-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 5.79961567694234,
+        "service_us": {
+          "scan": 3.9942576059358643,
+          "topk": 1.8053580710064754
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative",
+          "topk_kernel": "cooperative"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 8,
+          "split_tokens": 256,
+          "splits": 8,
+          "max_splits_per_cta": 1,
+          "one_query_tiles": 8,
+          "valid_candidates": 2045,
+          "issued_candidate_slots": 2048,
+          "logical_tensor_flops": 33505280,
+          "issued_tensor_flops": 67108864,
+          "selected_per_request": 2045,
+          "index_output_shape": [
+            1,
+            2048
+          ],
+          "topk_grid": [
+            1,
+            16,
+            1
+          ],
+          "topk_cluster_ctas": 16
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 270336,
+          "requested_index_cache_bytes": 270336,
+          "page_table_bytes": 128,
+          "q_weight_bytes": 135168,
+          "logits_valid_bytes": 8180,
+          "logits_tile_bytes": 8192,
+          "scan_l2_bytes": 417933.4,
+          "index_hbm_read_bytes": 0.0,
+          "scan_hbm_bytes": 0.0,
+          "topk_logit_payload_bytes": 0,
+          "index_output_bytes": 8192,
+          "topk_l2_bytes": 16908.0
+        },
+        "scan_critical_service": "l2",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 5.499452474970418,
+        "service_us": {
+          "scan": 3.687393879800132,
+          "topk": 1.8120585951702861
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative"
+        },
+        "geometry": {
+          "batch": 1,
+          "candidates_per_request": 2045,
+          "selected_per_request": 2045,
+          "index_key_bytes": 269940,
+          "score_elements": 2045,
+          "index_dot_flops": 33505280,
+          "logical_indices_shape": [
+            1,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        1,
+        8189
+      ],
+      "catalog_shape": [
+        1,
+        8192
+      ],
+      "catalog_id": "generation-1-1-1-64-1-8191-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 9.048896257946152,
+        "service_us": {
+          "scan": 3.994180352291483,
+          "topk": 5.054715905654669
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative",
+          "topk_kernel": "cooperative"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 32,
+          "split_tokens": 256,
+          "splits": 32,
+          "max_splits_per_cta": 1,
+          "one_query_tiles": 32,
+          "valid_candidates": 8189,
+          "issued_candidate_slots": 8192,
+          "logical_tensor_flops": 134168576,
+          "issued_tensor_flops": 268435456,
+          "selected_per_request": 2048,
+          "index_output_shape": [
+            1,
+            2048
+          ],
+          "topk_grid": [
+            1,
+            16,
+            1
+          ],
+          "topk_cluster_ctas": 16
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 1081344,
+          "requested_index_cache_bytes": 1081344,
+          "page_table_bytes": 512,
+          "q_weight_bytes": 540672,
+          "logits_valid_bytes": 32756,
+          "logits_tile_bytes": 32768,
+          "scan_l2_bytes": 1671733.6,
+          "index_hbm_read_bytes": 0.0,
+          "scan_hbm_bytes": 0.0,
+          "topk_logit_payload_bytes": 32756,
+          "index_output_bytes": 8192,
+          "topk_l2_bytes": 57043.23741082405
+        },
+        "scan_critical_service": "l2",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 9.036471653574282,
+        "service_us": {
+          "scan": 3.7660331630083355,
+          "topk": 5.2704384905659465
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative"
+        },
+        "geometry": {
+          "batch": 1,
+          "candidates_per_request": 8189,
+          "selected_per_request": 2048,
+          "index_key_bytes": 1080948,
+          "score_elements": 8189,
+          "index_dot_flops": 134168576,
+          "logical_indices_shape": [
+            1,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        1,
+        32765
+      ],
+      "catalog_shape": [
+        1,
+        32768
+      ],
+      "catalog_id": "generation-1-1-1-64-1-32767-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 14.917351143641037,
+        "service_us": {
+          "scan": 4.003115605766993,
+          "topk": 10.914235537874044
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative",
+          "topk_kernel": "cooperative"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 128,
+          "split_tokens": 256,
+          "splits": 128,
+          "max_splits_per_cta": 1,
+          "one_query_tiles": 128,
+          "valid_candidates": 32765,
+          "issued_candidate_slots": 32768,
+          "logical_tensor_flops": 536821760,
+          "issued_tensor_flops": 1073741824,
+          "selected_per_request": 2048,
+          "index_output_shape": [
+            1,
+            2048
+          ],
+          "topk_grid": [
+            1,
+            16,
+            1
+          ],
+          "topk_cluster_ctas": 16
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 4325376,
+          "requested_index_cache_bytes": 4325376,
+          "page_table_bytes": 2048,
+          "q_weight_bytes": 2162688,
+          "logits_valid_bytes": 131060,
+          "logits_tile_bytes": 131072,
+          "scan_l2_bytes": 6686934.4,
+          "index_hbm_read_bytes": 0.0,
+          "scan_hbm_bytes": 0.0,
+          "topk_logit_payload_bytes": 131060,
+          "index_output_bytes": 8192,
+          "topk_l2_bytes": 530663.0596856332
+        },
+        "scan_critical_service": "l2",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 15.124538485803885,
+        "service_us": {
+          "scan": 4.080590295841151,
+          "topk": 11.043948189962736
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative"
+        },
+        "geometry": {
+          "batch": 1,
+          "candidates_per_request": 32765,
+          "selected_per_request": 2048,
+          "index_key_bytes": 4324980,
+          "score_elements": 32765,
+          "index_dot_flops": 536821760,
+          "logical_indices_shape": [
+            1,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        4,
+        129
+      ],
+      "catalog_shape": [
+        4,
+        128
+      ],
+      "catalog_id": "generation-4-1-1-64-1-127-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 5.799491282105347,
+        "service_us": {
+          "scan": 3.993690524618419,
+          "topk": 1.805800757486928
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative",
+          "topk_kernel": "cooperative"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 4,
+          "split_tokens": 256,
+          "splits": 4,
+          "max_splits_per_cta": 1,
+          "one_query_tiles": 4,
+          "valid_candidates": 516,
+          "issued_candidate_slots": 1024,
+          "logical_tensor_flops": 8454144,
+          "issued_tensor_flops": 33554432,
+          "selected_per_request": 129,
+          "index_output_shape": [
+            4,
+            2048
+          ],
+          "topk_grid": [
+            4,
+            16,
+            1
+          ],
+          "topk_cluster_ctas": 16
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 101376,
+          "requested_index_cache_bytes": 135168,
+          "page_table_bytes": 48,
+          "q_weight_bytes": 67584,
+          "logits_valid_bytes": 2064,
+          "logits_tile_bytes": 4096,
+          "scan_l2_bytes": 208950.7,
+          "index_hbm_read_bytes": 0.0,
+          "scan_hbm_bytes": 0.0,
+          "topk_logit_payload_bytes": 0,
+          "index_output_bytes": 32768,
+          "topk_l2_bytes": 67632.0
+        },
+        "scan_critical_service": "l2",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 5.7871788915406945,
+        "service_us": {
+          "scan": 3.733427156826239,
+          "topk": 2.053751734714456
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative"
+        },
+        "geometry": {
+          "batch": 4,
+          "candidates_per_request": 129,
+          "selected_per_request": 129,
+          "index_key_bytes": 68112,
+          "score_elements": 516,
+          "index_dot_flops": 8454144,
+          "logical_indices_shape": [
+            4,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        4,
+        2045
+      ],
+      "catalog_shape": [
+        4,
+        2048
+      ],
+      "catalog_id": "generation-4-1-1-64-1-2047-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 5.799981109778411,
+        "service_us": {
+          "scan": 3.994180352291483,
+          "topk": 1.805800757486928
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative",
+          "topk_kernel": "cooperative"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 32,
+          "split_tokens": 256,
+          "splits": 32,
+          "max_splits_per_cta": 1,
+          "one_query_tiles": 32,
+          "valid_candidates": 8180,
+          "issued_candidate_slots": 8192,
+          "logical_tensor_flops": 134021120,
+          "issued_tensor_flops": 268435456,
+          "selected_per_request": 2045,
+          "index_output_shape": [
+            4,
+            2048
+          ],
+          "topk_grid": [
+            4,
+            16,
+            1
+          ],
+          "topk_cluster_ctas": 16
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 1081344,
+          "requested_index_cache_bytes": 1081344,
+          "page_table_bytes": 512,
+          "q_weight_bytes": 540672,
+          "logits_valid_bytes": 32720,
+          "logits_tile_bytes": 32768,
+          "scan_l2_bytes": 1671733.6,
+          "index_hbm_read_bytes": 0.0,
+          "scan_hbm_bytes": 0.0,
+          "topk_logit_payload_bytes": 0,
+          "index_output_bytes": 32768,
+          "topk_l2_bytes": 67632.0
+        },
+        "scan_critical_service": "l2",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 5.892093834364358,
+        "service_us": {
+          "scan": 3.812121199161717,
+          "topk": 2.0799726352026413
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative"
+        },
+        "geometry": {
+          "batch": 4,
+          "candidates_per_request": 2045,
+          "selected_per_request": 2045,
+          "index_key_bytes": 1079760,
+          "score_elements": 8180,
+          "index_dot_flops": 134021120,
+          "logical_indices_shape": [
+            4,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        4,
+        8189
+      ],
+      "catalog_shape": [
+        4,
+        8192
+      ],
+      "catalog_id": "generation-4-1-1-64-1-8191-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 9.059325021594542,
+        "service_us": {
+          "scan": 4.003115605766993,
+          "topk": 5.056209415827549
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative",
+          "topk_kernel": "cooperative"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 128,
+          "split_tokens": 256,
+          "splits": 128,
+          "max_splits_per_cta": 1,
+          "one_query_tiles": 128,
+          "valid_candidates": 32756,
+          "issued_candidate_slots": 32768,
+          "logical_tensor_flops": 536674304,
+          "issued_tensor_flops": 1073741824,
+          "selected_per_request": 2048,
+          "index_output_shape": [
+            4,
+            2048
+          ],
+          "topk_grid": [
+            4,
+            16,
+            1
+          ],
+          "topk_cluster_ctas": 16
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 4325376,
+          "requested_index_cache_bytes": 4325376,
+          "page_table_bytes": 2048,
+          "q_weight_bytes": 2162688,
+          "logits_valid_bytes": 131024,
+          "logits_tile_bytes": 131072,
+          "scan_l2_bytes": 6686934.4,
+          "index_hbm_read_bytes": 0.0,
+          "scan_hbm_bytes": 0.0,
+          "topk_logit_payload_bytes": 131024,
+          "index_output_bytes": 32768,
+          "topk_l2_bytes": 228172.9496432962
+        },
+        "scan_critical_service": "l2",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 9.560981030895746,
+        "service_us": {
+          "scan": 4.072625615168818,
+          "topk": 5.488355415726929
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative"
+        },
+        "geometry": {
+          "batch": 4,
+          "candidates_per_request": 8189,
+          "selected_per_request": 2048,
+          "index_key_bytes": 4323792,
+          "score_elements": 32756,
+          "index_dot_flops": 536674304,
+          "logical_indices_shape": [
+            4,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        4,
+        32765
+      ],
+      "catalog_shape": [
+        4,
+        32768
+      ],
+      "catalog_id": "generation-4-1-1-64-1-32767-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 15.946217600968959,
+        "service_us": {
+          "scan": 5.018088204436375,
+          "topk": 10.928129396532583
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative",
+          "topk_kernel": "cooperative"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 148,
+          "split_tokens": 256,
+          "splits": 512,
+          "max_splits_per_cta": 4,
+          "one_query_tiles": 149,
+          "valid_candidates": 131060,
+          "issued_candidate_slots": 131072,
+          "logical_tensor_flops": 2147287040,
+          "issued_tensor_flops": 4294967296,
+          "selected_per_request": 2048,
+          "index_output_shape": [
+            4,
+            2048
+          ],
+          "topk_grid": [
+            4,
+            16,
+            1
+          ],
+          "topk_cluster_ctas": 16
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 17301504,
+          "requested_index_cache_bytes": 17301504,
+          "page_table_bytes": 8192,
+          "q_weight_bytes": 2517504,
+          "logits_valid_bytes": 524240,
+          "logits_tile_bytes": 524288,
+          "scan_l2_bytes": 20614489.6,
+          "index_hbm_read_bytes": 0.0,
+          "scan_hbm_bytes": 0.0,
+          "topk_logit_payload_bytes": 524240,
+          "index_output_bytes": 32768,
+          "topk_l2_bytes": 2122652.2387425327
+        },
+        "scan_critical_service": "l2",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 16.38924985208009,
+        "service_us": {
+          "scan": 5.114643279197221,
+          "topk": 11.274606572882872
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative"
+        },
+        "geometry": {
+          "batch": 4,
+          "candidates_per_request": 32765,
+          "selected_per_request": 2048,
+          "index_key_bytes": 17299920,
+          "score_elements": 131060,
+          "index_dot_flops": 2147287040,
+          "logical_indices_shape": [
+            4,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        16,
+        129
+      ],
+      "catalog_shape": [
+        16,
+        128
+      ],
+      "catalog_id": "generation-16-1-1-64-1-127-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 5.936215662358095,
+        "service_us": {
+          "scan": 3.9941601924933723,
+          "topk": 1.942055469864723
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative",
+          "topk_kernel": "cooperative"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 16,
+          "split_tokens": 256,
+          "splits": 16,
+          "max_splits_per_cta": 1,
+          "one_query_tiles": 16,
+          "valid_candidates": 2064,
+          "issued_candidate_slots": 4096,
+          "logical_tensor_flops": 33816576,
+          "issued_tensor_flops": 134217728,
+          "selected_per_request": 129,
+          "index_output_shape": [
+            16,
+            2048
+          ],
+          "topk_grid": [
+            16,
+            4,
+            1
+          ],
+          "topk_cluster_ctas": 4
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 405504,
+          "requested_index_cache_bytes": 540672,
+          "page_table_bytes": 192,
+          "q_weight_bytes": 270336,
+          "logits_valid_bytes": 8256,
+          "logits_tile_bytes": 16384,
+          "scan_l2_bytes": 835802.8,
+          "index_hbm_read_bytes": 0.0,
+          "scan_hbm_bytes": 0.0,
+          "topk_logit_payload_bytes": 0,
+          "index_output_bytes": 131072,
+          "topk_l2_bytes": 270528.0
+        },
+        "scan_critical_service": "l2",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 6.06664659363631,
+        "service_us": {
+          "scan": 3.9651663386155422,
+          "topk": 2.1014802550207676
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative"
+        },
+        "geometry": {
+          "batch": 16,
+          "candidates_per_request": 129,
+          "selected_per_request": 129,
+          "index_key_bytes": 272448,
+          "score_elements": 2064,
+          "index_dot_flops": 33816576,
+          "logical_indices_shape": [
+            16,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        16,
+        2045
+      ],
+      "catalog_shape": [
+        16,
+        2048
+      ],
+      "catalog_id": "generation-16-1-1-64-1-2047-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 5.945171075631715,
+        "service_us": {
+          "scan": 4.003115605766993,
+          "topk": 1.942055469864722
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative",
+          "topk_kernel": "cooperative"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 128,
+          "split_tokens": 256,
+          "splits": 128,
+          "max_splits_per_cta": 1,
+          "one_query_tiles": 128,
+          "valid_candidates": 32720,
+          "issued_candidate_slots": 32768,
+          "logical_tensor_flops": 536084480,
+          "issued_tensor_flops": 1073741824,
+          "selected_per_request": 2045,
+          "index_output_shape": [
+            16,
+            2048
+          ],
+          "topk_grid": [
+            16,
+            4,
+            1
+          ],
+          "topk_cluster_ctas": 4
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 4325376,
+          "requested_index_cache_bytes": 4325376,
+          "page_table_bytes": 2048,
+          "q_weight_bytes": 2162688,
+          "logits_valid_bytes": 130880,
+          "logits_tile_bytes": 131072,
+          "scan_l2_bytes": 6686934.4,
+          "index_hbm_read_bytes": 0.0,
+          "scan_hbm_bytes": 0.0,
+          "topk_logit_payload_bytes": 0,
+          "index_output_bytes": 131072,
+          "topk_l2_bytes": 270528.0
+        },
+        "scan_critical_service": "l2",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 6.551805877936307,
+        "service_us": {
+          "scan": 4.272078300613013,
+          "topk": 2.2797275773232935
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative"
+        },
+        "geometry": {
+          "batch": 16,
+          "candidates_per_request": 2045,
+          "selected_per_request": 2045,
+          "index_key_bytes": 4319040,
+          "score_elements": 32720,
+          "index_dot_flops": 536084480,
+          "logical_indices_shape": [
+            16,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        16,
+        8189
+      ],
+      "catalog_shape": [
+        16,
+        8192
+      ],
+      "catalog_id": "generation-16-1-1-64-1-8191-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 10.539308427657767,
+        "service_us": {
+          "scan": 5.023410704135042,
+          "topk": 5.515897723522725
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative",
+          "topk_kernel": "cooperative"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 148,
+          "split_tokens": 256,
+          "splits": 512,
+          "max_splits_per_cta": 4,
+          "one_query_tiles": 153,
+          "valid_candidates": 131024,
+          "issued_candidate_slots": 131072,
+          "logical_tensor_flops": 2146697216,
+          "issued_tensor_flops": 4294967296,
+          "selected_per_request": 2048,
+          "index_output_shape": [
+            16,
+            2048
+          ],
+          "topk_grid": [
+            16,
+            4,
+            1
+          ],
+          "topk_cluster_ctas": 4
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 17301504,
+          "requested_index_cache_bytes": 17301504,
+          "page_table_bytes": 8192,
+          "q_weight_bytes": 2585088,
+          "logits_valid_bytes": 524096,
+          "logits_tile_bytes": 524288,
+          "scan_l2_bytes": 20682073.6,
+          "index_hbm_read_bytes": 0.0,
+          "scan_hbm_bytes": 0.0,
+          "topk_logit_payload_bytes": 524096,
+          "index_output_bytes": 131072,
+          "topk_l2_bytes": 912691.7985731848
+        },
+        "scan_critical_service": "l2",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 10.944245066013785,
+        "service_us": {
+          "scan": 5.288062726535676,
+          "topk": 5.656182339478108
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative"
+        },
+        "geometry": {
+          "batch": 16,
+          "candidates_per_request": 8189,
+          "selected_per_request": 2048,
+          "index_key_bytes": 17295168,
+          "score_elements": 131024,
+          "index_dot_flops": 2146697216,
+          "logical_indices_shape": [
+            16,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        16,
+        32765
+      ],
+      "catalog_shape": [
+        16,
+        32768
+      ],
+      "catalog_id": "generation-16-1-1-64-1-32767-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 21.66948175031573,
+        "service_us": {
+          "scan": 9.311007795200194,
+          "topk": 12.358473955115535
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative",
+          "topk_kernel": "cooperative"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 148,
+          "split_tokens": 256,
+          "splits": 2048,
+          "max_splits_per_cta": 14,
+          "one_query_tiles": 162,
+          "valid_candidates": 524240,
+          "issued_candidate_slots": 524288,
+          "logical_tensor_flops": 8589148160,
+          "issued_tensor_flops": 17179869184,
+          "selected_per_request": 2048,
+          "index_output_shape": [
+            16,
+            2048
+          ],
+          "topk_grid": [
+            16,
+            4,
+            1
+          ],
+          "topk_cluster_ctas": 4
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 69206016,
+          "requested_index_cache_bytes": 69206016,
+          "page_table_bytes": 32768,
+          "q_weight_bytes": 2737152,
+          "logits_valid_bytes": 2096960,
+          "logits_tile_bytes": 2097152,
+          "scan_l2_bytes": 75125094.4,
+          "index_hbm_read_bytes": 0.0,
+          "scan_hbm_bytes": 0.0,
+          "topk_logit_payload_bytes": 2096960,
+          "index_output_bytes": 131072,
+          "topk_l2_bytes": 4252568.954970131
+        },
+        "scan_critical_service": "l2",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 21.11043524402568,
+        "service_us": {
+          "scan": 9.352000430226326,
+          "topk": 11.758434813799354
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative"
+        },
+        "geometry": {
+          "batch": 16,
+          "candidates_per_request": 32765,
+          "selected_per_request": 2048,
+          "index_key_bytes": 69199680,
+          "score_elements": 524240,
+          "index_dot_flops": 8589148160,
+          "logical_indices_shape": [
+            16,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        32,
+        129
+      ],
+      "catalog_shape": [
+        32,
+        128
+      ],
+      "catalog_id": "generation-32-1-1-64-1-127-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 5.9370924034356864,
+        "service_us": {
+          "scan": 3.9941344454619485,
+          "topk": 1.942957957973738
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative",
+          "topk_kernel": "cooperative"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 32,
+          "split_tokens": 256,
+          "splits": 32,
+          "max_splits_per_cta": 1,
+          "one_query_tiles": 32,
+          "valid_candidates": 4128,
+          "issued_candidate_slots": 8192,
+          "logical_tensor_flops": 67633152,
+          "issued_tensor_flops": 268435456,
+          "selected_per_request": 129,
+          "index_output_shape": [
+            32,
+            2048
+          ],
+          "topk_grid": [
+            32,
+            4,
+            1
+          ],
+          "topk_cluster_ctas": 4
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 811008,
+          "requested_index_cache_bytes": 1081344,
+          "page_table_bytes": 384,
+          "q_weight_bytes": 540672,
+          "logits_valid_bytes": 16512,
+          "logits_tile_bytes": 32768,
+          "scan_l2_bytes": 1671605.6,
+          "index_hbm_read_bytes": 0.0,
+          "scan_hbm_bytes": 0.0,
+          "topk_logit_payload_bytes": 0,
+          "index_output_bytes": 262144,
+          "topk_l2_bytes": 541056.0
+        },
+        "scan_critical_service": "l2",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 6.187966131493766,
+        "service_us": {
+          "scan": 4.008462674477521,
+          "topk": 2.1795034570162453
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative"
+        },
+        "geometry": {
+          "batch": 32,
+          "candidates_per_request": 129,
+          "selected_per_request": 129,
+          "index_key_bytes": 544896,
+          "score_elements": 4128,
+          "index_dot_flops": 67633152,
+          "logical_indices_shape": [
+            32,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        32,
+        2051
+      ],
+      "catalog_shape": [
+        32,
+        2048
+      ],
+      "catalog_id": "generation-32-1-1-64-1-2047-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 7.922204503860546,
+        "service_us": {
+          "scan": 4.414489206264108,
+          "topk": 3.5077152975964383
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative",
+          "topk_kernel": "cooperative"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 148,
+          "split_tokens": 256,
+          "splits": 288,
+          "max_splits_per_cta": 2,
+          "one_query_tiles": 164,
+          "valid_candidates": 65632,
+          "issued_candidate_slots": 73728,
+          "logical_tensor_flops": 1075314688,
+          "issued_tensor_flops": 2415919104,
+          "selected_per_request": 2048,
+          "index_output_shape": [
+            32,
+            2048
+          ],
+          "topk_grid": [
+            32,
+            4,
+            1
+          ],
+          "topk_cluster_ctas": 4
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 8921088,
+          "requested_index_cache_bytes": 9732096,
+          "page_table_bytes": 4224,
+          "q_weight_bytes": 2770944,
+          "logits_valid_bytes": 262528,
+          "logits_tile_bytes": 294912,
+          "scan_l2_bytes": 12950114.4,
+          "index_hbm_read_bytes": 0.0,
+          "scan_hbm_bytes": 0.0,
+          "topk_logit_payload_bytes": 262528,
+          "index_output_bytes": 262144,
+          "topk_l2_bytes": 862726.0331844186
+        },
+        "scan_critical_service": "l2",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 8.550026604660218,
+        "service_us": {
+          "scan": 4.645403825184879,
+          "topk": 3.90462277947534
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative"
+        },
+        "geometry": {
+          "batch": 32,
+          "candidates_per_request": 2051,
+          "selected_per_request": 2048,
+          "index_key_bytes": 8663424,
+          "score_elements": 65632,
+          "index_dot_flops": 1075314688,
+          "logical_indices_shape": [
+            32,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        32,
+        8195
+      ],
+      "catalog_shape": [
+        32,
+        8192
+      ],
+      "catalog_id": "generation-32-1-1-64-1-8191-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 12.089175933683743,
+        "service_us": {
+          "scan": 6.568267438731684,
+          "topk": 5.520908494952058
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative",
+          "topk_kernel": "cooperative"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 148,
+          "split_tokens": 256,
+          "splits": 1056,
+          "max_splits_per_cta": 8,
+          "one_query_tiles": 176,
+          "valid_candidates": 262240,
+          "issued_candidate_slots": 270336,
+          "logical_tensor_flops": 4296540160,
+          "issued_tensor_flops": 8858370048,
+          "selected_per_request": 2048,
+          "index_output_shape": [
+            32,
+            2048
+          ],
+          "topk_grid": [
+            32,
+            4,
+            1
+          ],
+          "topk_cluster_ctas": 4
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 34873344,
+          "requested_index_cache_bytes": 35684352,
+          "page_table_bytes": 16512,
+          "q_weight_bytes": 2973696,
+          "logits_valid_bytes": 1048960,
+          "logits_tile_bytes": 1081344,
+          "scan_l2_bytes": 40298344.8,
+          "index_hbm_read_bytes": 0.0,
+          "scan_hbm_bytes": 0.0,
+          "topk_logit_payload_bytes": 1048960,
+          "index_output_bytes": 262144,
+          "topk_l2_bytes": 1826324.6113828914
+        },
+        "scan_critical_service": "l2",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 12.501648280481474,
+        "service_us": {
+          "scan": 6.683615507448421,
+          "topk": 5.818032773033053
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative"
+        },
+        "geometry": {
+          "batch": 32,
+          "candidates_per_request": 8195,
+          "selected_per_request": 2048,
+          "index_key_bytes": 34615680,
+          "score_elements": 262240,
+          "index_dot_flops": 4296540160,
+          "logical_indices_shape": [
+            32,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        32,
+        32771
+      ],
+      "catalog_shape": [
+        32,
+        32768
+      ],
+      "catalog_id": "generation-32-1-1-64-1-32767-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 38.38855095667984,
+        "service_us": {
+          "scan": 26.015572787738744,
+          "topk": 12.3729781689411
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative",
+          "topk_kernel": "cooperative"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 148,
+          "split_tokens": 256,
+          "splits": 4128,
+          "max_splits_per_cta": 28,
+          "one_query_tiles": 178,
+          "valid_candidates": 1048672,
+          "issued_candidate_slots": 1056768,
+          "logical_tensor_flops": 17181442048,
+          "issued_tensor_flops": 34628173824,
+          "selected_per_request": 2048,
+          "index_output_shape": [
+            32,
+            2048
+          ],
+          "topk_grid": [
+            32,
+            4,
+            1
+          ],
+          "topk_cluster_ctas": 4
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 138682368,
+          "requested_index_cache_bytes": 139493376,
+          "page_table_bytes": 65664,
+          "q_weight_bytes": 3007488,
+          "logits_valid_bytes": 4194688,
+          "logits_tile_bytes": 4227072,
+          "scan_l2_bytes": 252572728.7888505,
+          "index_hbm_read_bytes": 138682368.0,
+          "scan_hbm_bytes": 142877056.0,
+          "topk_logit_payload_bytes": 4194688,
+          "index_output_bytes": 262144,
+          "topk_l2_bytes": 8506078.924176782
+        },
+        "scan_critical_service": "hbm",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 38.513123903892435,
+        "service_us": {
+          "scan": 26.372922144219046,
+          "topk": 12.14020175967339
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative"
+        },
+        "geometry": {
+          "batch": 32,
+          "candidates_per_request": 32771,
+          "selected_per_request": 2048,
+          "index_key_bytes": 138424704,
+          "score_elements": 1048672,
+          "index_dot_flops": 17181442048,
+          "logical_indices_shape": [
+            32,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        64,
+        129
+      ],
+      "catalog_shape": [
+        64,
+        128
+      ],
+      "catalog_id": "generation-64-1-1-64-1-127-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 6.125594777971532,
+        "service_us": {
+          "scan": 4.000061382051721,
+          "topk": 2.1255333959198115
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative",
+          "topk_kernel": "cooperative"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 64,
+          "split_tokens": 256,
+          "splits": 64,
+          "max_splits_per_cta": 1,
+          "one_query_tiles": 64,
+          "valid_candidates": 8256,
+          "issued_candidate_slots": 16384,
+          "logical_tensor_flops": 135266304,
+          "issued_tensor_flops": 536870912,
+          "selected_per_request": 129,
+          "index_output_shape": [
+            64,
+            2048
+          ],
+          "topk_grid": [
+            64,
+            2,
+            1
+          ],
+          "topk_cluster_ctas": 2
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 1622016,
+          "requested_index_cache_bytes": 2162688,
+          "page_table_bytes": 768,
+          "q_weight_bytes": 1081344,
+          "logits_valid_bytes": 33024,
+          "logits_tile_bytes": 65536,
+          "scan_l2_bytes": 3343211.2,
+          "index_hbm_read_bytes": 0.0,
+          "scan_hbm_bytes": 0.0,
+          "topk_logit_payload_bytes": 0,
+          "index_output_bytes": 524288,
+          "topk_l2_bytes": 1082112.0
+        },
+        "scan_critical_service": "l2",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 6.533248601698736,
+        "service_us": {
+          "scan": 4.190503779109421,
+          "topk": 2.3427448225893146
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative"
+        },
+        "geometry": {
+          "batch": 64,
+          "candidates_per_request": 129,
+          "selected_per_request": 129,
+          "index_key_bytes": 1089792,
+          "score_elements": 8256,
+          "index_dot_flops": 135266304,
+          "logical_indices_shape": [
+            64,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        64,
+        2045
+      ],
+      "catalog_shape": [
+        64,
+        2048
+      ],
+      "catalog_id": "generation-64-1-1-64-1-2047-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 7.168903473924857,
+        "service_us": {
+          "scan": 5.043370078005045,
+          "topk": 2.1255333959198115
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative",
+          "topk_kernel": "cooperative"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 148,
+          "split_tokens": 256,
+          "splits": 512,
+          "max_splits_per_cta": 4,
+          "one_query_tiles": 168,
+          "valid_candidates": 130880,
+          "issued_candidate_slots": 131072,
+          "logical_tensor_flops": 2144337920,
+          "issued_tensor_flops": 4294967296,
+          "selected_per_request": 2045,
+          "index_output_shape": [
+            64,
+            2048
+          ],
+          "topk_grid": [
+            64,
+            2,
+            1
+          ],
+          "topk_cluster_ctas": 2
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 17301504,
+          "requested_index_cache_bytes": 17301504,
+          "page_table_bytes": 8192,
+          "q_weight_bytes": 2838528,
+          "logits_valid_bytes": 523520,
+          "logits_tile_bytes": 524288,
+          "scan_l2_bytes": 20935513.6,
+          "index_hbm_read_bytes": 0.0,
+          "scan_hbm_bytes": 0.0,
+          "topk_logit_payload_bytes": 0,
+          "index_output_bytes": 524288,
+          "topk_l2_bytes": 1082112.0
+        },
+        "scan_critical_service": "l2",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 7.6798931192139595,
+        "service_us": {
+          "scan": 5.415810998089201,
+          "topk": 2.264082121124759
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative"
+        },
+        "geometry": {
+          "batch": 64,
+          "candidates_per_request": 2045,
+          "selected_per_request": 2045,
+          "index_key_bytes": 17276160,
+          "score_elements": 130880,
+          "index_dot_flops": 2144337920,
+          "logical_indices_shape": [
+            64,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        64,
+        8189
+      ],
+      "catalog_shape": [
+        64,
+        8192
+      ],
+      "catalog_id": "generation-64-1-1-64-1-8191-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 15.501799034047574,
+        "service_us": {
+          "scan": 9.3668940420362,
+          "topk": 6.134904992011373
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative",
+          "topk_kernel": "cooperative"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 148,
+          "split_tokens": 256,
+          "splits": 2048,
+          "max_splits_per_cta": 14,
+          "one_query_tiles": 204,
+          "valid_candidates": 524096,
+          "issued_candidate_slots": 524288,
+          "logical_tensor_flops": 8586788864,
+          "issued_tensor_flops": 17179869184,
+          "selected_per_request": 2048,
+          "index_output_shape": [
+            64,
+            2048
+          ],
+          "topk_grid": [
+            64,
+            2,
+            1
+          ],
+          "topk_cluster_ctas": 2
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 69206016,
+          "requested_index_cache_bytes": 69206016,
+          "page_table_bytes": 32768,
+          "q_weight_bytes": 3446784,
+          "logits_valid_bytes": 2096384,
+          "logits_tile_bytes": 2097152,
+          "scan_l2_bytes": 75834726.4,
+          "index_hbm_read_bytes": 0.0,
+          "scan_hbm_bytes": 0.0,
+          "topk_logit_payload_bytes": 2096384,
+          "index_output_bytes": 524288,
+          "topk_l2_bytes": 3650767.194292739
+        },
+        "scan_critical_service": "l2",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 15.28671921065931,
+        "service_us": {
+          "scan": 9.472000412642956,
+          "topk": 5.8147187980163535
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative"
+        },
+        "geometry": {
+          "batch": 64,
+          "candidates_per_request": 8189,
+          "selected_per_request": 2048,
+          "index_key_bytes": 69180672,
+          "score_elements": 524096,
+          "index_dot_flops": 8586788864,
+          "logical_indices_shape": [
+            64,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        64,
+        32765
+      ],
+      "catalog_shape": [
+        64,
+        32768
+      ],
+      "catalog_id": "generation-64-1-1-64-1-32767-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 61.94287498552296,
+        "service_us": {
+          "scan": 47.65361433702812,
+          "topk": 14.289260648494846
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative",
+          "topk_kernel": "cooperative"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 148,
+          "split_tokens": 256,
+          "splits": 8192,
+          "max_splits_per_cta": 56,
+          "one_query_tiles": 208,
+          "valid_candidates": 2096960,
+          "issued_candidate_slots": 2097152,
+          "logical_tensor_flops": 34356592640,
+          "issued_tensor_flops": 68719476736,
+          "selected_per_request": 2048,
+          "index_output_shape": [
+            64,
+            2048
+          ],
+          "topk_grid": [
+            64,
+            2,
+            1
+          ],
+          "topk_cluster_ctas": 2
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 276824064,
+          "requested_index_cache_bytes": 276824064,
+          "page_table_bytes": 131072,
+          "q_weight_bytes": 3514368,
+          "logits_valid_bytes": 8387840,
+          "logits_tile_bytes": 8388608,
+          "scan_l2_bytes": 499979366.9765749,
+          "index_hbm_read_bytes": 276824064.0,
+          "scan_hbm_bytes": 285211904.0,
+          "topk_logit_payload_bytes": 8387840,
+          "index_output_bytes": 524288,
+          "topk_l2_bytes": 14184915.81988052
+        },
+        "scan_critical_service": "hbm",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 61.688860338061254,
+        "service_us": {
+          "scan": 47.40133384863536,
+          "topk": 14.287526489425893
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "cooperative"
+        },
+        "geometry": {
+          "batch": 64,
+          "candidates_per_request": 32765,
+          "selected_per_request": 2048,
+          "index_key_bytes": 276798720,
+          "score_elements": 2096960,
+          "index_dot_flops": 34356592640,
+          "logical_indices_shape": [
+            64,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        65,
+        129
+      ],
+      "catalog_shape": [
+        64,
+        128
+      ],
+      "catalog_id": "generation-64-1-1-64-1-127-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 6.227728195597942,
+        "service_us": {
+          "scan": 4.000153481158566,
+          "topk": 2.227574714439376
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "persistent",
+          "topk_kernel": "filtered"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 65,
+          "split_tokens": 256,
+          "splits": 65,
+          "max_splits_per_cta": 1,
+          "one_query_tiles": 65,
+          "valid_candidates": 8385,
+          "issued_candidate_slots": 16640,
+          "logical_tensor_flops": 137379840,
+          "issued_tensor_flops": 545259520,
+          "selected_per_request": 129,
+          "index_output_shape": [
+            65,
+            2048
+          ],
+          "topk_grid": [
+            65,
+            1,
+            1
+          ],
+          "topk_cluster_ctas": 1
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 1647360,
+          "requested_index_cache_bytes": 2196480,
+          "page_table_bytes": 780,
+          "q_weight_bytes": 1098240,
+          "logits_valid_bytes": 33540,
+          "logits_tile_bytes": 66560,
+          "scan_l2_bytes": 3395448.875,
+          "index_hbm_read_bytes": 0.0,
+          "scan_hbm_bytes": 0.0,
+          "topk_logit_payload_bytes": 0,
+          "index_output_bytes": 532480,
+          "topk_l2_bytes": 822688.0
+        },
+        "scan_critical_service": "l2",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 6.510590059767557,
+        "service_us": {
+          "scan": 4.2750866420009705,
+          "topk": 2.2355034177665867
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "persistent"
+        },
+        "geometry": {
+          "batch": 65,
+          "candidates_per_request": 129,
+          "selected_per_request": 129,
+          "index_key_bytes": 1106820,
+          "score_elements": 8385,
+          "index_dot_flops": 137379840,
+          "logical_indices_shape": [
+            65,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        65,
+        2045
+      ],
+      "catalog_shape": [
+        64,
+        2048
+      ],
+      "catalog_id": "generation-64-1-1-64-1-2047-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 7.2905524044010415,
+        "service_us": {
+          "scan": 5.062977689961666,
+          "topk": 2.227574714439376
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "persistent",
+          "topk_kernel": "filtered"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 148,
+          "split_tokens": 256,
+          "splits": 520,
+          "max_splits_per_cta": 4,
+          "one_query_tiles": 166,
+          "valid_candidates": 132925,
+          "issued_candidate_slots": 133120,
+          "logical_tensor_flops": 2177843200,
+          "issued_tensor_flops": 4362076160,
+          "selected_per_request": 2045,
+          "index_output_shape": [
+            65,
+            2048
+          ],
+          "topk_grid": [
+            65,
+            1,
+            1
+          ],
+          "topk_cluster_ctas": 1
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 17571840,
+          "requested_index_cache_bytes": 17571840,
+          "page_table_bytes": 8320,
+          "q_weight_bytes": 2804736,
+          "logits_valid_bytes": 531700,
+          "logits_tile_bytes": 532480,
+          "scan_l2_bytes": 21184487.0,
+          "index_hbm_read_bytes": 0.0,
+          "scan_hbm_bytes": 0.0,
+          "topk_logit_payload_bytes": 0,
+          "index_output_bytes": 532480,
+          "topk_l2_bytes": 822688.0
+        },
+        "scan_critical_service": "l2",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 7.767787848466618,
+        "service_us": {
+          "scan": 5.479842629723661,
+          "topk": 2.287945218742957
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "persistent"
+        },
+        "geometry": {
+          "batch": 65,
+          "candidates_per_request": 2045,
+          "selected_per_request": 2045,
+          "index_key_bytes": 17546100,
+          "score_elements": 132925,
+          "index_dot_flops": 2177843200,
+          "logical_indices_shape": [
+            65,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        65,
+        8189
+      ],
+      "catalog_shape": [
+        64,
+        8192
+      ],
+      "catalog_id": "generation-64-1-1-64-1-8191-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 15.857159155649043,
+        "service_us": {
+          "scan": 9.455969489260017,
+          "topk": 6.401189666389026
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "persistent",
+          "topk_kernel": "filtered"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 148,
+          "split_tokens": 256,
+          "splits": 2080,
+          "max_splits_per_cta": 15,
+          "one_query_tiles": 204,
+          "valid_candidates": 532285,
+          "issued_candidate_slots": 532480,
+          "logical_tensor_flops": 8720957440,
+          "issued_tensor_flops": 17448304640,
+          "selected_per_request": 2048,
+          "index_output_shape": [
+            65,
+            2048
+          ],
+          "topk_grid": [
+            65,
+            1,
+            1
+          ],
+          "topk_cluster_ctas": 1
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 70287360,
+          "requested_index_cache_bytes": 70287360,
+          "page_table_bytes": 33280,
+          "q_weight_bytes": 3446784,
+          "logits_valid_bytes": 2129140,
+          "logits_tile_bytes": 2129920,
+          "scan_l2_bytes": 76965788.0,
+          "index_hbm_read_bytes": 0.0,
+          "scan_hbm_bytes": 0.0,
+          "topk_logit_payload_bytes": 2129140,
+          "index_output_bytes": 532480,
+          "topk_l2_bytes": 4011270.921040319
+        },
+        "scan_critical_service": "l2",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 15.571319083560372,
+        "service_us": {
+          "scan": 9.468000382184982,
+          "topk": 6.103318701375389
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "persistent"
+        },
+        "geometry": {
+          "batch": 65,
+          "candidates_per_request": 8189,
+          "selected_per_request": 2048,
+          "index_key_bytes": 70261620,
+          "score_elements": 532285,
+          "index_dot_flops": 8720957440,
+          "logical_indices_shape": [
+            65,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        65,
+        65529
+      ],
+      "catalog_shape": [
+        64,
+        65536
+      ],
+      "catalog_id": "generation-64-1-1-64-1-65535-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 126.30389946255967,
+        "service_us": {
+          "scan": 92.36703896423275,
+          "topk": 33.93686049832692
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "persistent",
+          "topk_kernel": "filtered"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 148,
+          "split_tokens": 256,
+          "splits": 16640,
+          "max_splits_per_cta": 113,
+          "one_query_tiles": 207,
+          "valid_candidates": 4259385,
+          "issued_candidate_slots": 4259840,
+          "logical_tensor_flops": 69785763840,
+          "issued_tensor_flops": 139586437120,
+          "selected_per_request": 2048,
+          "index_output_shape": [
+            65,
+            2048
+          ],
+          "topk_grid": [
+            65,
+            1,
+            1
+          ],
+          "topk_cluster_ctas": 1
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 562298880,
+          "requested_index_cache_bytes": 562298880,
+          "page_table_bytes": 266240,
+          "q_weight_bytes": 3497472,
+          "logits_valid_bytes": 17037540,
+          "logits_tile_bytes": 17039360,
+          "scan_l2_bytes": 1011942001.1711677,
+          "index_hbm_read_bytes": 562298880.0,
+          "scan_hbm_bytes": 579336420.0,
+          "topk_logit_payload_bytes": 17037540,
+          "index_output_bytes": 532480,
+          "topk_l2_bytes": 45867408.2266811
+        },
+        "scan_critical_service": "hbm",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 124.96178973833844,
+        "service_us": {
+          "scan": 91.17600321769714,
+          "topk": 33.785786520641295
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "persistent"
+        },
+        "geometry": {
+          "batch": 65,
+          "candidates_per_request": 65529,
+          "selected_per_request": 2048,
+          "index_key_bytes": 562238820,
+          "score_elements": 4259385,
+          "index_dot_flops": 69785763840,
+          "logical_indices_shape": [
+            65,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        128,
+        129
+      ],
+      "catalog_shape": [
+        128,
+        128
+      ],
+      "catalog_id": "generation-128-1-1-64-1-127-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 6.2306437292292856,
+        "service_us": {
+          "scan": 4.00306901478991,
+          "topk": 2.227574714439376
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "persistent",
+          "topk_kernel": "filtered"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 128,
+          "split_tokens": 256,
+          "splits": 128,
+          "max_splits_per_cta": 1,
+          "one_query_tiles": 128,
+          "valid_candidates": 16512,
+          "issued_candidate_slots": 32768,
+          "logical_tensor_flops": 270532608,
+          "issued_tensor_flops": 1073741824,
+          "selected_per_request": 129,
+          "index_output_shape": [
+            128,
+            2048
+          ],
+          "topk_grid": [
+            128,
+            1,
+            1
+          ],
+          "topk_cluster_ctas": 1
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 3244032,
+          "requested_index_cache_bytes": 4325376,
+          "page_table_bytes": 1536,
+          "q_weight_bytes": 2162688,
+          "logits_valid_bytes": 66048,
+          "logits_tile_bytes": 131072,
+          "scan_l2_bytes": 6686422.4,
+          "index_hbm_read_bytes": 0.0,
+          "scan_hbm_bytes": 0.0,
+          "topk_logit_payload_bytes": 0,
+          "index_output_bytes": 1048576,
+          "topk_l2_bytes": 1620062.523076923
+        },
+        "scan_critical_service": "l2",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 6.285425136503076,
+        "service_us": {
+          "scan": 4.112666628013055,
+          "topk": 2.1727585084900216
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "persistent"
+        },
+        "geometry": {
+          "batch": 128,
+          "candidates_per_request": 129,
+          "selected_per_request": 129,
+          "index_key_bytes": 2179584,
+          "score_elements": 16512,
+          "index_dot_flops": 270532608,
+          "logical_indices_shape": [
+            128,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        128,
+        2045
+      ],
+      "catalog_shape": [
+        128,
+        2048
+      ],
+      "catalog_id": "generation-128-1-1-64-1-2047-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 8.813246941396155,
+        "service_us": {
+          "scan": 6.585672226956779,
+          "topk": 2.227574714439376
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "persistent",
+          "topk_kernel": "filtered"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 148,
+          "split_tokens": 256,
+          "splits": 1024,
+          "max_splits_per_cta": 7,
+          "one_query_tiles": 256,
+          "valid_candidates": 261760,
+          "issued_candidate_slots": 262144,
+          "logical_tensor_flops": 4288675840,
+          "issued_tensor_flops": 8589934592,
+          "selected_per_request": 2045,
+          "index_output_shape": [
+            128,
+            2048
+          ],
+          "topk_grid": [
+            128,
+            1,
+            1
+          ],
+          "topk_cluster_ctas": 1
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 34603008,
+          "requested_index_cache_bytes": 34603008,
+          "page_table_bytes": 16384,
+          "q_weight_bytes": 4325376,
+          "logits_valid_bytes": 1047040,
+          "logits_tile_bytes": 1048576,
+          "scan_l2_bytes": 40519347.2,
+          "index_hbm_read_bytes": 0.0,
+          "scan_hbm_bytes": 0.0,
+          "topk_logit_payload_bytes": 0,
+          "index_output_bytes": 1048576,
+          "topk_l2_bytes": 1620062.523076923
+        },
+        "scan_critical_service": "l2",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 9.091535539607944,
+        "service_us": {
+          "scan": 6.7876723106400885,
+          "topk": 2.3038632289678556
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "persistent"
+        },
+        "geometry": {
+          "batch": 128,
+          "candidates_per_request": 2045,
+          "selected_per_request": 2045,
+          "index_key_bytes": 34552320,
+          "score_elements": 261760,
+          "index_dot_flops": 4288675840,
+          "logical_indices_shape": [
+            128,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        128,
+        8189
+      ],
+      "catalog_shape": [
+        128,
+        8192
+      ],
+      "catalog_id": "generation-128-1-1-64-1-8191-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 32.375373527081294,
+        "service_us": {
+          "scan": 25.974183860692268,
+          "topk": 6.401189666389026
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "persistent",
+          "topk_kernel": "filtered"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 148,
+          "split_tokens": 256,
+          "splits": 4096,
+          "max_splits_per_cta": 28,
+          "one_query_tiles": 262,
+          "valid_candidates": 1048192,
+          "issued_candidate_slots": 1048576,
+          "logical_tensor_flops": 17173577728,
+          "issued_tensor_flops": 34359738368,
+          "selected_per_request": 2048,
+          "index_output_shape": [
+            128,
+            2048
+          ],
+          "topk_grid": [
+            128,
+            1,
+            1
+          ],
+          "topk_cluster_ctas": 1
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 138412032,
+          "requested_index_cache_bytes": 138412032,
+          "page_table_bytes": 65536,
+          "q_weight_bytes": 4426752,
+          "logits_valid_bytes": 4192768,
+          "logits_tile_bytes": 4194304,
+          "scan_l2_bytes": 252659251.48828745,
+          "index_hbm_read_bytes": 138412032.0,
+          "scan_hbm_bytes": 142604800.0,
+          "topk_logit_payload_bytes": 4192768,
+          "index_output_bytes": 1048576,
+          "topk_l2_bytes": 7899118.121433243
+        },
+        "scan_critical_service": "hbm",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 32.407330015649364,
+        "service_us": {
+          "scan": 26.259999722242355,
+          "topk": 6.147330293407011
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "persistent"
+        },
+        "geometry": {
+          "batch": 128,
+          "candidates_per_request": 8189,
+          "selected_per_request": 2048,
+          "index_key_bytes": 138361344,
+          "score_elements": 1048192,
+          "index_dot_flops": 17173577728,
+          "logical_indices_shape": [
+            128,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        128,
+        65529
+      ],
+      "catalog_shape": [
+        128,
+        65536
+      ],
+      "catalog_id": "generation-128-1-1-64-1-65535-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 211.66592908134916,
+        "service_us": {
+          "scan": 177.72906858302224,
+          "topk": 33.93686049832692
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "persistent",
+          "topk_kernel": "filtered"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 148,
+          "split_tokens": 256,
+          "splits": 32768,
+          "max_splits_per_cta": 222,
+          "one_query_tiles": 275,
+          "valid_candidates": 8387712,
+          "issued_candidate_slots": 8388608,
+          "logical_tensor_flops": 137424273408,
+          "issued_tensor_flops": 274877906944,
+          "selected_per_request": 2048,
+          "index_output_shape": [
+            128,
+            2048
+          ],
+          "topk_grid": [
+            128,
+            1,
+            1
+          ],
+          "topk_cluster_ctas": 1
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 1107296256,
+          "requested_index_cache_bytes": 1107296256,
+          "page_table_bytes": 524288,
+          "q_weight_bytes": 4646400,
+          "logits_valid_bytes": 33550848,
+          "logits_tile_bytes": 33554432,
+          "scan_l2_bytes": 1990506395.9062996,
+          "index_hbm_read_bytes": 1107296256.0,
+          "scan_hbm_bytes": 1140847104.0,
+          "topk_logit_payload_bytes": 33550848,
+          "index_output_bytes": 1048576,
+          "topk_l2_bytes": 90323511.58484893
+        },
+        "scan_critical_service": "hbm",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 207.10212620535606,
+        "service_us": {
+          "scan": 174.6080070734024,
+          "topk": 32.49411913195365
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "persistent"
+        },
+        "geometry": {
+          "batch": 128,
+          "candidates_per_request": 65529,
+          "selected_per_request": 2048,
+          "index_key_bytes": 1107177984,
+          "score_elements": 8387712,
+          "index_dot_flops": 137424273408,
+          "logical_indices_shape": [
+            128,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        71,
+        65536
+      ],
+      "catalog_shape": [
+        128,
+        65536
+      ],
+      "catalog_id": "generation-128-1-1-64-1-65535-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 121.66049391959436,
+        "service_us": {
+          "scan": 100.4970582907057,
+          "topk": 21.163435628888664
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "persistent",
+          "topk_kernel": "sampled"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 148,
+          "split_tokens": 256,
+          "splits": 18176,
+          "max_splits_per_cta": 123,
+          "one_query_tiles": 218,
+          "valid_candidates": 4653056,
+          "issued_candidate_slots": 4653056,
+          "logical_tensor_flops": 76235669504,
+          "issued_tensor_flops": 152471339008,
+          "selected_per_request": 2048,
+          "index_output_shape": [
+            71,
+            2048
+          ],
+          "topk_grid": [
+            71,
+            1,
+            1
+          ],
+          "topk_cluster_ctas": 1
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 614203392,
+          "requested_index_cache_bytes": 614203392,
+          "page_table_bytes": 290816,
+          "q_weight_bytes": 3683328,
+          "logits_valid_bytes": 18612224,
+          "logits_tile_bytes": 18612224,
+          "scan_l2_bytes": 1105215044.4792755,
+          "index_hbm_read_bytes": 614203392.0,
+          "scan_hbm_bytes": 632815616.0,
+          "topk_logit_payload_bytes": 18612224,
+          "index_output_bytes": 581632,
+          "topk_l2_bytes": 29770485.692307692
+        },
+        "scan_critical_service": "hbm",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 132.90490654687727,
+        "service_us": {
+          "scan": 98.99845527064416,
+          "topk": 33.90645127623312
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "persistent"
+        },
+        "geometry": {
+          "batch": 71,
+          "candidates_per_request": 65536,
+          "selected_per_request": 2048,
+          "index_key_bytes": 614203392,
+          "score_elements": 4653056,
+          "index_dot_flops": 76235669504,
+          "logical_indices_shape": [
+            71,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        83,
+        65536
+      ],
+      "catalog_shape": [
+        128,
+        65536
+      ],
+      "catalog_id": "generation-128-1-1-64-1-65535-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 137.92808465974,
+        "service_us": {
+          "scan": 116.75654358323183,
+          "topk": 21.171541076508163
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "persistent",
+          "topk_kernel": "sampled"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 148,
+          "split_tokens": 256,
+          "splits": 21248,
+          "max_splits_per_cta": 144,
+          "one_query_tiles": 225,
+          "valid_candidates": 5439488,
+          "issued_candidate_slots": 5439488,
+          "logical_tensor_flops": 89120571392,
+          "issued_tensor_flops": 178241142784,
+          "selected_per_request": 2048,
+          "index_output_shape": [
+            83,
+            2048
+          ],
+          "topk_grid": [
+            83,
+            1,
+            1
+          ],
+          "topk_cluster_ctas": 1
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 718012416,
+          "requested_index_cache_bytes": 718012416,
+          "page_table_bytes": 339968,
+          "q_weight_bytes": 3801600,
+          "logits_valid_bytes": 21757952,
+          "logits_tile_bytes": 21757952,
+          "scan_l2_bytes": 1291507691.095491,
+          "index_hbm_read_bytes": 718012416.0,
+          "scan_hbm_bytes": 739770368.0,
+          "topk_logit_payload_bytes": 21757952,
+          "index_output_bytes": 679936,
+          "topk_l2_bytes": 34802117.07692308
+        },
+        "scan_critical_service": "hbm",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 148.78671460093992,
+        "service_us": {
+          "scan": 114.64335937653819,
+          "topk": 34.14335522440172
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "persistent"
+        },
+        "geometry": {
+          "batch": 83,
+          "candidates_per_request": 65536,
+          "selected_per_request": 2048,
+          "index_key_bytes": 718012416,
+          "score_elements": 5439488,
+          "index_dot_flops": 89120571392,
+          "logical_indices_shape": [
+            83,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        108,
+        65536
+      ],
+      "catalog_shape": [
+        128,
+        65536
+      ],
+      "catalog_id": "generation-128-1-1-64-1-65535-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 171.81314759276282,
+        "service_us": {
+          "scan": 150.63047127599458,
+          "topk": 21.182676316768237
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "persistent",
+          "topk_kernel": "sampled"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 148,
+          "split_tokens": 256,
+          "splits": 27648,
+          "max_splits_per_cta": 187,
+          "one_query_tiles": 255,
+          "valid_candidates": 7077888,
+          "issued_candidate_slots": 7077888,
+          "logical_tensor_flops": 115964116992,
+          "issued_tensor_flops": 231928233984,
+          "selected_per_request": 2048,
+          "index_output_shape": [
+            108,
+            2048
+          ],
+          "topk_grid": [
+            108,
+            1,
+            1
+          ],
+          "topk_cluster_ctas": 1
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 934281216,
+          "requested_index_cache_bytes": 934281216,
+          "page_table_bytes": 442368,
+          "q_weight_bytes": 4308480,
+          "logits_valid_bytes": 28311552,
+          "logits_tile_bytes": 28311552,
+          "scan_l2_bytes": 1679877851.5459402,
+          "index_hbm_read_bytes": 934281216.0,
+          "scan_hbm_bytes": 962592768.0,
+          "topk_logit_payload_bytes": 28311552,
+          "index_output_bytes": 884736,
+          "topk_l2_bytes": 45284682.461538464
+        },
+        "scan_critical_service": "hbm",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 181.40900740399957,
+        "service_us": {
+          "scan": 147.72300608456135,
+          "topk": 33.68600131943822
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "persistent"
+        },
+        "geometry": {
+          "batch": 108,
+          "candidates_per_request": 65536,
+          "selected_per_request": 2048,
+          "index_key_bytes": 934281216,
+          "score_elements": 7077888,
+          "index_dot_flops": 115964116992,
+          "logical_indices_shape": [
+            108,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    },
+    {
+      "shape": [
+        127,
+        65536
+      ],
+      "catalog_shape": [
+        128,
+        65536
+      ],
+      "catalog_id": "generation-128-1-1-64-1-65535-0-bfloat16-bfloat16",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "phase": "decode",
+        "boundary": "indexer",
+        "latency_us": 197.56287811339647,
+        "service_us": {
+          "scan": 176.37465632249427,
+          "topk": 21.18822179090219
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "persistent",
+          "topk_kernel": "sampled"
+        },
+        "geometry": {
+          "scan_grid": [
+            148,
+            1,
+            1
+          ],
+          "active_scan_ctas": 148,
+          "split_tokens": 256,
+          "splits": 32512,
+          "max_splits_per_cta": 220,
+          "one_query_tiles": 273,
+          "valid_candidates": 8323072,
+          "issued_candidate_slots": 8323072,
+          "logical_tensor_flops": 136365211648,
+          "issued_tensor_flops": 272730423296,
+          "selected_per_request": 2048,
+          "index_output_shape": [
+            127,
+            2048
+          ],
+          "topk_grid": [
+            127,
+            1,
+            1
+          ],
+          "topk_cluster_ctas": 1
+        },
+        "traffic": {
+          "unique_index_cache_bytes": 1098645504,
+          "requested_index_cache_bytes": 1098645504,
+          "page_table_bytes": 520192,
+          "q_weight_bytes": 4612608,
+          "logits_valid_bytes": 33292288,
+          "logits_tile_bytes": 33292288,
+          "scan_l2_bytes": 1974958072.6882815,
+          "index_hbm_read_bytes": 1098645504.0,
+          "scan_hbm_bytes": 1131937792.0,
+          "topk_logit_payload_bytes": 33292288,
+          "index_output_bytes": 1040384,
+          "topk_l2_bytes": 53251432.15384615
+        },
+        "scan_critical_service": "hbm",
+        "cache_assumption": "warm",
+        "index_cache_dtype": "fp8_e4m3",
+        "logits_dtype": "fp32",
+        "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "latency_us": 205.81925858277828,
+        "service_us": {
+          "scan": 173.26375702396035,
+          "topk": 32.55550155881792
+        },
+        "route": {
+          "scan": "deep_gemm_fp8_paged_mqa_logits",
+          "topk": "persistent"
+        },
+        "geometry": {
+          "batch": 127,
+          "candidates_per_request": 65536,
+          "selected_per_request": 2048,
+          "index_key_bytes": 1098645504,
+          "score_elements": 8323072,
+          "index_dot_flops": 136365211648,
+          "logical_indices_shape": [
+            127,
+            2048
+          ],
+          "invalid_index": -1
+        },
+        "profile_id": "4842b339a467f7589ea98cb054dee18b250383e3bdd5de29564dc018751e9d2b"
+      }
+    }
+  ],
+  "controls": [
+    {
+      "shape": [
+        1,
+        3117
+      ],
+      "forecasts": {
+        "warm": {
+          "status": "estimated",
+          "family": "dsa",
+          "phase": "decode",
+          "boundary": "indexer",
+          "latency_us": 7.589292311604123,
+          "service_us": {
+            "scan": 3.9942073916468965,
+            "topk": 3.595084919957227
+          },
+          "route": {
+            "scan": "deep_gemm_fp8_paged_mqa_logits",
+            "topk": "cooperative",
+            "topk_kernel": "cooperative"
+          },
+          "geometry": {
+            "scan_grid": [
+              148,
+              1,
+              1
+            ],
+            "active_scan_ctas": 13,
+            "split_tokens": 256,
+            "splits": 13,
+            "max_splits_per_cta": 1,
+            "one_query_tiles": 13,
+            "valid_candidates": 3117,
+            "issued_candidate_slots": 3328,
+            "logical_tensor_flops": 51068928,
+            "issued_tensor_flops": 109051904,
+            "selected_per_request": 2048,
+            "index_output_shape": [
+              1,
+              2048
+            ],
+            "topk_grid": [
+              1,
+              16,
+              1
+            ],
+            "topk_cluster_ctas": 16
+          },
+          "traffic": {
+            "unique_index_cache_bytes": 413952,
+            "requested_index_cache_bytes": 439296,
+            "page_table_bytes": 196,
+            "q_weight_bytes": 219648,
+            "logits_valid_bytes": 12468,
+            "logits_tile_bytes": 13312,
+            "scan_l2_bytes": 679129.775,
+            "index_hbm_read_bytes": 0.0,
+            "scan_hbm_bytes": 0.0,
+            "topk_logit_payload_bytes": 12468,
+            "index_output_bytes": 8192,
+            "topk_l2_bytes": 32184.77799603597
+          },
+          "scan_critical_service": "l2",
+          "cache_assumption": "warm",
+          "index_cache_dtype": "fp8_e4m3",
+          "logits_dtype": "fp32",
+          "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+          "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+        },
+        "cold": {
+          "status": "estimated",
+          "family": "dsa",
+          "phase": "decode",
+          "boundary": "indexer",
+          "latency_us": 8.76294966600054,
+          "service_us": {
+            "scan": 5.167864746043315,
+            "topk": 3.595084919957226
+          },
+          "route": {
+            "scan": "deep_gemm_fp8_paged_mqa_logits",
+            "topk": "cooperative",
+            "topk_kernel": "cooperative"
+          },
+          "geometry": {
+            "scan_grid": [
+              148,
+              1,
+              1
+            ],
+            "active_scan_ctas": 13,
+            "split_tokens": 256,
+            "splits": 13,
+            "max_splits_per_cta": 1,
+            "one_query_tiles": 13,
+            "valid_candidates": 3117,
+            "issued_candidate_slots": 3328,
+            "logical_tensor_flops": 51068928,
+            "issued_tensor_flops": 109051904,
+            "selected_per_request": 2048,
+            "index_output_shape": [
+              1,
+              2048
+            ],
+            "topk_grid": [
+              1,
+              16,
+              1
+            ],
+            "topk_cluster_ctas": 16
+          },
+          "traffic": {
+            "unique_index_cache_bytes": 413952,
+            "requested_index_cache_bytes": 439296,
+            "page_table_bytes": 196,
+            "q_weight_bytes": 219648,
+            "logits_valid_bytes": 12468,
+            "logits_tile_bytes": 13312,
+            "scan_l2_bytes": 988539.8164871878,
+            "index_hbm_read_bytes": 413952.0,
+            "scan_hbm_bytes": 426420.0,
+            "topk_logit_payload_bytes": 12468,
+            "index_output_bytes": 8192,
+            "topk_l2_bytes": 32184.77799603597
+          },
+          "scan_critical_service": "l2",
+          "cache_assumption": "cold",
+          "index_cache_dtype": "fp8_e4m3",
+          "logits_dtype": "fp32",
+          "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+          "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+        }
+      }
+    },
+    {
+      "shape": [
+        4,
+        9193
+      ],
+      "forecasts": {
+        "warm": {
+          "status": "estimated",
+          "family": "dsa",
+          "phase": "decode",
+          "boundary": "indexer",
+          "latency_us": 9.348723171908008,
+          "service_us": {
+            "scan": 4.00345165848409,
+            "topk": 5.345271513423918
+          },
+          "route": {
+            "scan": "deep_gemm_fp8_paged_mqa_logits",
+            "topk": "cooperative",
+            "topk_kernel": "cooperative"
+          },
+          "geometry": {
+            "scan_grid": [
+              148,
+              1,
+              1
+            ],
+            "active_scan_ctas": 144,
+            "split_tokens": 256,
+            "splits": 144,
+            "max_splits_per_cta": 1,
+            "one_query_tiles": 144,
+            "valid_candidates": 36772,
+            "issued_candidate_slots": 36864,
+            "logical_tensor_flops": 602472448,
+            "issued_tensor_flops": 1207959552,
+            "selected_per_request": 2048,
+            "index_output_shape": [
+              4,
+              2048
+            ],
+            "topk_grid": [
+              4,
+              16,
+              1
+            ],
+            "topk_cluster_ctas": 16
+          },
+          "traffic": {
+            "unique_index_cache_bytes": 4866048,
+            "requested_index_cache_bytes": 4866048,
+            "page_table_bytes": 2304,
+            "q_weight_bytes": 2433024,
+            "logits_valid_bytes": 147088,
+            "logits_tile_bytes": 147456,
+            "scan_l2_bytes": 7522801.2,
+            "index_hbm_read_bytes": 0.0,
+            "scan_hbm_bytes": 0.0,
+            "topk_logit_payload_bytes": 147088,
+            "index_output_bytes": 32768,
+            "topk_l2_bytes": 247855.83075721355
+          },
+          "scan_critical_service": "l2",
+          "cache_assumption": "warm",
+          "index_cache_dtype": "fp8_e4m3",
+          "logits_dtype": "fp32",
+          "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+          "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+        },
+        "cold": {
+          "status": "estimated",
+          "family": "dsa",
+          "phase": "decode",
+          "boundary": "indexer",
+          "latency_us": 10.543569644694111,
+          "service_us": {
+            "scan": 5.198298131270193,
+            "topk": 5.345271513423918
+          },
+          "route": {
+            "scan": "deep_gemm_fp8_paged_mqa_logits",
+            "topk": "cooperative",
+            "topk_kernel": "cooperative"
+          },
+          "geometry": {
+            "scan_grid": [
+              148,
+              1,
+              1
+            ],
+            "active_scan_ctas": 144,
+            "split_tokens": 256,
+            "splits": 144,
+            "max_splits_per_cta": 1,
+            "one_query_tiles": 144,
+            "valid_candidates": 36772,
+            "issued_candidate_slots": 36864,
+            "logical_tensor_flops": 602472448,
+            "issued_tensor_flops": 1207959552,
+            "selected_per_request": 2048,
+            "index_output_shape": [
+              4,
+              2048
+            ],
+            "topk_grid": [
+              4,
+              16,
+              1
+            ],
+            "topk_cluster_ctas": 16
+          },
+          "traffic": {
+            "unique_index_cache_bytes": 4866048,
+            "requested_index_cache_bytes": 4866048,
+            "page_table_bytes": 2304,
+            "q_weight_bytes": 2433024,
+            "logits_valid_bytes": 147088,
+            "logits_tile_bytes": 147456,
+            "scan_l2_bytes": 11159947.810135106,
+            "index_hbm_read_bytes": 4866048.0,
+            "scan_hbm_bytes": 5013136.0,
+            "topk_logit_payload_bytes": 147088,
+            "index_output_bytes": 32768,
+            "topk_l2_bytes": 247855.83075721355
+          },
+          "scan_critical_service": "l2",
+          "cache_assumption": "cold",
+          "index_cache_dtype": "fp8_e4m3",
+          "logits_dtype": "fp32",
+          "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+          "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+        }
+      }
+    },
+    {
+      "shape": [
+        8,
+        17141
+      ],
+      "forecasts": {
+        "warm": {
+          "status": "estimated",
+          "family": "dsa",
+          "phase": "decode",
+          "boundary": "indexer",
+          "latency_us": 16.08506741170451,
+          "service_us": {
+            "scan": 5.09154791447757,
+            "topk": 10.993519497226941
+          },
+          "route": {
+            "scan": "deep_gemm_fp8_paged_mqa_logits",
+            "topk": "cooperative",
+            "topk_kernel": "cooperative"
+          },
+          "geometry": {
+            "scan_grid": [
+              148,
+              1,
+              1
+            ],
+            "active_scan_ctas": 148,
+            "split_tokens": 256,
+            "splits": 536,
+            "max_splits_per_cta": 4,
+            "one_query_tiles": 154,
+            "valid_candidates": 137128,
+            "issued_candidate_slots": 137216,
+            "logical_tensor_flops": 2246705152,
+            "issued_tensor_flops": 4496293888,
+            "selected_per_request": 2048,
+            "index_output_shape": [
+              8,
+              2048
+            ],
+            "topk_grid": [
+              8,
+              8,
+              1
+            ],
+            "topk_cluster_ctas": 8
+          },
+          "traffic": {
+            "unique_index_cache_bytes": 18112512,
+            "requested_index_cache_bytes": 18112512,
+            "page_table_bytes": 8576,
+            "q_weight_bytes": 2601984,
+            "logits_valid_bytes": 548512,
+            "logits_tile_bytes": 548864,
+            "scan_l2_bytes": 21547265.8,
+            "index_hbm_read_bytes": 0.0,
+            "scan_hbm_bytes": 0.0,
+            "topk_logit_payload_bytes": 548512,
+            "index_output_bytes": 65536,
+            "topk_l2_bytes": 2220024.209509278
+          },
+          "scan_critical_service": "l2",
+          "cache_assumption": "warm",
+          "index_cache_dtype": "fp8_e4m3",
+          "logits_dtype": "fp32",
+          "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+          "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+        },
+        "cold": {
+          "status": "estimated",
+          "family": "dsa",
+          "phase": "decode",
+          "boundary": "indexer",
+          "latency_us": 18.12551107297845,
+          "service_us": {
+            "scan": 7.131991575751512,
+            "topk": 10.993519497226938
+          },
+          "route": {
+            "scan": "deep_gemm_fp8_paged_mqa_logits",
+            "topk": "cooperative",
+            "topk_kernel": "cooperative"
+          },
+          "geometry": {
+            "scan_grid": [
+              148,
+              1,
+              1
+            ],
+            "active_scan_ctas": 148,
+            "split_tokens": 256,
+            "splits": 536,
+            "max_splits_per_cta": 4,
+            "one_query_tiles": 154,
+            "valid_candidates": 137128,
+            "issued_candidate_slots": 137216,
+            "logical_tensor_flops": 2246705152,
+            "issued_tensor_flops": 4496293888,
+            "selected_per_request": 2048,
+            "index_output_shape": [
+              8,
+              2048
+            ],
+            "topk_grid": [
+              8,
+              8,
+              1
+            ],
+            "topk_cluster_ctas": 8
+          },
+          "traffic": {
+            "unique_index_cache_bytes": 18112512,
+            "requested_index_cache_bytes": 18112512,
+            "page_table_bytes": 8576,
+            "q_weight_bytes": 2601984,
+            "logits_valid_bytes": 548512,
+            "logits_tile_bytes": 548864,
+            "scan_l2_bytes": 35085533.73772512,
+            "index_hbm_read_bytes": 18112512.0,
+            "scan_hbm_bytes": 18661024.0,
+            "topk_logit_payload_bytes": 548512,
+            "index_output_bytes": 65536,
+            "topk_l2_bytes": 2220024.209509278
+          },
+          "scan_critical_service": "hbm",
+          "cache_assumption": "cold",
+          "index_cache_dtype": "fp8_e4m3",
+          "logits_dtype": "fp32",
+          "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+          "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+        }
+      }
+    },
+    {
+      "shape": [
+        16,
+        25291
+      ],
+      "forecasts": {
+        "warm": {
+          "status": "estimated",
+          "family": "dsa",
+          "phase": "decode",
+          "boundary": "indexer",
+          "latency_us": 19.970989675007804,
+          "service_us": {
+            "scan": 8.006107561208198,
+            "topk": 11.964882113799606
+          },
+          "route": {
+            "scan": "deep_gemm_fp8_paged_mqa_logits",
+            "topk": "cooperative",
+            "topk_kernel": "cooperative"
+          },
+          "geometry": {
+            "scan_grid": [
+              148,
+              1,
+              1
+            ],
+            "active_scan_ctas": 148,
+            "split_tokens": 256,
+            "splits": 1584,
+            "max_splits_per_cta": 11,
+            "one_query_tiles": 152,
+            "valid_candidates": 404656,
+            "issued_candidate_slots": 405504,
+            "logical_tensor_flops": 6629883904,
+            "issued_tensor_flops": 13287555072,
+            "selected_per_request": 2048,
+            "index_output_shape": [
+              16,
+              2048
+            ],
+            "topk_grid": [
+              16,
+              4,
+              1
+            ],
+            "topk_cluster_ctas": 4
+          },
+          "traffic": {
+            "unique_index_cache_bytes": 53526528,
+            "requested_index_cache_bytes": 53526528,
+            "page_table_bytes": 25344,
+            "q_weight_bytes": 2568192,
+            "logits_valid_bytes": 1618624,
+            "logits_tile_bytes": 1622016,
+            "scan_l2_bytes": 58555741.2,
+            "index_hbm_read_bytes": 0.0,
+            "scan_hbm_bytes": 0.0,
+            "topk_logit_payload_bytes": 1618624,
+            "index_output_bytes": 131072,
+            "topk_l2_bytes": 3666473.921323045
+          },
+          "scan_critical_service": "l2",
+          "cache_assumption": "warm",
+          "index_cache_dtype": "fp8_e4m3",
+          "logits_dtype": "fp32",
+          "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+          "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+        },
+        "cold": {
+          "status": "estimated",
+          "family": "dsa",
+          "phase": "decode",
+          "boundary": "indexer",
+          "latency_us": 24.64326720207724,
+          "service_us": {
+            "scan": 12.678385088277636,
+            "topk": 11.964882113799604
+          },
+          "route": {
+            "scan": "deep_gemm_fp8_paged_mqa_logits",
+            "topk": "cooperative",
+            "topk_kernel": "cooperative"
+          },
+          "geometry": {
+            "scan_grid": [
+              148,
+              1,
+              1
+            ],
+            "active_scan_ctas": 148,
+            "split_tokens": 256,
+            "splits": 1584,
+            "max_splits_per_cta": 11,
+            "one_query_tiles": 152,
+            "valid_candidates": 404656,
+            "issued_candidate_slots": 405504,
+            "logical_tensor_flops": 6629883904,
+            "issued_tensor_flops": 13287555072,
+            "selected_per_request": 2048,
+            "index_output_shape": [
+              16,
+              2048
+            ],
+            "topk_grid": [
+              16,
+              4,
+              1
+            ],
+            "topk_cluster_ctas": 4
+          },
+          "traffic": {
+            "unique_index_cache_bytes": 53526528,
+            "requested_index_cache_bytes": 53526528,
+            "page_table_bytes": 25344,
+            "q_weight_bytes": 2568192,
+            "logits_valid_bytes": 1618624,
+            "logits_tile_bytes": 1622016,
+            "scan_l2_bytes": 98564353.91148615,
+            "index_hbm_read_bytes": 53526528.0,
+            "scan_hbm_bytes": 55145152.0,
+            "topk_logit_payload_bytes": 1618624,
+            "index_output_bytes": 131072,
+            "topk_l2_bytes": 3666473.921323045
+          },
+          "scan_critical_service": "hbm",
+          "cache_assumption": "cold",
+          "index_cache_dtype": "fp8_e4m3",
+          "logits_dtype": "fp32",
+          "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+          "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        9151
+      ],
+      "forecasts": {
+        "warm": {
+          "status": "estimated",
+          "family": "dsa",
+          "phase": "decode",
+          "boundary": "indexer",
+          "latency_us": 12.657697576449182,
+          "service_us": {
+            "scan": 6.823538317064838,
+            "topk": 5.834159259384345
+          },
+          "route": {
+            "scan": "deep_gemm_fp8_paged_mqa_logits",
+            "topk": "cooperative",
+            "topk_kernel": "cooperative"
+          },
+          "geometry": {
+            "scan_grid": [
+              148,
+              1,
+              1
+            ],
+            "active_scan_ctas": 148,
+            "split_tokens": 256,
+            "splits": 1152,
+            "max_splits_per_cta": 8,
+            "one_query_tiles": 167,
+            "valid_candidates": 292832,
+            "issued_candidate_slots": 294912,
+            "logical_tensor_flops": 4797759488,
+            "issued_tensor_flops": 9663676416,
+            "selected_per_request": 2048,
+            "index_output_shape": [
+              32,
+              2048
+            ],
+            "topk_grid": [
+              32,
+              4,
+              1
+            ],
+            "topk_cluster_ctas": 4
+          },
+          "traffic": {
+            "unique_index_cache_bytes": 38658048,
+            "requested_index_cache_bytes": 38928384,
+            "page_table_bytes": 18304,
+            "q_weight_bytes": 2821632,
+            "logits_valid_bytes": 1171328,
+            "logits_tile_bytes": 1179648,
+            "scan_l2_bytes": 43539721.6,
+            "index_hbm_read_bytes": 0.0,
+            "scan_hbm_bytes": 0.0,
+            "topk_logit_payload_bytes": 1171328,
+            "index_output_bytes": 262144,
+            "topk_l2_bytes": 1976259.5464020548
+          },
+          "scan_critical_service": "l2",
+          "cache_assumption": "warm",
+          "index_cache_dtype": "fp8_e4m3",
+          "logits_dtype": "fp32",
+          "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+          "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+        },
+        "cold": {
+          "status": "estimated",
+          "family": "dsa",
+          "phase": "decode",
+          "boundary": "indexer",
+          "latency_us": 16.18420801889723,
+          "service_us": {
+            "scan": 10.350048759512884,
+            "topk": 5.8341592593843465
+          },
+          "route": {
+            "scan": "deep_gemm_fp8_paged_mqa_logits",
+            "topk": "cooperative",
+            "topk_kernel": "cooperative"
+          },
+          "geometry": {
+            "scan_grid": [
+              148,
+              1,
+              1
+            ],
+            "active_scan_ctas": 148,
+            "split_tokens": 256,
+            "splits": 1152,
+            "max_splits_per_cta": 8,
+            "one_query_tiles": 167,
+            "valid_candidates": 292832,
+            "issued_candidate_slots": 294912,
+            "logical_tensor_flops": 4797759488,
+            "issued_tensor_flops": 9663676416,
+            "selected_per_request": 2048,
+            "index_output_shape": [
+              32,
+              2048
+            ],
+            "topk_grid": [
+              32,
+              4,
+              1
+            ],
+            "topk_cluster_ctas": 4
+          },
+          "traffic": {
+            "unique_index_cache_bytes": 38658048,
+            "requested_index_cache_bytes": 38928384,
+            "page_table_bytes": 18304,
+            "q_weight_bytes": 2821632,
+            "logits_valid_bytes": 1171328,
+            "logits_tile_bytes": 1179648,
+            "scan_l2_bytes": 72434830.78051779,
+            "index_hbm_read_bytes": 38658048.0,
+            "scan_hbm_bytes": 39829376.0,
+            "topk_logit_payload_bytes": 1171328,
+            "index_output_bytes": 262144,
+            "topk_l2_bytes": 1976259.5464020548
+          },
+          "scan_critical_service": "hbm",
+          "cache_assumption": "cold",
+          "index_cache_dtype": "fp8_e4m3",
+          "logits_dtype": "fp32",
+          "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+          "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+        }
+      }
+    },
+    {
+      "shape": [
+        63,
+        7373
+      ],
+      "forecasts": {
+        "warm": {
+          "status": "estimated",
+          "family": "dsa",
+          "phase": "decode",
+          "boundary": "indexer",
+          "latency_us": 14.578630203373292,
+          "service_us": {
+            "scan": 8.754377984496058,
+            "topk": 5.824252218877234
+          },
+          "route": {
+            "scan": "deep_gemm_fp8_paged_mqa_logits",
+            "topk": "cooperative",
+            "topk_kernel": "cooperative"
+          },
+          "geometry": {
+            "scan_grid": [
+              148,
+              1,
+              1
+            ],
+            "active_scan_ctas": 148,
+            "split_tokens": 256,
+            "splits": 1827,
+            "max_splits_per_cta": 13,
+            "one_query_tiles": 206,
+            "valid_candidates": 464499,
+            "issued_candidate_slots": 467712,
+            "logical_tensor_flops": 7610351616,
+            "issued_tensor_flops": 15325986816,
+            "selected_per_request": 2048,
+            "index_output_shape": [
+              63,
+              2048
+            ],
+            "topk_grid": [
+              63,
+              2,
+              1
+            ],
+            "topk_cluster_ctas": 2
+          },
+          "traffic": {
+            "unique_index_cache_bytes": 61737984,
+            "requested_index_cache_bytes": 61737984,
+            "page_table_bytes": 29232,
+            "q_weight_bytes": 3480576,
+            "logits_valid_bytes": 1857996,
+            "logits_tile_bytes": 1870848,
+            "scan_l2_bytes": 68057124.225,
+            "index_hbm_read_bytes": 0.0,
+            "scan_hbm_bytes": 0.0,
+            "topk_logit_payload_bytes": 1857996,
+            "index_output_bytes": 516096,
+            "topk_l2_bytes": 3341767.3950531636
+          },
+          "scan_critical_service": "l2",
+          "cache_assumption": "warm",
+          "index_cache_dtype": "fp8_e4m3",
+          "logits_dtype": "fp32",
+          "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+          "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+        },
+        "cold": {
+          "status": "estimated",
+          "family": "dsa",
+          "phase": "decode",
+          "boundary": "indexer",
+          "latency_us": 19.78734987023639,
+          "service_us": {
+            "scan": 13.963097651359153,
+            "topk": 5.824252218877238
+          },
+          "route": {
+            "scan": "deep_gemm_fp8_paged_mqa_logits",
+            "topk": "cooperative",
+            "topk_kernel": "cooperative"
+          },
+          "geometry": {
+            "scan_grid": [
+              148,
+              1,
+              1
+            ],
+            "active_scan_ctas": 148,
+            "split_tokens": 256,
+            "splits": 1827,
+            "max_splits_per_cta": 13,
+            "one_query_tiles": 206,
+            "valid_candidates": 464499,
+            "issued_candidate_slots": 467712,
+            "logical_tensor_flops": 7610351616,
+            "issued_tensor_flops": 15325986816,
+            "selected_per_request": 2048,
+            "index_output_shape": [
+              63,
+              2048
+            ],
+            "topk_grid": [
+              63,
+              2,
+              1
+            ],
+            "topk_cluster_ctas": 2
+          },
+          "traffic": {
+            "unique_index_cache_bytes": 61737984,
+            "requested_index_cache_bytes": 61737984,
+            "page_table_bytes": 29232,
+            "q_weight_bytes": 3480576,
+            "logits_valid_bytes": 1857996,
+            "logits_tile_bytes": 1870848,
+            "scan_l2_bytes": 114203421.84108913,
+            "index_hbm_read_bytes": 61737984.0,
+            "scan_hbm_bytes": 63595980.0,
+            "topk_logit_payload_bytes": 1857996,
+            "index_output_bytes": 516096,
+            "topk_l2_bytes": 3341767.3950531636
+          },
+          "scan_critical_service": "hbm",
+          "cache_assumption": "cold",
+          "index_cache_dtype": "fp8_e4m3",
+          "logits_dtype": "fp32",
+          "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+          "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+        }
+      }
+    },
+    {
+      "shape": [
+        65,
+        6121
+      ],
+      "forecasts": {
+        "warm": {
+          "status": "estimated",
+          "family": "dsa",
+          "phase": "decode",
+          "boundary": "indexer",
+          "latency_us": 13.59872421991334,
+          "service_us": {
+            "scan": 8.008493471873013,
+            "topk": 5.590230748040327
+          },
+          "route": {
+            "scan": "deep_gemm_fp8_paged_mqa_logits",
+            "topk": "persistent",
+            "topk_kernel": "filtered"
+          },
+          "geometry": {
+            "scan_grid": [
+              148,
+              1,
+              1
+            ],
+            "active_scan_ctas": 148,
+            "split_tokens": 256,
+            "splits": 1560,
+            "max_splits_per_cta": 11,
+            "one_query_tiles": 204,
+            "valid_candidates": 397865,
+            "issued_candidate_slots": 399360,
+            "logical_tensor_flops": 6518620160,
+            "issued_tensor_flops": 13086228480,
+            "selected_per_request": 2048,
+            "index_output_shape": [
+              65,
+              2048
+            ],
+            "topk_grid": [
+              65,
+              1,
+              1
+            ],
+            "topk_cluster_ctas": 1
+          },
+          "traffic": {
+            "unique_index_cache_bytes": 52715520,
+            "requested_index_cache_bytes": 52715520,
+            "page_table_bytes": 24960,
+            "q_weight_bytes": 3446784,
+            "logits_valid_bytes": 1591460,
+            "logits_tile_bytes": 1597440,
+            "scan_l2_bytes": 58586037.0,
+            "index_hbm_read_bytes": 0.0,
+            "scan_hbm_bytes": 0.0,
+            "topk_logit_payload_bytes": 1591460,
+            "index_output_bytes": 532480,
+            "topk_l2_bytes": 3206045.6822185605
+          },
+          "scan_critical_service": "l2",
+          "cache_assumption": "warm",
+          "index_cache_dtype": "fp8_e4m3",
+          "logits_dtype": "fp32",
+          "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+          "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+        },
+        "cold": {
+          "status": "estimated",
+          "family": "dsa",
+          "phase": "decode",
+          "boundary": "indexer",
+          "latency_us": 18.14119517429252,
+          "service_us": {
+            "scan": 12.550964426252191,
+            "topk": 5.590230748040328
+          },
+          "route": {
+            "scan": "deep_gemm_fp8_paged_mqa_logits",
+            "topk": "persistent",
+            "topk_kernel": "filtered"
+          },
+          "geometry": {
+            "scan_grid": [
+              148,
+              1,
+              1
+            ],
+            "active_scan_ctas": 148,
+            "split_tokens": 256,
+            "splits": 1560,
+            "max_splits_per_cta": 11,
+            "one_query_tiles": 204,
+            "valid_candidates": 397865,
+            "issued_candidate_slots": 399360,
+            "logical_tensor_flops": 6518620160,
+            "issued_tensor_flops": 13086228480,
+            "selected_per_request": 2048,
+            "index_output_shape": [
+              65,
+              2048
+            ],
+            "topk_grid": [
+              65,
+              1,
+              1
+            ],
+            "topk_cluster_ctas": 1
+          },
+          "traffic": {
+            "unique_index_cache_bytes": 52715520,
+            "requested_index_cache_bytes": 52715520,
+            "page_table_bytes": 24960,
+            "q_weight_bytes": 3446784,
+            "logits_valid_bytes": 1591460,
+            "logits_tile_bytes": 1597440,
+            "scan_l2_bytes": 97988458.60979697,
+            "index_hbm_read_bytes": 52715520.0,
+            "scan_hbm_bytes": 54306980.0,
+            "topk_logit_payload_bytes": 1591460,
+            "index_output_bytes": 532480,
+            "topk_l2_bytes": 3206045.6822185605
+          },
+          "scan_critical_service": "hbm",
+          "cache_assumption": "cold",
+          "index_cache_dtype": "fp8_e4m3",
+          "logits_dtype": "fp32",
+          "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+          "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+        }
+      }
+    },
+    {
+      "shape": [
+        96,
+        13211
+      ],
+      "forecasts": {
+        "warm": {
+          "status": "estimated",
+          "family": "dsa",
+          "phase": "decode",
+          "boundary": "indexer",
+          "latency_us": 38.95812936824905,
+          "service_us": {
+            "scan": 30.58758008486429,
+            "topk": 8.370549283384758
+          },
+          "route": {
+            "scan": "deep_gemm_fp8_paged_mqa_logits",
+            "topk": "persistent",
+            "topk_kernel": "filtered"
+          },
+          "geometry": {
+            "scan_grid": [
+              148,
+              1,
+              1
+            ],
+            "active_scan_ctas": 148,
+            "split_tokens": 256,
+            "splits": 4992,
+            "max_splits_per_cta": 34,
+            "one_query_tiles": 239,
+            "valid_candidates": 1268256,
+            "issued_candidate_slots": 1277952,
+            "logical_tensor_flops": 20779106304,
+            "issued_tensor_flops": 41875931136,
+            "selected_per_request": 2048,
+            "index_output_shape": [
+              96,
+              2048
+            ],
+            "topk_grid": [
+              96,
+              1,
+              1
+            ],
+            "topk_cluster_ctas": 1
+          },
+          "traffic": {
+            "unique_index_cache_bytes": 167878656,
+            "requested_index_cache_bytes": 168689664,
+            "page_table_bytes": 79488,
+            "q_weight_bytes": 4038144,
+            "logits_valid_bytes": 5073024,
+            "logits_tile_bytes": 5111808,
+            "scan_l2_bytes": 305964927.6496611,
+            "index_hbm_read_bytes": 167878656.0,
+            "scan_hbm_bytes": 172951680.0,
+            "topk_logit_payload_bytes": 5073024,
+            "index_output_bytes": 786432,
+            "topk_l2_bytes": 8812366.788804702
+          },
+          "scan_critical_service": "hbm",
+          "cache_assumption": "warm",
+          "index_cache_dtype": "fp8_e4m3",
+          "logits_dtype": "fp32",
+          "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+          "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+        },
+        "cold": {
+          "status": "estimated",
+          "family": "dsa",
+          "phase": "decode",
+          "boundary": "indexer",
+          "latency_us": 38.95812936824905,
+          "service_us": {
+            "scan": 30.58758008486429,
+            "topk": 8.370549283384758
+          },
+          "route": {
+            "scan": "deep_gemm_fp8_paged_mqa_logits",
+            "topk": "persistent",
+            "topk_kernel": "filtered"
+          },
+          "geometry": {
+            "scan_grid": [
+              148,
+              1,
+              1
+            ],
+            "active_scan_ctas": 148,
+            "split_tokens": 256,
+            "splits": 4992,
+            "max_splits_per_cta": 34,
+            "one_query_tiles": 239,
+            "valid_candidates": 1268256,
+            "issued_candidate_slots": 1277952,
+            "logical_tensor_flops": 20779106304,
+            "issued_tensor_flops": 41875931136,
+            "selected_per_request": 2048,
+            "index_output_shape": [
+              96,
+              2048
+            ],
+            "topk_grid": [
+              96,
+              1,
+              1
+            ],
+            "topk_cluster_ctas": 1
+          },
+          "traffic": {
+            "unique_index_cache_bytes": 167878656,
+            "requested_index_cache_bytes": 168689664,
+            "page_table_bytes": 79488,
+            "q_weight_bytes": 4038144,
+            "logits_valid_bytes": 5073024,
+            "logits_tile_bytes": 5111808,
+            "scan_l2_bytes": 305964927.6496611,
+            "index_hbm_read_bytes": 167878656.0,
+            "scan_hbm_bytes": 172951680.0,
+            "topk_logit_payload_bytes": 5073024,
+            "index_output_bytes": 786432,
+            "topk_l2_bytes": 8812366.788804702
+          },
+          "scan_critical_service": "hbm",
+          "cache_assumption": "cold",
+          "index_cache_dtype": "fp8_e4m3",
+          "logits_dtype": "fp32",
+          "profile_id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564",
+          "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+        }
+      }
+    }
+  ],
+  "profile": {
+    "kind": "b200_dsa_indexer_decode",
+    "base_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926",
+    "scan": {
+      "l2_miss_extra": 0.7474539112921009,
+      "logit_sector_factor": 1.5016357421875,
+      "l2_fill_transition": [
+        0.6000000000000001,
+        0.85
+      ],
+      "launch_us": 3.3946179350799612,
+      "split_service_us": 0.05,
+      "l2_exposed_fraction": 0.7750000000000004,
+      "hbm_rate_ratio": 1.0250000000000001,
+      "cold_first_split_us": 0.900485708179529
+    },
+    "selection": {
+      "cooperative": {
+        "read_factor": 1.2252789538046174,
+        "output_sector_factor": 2.06396484375,
+        "partial_workspace_bytes_per_cta": 22073.125,
+        "service_us": [
+          1.760382520027664,
+          1.4553878758011622,
+          4.501423518303178,
+          2.3481473200083256
+        ],
+        "l2_exposed_ratio": 2.8738889246254833
+      },
+      "filtered": {
+        "read_factor": 1.4975919484112454,
+        "output_sector_factor": 1.5450120192307693,
+        "read_factor_long": 2.643851179611675,
+        "service_us": [
+          2.227574714439376,
+          1.7654434250737472,
+          6.42492791016688,
+          5.049991732269386
+        ],
+        "l2_exposed_ratio": 0.0
+      },
+      "sampled": {
+        "read_factor": 1.5403311677031466,
+        "output_sector_factor": 1.8938039255666208,
+        "service_us": [
+          14.886623588475707
+        ],
+        "l2_exposed_ratio": 1.0
+      }
+    },
+    "provenance": {
+      "isolated_timing": "419a1d6e8be9d8827d951c45e9a20004bab3e919d37ec91de951472725af6abf",
+      "selector_dispatch": "9291981bc038f91c200c065361bac6d4ac8c217c39bdad8608760e019a27763b",
+      "ncu": "15a603a4f202c906bd7c3e875e3629e466663080ff13d67b2b23bcfffb28bd38",
+      "worker_pilot": "98d27b50c6e18d729ac5bb86f3e22aec151835279bf68050129188f6b376a57d",
+      "readiness": "c0078401b03661a13c912283f7f8fc51f777494cce2d4e86a0aa68c29b869ce9",
+      "cooperative_geometry": "1916b5e6d6638013b1ce5d8e747f4eefe0a8d88d84dc09f138acc9240db081ae"
+    },
+    "id": "3f09f17c212454ed4eb1e7e55c2d27a1ab5cce9c4d24a62fdbf4d05bc8076564"
+  },
+  "catalog_sha256": "b09489bb4247577b93c96a8f03cd3d094b9f0e50b203826cc3c6490dbf1f5df4",
+  "model_sha256": "0677bdc177b48bf977e8cfe64b848b77c480688acbb297ea09aa25e36601a81b",
+  "id": "18921d6ee4ae7ae93b0f4fcbc1feccfbb99a03cf177dc5ed26599cb30256f11c"
+}

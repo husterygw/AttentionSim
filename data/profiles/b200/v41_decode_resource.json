@@ -1,0 +1,118 @@
+{
+  "kind": "b200_v41_mega_decode",
+  "base_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926",
+  "flashmla_revision": "0eee43b12f034b657133cf2afca6a72ebb6efccf",
+  "worker_id": "27f1dbb3b8d21dfb731c1e124c3a056768ce7f95ae9b2c257272e67e2850b821",
+  "probe_id": "2582400747526bf30eff9ec97d58566296a8d4db16a1c84e7022eba6d63a60a1",
+  "counter_id": "8313b2eda3a2e11df8b3d47cccdfb4cbec0f22df5edfe5c2d8ea07727104fe1b",
+  "layouts": {
+    "0": {
+      "swa": {
+        "shape": [
+          32,
+          528
+        ],
+        "strides": [
+          80896,
+          528,
+          1
+        ],
+        "logical_page": 32,
+        "dtype": "torch.uint8"
+      }
+    },
+    "2": {
+      "swa": {
+        "shape": [
+          32,
+          528
+        ],
+        "strides": [
+          80896,
+          528,
+          1
+        ],
+        "logical_page": 32,
+        "dtype": "torch.uint8"
+      },
+      "compressed": {
+        "shape": [
+          64,
+          288
+        ],
+        "strides": [
+          80896,
+          288,
+          1
+        ],
+        "logical_page": 128,
+        "dtype": "torch.uint8"
+      }
+    },
+    "1": {
+      "swa": {
+        "shape": [
+          32,
+          528
+        ],
+        "strides": [
+          80896,
+          528,
+          1
+        ],
+        "logical_page": 32,
+        "dtype": "torch.uint8"
+      },
+      "compressed": {
+        "shape": [
+          128,
+          288
+        ],
+        "strides": [
+          80896,
+          288,
+          1
+        ],
+        "logical_page": 128,
+        "dtype": "torch.uint8"
+      }
+    }
+  },
+  "graph_batches": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    24,
+    32
+  ],
+  "warm": {
+    "swa": {
+      "setup_us": 8.092523727778342,
+      "kv_tile_us": 1.6292234883695909
+    },
+    "compressed": {
+      "setup_us": 9.978002728875389,
+      "kv_tile_us": 1.7826422108165885
+    }
+  },
+  "cold": {
+    "swa": 8.75596883038954,
+    "compressed": 10.356735401342998,
+    "low_cta_us": 5.856161646686859,
+    "hbm_exposure": 0.6975449304047379,
+    "page_visit_us": 0.002150834030148071
+  },
+  "map_us": {
+    "hot": 1.4725195312500006,
+    "cold": 2.0800781250000053
+  },
+  "c1_dense_tile_us": 0.0,
+  "verified_ratios": [
+    0,
+    1,
+    2
+  ],
+  "id": "a8cd2a8fa9e858d314531cd1e6e24ddc93c0da856a35c738ac752cdc7caff465"
+}

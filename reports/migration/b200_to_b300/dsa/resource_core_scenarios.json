@@ -1,0 +1,4445 @@
+{
+  "source_validation_id": "cf0dafa68e29a85e775d708af0793276b0781b18469b52a862c768e4c538023b",
+  "source_profile_id": "e6666915dad4a92caaef4ab53534717ef56dc3a6b02bcc7df6a5f58c2374da9c",
+  "specs_sha256": "19bda2bc1022dafa7fdf829a4915e1a8182c0fed0e51b3526a8bfb41bf73a62b",
+  "target_specs": {
+    "b200": {
+      "sm": 148,
+      "l2_bytes": 132644864,
+      "dense_bf16_flops_s": 2250000000000000,
+      "dram_bytes_s": 7700000000000,
+      "memory": "HBM",
+      "scalar_flops_s": 75000000000000.0,
+      "scalar_source": "B200 inventory"
+    },
+    "b300": {
+      "sm": 148,
+      "l2_bytes": 132644864,
+      "dense_bf16_flops_s": 2250000000000000,
+      "dram_bytes_s": 7750000000000,
+      "memory": "HBM",
+      "scalar_flops_s": 75000000000000.0,
+      "scalar_source": "B200 proxy"
+    },
+    "dv100p": {
+      "sm": 80,
+      "l2_bytes": 67108864,
+      "memory": "LPDDR6",
+      "dense_bf16_flops_s": 600000000000000.0,
+      "dram_bytes_s": 1826000000000.0,
+      "scalar_flops_s": 33000000000000.0,
+      "scalar_source": "DV planning assumption"
+    },
+    "dv105": {
+      "sm": 80,
+      "l2_bytes": 67108864,
+      "memory": "LPDDR5X",
+      "dense_bf16_flops_s": 300000000000000.0,
+      "dram_bytes_s": 614400000000,
+      "scalar_flops_s": 33000000000000.0,
+      "scalar_source": "DV planning assumption"
+    }
+  },
+  "policies": [
+    "preserve_efficiency",
+    "cap_sustained_rate"
+  ],
+  "rows": [
+    {
+      "shape": [
+        1,
+        52
+      ],
+      "ids_sha256": "d955cea161b50498979956b3bd42555569e908521c2fcdd5f4624487487bf7d3",
+      "page_table_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 11.50902196597367,
+        "attention_us": 7.739410163325612,
+        "mapping_us": 3.769611802648057,
+        "cluster_count": 74,
+        "tensor_flops": 1853882368,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 0.8423061756131883,
+          "softmax": 0.29940624790469883,
+          "l2": 0.17830134238865267,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 11.50902196597367,
+            "attention_us": 7.739410163325612,
+            "mapping_us": 3.769611802648057,
+            "cluster_count": 74,
+            "tensor_flops": 1853882368,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 0.8423061756131883,
+              "softmax": 0.29940624790469883,
+              "l2": 0.17830134238865267,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 11.50902196597367,
+            "attention_us": 7.739410163325612,
+            "mapping_us": 3.769611802648057,
+            "cluster_count": 74,
+            "tensor_flops": 1853882368,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 0.8423061756131883,
+              "softmax": 0.29940624790469883,
+              "l2": 0.17830134238865267,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 21.76084284308595,
+            "attention_us": 17.213998176559123,
+            "mapping_us": 4.546844666526827,
+            "cluster_count": 40,
+            "tensor_flops": 1853882368,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 3.1586481585494566,
+              "softmax": 0.6804687452379519,
+              "l2": 0.286071601867035,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.8907638639861584
+          },
+          "cap_sustained_rate": {
+            "total_us": 21.76084284308595,
+            "attention_us": 17.213998176559123,
+            "mapping_us": 4.546844666526827,
+            "cluster_count": 40,
+            "tensor_flops": 1853882368,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 3.1586481585494566,
+              "softmax": 0.6804687452379519,
+              "l2": 0.286071601867035,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.8907638639861584
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 28.629468363077997,
+            "attention_us": 22.07345688201983,
+            "mapping_us": 6.556011481058167,
+            "cluster_count": 40,
+            "tensor_flops": 1853882368,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 6.317296317098913,
+              "softmax": 0.6804687452379519,
+              "l2": 0.286071601867035,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.4875674447160487
+          },
+          "cap_sustained_rate": {
+            "total_us": 28.629468363077997,
+            "attention_us": 22.07345688201983,
+            "mapping_us": 6.556011481058167,
+            "cluster_count": 40,
+            "tensor_flops": 1853882368,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 6.317296317098913,
+              "softmax": 0.6804687452379519,
+              "l2": 0.286071601867035,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.4875674447160487
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        68
+      ],
+      "ids_sha256": "dbb72da0bc6a7546d8c542a784ea39d620167e3eec0f32a58a00a68fdf3542b4",
+      "page_table_sha256": "01acecb507abfe1a354aa8064f4af5d3f1acd019e37db3c11c97523b71c76e9d",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 12.056417110874875,
+        "attention_us": 8.211005554739927,
+        "mapping_us": 3.8454115561349487,
+        "cluster_count": 74,
+        "tensor_flops": 2424307712,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 1.1014773065710923,
+          "softmax": 0.3915312472599908,
+          "l2": 0.3023240528229038,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 12.056417110874875,
+            "attention_us": 8.211005554739927,
+            "mapping_us": 3.8454115561349487,
+            "cluster_count": 74,
+            "tensor_flops": 2424307712,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 1.1014773065710923,
+              "softmax": 0.3915312472599908,
+              "l2": 0.3023240528229038,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 12.056417110874875,
+            "attention_us": 8.211005554739927,
+            "mapping_us": 3.8454115561349487,
+            "cluster_count": 74,
+            "tensor_flops": 2424307712,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 1.1014773065710923,
+              "softmax": 0.3915312472599908,
+              "l2": 0.3023240528229038,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 22.249786588643804,
+            "attention_us": 17.383304407413217,
+            "mapping_us": 4.866482181230587,
+            "cluster_count": 40,
+            "tensor_flops": 2424307712,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 4.1305398996415965,
+              "softmax": 0.8898437437727063,
+              "l2": 0.48505706639865603,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.8454725300250703
+          },
+          "cap_sustained_rate": {
+            "total_us": 22.249786588643804,
+            "attention_us": 17.383304407413217,
+            "mapping_us": 4.866482181230587,
+            "cluster_count": 40,
+            "tensor_flops": 2424307712,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 4.1305398996415965,
+              "softmax": 0.8898437437727063,
+              "l2": 0.48505706639865603,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.8454725300250703
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 29.748738952410385,
+            "attention_us": 22.24276311287392,
+            "mapping_us": 7.505975839536466,
+            "cluster_count": 40,
+            "tensor_flops": 2424307712,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 8.261079799283193,
+              "softmax": 0.8898437437727063,
+              "l2": 0.48505706639865603,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.467460994326171
+          },
+          "cap_sustained_rate": {
+            "total_us": 29.748738952410385,
+            "attention_us": 22.24276311287392,
+            "mapping_us": 7.505975839536466,
+            "cluster_count": 40,
+            "tensor_flops": 2424307712,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 8.261079799283193,
+              "softmax": 0.8898437437727063,
+              "l2": 0.48505706639865603,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.467460994326171
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        96
+      ],
+      "ids_sha256": "800d28d8fcfb299ff2c7ee1b5e3b7b8a89122f4a5fd775f287ca469f9694b9a3",
+      "page_table_sha256": "01acecb507abfe1a354aa8064f4af5d3f1acd019e37db3c11c97523b71c76e9d",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 18.82895762757425,
+        "attention_us": 14.85089650283724,
+        "mapping_us": 3.9780611247370095,
+        "cluster_count": 74,
+        "tensor_flops": 3422552064,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 1.5550267857474247,
+          "softmax": 0.5527499961317517,
+          "l2": 0.5976781848712827,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 18.82895762757425,
+            "attention_us": 14.85089650283724,
+            "mapping_us": 3.9780611247370095,
+            "cluster_count": 74,
+            "tensor_flops": 3422552064,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 1.5550267857474247,
+              "softmax": 0.5527499961317517,
+              "l2": 0.5976781848712827,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 18.82895762757425,
+            "attention_us": 14.85089650283724,
+            "mapping_us": 3.9780611247370095,
+            "cluster_count": 74,
+            "tensor_flops": 3422552064,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 1.5550267857474247,
+              "softmax": 0.5527499961317517,
+              "l2": 0.5976781848712827,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 30.825014201774792,
+            "attention_us": 25.399166369812626,
+            "mapping_us": 5.425847831962168,
+            "cluster_count": 40,
+            "tensor_flops": 3422552064,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 5.831350446552842,
+              "softmax": 1.2562499912085265,
+              "l2": 0.9589313992623705,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.6371067804960588
+          },
+          "cap_sustained_rate": {
+            "total_us": 30.825014201774792,
+            "attention_us": 25.399166369812626,
+            "mapping_us": 5.425847831962168,
+            "cluster_count": 40,
+            "tensor_flops": 3422552064,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 5.831350446552842,
+              "softmax": 1.2562499912085265,
+              "l2": 0.9589313992623705,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.6371067804960588
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 41.856767894877166,
+            "attention_us": 32.68835442800368,
+            "mapping_us": 9.168413466873488,
+            "cluster_count": 40,
+            "tensor_flops": 3422552064,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 11.662700893105685,
+              "softmax": 1.2562499912085265,
+              "l2": 0.9589313992623705,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.2229997391666343
+          },
+          "cap_sustained_rate": {
+            "total_us": 41.856767894877166,
+            "attention_us": 32.68835442800368,
+            "mapping_us": 9.168413466873488,
+            "cluster_count": 40,
+            "tensor_flops": 3422552064,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 11.662700893105685,
+              "softmax": 1.2562499912085265,
+              "l2": 0.9589313992623705,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.2229997391666343
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        124
+      ],
+      "ids_sha256": "3121a51d2e95293af84a4d93d660f909f97e929b0d55315d4c051363b10fda16",
+      "page_table_sha256": "7c9fa136d4413fa6173637e883b6998d32e1d675f88cddff9dcbcf331820f4b8",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 19.290750137871605,
+        "attention_us": 15.180039444532536,
+        "mapping_us": 4.11071069333907,
+        "cluster_count": 74,
+        "tensor_flops": 4420796416,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 2.0085762649237564,
+          "softmax": 0.7139687450035126,
+          "l2": 0.9927051753776751,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 19.290750137871605,
+            "attention_us": 15.180039444532536,
+            "mapping_us": 4.11071069333907,
+            "cluster_count": 74,
+            "tensor_flops": 4420796416,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 2.0085762649237564,
+              "softmax": 0.7139687450035126,
+              "l2": 0.9927051753776751,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 19.290750137871605,
+            "attention_us": 15.180039444532536,
+            "mapping_us": 4.11071069333907,
+            "cluster_count": 74,
+            "tensor_flops": 4420796416,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 2.0085762649237564,
+              "softmax": 0.7139687450035126,
+              "l2": 0.9927051753776751,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 39.36524481214743,
+            "attention_us": 33.38003132945368,
+            "mapping_us": 5.985213482693749,
+            "cluster_count": 40,
+            "tensor_flops": 4420796416,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 7.532160993464089,
+              "softmax": 1.6226562386443468,
+              "l2": 1.592723621132202,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.040627996879477
+          },
+          "cap_sustained_rate": {
+            "total_us": 39.36524481214743,
+            "attention_us": 33.38003132945368,
+            "mapping_us": 5.985213482693749,
+            "cluster_count": 40,
+            "tensor_flops": 4420796416,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 7.532160993464089,
+              "softmax": 1.6226562386443468,
+              "l2": 1.592723621132202,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.040627996879477
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 53.929799834585594,
+            "attention_us": 43.098948740375086,
+            "mapping_us": 10.830851094210512,
+            "cluster_count": 40,
+            "tensor_flops": 4420796416,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 15.064321986928178,
+              "softmax": 1.6226562386443468,
+              "l2": 1.592723621132202,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.7956300013813666
+          },
+          "cap_sustained_rate": {
+            "total_us": 53.929799834585594,
+            "attention_us": 43.098948740375086,
+            "mapping_us": 10.830851094210512,
+            "cluster_count": 40,
+            "tensor_flops": 4420796416,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 15.064321986928178,
+              "softmax": 1.6226562386443468,
+              "l2": 1.592723621132202,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.7956300013813666
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        142
+      ],
+      "ids_sha256": "140b34189cfda6506ea2b8323cc89e02907ca227c24d051c8f7d91e128b2c5d9",
+      "page_table_sha256": "0db201e8371010e5cd3b719cf6c131cea86e18ef7c5bdd394e23b352b8e54f9e",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 20.373114048908597,
+        "attention_us": 16.177128632896775,
+        "mapping_us": 4.1959854160118235,
+        "cluster_count": 74,
+        "tensor_flops": 5561647104,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 2.5269185268395646,
+          "softmax": 0.8982187437140965,
+          "l2": 1.3001220565776728,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 20.373114048908597,
+            "attention_us": 16.177128632896775,
+            "mapping_us": 4.1959854160118235,
+            "cluster_count": 74,
+            "tensor_flops": 5561647104,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 2.5269185268395646,
+              "softmax": 0.8982187437140965,
+              "l2": 1.3001220565776728,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 20.373114048908597,
+            "attention_us": 16.177128632896775,
+            "mapping_us": 4.1959854160118235,
+            "cluster_count": 74,
+            "tensor_flops": 5561647104,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 2.5269185268395646,
+              "softmax": 0.8982187437140965,
+              "l2": 1.3001220565776728,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 42.081629101178635,
+            "attention_us": 35.73682341444316,
+            "mapping_us": 6.34480568673548,
+            "cluster_count": 40,
+            "tensor_flops": 5561647104,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 9.47594447564837,
+              "softmax": 2.041406235713856,
+              "l2": 2.08595176214169,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.0655472207221544
+          },
+          "cap_sustained_rate": {
+            "total_us": 42.081629101178635,
+            "attention_us": 35.73682341444316,
+            "mapping_us": 6.34480568673548,
+            "cluster_count": 40,
+            "tensor_flops": 5561647104,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 9.47594447564837,
+              "softmax": 2.041406235713856,
+              "l2": 2.08595176214169,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.0655472207221544
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 59.785031175593524,
+            "attention_us": 47.88547017809493,
+            "mapping_us": 11.899560997498599,
+            "cluster_count": 40,
+            "tensor_flops": 5561647104,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 18.95188895129674,
+              "softmax": 2.041406235713856,
+              "l2": 2.08595176214169,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.9345062827445494
+          },
+          "cap_sustained_rate": {
+            "total_us": 59.785031175593524,
+            "attention_us": 47.88547017809493,
+            "mapping_us": 11.899560997498599,
+            "cluster_count": 40,
+            "tensor_flops": 5561647104,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 18.95188895129674,
+              "softmax": 2.041406235713856,
+              "l2": 2.08595176214169,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.9345062827445494
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        186
+      ],
+      "ids_sha256": "e3c5f5e2ad0af29426bfa956ca245ae61fcbce9a4376c63dcfb046190faedeb1",
+      "page_table_sha256": "0db201e8371010e5cd3b719cf6c131cea86e18ef7c5bdd394e23b352b8e54f9e",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 27.34066399548304,
+        "attention_us": 22.936229257382266,
+        "mapping_us": 4.404434738100775,
+        "cluster_count": 74,
+        "tensor_flops": 8698986496,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 3.9523597471080376,
+          "softmax": 1.4049062401682022,
+          "l2": 2.225580957701562,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 27.34066399548304,
+            "attention_us": 22.936229257382266,
+            "mapping_us": 4.404434738100775,
+            "cluster_count": 74,
+            "tensor_flops": 8698986496,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 3.9523597471080376,
+              "softmax": 1.4049062401682022,
+              "l2": 2.225580957701562,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 27.34066399548304,
+            "attention_us": 22.936229257382266,
+            "mapping_us": 4.404434738100775,
+            "cluster_count": 74,
+            "tensor_flops": 8698986496,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 3.9523597471080376,
+              "softmax": 1.4049062401682022,
+              "l2": 2.225580957701562,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 53.28829362498883,
+            "attention_us": 46.06448477281801,
+            "mapping_us": 7.223808852170821,
+            "cluster_count": 40,
+            "tensor_flops": 8698986496,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 14.821349051655142,
+              "softmax": 3.192968727655005,
+              "l2": 3.570783602215743,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.949048992877152
+          },
+          "cap_sustained_rate": {
+            "total_us": 53.28829362498883,
+            "attention_us": 46.06448477281801,
+            "mapping_us": 7.223808852170821,
+            "cluster_count": 40,
+            "tensor_flops": 8698986496,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 14.821349051655142,
+              "softmax": 3.192968727655005,
+              "l2": 3.570783602215743,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.949048992877152
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 77.58455322524435,
+            "attention_us": 63.072590241930435,
+            "mapping_us": 14.511962983313921,
+            "cluster_count": 40,
+            "tensor_flops": 8698986496,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 29.642698103310284,
+              "softmax": 3.192968727655005,
+              "l2": 3.570783602215743,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.837698207990198
+          },
+          "cap_sustained_rate": {
+            "total_us": 77.58455322524435,
+            "attention_us": 63.072590241930435,
+            "mapping_us": 14.511962983313921,
+            "cluster_count": 40,
+            "tensor_flops": 8698986496,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 29.642698103310284,
+              "softmax": 3.192968727655005,
+              "l2": 3.570783602215743,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.837698207990198
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        266
+      ],
+      "ids_sha256": "5b689e1c586f33d13b9f00764257eafa0fd3f22a66ccf13b9e5fcb7406cc8a60",
+      "page_table_sha256": "43094e4da5f8efc5c79276f04cecbfdfb3f01e5a5b59aec9efb22f1216b8e5f3",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 36.84628906629444,
+        "attention_us": 32.0628555607592,
+        "mapping_us": 4.783433505535235,
+        "cluster_count": 74,
+        "tensor_flops": 14759755776,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 6.706053013535769,
+          "softmax": 2.383734358318179,
+          "l2": 4.539415171905452,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 36.84628906629444,
+            "attention_us": 32.0628555607592,
+            "mapping_us": 4.783433505535235,
+            "cluster_count": 74,
+            "tensor_flops": 14759755776,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 6.706053013535769,
+              "softmax": 2.383734358318179,
+              "l2": 4.539415171905452,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 36.84628906629444,
+            "attention_us": 32.0628555607592,
+            "mapping_us": 4.783433505535235,
+            "cluster_count": 74,
+            "tensor_flops": 14759755776,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 6.706053013535769,
+              "softmax": 2.383734358318179,
+              "l2": 4.539415171905452,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 77.79983068356401,
+            "attention_us": 68.97783425787439,
+            "mapping_us": 8.821996425689624,
+            "cluster_count": 40,
+            "tensor_flops": 14759755776,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 25.147698800759137,
+              "softmax": 5.417578087086771,
+              "l2": 7.283163168429175,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.111469910676359
+          },
+          "cap_sustained_rate": {
+            "total_us": 77.79983068356401,
+            "attention_us": 68.97783425787439,
+            "mapping_us": 8.821996425689624,
+            "cluster_count": 40,
+            "tensor_flops": 14759755776,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 25.147698800759137,
+              "softmax": 5.417578087086771,
+              "l2": 7.283163168429175,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.111469910676359
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 117.39637126634409,
+            "attention_us": 98.13458649063868,
+            "mapping_us": 19.261784775705415,
+            "cluster_count": 40,
+            "tensor_flops": 14759755776,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 50.295397601518275,
+              "softmax": 5.417578087086771,
+              "l2": 7.283163168429175,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.1861111184120237
+          },
+          "cap_sustained_rate": {
+            "total_us": 117.39637126634409,
+            "attention_us": 98.13458649063868,
+            "mapping_us": 19.261784775705415,
+            "cluster_count": 40,
+            "tensor_flops": 14759755776,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 50.295397601518275,
+              "softmax": 5.417578087086771,
+              "l2": 7.283163168429175,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.1861111184120237
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        396
+      ],
+      "ids_sha256": "92f059b8bce743a90cd5081eabbfaf9553d1824a51bbcfe252eba073ab1b133f",
+      "page_table_sha256": "97a471c20425d86ba7e3f9ac65ec87fe98ef8aa36c2d4f0892033aa3db4bb505",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 55.534772420750414,
+        "attention_us": 50.13546591813419,
+        "mapping_us": 5.399306502616231,
+        "cluster_count": 74,
+        "tensor_flops": 29091692544,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 13.217727678853109,
+          "softmax": 4.698374967119889,
+          "l2": 10.042294757140947,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 55.534772420750414,
+            "attention_us": 50.13546591813419,
+            "mapping_us": 5.399306502616231,
+            "cluster_count": 74,
+            "tensor_flops": 29091692544,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 13.217727678853109,
+              "softmax": 4.698374967119889,
+              "l2": 10.042294757140947,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 55.534772420750414,
+            "attention_us": 50.13546591813419,
+            "mapping_us": 5.399306502616231,
+            "cluster_count": 74,
+            "tensor_flops": 29091692544,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 13.217727678853109,
+              "softmax": 4.698374967119889,
+              "l2": 10.042294757140947,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 120.7019681110198,
+            "attention_us": 109.28291687836212,
+            "mapping_us": 11.41905123265768,
+            "cluster_count": 40,
+            "tensor_flops": 29091692544,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 49.56647879569916,
+              "softmax": 10.678124925272476,
+              "l2": 16.112135271164778,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.173448505317361
+          },
+          "cap_sustained_rate": {
+            "total_us": 120.7019681110198,
+            "attention_us": 109.28291687836212,
+            "mapping_us": 11.41905123265768,
+            "cluster_count": 40,
+            "tensor_flops": 29091692544,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 49.56647879569916,
+              "softmax": 10.678124925272476,
+              "l2": 16.112135271164778,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.173448505317361
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 189.71113769415044,
+            "attention_us": 162.73089250580884,
+            "mapping_us": 26.980245188341595,
+            "cluster_count": 40,
+            "tensor_flops": 29091692544,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 99.13295759139832,
+              "softmax": 10.678124925272476,
+              "l2": 16.112135271164778,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.4160784212247064
+          },
+          "cap_sustained_rate": {
+            "total_us": 189.71113769415044,
+            "attention_us": 162.73089250580884,
+            "mapping_us": 26.980245188341595,
+            "cluster_count": 40,
+            "tensor_flops": 29091692544,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 99.13295759139832,
+              "softmax": 10.678124925272476,
+              "l2": 16.112135271164778,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.4160784212247064
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        528
+      ],
+      "ids_sha256": "0d4855608e09aea8abcdd2ea600067da967087de93bf0ae8a0fd1f48c8a3250b",
+      "page_table_sha256": "634b8192d4839a170a8f717fedd8cb4f74bc5559e49fa96ab645f4e5fb6a8429",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 75.7633976639057,
+        "attention_us": 69.73874319502262,
+        "mapping_us": 6.024654468883089,
+        "cluster_count": 74,
+        "tensor_flops": 48486154240,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 22.02954613142185,
+          "softmax": 7.830624945199816,
+          "l2": 17.836356314063124,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 75.7633976639057,
+            "attention_us": 69.73874319502262,
+            "mapping_us": 6.024654468883089,
+            "cluster_count": 74,
+            "tensor_flops": 48486154240,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 22.02954613142185,
+              "softmax": 7.830624945199816,
+              "l2": 17.836356314063124,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 75.7633976639057,
+            "attention_us": 69.73874319502262,
+            "mapping_us": 6.024654468883089,
+            "cluster_count": 74,
+            "tensor_flops": 48486154240,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 22.02954613142185,
+              "softmax": 7.830624945199816,
+              "l2": 17.836356314063124,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 177.74650346716845,
+            "attention_us": 163.69044273820475,
+            "mapping_us": 14.056060728963704,
+            "cluster_count": 40,
+            "tensor_flops": 48486154240,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 82.61079799283195,
+              "softmax": 17.796874875454126,
+              "l2": 28.61714305612525,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.346073551976515
+          },
+          "cap_sustained_rate": {
+            "total_us": 177.74650346716845,
+            "attention_us": 163.69044273820475,
+            "mapping_us": 14.056060728963704,
+            "cluster_count": 40,
+            "tensor_flops": 48486154240,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 82.61079799283195,
+              "softmax": 17.796874875454126,
+              "l2": 28.61714305612525,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.346073551976515
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 285.978150582285,
+            "attention_us": 251.16069943649745,
+            "mapping_us": 34.81745114578756,
+            "cluster_count": 40,
+            "tensor_flops": 48486154240,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 165.2215959856639,
+              "softmax": 17.796874875454126,
+              "l2": 28.61714305612525,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.7746215111802903
+          },
+          "cap_sustained_rate": {
+            "total_us": 285.978150582285,
+            "attention_us": 251.16069943649745,
+            "mapping_us": 34.81745114578756,
+            "cluster_count": 40,
+            "tensor_flops": 48486154240,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 165.2215959856639,
+              "softmax": 17.796874875454126,
+              "l2": 28.61714305612525,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.7746215111802903
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        784
+      ],
+      "ids_sha256": "05ecb5cdde3debb7467e65dc261f818362a4ca4bf0e3f1d5128bff3744d92041",
+      "page_table_sha256": "753dac59bdec9691140768da9526dffdafd811f96e5bb9466fc7c03f3f639481",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 119.02828561072756,
+        "attention_us": 111.7908350860542,
+        "mapping_us": 7.237450524673357,
+        "cluster_count": 74,
+        "tensor_flops": 99824435200,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 45.35494791763322,
+          "softmax": 16.12187488717609,
+          "l2": 39.28911435394351,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 119.02828561072756,
+            "attention_us": 111.7908350860542,
+            "mapping_us": 7.237450524673357,
+            "cluster_count": 74,
+            "tensor_flops": 99824435200,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 45.35494791763322,
+              "softmax": 16.12187488717609,
+              "l2": 39.28911435394351,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 119.02828561072756,
+            "attention_us": 111.7908350860542,
+            "mapping_us": 7.237450524673357,
+            "cluster_count": 74,
+            "tensor_flops": 99824435200,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 45.35494791763322,
+              "softmax": 16.12187488717609,
+              "l2": 39.28911435394351,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 304.615759538174,
+            "attention_us": 285.44549857395015,
+            "mapping_us": 19.170260964223875,
+            "cluster_count": 40,
+            "tensor_flops": 99824435200,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 170.0810546911246,
+              "softmax": 36.64062474358202,
+              "l2": 63.03654099625576,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.559187994477173
+          },
+          "cap_sustained_rate": {
+            "total_us": 304.615759538174,
+            "attention_us": 285.44549857395015,
+            "mapping_us": 19.170260964223875,
+            "cluster_count": 40,
+            "tensor_flops": 99824435200,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 170.0810546911246,
+              "softmax": 36.64062474358202,
+              "l2": 63.03654099625576,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.559187994477173
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 512.8246637431458,
+            "attention_us": 462.8077828617055,
+            "mapping_us": 50.01688088144035,
+            "cluster_count": 40,
+            "tensor_flops": 99824435200,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 340.1621093822492,
+              "softmax": 36.64062474358202,
+              "l2": 63.03654099625576,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 4.308426867713592
+          },
+          "cap_sustained_rate": {
+            "total_us": 512.8246637431458,
+            "attention_us": 462.8077828617055,
+            "mapping_us": 50.01688088144035,
+            "cluster_count": 40,
+            "tensor_flops": 99824435200,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 340.1621093822492,
+              "softmax": 36.64062474358202,
+              "l2": 63.03654099625576,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 4.308426867713592
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        1022
+      ],
+      "ids_sha256": "214c23b8e7b09b60e694da0381f0965ee533948c01192ec2054cccb6380228be",
+      "page_table_sha256": "bcb32c283062980623a632688236186a9be48f7403f7a00614dd330fa6e53c22",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 166.13220813574168,
+        "attention_us": 157.76723627795081,
+        "mapping_us": 8.364971857790874,
+        "cluster_count": 74,
+        "tensor_flops": 163712073728,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 74.38211458491847,
+          "softmax": 26.43987481496879,
+          "l2": 66.73427673663326,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 166.13220813574168,
+            "attention_us": 157.76723627795081,
+            "mapping_us": 8.364971857790874,
+            "cluster_count": 74,
+            "tensor_flops": 163712073728,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 74.38211458491847,
+              "softmax": 26.43987481496879,
+              "l2": 66.73427673663326,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 166.13220813574168,
+            "attention_us": 157.76723627795081,
+            "mapping_us": 8.364971857790874,
+            "cluster_count": 74,
+            "tensor_flops": 163712073728,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 74.38211458491847,
+              "softmax": 26.43987481496879,
+              "l2": 66.73427673663326,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 452.48136985903426,
+            "attention_us": 428.55650086359196,
+            "mapping_us": 23.924868995442313,
+            "cluster_count": 40,
+            "tensor_flops": 163712073728,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 278.9329296934443,
+              "softmax": 60.09062457947452,
+              "l2": 107.07031809033452,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.723622197866203
+          },
+          "cap_sustained_rate": {
+            "total_us": 452.48136985903426,
+            "attention_us": 428.55650086359196,
+            "mapping_us": 23.924868995442313,
+            "cluster_count": 40,
+            "tensor_flops": 163712073728,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 278.9329296934443,
+              "softmax": 60.09062457947452,
+              "l2": 107.07031809033452,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.723622197866203
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 781.8339360907482,
+            "attention_us": 717.6863353769431,
+            "mapping_us": 64.14760071380505,
+            "cluster_count": 40,
+            "tensor_flops": 163712073728,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 557.8658593868886,
+              "softmax": 60.09062457947452,
+              "l2": 107.07031809033452,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 4.706094891918459
+          },
+          "cap_sustained_rate": {
+            "total_us": 781.8339360907482,
+            "attention_us": 717.6863353769431,
+            "mapping_us": 64.14760071380505,
+            "cluster_count": 40,
+            "tensor_flops": 163712073728,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 557.8658593868886,
+              "softmax": 60.09062457947452,
+              "l2": 107.07031809033452,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 4.706094891918459
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        2081
+      ],
+      "ids_sha256": "ed454c5f753f489d37012c00016fc39ddd063cb95172347970ecdf9b1e358894",
+      "page_table_sha256": "0abf22d667bfebac167695875255e130281d3c2f301cd8f664943713e33dec87",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 472.0072263840207,
+        "attention_us": 458.6252583423162,
+        "mapping_us": 13.381968041704523,
+        "cluster_count": 74,
+        "tensor_flops": 639446810624,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 290.53083780381047,
+          "softmax": 103.27212427728227,
+          "l2": 276.4142548013877,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 472.0072263840207,
+            "attention_us": 458.6252583423162,
+            "mapping_us": 13.381968041704523,
+            "cluster_count": 74,
+            "tensor_flops": 639446810624,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 290.53083780381047,
+              "softmax": 103.27212427728227,
+              "l2": 276.4142548013877,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 472.0072263840207,
+            "attention_us": 458.6252583423162,
+            "mapping_us": 13.381968041704523,
+            "cluster_count": 74,
+            "tensor_flops": 639446810624,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 290.53083780381047,
+              "softmax": 103.27212427728227,
+              "l2": 276.4142548013877,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 1438.2336222711076,
+            "attention_us": 1393.15274527121,
+            "mapping_us": 45.08087699989747,
+            "cluster_count": 40,
+            "tensor_flops": 639446810624,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 1089.4906417642894,
+              "softmax": 234.7093733574597,
+              "l2": 443.48667032216434,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.0470584810516734
+          },
+          "cap_sustained_rate": {
+            "total_us": 1438.2336222711076,
+            "attention_us": 1393.15274527121,
+            "mapping_us": 45.08087699989747,
+            "cluster_count": 40,
+            "tensor_flops": 639446810624,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 1089.4906417642894,
+              "softmax": 234.7093733574597,
+              "l2": 443.48667032216434,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.0470584810516734
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 2632.606723115252,
+            "attention_us": 2505.5833564246645,
+            "mapping_us": 127.02336669058747,
+            "cluster_count": 40,
+            "tensor_flops": 639446810624,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 2178.981283528579,
+              "softmax": 234.7093733574597,
+              "l2": 443.48667032216434,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 5.577471224928636
+          },
+          "cap_sustained_rate": {
+            "total_us": 2632.606723115252,
+            "attention_us": 2505.5833564246645,
+            "mapping_us": 127.02336669058747,
+            "cluster_count": 40,
+            "tensor_flops": 639446810624,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 2178.981283528579,
+              "softmax": 234.7093733574597,
+              "l2": 443.48667032216434,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 5.577471224928636
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        2471
+      ],
+      "ids_sha256": "b8fe624328ca9ab57fc1941b0dfe835aed788ecdde719dc6f5cd63a0167d2c2b",
+      "page_table_sha256": "3cb4381208e4ae17ccf2ae10af8a3ff3fdc9d7a1c10df00ee225f6d4d30a7d1f",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 603.9489918441075,
+        "attention_us": 588.71940481116,
+        "mapping_us": 15.229587032947512,
+        "cluster_count": 74,
+        "tensor_flops": 861912694784,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 391.6075788773931,
+          "softmax": 139.20087402584613,
+          "l2": 378.3318465423214,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 603.9489918441075,
+            "attention_us": 588.71940481116,
+            "mapping_us": 15.229587032947512,
+            "cluster_count": 74,
+            "tensor_flops": 861912694784,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 391.6075788773931,
+              "softmax": 139.20087402584613,
+              "l2": 378.3318465423214,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 603.9489918441075,
+            "attention_us": 588.71940481116,
+            "mapping_us": 15.229587032947512,
+            "cluster_count": 74,
+            "tensor_flops": 861912694784,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 391.6075788773931,
+              "softmax": 139.20087402584613,
+              "l2": 378.3318465423214,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 1868.093364505324,
+            "attention_us": 1815.2213230845223,
+            "mapping_us": 52.87204142080163,
+            "cluster_count": 40,
+            "tensor_flops": 861912694784,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 1468.5284207902243,
+              "softmax": 316.36562278601394,
+              "l2": 607.0060714504359,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.0931310255213074
+          },
+          "cap_sustained_rate": {
+            "total_us": 1868.093364505324,
+            "attention_us": 1815.2213230845223,
+            "mapping_us": 52.87204142080163,
+            "cluster_count": 40,
+            "tensor_flops": 861912694784,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 1468.5284207902243,
+              "softmax": 316.36562278601394,
+              "l2": 607.0060714504359,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.0931310255213074
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 3449.9567470697093,
+            "attention_us": 3299.7779991412135,
+            "mapping_us": 150.178747928496,
+            "cluster_count": 40,
+            "tensor_flops": 861912694784,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 2937.0568415804487,
+              "softmax": 316.36562278601394,
+              "l2": 607.0060714504359,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 5.712331328736151
+          },
+          "cap_sustained_rate": {
+            "total_us": 3449.9567470697093,
+            "attention_us": 3299.7779991412135,
+            "mapping_us": 150.178747928496,
+            "cluster_count": 40,
+            "tensor_flops": 861912694784,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 2937.0568415804487,
+              "softmax": 316.36562278601394,
+              "l2": 607.0060714504359,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 5.712331328736151
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        2861
+      ],
+      "ids_sha256": "82f3a173c93fef0b08588fec37a53919174de15d891d991ab0fc872380a2b8a2",
+      "page_table_sha256": "cd61faf48763bef0c84496a00c7cbba285f8ccd8b8bc2618e23d9b7c0829b62e",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 736.4417431506304,
+        "attention_us": 719.3645371264399,
+        "mapping_us": 17.0772060241905,
+        "cluster_count": 74,
+        "tensor_flops": 1084378578944,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 492.6843199509757,
+          "softmax": 175.12962377441,
+          "l2": 480.249438283255,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 736.4417431506304,
+            "attention_us": 719.3645371264399,
+            "mapping_us": 17.0772060241905,
+            "cluster_count": 74,
+            "tensor_flops": 1084378578944,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 492.6843199509757,
+              "softmax": 175.12962377441,
+              "l2": 480.249438283255,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 736.4417431506304,
+            "attention_us": 719.3645371264399,
+            "mapping_us": 17.0772060241905,
+            "cluster_count": 74,
+            "tensor_flops": 1084378578944,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 492.6843199509757,
+              "softmax": 175.12962377441,
+              "l2": 480.249438283255,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 2312.227474743097,
+            "attention_us": 2251.564268901391,
+            "mapping_us": 60.663205841705796,
+            "cluster_count": 40,
+            "tensor_flops": 1084378578944,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 1847.566199816159,
+              "softmax": 398.02187221456813,
+              "l2": 770.5254725787075,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.13972896871784
+          },
+          "cap_sustained_rate": {
+            "total_us": 2312.227474743097,
+            "attention_us": 2251.564268901391,
+            "mapping_us": 60.663205841705796,
+            "cluster_count": 40,
+            "tensor_flops": 1084378578944,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 1847.566199816159,
+              "softmax": 398.02187221456813,
+              "l2": 770.5254725787075,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.13972896871784
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 4290.922582503146,
+            "attention_us": 4117.588453336742,
+            "mapping_us": 173.33412916640452,
+            "cluster_count": 40,
+            "tensor_flops": 1084378578944,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 3695.132399632318,
+              "softmax": 398.02187221456813,
+              "l2": 770.5254725787075,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 5.826560786934492
+          },
+          "cap_sustained_rate": {
+            "total_us": 4290.922582503146,
+            "attention_us": 4117.588453336742,
+            "mapping_us": 173.33412916640452,
+            "cluster_count": 40,
+            "tensor_flops": 1084378578944,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 3695.132399632318,
+              "softmax": 398.02187221456813,
+              "l2": 770.5254725787075,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 5.826560786934492
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        3111
+      ],
+      "ids_sha256": "7aeb3c12df56ab7fc1f4c3fec666875b24f1bdfce02b9da7b55d111e7a5d5ec8",
+      "page_table_sha256": "9e4584253e995a14ef13dee4b5886a0d85479d66707e0790ade8e9ca05d6c0fa",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 824.2784333160682,
+        "attention_us": 806.0168561436451,
+        "mapping_us": 18.261577172423184,
+        "cluster_count": 74,
+        "tensor_flops": 1226984914944,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 557.4771026904517,
+          "softmax": 198.16087361323298,
+          "l2": 545.5812278607766,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 824.2784333160682,
+            "attention_us": 806.0168561436451,
+            "mapping_us": 18.261577172423184,
+            "cluster_count": 74,
+            "tensor_flops": 1226984914944,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 557.4771026904517,
+              "softmax": 198.16087361323298,
+              "l2": 545.5812278607766,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 824.2784333160682,
+            "attention_us": 806.0168561436451,
+            "mapping_us": 18.261577172423184,
+            "cluster_count": 74,
+            "tensor_flops": 1226984914944,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 557.4771026904517,
+              "softmax": 198.16087361323298,
+              "l2": 545.5812278607766,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 2590.9462721533837,
+            "attention_us": 2525.2887301444316,
+            "mapping_us": 65.65754200895205,
+            "cluster_count": 40,
+            "tensor_flops": 1226984914944,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 2090.539135089194,
+              "softmax": 450.3656218482568,
+              "l2": 875.3456015070868,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.1432901401168767
+          },
+          "cap_sustained_rate": {
+            "total_us": 2590.9462721533837,
+            "attention_us": 2525.2887301444316,
+            "mapping_us": 65.65754200895205,
+            "cluster_count": 40,
+            "tensor_flops": 1226984914944,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 2090.539135089194,
+              "softmax": 450.3656218482568,
+              "l2": 875.3456015070868,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.1432901401168767
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 4820.033442767759,
+            "attention_us": 4631.856120500131,
+            "mapping_us": 188.17732226762797,
+            "cluster_count": 40,
+            "tensor_flops": 1226984914944,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 4181.078270178388,
+              "softmax": 450.3656218482568,
+              "l2": 875.3456015070868,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 5.847579225598306
+          },
+          "cap_sustained_rate": {
+            "total_us": 4820.033442767759,
+            "attention_us": 4631.856120500131,
+            "mapping_us": 188.17732226762797,
+            "cluster_count": 40,
+            "tensor_flops": 1226984914944,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 4181.078270178388,
+              "softmax": 450.3656218482568,
+              "l2": 875.3456015070868,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 5.847579225598306
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        3601
+      ],
+      "ids_sha256": "e642f0190ef1f43ae3e7415ff8de7b114d6ed163920404452326743d11e75df2",
+      "page_table_sha256": "3c872bf81b657d5ac10df99353c06bf2176b91139a7616fb72632a93a2c65381",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 989.7323076104242,
+        "attention_us": 969.1493629874649,
+        "mapping_us": 20.582944622959246,
+        "cluster_count": 74,
+        "tensor_flops": 1506493333504,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 684.4709568598247,
+          "softmax": 243.30212329732603,
+          "l2": 673.6315354327189,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 989.7323076104242,
+            "attention_us": 969.1493629874649,
+            "mapping_us": 20.582944622959246,
+            "cluster_count": 74,
+            "tensor_flops": 1506493333504,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 684.4709568598247,
+              "softmax": 243.30212329732603,
+              "l2": 673.6315354327189,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 989.7323076104242,
+            "attention_us": 969.1493629874649,
+            "mapping_us": 20.582944622959246,
+            "cluster_count": 74,
+            "tensor_flops": 1506493333504,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 684.4709568598247,
+              "softmax": 243.30212329732603,
+              "l2": 673.6315354327189,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 3155.0365223440203,
+            "attention_us": 3079.5900814472657,
+            "mapping_us": 75.44644089675472,
+            "cluster_count": 40,
+            "tensor_flops": 1506493333504,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 2566.7660882243426,
+              "softmax": 552.9593711302865,
+              "l2": 1080.7930542067102,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.1877675388423286
+          },
+          "cap_sustained_rate": {
+            "total_us": 3155.0365223440203,
+            "attention_us": 3079.5900814472657,
+            "mapping_us": 75.44644089675472,
+            "cluster_count": 40,
+            "tensor_flops": 1506493333504,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 2566.7660882243426,
+              "softmax": 552.9593711302865,
+              "l2": 1080.7930542067102,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.1877675388423286
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 5886.477091681038,
+            "attention_us": 5669.207110935012,
+            "mapping_us": 217.26998074602588,
+            "cluster_count": 40,
+            "tensor_flops": 1506493333504,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 5133.532176448685,
+              "softmax": 552.9593711302865,
+              "l2": 1080.7930542067102,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 5.947544650626942
+          },
+          "cap_sustained_rate": {
+            "total_us": 5886.477091681038,
+            "attention_us": 5669.207110935012,
+            "mapping_us": 217.26998074602588,
+            "cluster_count": 40,
+            "tensor_flops": 1506493333504,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 5133.532176448685,
+              "softmax": 552.9593711302865,
+              "l2": 1080.7930542067102,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 5.947544650626942
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        52
+      ],
+      "ids_sha256": "e948ce677243efabbb0587fdb1ab13ba61211321674d45a17edb40f6a675cdaa",
+      "page_table_sha256": "7c9fa136d4413fa6173637e883b6998d32e1d675f88cddff9dcbcf331820f4b8",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 18.604523836466747,
+        "attention_us": 14.588562834986291,
+        "mapping_us": 4.015961001480456,
+        "cluster_count": 74,
+        "tensor_flops": 3707764736,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 1.6846123512263766,
+          "softmax": 0.5988124958093977,
+          "l2": 0.35660268477730533,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 18.604523836466747,
+            "attention_us": 14.588562834986291,
+            "mapping_us": 4.015961001480456,
+            "cluster_count": 74,
+            "tensor_flops": 3707764736,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 1.6846123512263766,
+              "softmax": 0.5988124958093977,
+              "l2": 0.35660268477730533,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 18.604523836466747,
+            "attention_us": 14.588562834986291,
+            "mapping_us": 4.015961001480456,
+            "cluster_count": 74,
+            "tensor_flops": 3707764736,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 1.6846123512263766,
+              "softmax": 0.5988124958093977,
+              "l2": 0.35660268477730533,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 30.577041329213856,
+            "attention_us": 24.991374739899808,
+            "mapping_us": 5.585666589314048,
+            "cluster_count": 40,
+            "tensor_flops": 3707764736,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 6.317296317098913,
+              "softmax": 1.3609374904759037,
+              "l2": 0.57214320373407,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.6435272194002495
+          },
+          "cap_sustained_rate": {
+            "total_us": 30.577041329213856,
+            "attention_us": 24.991374739899808,
+            "mapping_us": 5.585666589314048,
+            "cluster_count": 40,
+            "tensor_flops": 3707764736,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 6.317296317098913,
+              "softmax": 1.3609374904759037,
+              "l2": 0.57214320373407,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.6435272194002495
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 41.9239584442035,
+            "attention_us": 32.28056279809086,
+            "mapping_us": 9.643395646112639,
+            "cluster_count": 40,
+            "tensor_flops": 3707764736,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 12.634592634197826,
+              "softmax": 1.3609374904759037,
+              "l2": 0.57214320373407,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.2534281883650418
+          },
+          "cap_sustained_rate": {
+            "total_us": 41.9239584442035,
+            "attention_us": 32.28056279809086,
+            "mapping_us": 9.643395646112639,
+            "cluster_count": 40,
+            "tensor_flops": 3707764736,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 12.634592634197826,
+              "softmax": 1.3609374904759037,
+              "l2": 0.57214320373407,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.2534281883650418
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        68
+      ],
+      "ids_sha256": "c380c35975e2866efe2a827266b5f08c2a5b83d8a60033f120ed7ce6d4f8ffbc",
+      "page_table_sha256": "3c52e07ea6f9c688f7921e6114ac155e13c5922f6fe7dd46e242c18e42262a1e",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 19.039371469222065,
+        "attention_us": 14.871810960767826,
+        "mapping_us": 4.167560508454239,
+        "cluster_count": 74,
+        "tensor_flops": 4848615424,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 2.2029546131421847,
+          "softmax": 0.7830624945199816,
+          "l2": 0.6046481056458076,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 19.039371469222065,
+            "attention_us": 14.871810960767826,
+            "mapping_us": 4.167560508454239,
+            "cluster_count": 74,
+            "tensor_flops": 4848615424,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 2.2029546131421847,
+              "softmax": 0.7830624945199816,
+              "l2": 0.6046481056458076,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 19.039371469222065,
+            "attention_us": 14.871810960767826,
+            "mapping_us": 4.167560508454239,
+            "cluster_count": 74,
+            "tensor_flops": 4848615424,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 2.2029546131421847,
+              "softmax": 0.7830624945199816,
+              "l2": 0.6046481056458076,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 39.04676428805675,
+            "attention_us": 32.821822669335184,
+            "mapping_us": 6.224941618721569,
+            "cluster_count": 40,
+            "tensor_flops": 4848615424,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 8.261079799283193,
+              "softmax": 1.7796874875454125,
+              "l2": 0.9701141327973121,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.050843135823967
+          },
+          "cap_sustained_rate": {
+            "total_us": 39.04676428805675,
+            "attention_us": 32.821822669335184,
+            "mapping_us": 6.224941618721569,
+            "cluster_count": 40,
+            "tensor_flops": 4848615424,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 8.261079799283193,
+              "softmax": 1.7796874875454125,
+              "l2": 0.9701141327973121,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.050843135823967
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 54.08406444332582,
+            "attention_us": 42.54074008025658,
+            "mapping_us": 11.543324363069237,
+            "cluster_count": 40,
+            "tensor_flops": 4848615424,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 16.522159598566386,
+              "softmax": 1.7796874875454125,
+              "l2": 0.9701141327973121,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.8406433757939413
+          },
+          "cap_sustained_rate": {
+            "total_us": 54.08406444332582,
+            "attention_us": 42.54074008025658,
+            "mapping_us": 11.543324363069237,
+            "cluster_count": 40,
+            "tensor_flops": 4848615424,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 16.522159598566386,
+              "softmax": 1.7796874875454125,
+              "l2": 0.9701141327973121,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.8406433757939413
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        96
+      ],
+      "ids_sha256": "3586a762b1ac4988ba1028529ca7a3ae4e908bdcf7f1fb6b0f061fc626aa68a7",
+      "page_table_sha256": "7d882e1cd8f1f0b5929481976c2259c82b58eceee353c6f08fdf1798b65a4b18",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 25.895283204264103,
+        "attention_us": 21.462423558605742,
+        "mapping_us": 4.43285964565836,
+        "cluster_count": 74,
+        "tensor_flops": 6845104128,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 3.1100535714948494,
+          "softmax": 1.1054999922635034,
+          "l2": 1.1953563697425653,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 25.895283204264103,
+            "attention_us": 21.462423558605742,
+            "mapping_us": 4.43285964565836,
+            "cluster_count": 74,
+            "tensor_flops": 6845104128,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 3.1100535714948494,
+              "softmax": 1.1054999922635034,
+              "l2": 1.1953563697425653,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 25.895283204264103,
+            "attention_us": 21.462423558605742,
+            "mapping_us": 4.43285964565836,
+            "cluster_count": 74,
+            "tensor_flops": 6845104128,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 3.1100535714948494,
+              "softmax": 1.1054999922635034,
+              "l2": 1.1953563697425653,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 48.516042512462604,
+            "attention_us": 41.172369592277875,
+            "mapping_us": 7.343672920184732,
+            "cluster_count": 40,
+            "tensor_flops": 6845104128,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 11.662700893105685,
+              "softmax": 2.512499982417053,
+              "l2": 1.917862798524741,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.8735474769580278
+          },
+          "cap_sustained_rate": {
+            "total_us": 48.516042512462604,
+            "attention_us": 41.172369592277875,
+            "mapping_us": 7.343672920184732,
+            "cluster_count": 40,
+            "tensor_flops": 6845104128,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 11.662700893105685,
+              "softmax": 2.512499982417053,
+              "l2": 1.917862798524741,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.8735474769580278
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 68.18921597367292,
+            "attention_us": 53.32101635592963,
+            "mapping_us": 14.868199617743283,
+            "cluster_count": 40,
+            "tensor_flops": 6845104128,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 23.32540178621137,
+              "softmax": 2.512499982417053,
+              "l2": 1.917862798524741,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.633267820853351
+          },
+          "cap_sustained_rate": {
+            "total_us": 68.18921597367292,
+            "attention_us": 53.32101635592963,
+            "mapping_us": 14.868199617743283,
+            "cluster_count": 40,
+            "tensor_flops": 6845104128,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 23.32540178621137,
+              "softmax": 2.512499982417053,
+              "l2": 1.917862798524741,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.633267820853351
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        124
+      ],
+      "ids_sha256": "088cbeb073c25924355ec621d20d7977bf3e4c905c5056617915d9975d1dd041",
+      "page_table_sha256": "81c1a5a2f482e82ca2c66653482ab24e6d90944bf183c8164e8f8f8d72db60db",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 32.815184042878755,
+        "attention_us": 28.117025260016273,
+        "mapping_us": 4.698158782862482,
+        "cluster_count": 74,
+        "tensor_flops": 8841592832,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 4.017152529847513,
+          "softmax": 1.4279374900070252,
+          "l2": 1.9854103507553502,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 32.815184042878755,
+            "attention_us": 28.117025260016273,
+            "mapping_us": 4.698158782862482,
+            "cluster_count": 74,
+            "tensor_flops": 8841592832,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 4.017152529847513,
+              "softmax": 1.4279374900070252,
+              "l2": 1.9854103507553502,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 32.815184042878755,
+            "attention_us": 28.117025260016273,
+            "mapping_us": 4.698158782862482,
+            "cluster_count": 74,
+            "tensor_flops": 8841592832,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 4.017152529847513,
+              "softmax": 1.4279374900070252,
+              "l2": 1.9854103507553502,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 65.54027961881422,
+            "attention_us": 57.07787539716632,
+            "mapping_us": 8.462404221647894,
+            "cluster_count": 40,
+            "tensor_flops": 8841592832,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 15.064321986928178,
+              "softmax": 3.2453124772886937,
+              "l2": 3.185447242264404,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.9972546712879755
+          },
+          "cap_sustained_rate": {
+            "total_us": 65.54027961881422,
+            "attention_us": 57.07787539716632,
+            "mapping_us": 8.462404221647894,
+            "cluster_count": 40,
+            "tensor_flops": 8841592832,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 15.064321986928178,
+              "softmax": 3.2453124772886937,
+              "l2": 3.185447242264404,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.9972546712879755
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 92.27905573869613,
+            "attention_us": 74.0859808662788,
+            "mapping_us": 18.19307487241733,
+            "cluster_count": 40,
+            "tensor_flops": 8841592832,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 30.128643973856356,
+              "softmax": 3.2453124772886937,
+              "l2": 3.185447242264404,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.8120840528615494
+          },
+          "cap_sustained_rate": {
+            "total_us": 92.27905573869613,
+            "attention_us": 74.0859808662788,
+            "mapping_us": 18.19307487241733,
+            "cluster_count": 40,
+            "tensor_flops": 8841592832,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 30.128643973856356,
+              "softmax": 3.2453124772886937,
+              "l2": 3.185447242264404,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.8120840528615494
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        142
+      ],
+      "ids_sha256": "93d8a5853381e7f3abbfb005bfe86f3c013ab886a909bf5acd62de0870e4347f",
+      "page_table_sha256": "e19ccc626c475cdab096e9b03dc338840d4ce4b40ee40253f36a16d16685ed6d",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 35.222608577256544,
+        "attention_us": 30.35390034904856,
+        "mapping_us": 4.868708228207988,
+        "cluster_count": 74,
+        "tensor_flops": 11123294208,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 5.053837053679129,
+          "softmax": 1.796437487428193,
+          "l2": 2.6002441131553455,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 35.222608577256544,
+            "attention_us": 30.35390034904856,
+            "mapping_us": 4.868708228207988,
+            "cluster_count": 74,
+            "tensor_flops": 11123294208,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 5.053837053679129,
+              "softmax": 1.796437487428193,
+              "l2": 2.6002441131553455,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 35.222608577256544,
+            "attention_us": 30.35390034904856,
+            "mapping_us": 4.868708228207988,
+            "cluster_count": 74,
+            "tensor_flops": 11123294208,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 5.053837053679129,
+              "softmax": 1.796437487428193,
+              "l2": 2.6002441131553455,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 76.21419492068715,
+            "attention_us": 67.0326062909558,
+            "mapping_us": 9.181588629731355,
+            "cluster_count": 40,
+            "tensor_flops": 11123294208,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 18.95188895129674,
+              "softmax": 4.082812471427712,
+              "l2": 4.17190352428338,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.163786215706327
+          },
+          "cap_sustained_rate": {
+            "total_us": 76.21419492068715,
+            "attention_us": 67.0326062909558,
+            "mapping_us": 9.181588629731355,
+            "cluster_count": 40,
+            "tensor_flops": 11123294208,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 18.95188895129674,
+              "softmax": 4.082812471427712,
+              "l2": 4.17190352428338,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.163786215706327
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 109.23066514452249,
+            "attention_us": 88.90017046552899,
+            "mapping_us": 20.330494678993503,
+            "cluster_count": 40,
+            "tensor_flops": 11123294208,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 37.90377790259348,
+              "softmax": 4.082812471427712,
+              "l2": 4.17190352428338,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.1011520599031783
+          },
+          "cap_sustained_rate": {
+            "total_us": 109.23066514452249,
+            "attention_us": 88.90017046552899,
+            "mapping_us": 20.330494678993503,
+            "cluster_count": 40,
+            "tensor_flops": 11123294208,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 37.90377790259348,
+              "softmax": 4.082812471427712,
+              "l2": 4.17190352428338,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.1011520599031783
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        186
+      ],
+      "ids_sha256": "fa0efa6077fe00d9e7c87cfca4475d3c706a286c875dac0acdd388253a724ed7",
+      "page_table_sha256": "573ff7f14971a9dfc1facc340004b8459c4e20bf398179cbffa8aeb3adc81632",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 47.754691608652415,
+        "attention_us": 42.469084736266524,
+        "mapping_us": 5.285606872385893,
+        "cluster_count": 74,
+        "tensor_flops": 17397972992,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 7.904719494216075,
+          "softmax": 2.8098124803364044,
+          "l2": 4.451161915403124,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 47.754691608652415,
+            "attention_us": 42.469084736266524,
+            "mapping_us": 5.285606872385893,
+            "cluster_count": 74,
+            "tensor_flops": 17397972992,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 7.904719494216075,
+              "softmax": 2.8098124803364044,
+              "l2": 4.451161915403124,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 47.754691608652415,
+            "attention_us": 42.469084736266524,
+            "mapping_us": 5.285606872385893,
+            "cluster_count": 74,
+            "tensor_flops": 17397972992,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 7.904719494216075,
+              "softmax": 2.8098124803364044,
+              "l2": 4.451161915403124,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 98.48046851475048,
+            "attention_us": 87.54087355414845,
+            "mapping_us": 10.939594960602038,
+            "cluster_count": 40,
+            "tensor_flops": 17397972992,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 29.642698103310284,
+              "softmax": 6.38593745531001,
+              "l2": 7.141567204431486,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.06221556871927
+          },
+          "cap_sustained_rate": {
+            "total_us": 98.48046851475048,
+            "attention_us": 87.54087355414845,
+            "mapping_us": 10.939594960602038,
+            "cluster_count": 40,
+            "tensor_flops": 17397972992,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 29.642698103310284,
+              "softmax": 6.38593745531001,
+              "l2": 7.141567204431486,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.06221556871927
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 144.68265379026715,
+            "attention_us": 119.127355139643,
+            "mapping_us": 25.55529865062415,
+            "cluster_count": 40,
+            "tensor_flops": 17397972992,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 59.28539620662057,
+              "softmax": 6.38593745531001,
+              "l2": 7.141567204431486,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.029705541309639
+          },
+          "cap_sustained_rate": {
+            "total_us": 144.68265379026715,
+            "attention_us": 119.127355139643,
+            "mapping_us": 25.55529865062415,
+            "cluster_count": 40,
+            "tensor_flops": 17397972992,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 59.28539620662057,
+              "softmax": 6.38593745531001,
+              "l2": 7.141567204431486,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.029705541309639
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        266
+      ],
+      "ids_sha256": "4c4a07a896ae0aa5668b3402bd0fb787aef0ed00c4c6897834c2fb37836bb3c4",
+      "page_table_sha256": "487de97ba89e2f5956b9149cf7b0a0cea542ebb9b876880a043ae6366834f675",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 65.90411811287456,
+        "attention_us": 59.86051370561975,
+        "mapping_us": 6.043604407254811,
+        "cluster_count": 74,
+        "tensor_flops": 29519511552,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 13.412106027071538,
+          "softmax": 4.767468716636358,
+          "l2": 9.078830343810903,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 65.90411811287456,
+            "attention_us": 59.86051370561975,
+            "mapping_us": 6.043604407254811,
+            "cluster_count": 74,
+            "tensor_flops": 29519511552,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 13.412106027071538,
+              "softmax": 4.767468716636358,
+              "l2": 9.078830343810903,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 65.90411811287456,
+            "attention_us": 59.86051370561975,
+            "mapping_us": 6.043604407254811,
+            "cluster_count": 74,
+            "tensor_flops": 29519511552,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 13.412106027071538,
+              "softmax": 4.767468716636358,
+              "l2": 9.078830343810903,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 144.7341646376975,
+            "attention_us": 130.59819453005784,
+            "mapping_us": 14.135970107639645,
+            "cluster_count": 40,
+            "tensor_flops": 29519511552,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 50.295397601518275,
+              "softmax": 10.835156174173543,
+              "l2": 14.56632633685835,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.1961323325776094
+          },
+          "cap_sustained_rate": {
+            "total_us": 144.7341646376975,
+            "attention_us": 130.59819453005784,
+            "mapping_us": 14.135970107639645,
+            "cluster_count": 40,
+            "tensor_flops": 29519511552,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 50.295397601518275,
+              "softmax": 10.835156174173543,
+              "l2": 14.56632633685835,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.1961323325776094
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 219.10718252553278,
+            "attention_us": 184.05224029012564,
+            "mapping_us": 35.05494223540714,
+            "cluster_count": 40,
+            "tensor_flops": 29519511552,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 100.59079520303655,
+              "softmax": 10.835156174173543,
+              "l2": 14.56632633685835,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.324635679826047
+          },
+          "cap_sustained_rate": {
+            "total_us": 219.10718252553278,
+            "attention_us": 184.05224029012564,
+            "mapping_us": 35.05494223540714,
+            "cluster_count": 40,
+            "tensor_flops": 29519511552,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 100.59079520303655,
+              "softmax": 10.835156174173543,
+              "l2": 14.56632633685835,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.324635679826047
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        396
+      ],
+      "ids_sha256": "8f45bb0fa05a7c837fe6a812f6b4d642bb5d26ababacc8f05c09a6f1e692dfd9",
+      "page_table_sha256": "636b519135f3e6fa94699396e1b70272346fbdc40f0190476f02225fd99a0ba0",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 97.36611866334948,
+        "attention_us": 90.09076826193268,
+        "mapping_us": 7.275350401416803,
+        "cluster_count": 74,
+        "tensor_flops": 58183385088,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 26.435455357706218,
+          "softmax": 9.396749934239779,
+          "l2": 20.084589514281895,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 97.36611866334948,
+            "attention_us": 90.09076826193268,
+            "mapping_us": 7.275350401416803,
+            "cluster_count": 74,
+            "tensor_flops": 58183385088,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 26.435455357706218,
+              "softmax": 9.396749934239779,
+              "l2": 20.084589514281895,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 97.36611866334948,
+            "attention_us": 90.09076826193268,
+            "mapping_us": 7.275350401416803,
+            "cluster_count": 74,
+            "tensor_flops": 58183385088,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 26.435455357706218,
+              "softmax": 9.396749934239779,
+              "l2": 20.084589514281895,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 234.7558160183715,
+            "attention_us": 215.42573629679575,
+            "mapping_us": 19.330079721575757,
+            "cluster_count": 40,
+            "tensor_flops": 58183385088,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 99.13295759139832,
+              "softmax": 21.356249850544952,
+              "l2": 32.224270542329556,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.4110626904011343
+          },
+          "cap_sustained_rate": {
+            "total_us": 234.7558160183715,
+            "attention_us": 215.42573629679575,
+            "mapping_us": 19.330079721575757,
+            "cluster_count": 40,
+            "tensor_flops": 58183385088,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 99.13295759139832,
+              "softmax": 21.356249850544952,
+              "l2": 32.224270542329556,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.4110626904011343
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 368.2664101389301,
+            "attention_us": 317.7745470782506,
+            "mapping_us": 50.4918630606795,
+            "cluster_count": 40,
+            "tensor_flops": 58183385088,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 198.26591518279665,
+              "softmax": 21.356249850544952,
+              "l2": 32.224270542329556,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.7822850001060258
+          },
+          "cap_sustained_rate": {
+            "total_us": 368.2664101389301,
+            "attention_us": 317.7745470782506,
+            "mapping_us": 50.4918630606795,
+            "cluster_count": 40,
+            "tensor_flops": 58183385088,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 198.26591518279665,
+              "softmax": 21.356249850544952,
+              "l2": 32.224270542329556,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.7822850001060258
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        528
+      ],
+      "ids_sha256": "6b271a316d8dd1e7d6a3266b809f2da380a31dc870fce3768e8e2b7d97dcd638",
+      "page_table_sha256": "fe4c0c5d8445ffb5926ff189398788b07565e789f758a9e76f5609834be98b6a",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 136.7273436292501,
+        "attention_us": 128.20129729529958,
+        "mapping_us": 8.526046333950518,
+        "cluster_count": 74,
+        "tensor_flops": 96972308480,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 44.0590922628437,
+          "softmax": 15.661249890399631,
+          "l2": 35.67271262812625,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 136.7273436292501,
+            "attention_us": 128.20129729529958,
+            "mapping_us": 8.526046333950518,
+            "cluster_count": 74,
+            "tensor_flops": 96972308480,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 44.0590922628437,
+              "softmax": 15.661249890399631,
+              "l2": 35.67271262812625,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 136.7273436292501,
+            "attention_us": 128.20129729529958,
+            "mapping_us": 8.526046333950518,
+            "cluster_count": 74,
+            "tensor_flops": 96972308480,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 44.0590922628437,
+              "softmax": 15.661249890399631,
+              "l2": 35.67271262812625,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 337.95850017104885,
+            "attention_us": 313.35440145686107,
+            "mapping_us": 24.604098714187803,
+            "cluster_count": 40,
+            "tensor_flops": 96972308480,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 165.2215959856639,
+              "softmax": 35.59374975090825,
+              "l2": 57.2342861122505,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.4717696636267372
+          },
+          "cap_sustained_rate": {
+            "total_us": 337.95850017104885,
+            "attention_us": 313.35440145686107,
+            "mapping_us": 24.604098714187803,
+            "cluster_count": 40,
+            "tensor_flops": 96972308480,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 165.2215959856639,
+              "softmax": 35.59374975090825,
+              "l2": 57.2342861122505,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.4717696636267372
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 547.1640433092659,
+            "attention_us": 480.9977683336945,
+            "mapping_us": 66.16627497557144,
+            "cluster_count": 40,
+            "tensor_flops": 96972308480,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 330.4431919713278,
+              "softmax": 35.59374975090825,
+              "l2": 57.2342861122505,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 4.00186260323287
+          },
+          "cap_sustained_rate": {
+            "total_us": 547.1640433092659,
+            "attention_us": 480.9977683336945,
+            "mapping_us": 66.16627497557144,
+            "cluster_count": 40,
+            "tensor_flops": 96972308480,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 330.4431919713278,
+              "softmax": 35.59374975090825,
+              "l2": 57.2342861122505,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 4.00186260323287
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        784
+      ],
+      "ids_sha256": "ed06b6fc9da3bffc78874eb0fe592248861b611d694f69fa27c1ac7f47c000b1",
+      "page_table_sha256": "aec30c201ef0002800e395701f37b62edc2a8062baee663dc0e1e9a0788c135b",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 225.29046563926954,
+        "attention_us": 214.3388271937385,
+        "mapping_us": 10.951638445531056,
+        "cluster_count": 74,
+        "tensor_flops": 199648870400,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 90.70989583526644,
+          "softmax": 32.24374977435218,
+          "l2": 78.57822870788702,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 225.29046563926954,
+            "attention_us": 214.3388271937385,
+            "mapping_us": 10.951638445531056,
+            "cluster_count": 74,
+            "tensor_flops": 199648870400,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 90.70989583526644,
+              "softmax": 32.24374977435218,
+              "l2": 78.57822870788702,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 225.29046563926954,
+            "attention_us": 214.3388271937385,
+            "mapping_us": 10.951638445531056,
+            "cluster_count": 74,
+            "tensor_flops": 199648870400,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 90.70989583526644,
+              "softmax": 32.24374977435218,
+              "l2": 78.57822870788702,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 593.3106849215671,
+            "attention_us": 558.478185736859,
+            "mapping_us": 34.83249918470814,
+            "cluster_count": 40,
+            "tensor_flops": 199648870400,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 340.1621093822492,
+              "softmax": 73.28124948716405,
+              "l2": 126.07308199251152,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.633536591253551
+          },
+          "cap_sustained_rate": {
+            "total_us": 593.3106849215671,
+            "attention_us": 558.478185736859,
+            "mapping_us": 34.83249918470814,
+            "cluster_count": 40,
+            "tensor_flops": 199648870400,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 340.1621093822492,
+              "softmax": 73.28124948716405,
+              "l2": 126.07308199251152,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.633536591253551
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 1003.9823574849124,
+            "attention_us": 907.4172230380354,
+            "mapping_us": 96.565134446877,
+            "cluster_count": 40,
+            "tensor_flops": 199648870400,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 680.3242187644984,
+              "softmax": 73.28124948716405,
+              "l2": 126.07308199251152,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 4.456390795926838
+          },
+          "cap_sustained_rate": {
+            "total_us": 1003.9823574849124,
+            "attention_us": 907.4172230380354,
+            "mapping_us": 96.565134446877,
+            "cluster_count": 40,
+            "tensor_flops": 199648870400,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 680.3242187644984,
+              "softmax": 73.28124948716405,
+              "l2": 126.07308199251152,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 4.456390795926838
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        1022
+      ],
+      "ids_sha256": "ae21fbd1295f4720cb0833ed490f1e3c9d86c8f1a4d0d7c2493bb0cc2aa10201",
+      "page_table_sha256": "0666eaf86dde6653ddfb20d6c01259aa249ca22575da191e1d6bfd71d3c9e38a",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 320.4558872030922,
+        "attention_us": 307.2492060913261,
+        "mapping_us": 13.206681111766086,
+        "cluster_count": 74,
+        "tensor_flops": 327424147456,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 148.76422916983694,
+          "softmax": 52.87974962993758,
+          "l2": 133.46855347326652,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 320.4558872030922,
+            "attention_us": 307.2492060913261,
+            "mapping_us": 13.206681111766086,
+            "cluster_count": 74,
+            "tensor_flops": 327424147456,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 148.76422916983694,
+              "softmax": 52.87974962993758,
+              "l2": 133.46855347326652,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 320.4558872030922,
+            "attention_us": 307.2492060913261,
+            "mapping_us": 13.206681111766086,
+            "cluster_count": 74,
+            "tensor_flops": 327424147456,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 148.76422916983694,
+              "softmax": 52.87974962993758,
+              "l2": 133.46855347326652,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 885.7555785861447,
+            "attention_us": 841.4138633389997,
+            "mapping_us": 44.341715247145025,
+            "cluster_count": 40,
+            "tensor_flops": 327424147456,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 557.8658593868886,
+              "softmax": 120.18124915894904,
+              "l2": 214.14063618066905,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.7640483884285394
+          },
+          "cap_sustained_rate": {
+            "total_us": 885.7555785861447,
+            "attention_us": 841.4138633389997,
+            "mapping_us": 44.341715247145025,
+            "cluster_count": 40,
+            "tensor_flops": 327424147456,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 557.8658593868886,
+              "softmax": 120.18124915894904,
+              "l2": 214.14063618066905,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.7640483884285394
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 1536.8588497190876,
+            "attention_us": 1412.0322756074813,
+            "mapping_us": 124.82657411160639,
+            "cluster_count": 40,
+            "tensor_flops": 327424147456,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 1115.7317187737772,
+              "softmax": 120.18124915894904,
+              "l2": 214.14063618066905,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 4.795851507465325
+          },
+          "cap_sustained_rate": {
+            "total_us": 1536.8588497190876,
+            "attention_us": 1412.0322756074813,
+            "mapping_us": 124.82657411160639,
+            "cluster_count": 40,
+            "tensor_flops": 327424147456,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 1115.7317187737772,
+              "softmax": 120.18124915894904,
+              "l2": 214.14063618066905,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 4.795851507465325
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        2081
+      ],
+      "ids_sha256": "11c7ef133900839735742cc823ad3bdaa7cec2d87871d4451e4564aff3f1d4ca",
+      "page_table_sha256": "bf18bf10e04cf7dd0e2c636374086f50593ec3a1f9f47e53d82c7c82725d720e",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 923.0519717232487,
+        "attention_us": 899.8112982436553,
+        "mapping_us": 23.24067347959339,
+        "cluster_count": 74,
+        "tensor_flops": 1278893621248,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 581.0616756076209,
+          "softmax": 206.54424855456455,
+          "l2": 552.8285096027754,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 923.0519717232487,
+            "attention_us": 899.8112982436553,
+            "mapping_us": 23.24067347959339,
+            "cluster_count": 74,
+            "tensor_flops": 1278893621248,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 581.0616756076209,
+              "softmax": 206.54424855456455,
+              "l2": 552.8285096027754,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 923.0519717232487,
+            "attention_us": 899.8112982436553,
+            "mapping_us": 23.24067347959339,
+            "cluster_count": 74,
+            "tensor_flops": 1278893621248,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 581.0616756076209,
+              "softmax": 206.54424855456455,
+              "l2": 552.8285096027754,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 2841.1607319548957,
+            "attention_us": 2754.5070006988403,
+            "mapping_us": 86.65373125605534,
+            "cluster_count": 40,
+            "tensor_flops": 1278893621248,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 2178.981283528579,
+              "softmax": 469.4187467149194,
+              "l2": 886.9733406443287,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.078007326771345
+          },
+          "cap_sustained_rate": {
+            "total_us": 2841.1607319548957,
+            "attention_us": 2754.5070006988403,
+            "mapping_us": 86.65373125605534,
+            "cluster_count": 40,
+            "tensor_flops": 1278893621248,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 2178.981283528579,
+              "softmax": 469.4187467149194,
+              "l2": 886.9733406443287,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.078007326771345
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 5203.850337908336,
+            "attention_us": 4953.272231843164,
+            "mapping_us": 250.57810606517123,
+            "cluster_count": 40,
+            "tensor_flops": 1278893621248,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 4357.962567057158,
+              "softmax": 469.4187467149194,
+              "l2": 886.9733406443287,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 5.637656922170104
+          },
+          "cap_sustained_rate": {
+            "total_us": 5203.850337908336,
+            "attention_us": 4953.272231843164,
+            "mapping_us": 250.57810606517123,
+            "cluster_count": 40,
+            "tensor_flops": 1278893621248,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 4357.962567057158,
+              "softmax": 469.4187467149194,
+              "l2": 886.9733406443287,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 5.637656922170104
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        2471
+      ],
+      "ids_sha256": "051122c0ddd38a8c802d87b623c96914a78edb3bbd11ca20b520b6ff2375bac5",
+      "page_table_sha256": "9cbbc1d6391927e14a7fbf55cc188e4d9908affc23fcce111267b31bccffffa2",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 1188.6125502320374,
+        "attention_us": 1161.6766387699581,
+        "mapping_us": 26.935911462079364,
+        "cluster_count": 74,
+        "tensor_flops": 1723825389568,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 783.2151577547862,
+          "softmax": 278.40174805169227,
+          "l2": 756.6636930846428,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 1188.6125502320374,
+            "attention_us": 1161.6766387699581,
+            "mapping_us": 26.935911462079364,
+            "cluster_count": 74,
+            "tensor_flops": 1723825389568,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 783.2151577547862,
+              "softmax": 278.40174805169227,
+              "l2": 756.6636930846428,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 1188.6125502320374,
+            "attention_us": 1161.6766387699581,
+            "mapping_us": 26.935911462079364,
+            "cluster_count": 74,
+            "tensor_flops": 1723825389568,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 783.2151577547862,
+              "softmax": 278.40174805169227,
+              "l2": 756.6636930846428,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 3714.8295351822326,
+            "attention_us": 3612.593475084369,
+            "mapping_us": 102.23606009786366,
+            "cluster_count": 40,
+            "tensor_flops": 1723825389568,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 2937.0568415804487,
+              "softmax": 632.7312455720279,
+              "l2": 1214.0121429008718,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.1253494121840077
+          },
+          "cap_sustained_rate": {
+            "total_us": 3714.8295351822326,
+            "attention_us": 3612.593475084369,
+            "mapping_us": 102.23606009786366,
+            "cluster_count": 40,
+            "tensor_flops": 1723825389568,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 2937.0568415804487,
+              "softmax": 632.7312455720279,
+              "l2": 1214.0121429008718,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.1253494121840077
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 6862.624627993761,
+            "attention_us": 6565.735759452773,
+            "mapping_us": 296.8888685409883,
+            "cluster_count": 40,
+            "tensor_flops": 1723825389568,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 5874.113683160897,
+              "softmax": 632.7312455720279,
+              "l2": 1214.0121429008718,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 5.7736430821414935
+          },
+          "cap_sustained_rate": {
+            "total_us": 6862.624627993761,
+            "attention_us": 6565.735759452773,
+            "mapping_us": 296.8888685409883,
+            "cluster_count": 40,
+            "tensor_flops": 1723825389568,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 5874.113683160897,
+              "softmax": 632.7312455720279,
+              "l2": 1214.0121429008718,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 5.7736430821414935
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        2861
+      ],
+      "ids_sha256": "13359d4dc3ad09da6b61ecc19fdfb33d457dd35b403b36a204356a94fd72191b",
+      "page_table_sha256": "d6f83db360d6783d8f1ba2dfef0f700990b4ca6320b48cbc583d923b9ac8a8c6",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 1455.0687625296923,
+        "attention_us": 1424.437613085127,
+        "mapping_us": 30.631149444565338,
+        "cluster_count": 74,
+        "tensor_flops": 2168757157888,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 985.3686399019514,
+          "softmax": 350.25924754882,
+          "l2": 960.49887656651,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 1455.0687625296923,
+            "attention_us": 1424.437613085127,
+            "mapping_us": 30.631149444565338,
+            "cluster_count": 74,
+            "tensor_flops": 2168757157888,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 985.3686399019514,
+              "softmax": 350.25924754882,
+              "l2": 960.49887656651,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 1455.0687625296923,
+            "attention_us": 1424.437613085127,
+            "mapping_us": 30.631149444565338,
+            "cluster_count": 74,
+            "tensor_flops": 2168757157888,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 985.3686399019514,
+              "softmax": 350.25924754882,
+              "l2": 960.49887656651,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 4596.501659510465,
+            "attention_us": 4478.683270570793,
+            "mapping_us": 117.81838893967199,
+            "cluster_count": 40,
+            "tensor_flops": 2168757157888,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 3695.132399632318,
+              "softmax": 796.0437444291363,
+              "l2": 1541.050945157415,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.158958379066067
+          },
+          "cap_sustained_rate": {
+            "total_us": 4596.501659510465,
+            "attention_us": 4478.683270570793,
+            "mapping_us": 117.81838893967199,
+            "cluster_count": 40,
+            "tensor_flops": 2168757157888,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 3695.132399632318,
+              "softmax": 796.0437444291363,
+              "l2": 1541.050945157415,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.158958379066067
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 8535.702912731243,
+            "attention_us": 8192.503281714438,
+            "mapping_us": 343.19963101680537,
+            "cluster_count": 40,
+            "tensor_flops": 2168757157888,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 7390.264799264636,
+              "softmax": 796.0437444291363,
+              "l2": 1541.050945157415,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 5.866185250167559
+          },
+          "cap_sustained_rate": {
+            "total_us": 8535.702912731243,
+            "attention_us": 8192.503281714438,
+            "mapping_us": 343.19963101680537,
+            "cluster_count": 40,
+            "tensor_flops": 2168757157888,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 7390.264799264636,
+              "softmax": 796.0437444291363,
+              "l2": 1541.050945157415,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 5.866185250167559
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        3111
+      ],
+      "ids_sha256": "4da25cf3afa5ff68e65d89a2d899866d15a98ea759cde71c521d10cdda3c7d86",
+      "page_table_sha256": "14398ae9fc1d3387fe2afb317d31c56f16fa7c0c2dbaafb4995f07b49aa1b5c0",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 1624.9628306854777,
+        "attention_us": 1591.962938944447,
+        "mapping_us": 32.99989174103071,
+        "cluster_count": 74,
+        "tensor_flops": 2453969829888,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 1114.9542053809034,
+          "softmax": 396.32174722646596,
+          "l2": 1091.1624557215532,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 1624.9628306854777,
+            "attention_us": 1591.962938944447,
+            "mapping_us": 32.99989174103071,
+            "cluster_count": 74,
+            "tensor_flops": 2453969829888,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 1114.9542053809034,
+              "softmax": 396.32174722646596,
+              "l2": 1091.1624557215532,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 1624.9628306854777,
+            "attention_us": 1591.962938944447,
+            "mapping_us": 32.99989174103071,
+            "cluster_count": 74,
+            "tensor_flops": 2453969829888,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 1114.9542053809034,
+              "softmax": 396.32174722646596,
+              "l2": 1091.1624557215532,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 5160.53436990844,
+            "attention_us": 5032.727308634275,
+            "mapping_us": 127.80706127416451,
+            "cluster_count": 40,
+            "tensor_flops": 2453969829888,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 4181.078270178388,
+              "softmax": 900.7312436965136,
+              "l2": 1750.6912030141737,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.1757860995082017
+          },
+          "cap_sustained_rate": {
+            "total_us": 5160.53436990844,
+            "attention_us": 5032.727308634275,
+            "mapping_us": 127.80706127416451,
+            "cluster_count": 40,
+            "tensor_flops": 2453969829888,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 4181.078270178388,
+              "softmax": 900.7312436965136,
+              "l2": 1750.6912030141737,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.1757860995082017
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 9602.72602741418,
+            "attention_us": 9229.840010194928,
+            "mapping_us": 372.8860172192522,
+            "cluster_count": 40,
+            "tensor_flops": 2453969829888,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 8362.156540356777,
+              "softmax": 900.7312436965136,
+              "l2": 1750.6912030141737,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 5.909505033640276
+          },
+          "cap_sustained_rate": {
+            "total_us": 9602.72602741418,
+            "attention_us": 9229.840010194928,
+            "mapping_us": 372.8860172192522,
+            "cluster_count": 40,
+            "tensor_flops": 2453969829888,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 8362.156540356777,
+              "softmax": 900.7312436965136,
+              "l2": 1750.6912030141737,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 5.909505033640276
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        3601
+      ],
+      "ids_sha256": "0a14a78b21059ec9f6e04bdba1cc0440da336bcecf16f67163a5c89bc98d6a66",
+      "page_table_sha256": "a2d1125cdc9dfcc1cd8a548f7851ba31f9d00eed966e846ea6abab8507fcbc58",
+      "boundary": "prepared_core",
+      "b200": {
+        "total_us": 1960.2706351718246,
+        "attention_us": 1922.6280085297217,
+        "mapping_us": 37.64262664210283,
+        "cluster_count": 74,
+        "tensor_flops": 3012986667008,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 1368.9419137196494,
+          "softmax": 486.60424659465207,
+          "l2": 1347.2630708654378,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 1960.2706351718246,
+            "attention_us": 1922.6280085297217,
+            "mapping_us": 37.64262664210283,
+            "cluster_count": 74,
+            "tensor_flops": 3012986667008,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 1368.9419137196494,
+              "softmax": 486.60424659465207,
+              "l2": 1347.2630708654378,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 1960.2706351718246,
+            "attention_us": 1922.6280085297217,
+            "mapping_us": 37.64262664210283,
+            "cluster_count": 74,
+            "tensor_flops": 3012986667008,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 1368.9419137196494,
+              "softmax": 486.60424659465207,
+              "l2": 1347.2630708654378,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 6274.585845131446,
+            "attention_us": 6127.200986081676,
+            "mapping_us": 147.38485904976986,
+            "cluster_count": 40,
+            "tensor_flops": 3012986667008,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 5133.532176448685,
+              "softmax": 1105.918742260573,
+              "l2": 2161.5861084134203,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.200877334257194
+          },
+          "cap_sustained_rate": {
+            "total_us": 6274.585845131446,
+            "attention_us": 6127.200986081676,
+            "mapping_us": 147.38485904976986,
+            "cluster_count": 40,
+            "tensor_flops": 3012986667008,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 5133.532176448685,
+              "softmax": 1105.918742260573,
+              "l2": 2161.5861084134203,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.200877334257194
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 11711.588444322395,
+            "attention_us": 11280.517110146347,
+            "mapping_us": 431.071334176048,
+            "cluster_count": 40,
+            "tensor_flops": 3012986667008,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 10267.06435289737,
+              "softmax": 1105.918742260573,
+              "l2": 2161.5861084134203,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 5.974475276111981
+          },
+          "cap_sustained_rate": {
+            "total_us": 11711.588444322395,
+            "attention_us": 11280.517110146347,
+            "mapping_us": 431.071334176048,
+            "cluster_count": 40,
+            "tensor_flops": 3012986667008,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 10267.06435289737,
+              "softmax": 1105.918742260573,
+              "l2": 2161.5861084134203,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 5.974475276111981
+          }
+        }
+      }
+    },
+    {
+      "case": "layout-74-1968-shared-ordered",
+      "boundary": "fused_only",
+      "b200": {
+        "total_us": 27.62168420757404,
+        "attention_us": 27.62168420757404,
+        "mapping_us": 0.0,
+        "cluster_count": 74,
+        "tensor_flops": 42211475456,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 19.178663690884903,
+          "softmax": 6.817249952291604,
+          "l2": 18.58557792658996,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 27.62168420757404,
+            "attention_us": 27.62168420757404,
+            "mapping_us": 0.0,
+            "cluster_count": 74,
+            "tensor_flops": 42211475456,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 19.178663690884903,
+              "softmax": 6.817249952291604,
+              "l2": 18.58557792658996,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 27.62168420757404,
+            "attention_us": 27.62168420757404,
+            "mapping_us": 0.0,
+            "cluster_count": 74,
+            "tensor_flops": 42211475456,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 19.178663690884903,
+              "softmax": 6.817249952291604,
+              "l2": 18.58557792658996,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 90.9224285540283,
+            "attention_us": 90.9224285540283,
+            "mapping_us": 0.0,
+            "cluster_count": 40,
+            "tensor_flops": 42211475456,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 71.91998884081839,
+              "softmax": 15.493749891571827,
+              "l2": 29.819214919284676,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.291704729905528
+          },
+          "cap_sustained_rate": {
+            "total_us": 90.9224285540283,
+            "attention_us": 90.9224285540283,
+            "mapping_us": 0.0,
+            "cluster_count": 40,
+            "tensor_flops": 42211475456,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 71.91998884081839,
+              "softmax": 15.493749891571827,
+              "l2": 29.819214919284676,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 3.291704729905528
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 168.43691830838796,
+            "attention_us": 168.43691830838796,
+            "mapping_us": 0.0,
+            "cluster_count": 40,
+            "tensor_flops": 42211475456,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 143.83997768163678,
+              "softmax": 15.493749891571827,
+              "l2": 29.819214919284676,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 6.097995945598476
+          },
+          "cap_sustained_rate": {
+            "total_us": 168.43691830838796,
+            "attention_us": 168.43691830838796,
+            "mapping_us": 0.0,
+            "cluster_count": 40,
+            "tensor_flops": 42211475456,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 143.83997768163678,
+              "softmax": 15.493749891571827,
+              "l2": 29.819214919284676,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 6.097995945598476
+          }
+        }
+      }
+    },
+    {
+      "case": "layout-74-1968-private-ordered",
+      "boundary": "fused_only",
+      "b200": {
+        "total_us": 44.784168822554484,
+        "attention_us": 44.784168822554484,
+        "mapping_us": 0.0,
+        "cluster_count": 74,
+        "tensor_flops": 42211475456,
+        "hbm_kv_read_bytes": 145459583.9999949,
+        "resource_bounds_us": {
+          "tensor": 19.178663690884903,
+          "softmax": 6.817249952291604,
+          "l2": 18.58557792658996,
+          "hbm": 20.787539218817404
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 44.626743888259405,
+            "attention_us": 44.626743888259405,
+            "mapping_us": 0.0,
+            "cluster_count": 74,
+            "tensor_flops": 42211475456,
+            "hbm_kv_read_bytes": 145459583.9999949,
+            "resource_bounds_us": {
+              "tensor": 19.178663690884903,
+              "softmax": 6.817249952291604,
+              "l2": 18.58557792658996,
+              "hbm": 20.653426062566968
+            },
+            "ratio_to_b200": 0.9964848083947068
+          },
+          "cap_sustained_rate": {
+            "total_us": 44.784168822554484,
+            "attention_us": 44.784168822554484,
+            "mapping_us": 0.0,
+            "cluster_count": 74,
+            "tensor_flops": 42211475456,
+            "hbm_kv_read_bytes": 145459583.9999949,
+            "resource_bounds_us": {
+              "tensor": 19.178663690884903,
+              "softmax": 6.817249952291604,
+              "l2": 18.58557792658996,
+              "hbm": 20.787539218817404
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 160.01831658719053,
+            "attention_us": 160.01831658719053,
+            "mapping_us": 0.0,
+            "cluster_count": 40,
+            "tensor_flops": 42211475456,
+            "hbm_kv_read_bytes": 156481919.99999875,
+            "resource_bounds_us": {
+              "tensor": 71.91998884081839,
+              "softmax": 15.493749891571827,
+              "l2": 29.819214919284676,
+              "hbm": 137.797574786057
+            },
+            "ratio_to_b200": 3.57310006625826
+          },
+          "cap_sustained_rate": {
+            "total_us": 126.37102587746345,
+            "attention_us": 126.37102587746345,
+            "mapping_us": 0.0,
+            "cluster_count": 40,
+            "tensor_flops": 42211475456,
+            "hbm_kv_read_bytes": 156481919.99999875,
+            "resource_bounds_us": {
+              "tensor": 71.91998884081839,
+              "softmax": 15.493749891571827,
+              "l2": 29.819214919284676,
+              "hbm": 94.30068740602825
+            },
+            "ratio_to_b200": 2.821778972345685
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 435.82327647150686,
+            "attention_us": 435.82327647150686,
+            "mapping_us": 0.0,
+            "cluster_count": 40,
+            "tensor_flops": 42211475456,
+            "hbm_kv_read_bytes": 156481919.99999875,
+            "resource_bounds_us": {
+              "tensor": 143.83997768163678,
+              "softmax": 15.493749891571827,
+              "l2": 29.819214919284676,
+              "hbm": 409.5351099598634
+            },
+            "ratio_to_b200": 9.731637047867121
+          },
+          "cap_sustained_rate": {
+            "total_us": 308.0891213323267,
+            "attention_us": 308.0891213323267,
+            "mapping_us": 0.0,
+            "cluster_count": 40,
+            "tensor_flops": 42211475456,
+            "hbm_kv_read_bytes": 156481919.99999875,
+            "resource_bounds_us": {
+              "tensor": 143.83997768163678,
+              "softmax": 15.493749891571827,
+              "l2": 29.819214919284676,
+              "hbm": 280.26213412012953
+            },
+            "ratio_to_b200": 6.879420327148395
+          }
+        }
+      }
+    },
+    {
+      "case": "layout-150-1968-shared-ordered",
+      "boundary": "fused_only",
+      "b200": {
+        "total_us": 78.1179500999404,
+        "attention_us": 78.1179500999404,
+        "mapping_us": 0.0,
+        "cluster_count": 74,
+        "tensor_flops": 85563801600,
+        "hbm_kv_read_bytes": 0.0,
+        "resource_bounds_us": {
+          "tensor": 38.87566964368561,
+          "softmax": 13.818749903293792,
+          "l2": 37.67346877011478,
+          "hbm": 0.0
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 78.1179500999404,
+            "attention_us": 78.1179500999404,
+            "mapping_us": 0.0,
+            "cluster_count": 74,
+            "tensor_flops": 85563801600,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 38.87566964368561,
+              "softmax": 13.818749903293792,
+              "l2": 37.67346877011478,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          },
+          "cap_sustained_rate": {
+            "total_us": 78.1179500999404,
+            "attention_us": 78.1179500999404,
+            "mapping_us": 0.0,
+            "cluster_count": 74,
+            "tensor_flops": 85563801600,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 38.87566964368561,
+              "softmax": 13.818749903293792,
+              "l2": 37.67346877011478,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 180.32179365318424,
+            "attention_us": 180.32179365318424,
+            "mapping_us": 0.0,
+            "cluster_count": 40,
+            "tensor_flops": 85563801600,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 145.78376116382108,
+              "softmax": 31.406249780213166,
+              "l2": 60.44435456611759,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.308327259259736
+          },
+          "cap_sustained_rate": {
+            "total_us": 180.32179365318424,
+            "attention_us": 180.32179365318424,
+            "mapping_us": 0.0,
+            "cluster_count": 40,
+            "tensor_flops": 85563801600,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 145.78376116382108,
+              "softmax": 31.406249780213166,
+              "l2": 60.44435456611759,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 2.308327259259736
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 335.24717507290416,
+            "attention_us": 335.24717507290416,
+            "mapping_us": 0.0,
+            "cluster_count": 40,
+            "tensor_flops": 85563801600,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 291.56752232764217,
+              "softmax": 31.406249780213166,
+              "l2": 60.44435456611759,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 4.291551105014978
+          },
+          "cap_sustained_rate": {
+            "total_us": 335.24717507290416,
+            "attention_us": 335.24717507290416,
+            "mapping_us": 0.0,
+            "cluster_count": 40,
+            "tensor_flops": 85563801600,
+            "hbm_kv_read_bytes": 0.0,
+            "resource_bounds_us": {
+              "tensor": 291.56752232764217,
+              "softmax": 31.406249780213166,
+              "l2": 60.44435456611759,
+              "hbm": 0.0
+            },
+            "ratio_to_b200": 4.291551105014978
+          }
+        }
+      }
+    },
+    {
+      "case": "layout-150-1968-private-shuffled",
+      "boundary": "fused_only",
+      "b200": {
+        "total_us": 123.09361331086096,
+        "attention_us": 123.09361331086096,
+        "mapping_us": 0.0,
+        "cluster_count": 74,
+        "tensor_flops": 85563801600,
+        "hbm_kv_read_bytes": 317761919.9999928,
+        "resource_bounds_us": {
+          "tensor": 38.87566964368561,
+          "softmax": 13.818749903293792,
+          "l2": 37.67346877011478,
+          "hbm": 45.411159530380615
+        }
+      },
+      "target_scenarios": {
+        "b300": {
+          "preserve_efficiency": {
+            "total_us": 122.84145304976879,
+            "attention_us": 122.84145304976879,
+            "mapping_us": 0.0,
+            "cluster_count": 74,
+            "tensor_flops": 85563801600,
+            "hbm_kv_read_bytes": 317761919.9999928,
+            "resource_bounds_us": {
+              "tensor": 38.87566964368561,
+              "softmax": 13.818749903293792,
+              "l2": 37.67346877011478,
+              "hbm": 45.11818430760397
+            },
+            "ratio_to_b200": 0.9979514756752216
+          },
+          "cap_sustained_rate": {
+            "total_us": 123.09361331086096,
+            "attention_us": 123.09361331086096,
+            "mapping_us": 0.0,
+            "cluster_count": 74,
+            "tensor_flops": 85563801600,
+            "hbm_kv_read_bytes": 317761919.9999928,
+            "resource_bounds_us": {
+              "tensor": 38.87566964368561,
+              "softmax": 13.818749903293792,
+              "l2": 37.67346877011478,
+              "hbm": 45.411159530380615
+            },
+            "ratio_to_b200": 1.0
+          }
+        },
+        "dv100p": {
+          "preserve_efficiency": {
+            "total_us": 342.5119519419499,
+            "attention_us": 342.5119519419499,
+            "mapping_us": 0.0,
+            "cluster_count": 40,
+            "tensor_flops": 85563801600,
+            "hbm_kv_read_bytes": 328784255.9999917,
+            "resource_bounds_us": {
+              "tensor": 145.78376116382108,
+              "softmax": 31.406249780213166,
+              "l2": 60.44435456611759,
+              "hbm": 289.5265670605098
+            },
+            "ratio_to_b200": 2.7825322754720774
+          },
+          "cap_sustained_rate": {
+            "total_us": 275.45814524908104,
+            "attention_us": 275.45814524908104,
+            "mapping_us": 0.0,
+            "cluster_count": 40,
+            "tensor_flops": 85563801600,
+            "hbm_kv_read_bytes": 328784255.9999917,
+            "resource_bounds_us": {
+              "tensor": 145.78376116382108,
+              "softmax": 31.406249780213166,
+              "l2": 60.44435456611759,
+              "hbm": 198.13523088852077
+            },
+            "ratio_to_b200": 2.237793967047163
+          }
+        },
+        "dv105": {
+          "preserve_efficiency": {
+            "total_us": 913.7985883504808,
+            "attention_us": 913.7985883504808,
+            "mapping_us": 0.0,
+            "cluster_count": 40,
+            "tensor_flops": 85563801600,
+            "hbm_kv_read_bytes": 328784255.9999917,
+            "resource_bounds_us": {
+              "tensor": 291.56752232764217,
+              "softmax": 31.406249780213166,
+              "l2": 60.44435456611759,
+              "hbm": 860.4744652547053
+            },
+            "ratio_to_b200": 7.4236068287537496
+          },
+          "cap_sustained_rate": {
+            "total_us": 644.5880622172397,
+            "attention_us": 644.5880622172397,
+            "mapping_us": 0.0,
+            "cluster_count": 40,
+            "tensor_flops": 85563801600,
+            "hbm_kv_read_bytes": 328784255.9999917,
+            "resource_bounds_us": {
+              "tensor": 291.56752232764217,
+              "softmax": 31.406249780213166,
+              "l2": 60.44435456611759,
+              "hbm": 588.8589381550113
+            },
+            "ratio_to_b200": 5.23656788422804
+          }
+        }
+      }
+    }
+  ],
+  "prepared_core_ratio_to_b200": {
+    "b300": {
+      "preserve_efficiency": {
+        "p50": 1.0,
+        "p90": 1.0,
+        "max": 1.0
+      },
+      "cap_sustained_rate": {
+        "p50": 1.0,
+        "p90": 1.0,
+        "max": 1.0
+      }
+    },
+    "dv100p": {
+      "preserve_efficiency": {
+        "p50": 2.3785681211888248,
+        "p90": 3.1573915551711482,
+        "max": 3.200877334257194
+      },
+      "cap_sustained_rate": {
+        "p50": 2.3785681211888248,
+        "p90": 3.1573915551711482,
+        "max": 3.200877334257194
+      }
+    },
+    "dv105": {
+      "preserve_efficiency": {
+        "p50": 3.778453255643158,
+        "p90": 5.864324647710634,
+        "max": 5.974475276111981
+      },
+      "cap_sustained_rate": {
+        "p50": 3.778453255643158,
+        "p90": 5.864324647710634,
+        "max": 5.974475276111981
+      }
+    }
+  },
+  "method": {
+    "tensor": "relative BF16 peak per SM",
+    "softmax": "relative total scalar rate",
+    "retained_l2": "same fraction of target capacity",
+    "l2_service": "source proxy at target CTA count",
+    "memory": "relative nominal bandwidth applied either to achieved efficiency or sustained cap",
+    "mapping": "same startup and rate limited by relative SM and nominal memory capacity per second",
+    "setup": "source launch and software issue proxies; tensor and K-copy parts rescaled",
+    "legality": "conditional on SM100 instructions, source-compatible SMEM/TMEM and two-CTA support"
+  },
+  "target_prepared_core_validation": "scenario only; no matched native target measurements",
+  "archive_module_reference": {
+    "id": "ec4e432918790a9f1d752ac4e3d136c04399669570acc679288e30c0ae3932a9",
+    "shape_count": 122,
+    "ratio_b300_to_b200": {
+      "p50": 0.9628217699696484,
+      "p90": 0.9882704911091336,
+      "max": 1.0597500428008904
+    },
+    "boundary": "whole attention module from hidden states"
+  },
+  "id": "69e01391b9db41f6740a0576a222f11ef20d0aa47511d5c2c4fe884b6bc67a96"
+}

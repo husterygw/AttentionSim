@@ -1,0 +1,2204 @@
+{
+  "device": "NVIDIA B200",
+  "uuid": "0e56c6a9-0edb-64d8-f57b-571fe4fca0dd",
+  "vllm": "0.32.0",
+  "torch": "2.13.0+cu130",
+  "protocol": "detached_selection_dispatch",
+  "collector": "799a4b43e592985d76a0d656fbd6c24ffdb35238c7f06ea94f3888335dca315a",
+  "rows": [
+    {
+      "shape": [
+        1,
+        2048
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "scan": [
+          3.8320000749081373,
+          3.936000168323517,
+          3.9840000681579113,
+          3.776000114157796,
+          3.8399999029934406,
+          4.0799998678267,
+          4.091999959200621
+        ],
+        "topk": [
+          2.176000038161874,
+          1.9519999623298645,
+          1.7960000550374389,
+          1.8520000157877803,
+          1.8479999853298068,
+          1.879999996162951,
+          1.803999999538064
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+          "launch": {
+            "grid": [
+              1,
+              16,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 156576,
+            "registers per thread": 47
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        1,
+        4095
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "scan": [
+          3.8399999029934406,
+          4.091999959200621,
+          3.871999913826585,
+          4.1519999504089355,
+          4.108000081032515,
+          4.1160001419484615,
+          3.8159999530762434
+        ],
+        "topk": [
+          3.584000049158931,
+          4.040000028908253,
+          4.0480000898242,
+          4.100000020116568,
+          4.172000102698803,
+          3.944000229239464,
+          4.135999828577042
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+          "launch": {
+            "grid": [
+              1,
+              16,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 156576,
+            "registers per thread": 47
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        1,
+        8191
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "scan": [
+          3.584000049158931,
+          3.9840000681579113,
+          4.279999993741512,
+          4.083999898284674,
+          3.8159999530762434,
+          4.104000050574541,
+          4.139999859035015
+        ],
+        "topk": [
+          4.863999783992767,
+          5.332000087946653,
+          5.291999783366919,
+          5.268000066280365,
+          5.247999913990498,
+          5.348000209778547,
+          5.268000066280365
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+          "launch": {
+            "grid": [
+              1,
+              16,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 156576,
+            "registers per thread": 47
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        1,
+        12287
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "scan": [
+          3.8399999029934406,
+          4.108000081032515,
+          4.019999876618385,
+          4.06000018119812,
+          4.0480000898242,
+          4.011999815702438,
+          3.936000168323517
+        ],
+        "topk": [
+          6.268000230193138,
+          6.816000211983919,
+          6.72800000756979,
+          6.676000077277422,
+          6.6999997943639755,
+          6.75999978557229,
+          6.463999859988689
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+          "launch": {
+            "grid": [
+              1,
+              16,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 156576,
+            "registers per thread": 47
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        1,
+        16381
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "scan": [
+          3.584000049158931,
+          4.172000102698803,
+          4.127999767661095,
+          4.06000018119812,
+          4.000000189989805,
+          4.083999898284674,
+          3.920000046491623
+        ],
+        "topk": [
+          7.424000184983015,
+          7.943999953567982,
+          7.972000166773796,
+          7.75599991902709,
+          7.8199999406933784,
+          7.772000040858984,
+          7.964000105857849
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+          "launch": {
+            "grid": [
+              1,
+              16,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 156576,
+            "registers per thread": 47
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        1,
+        16387
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "scan": [
+          3.584000049158931,
+          3.9320001378655434,
+          4.040000028908253,
+          4.044000059366226,
+          4.091999959200621,
+          4.164000041782856,
+          4.0480000898242
+        ],
+        "topk": [
+          10.495999827980995,
+          10.755999945104122,
+          10.77600009739399,
+          10.847999714314938,
+          10.743999853730202,
+          10.81200037151575,
+          10.747999884188175
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+          "launch": {
+            "grid": [
+              1,
+              16,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 156576,
+            "registers per thread": 47
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        1,
+        20481
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "scan": [
+          3.584000049158931,
+          4.155999980866909,
+          4.135999828577042,
+          4.040000028908253,
+          3.9840000681579113,
+          4.06000018119812,
+          4.083999898284674
+        ],
+        "topk": [
+          10.495999827980995,
+          11.127999983727932,
+          11.119999922811985,
+          10.979999788105488,
+          10.991999879479408,
+          10.983999818563461,
+          11.01600006222725
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+          "launch": {
+            "grid": [
+              1,
+              16,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 156576,
+            "registers per thread": 47
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        1,
+        32767
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "scan": [
+          3.843999933451414,
+          4.164000041782856,
+          4.027999937534332,
+          4.087999928742647,
+          4.131999798119068,
+          4.071999806910753,
+          4.06799977645278
+        ],
+        "topk": [
+          10.751999914646149,
+          11.048000305891037,
+          11.17200031876564,
+          11.140000075101852,
+          11.02800015360117,
+          11.18400041013956,
+          11.083999648690224
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+          "launch": {
+            "grid": [
+              1,
+              16,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 156576,
+            "registers per thread": 47
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        1,
+        65535
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "scan": [
+          4.356000106781721,
+          4.4639999978244305,
+          4.408000037074089,
+          4.424000158905983,
+          4.639999940991402,
+          4.528000019490719,
+          4.559999797493219
+        ],
+        "topk": [
+          11.264000087976456,
+          11.77200023084879,
+          11.591999791562557,
+          11.607999913394451,
+          11.528000235557556,
+          11.65200024843216,
+          11.744000017642975
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+          "launch": {
+            "grid": [
+              1,
+              16,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 156576,
+            "registers per thread": 47
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        16,
+        2048
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "scan": [
+          3.8399999029934406,
+          4.164000041782856,
+          4.087999928742647,
+          4.127999767661095,
+          4.015999846160412,
+          4.1519999504089355,
+          4.139999859035015
+        ],
+        "topk": [
+          2.047999994829297,
+          2.2720000706613064,
+          2.1279999054968357,
+          2.311999909579754,
+          2.3479999508708715,
+          2.148000057786703,
+          2.300000051036477
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+          "launch": {
+            "grid": [
+              16,
+              4,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 222016,
+            "registers per thread": 47
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        16,
+        8197
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "scan": [
+          5.119999870657921,
+          5.355999805033207,
+          5.375999957323074,
+          5.408000200986862,
+          5.396000109612942,
+          5.363999865949154,
+          5.288000218570232
+        ],
+        "topk": [
+          5.888000130653381,
+          6.380000151693821,
+          6.240000016987324,
+          6.215999834239483,
+          6.111999973654747,
+          6.155999843031168,
+          6.211999803781509
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+          "launch": {
+            "grid": [
+              16,
+              4,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 222016,
+            "registers per thread": 47
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        16,
+        12287
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "scan": [
+          5.779999773949385,
+          6.136000156402588,
+          5.967999808490276,
+          6.0720001347362995,
+          5.903999786823988,
+          6.043999921530485,
+          5.783999804407358
+        ],
+        "topk": [
+          6.6559999249875546,
+          6.936000194400549,
+          6.984000094234943,
+          7.063999772071838,
+          7.019999902695417,
+          7.108000107109547,
+          7.139999885112047
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+          "launch": {
+            "grid": [
+              16,
+              4,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 222016,
+            "registers per thread": 47
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        16,
+        16381
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "scan": [
+          6.395999807864428,
+          6.771999876946211,
+          6.579999811947346,
+          6.643999833613634,
+          6.744000129401684,
+          6.676000077277422,
+          6.583999842405319
+        ],
+        "topk": [
+          7.424000184983015,
+          7.9920003190636635,
+          7.935999892652035,
+          7.903999648988247,
+          7.935999892652035,
+          8.0960001796484,
+          8.019999600946903
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+          "launch": {
+            "grid": [
+              16,
+              4,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 222016,
+            "registers per thread": 47
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        16,
+        16387
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "scan": [
+          6.544000003486872,
+          6.736000068485737,
+          6.6999997943639755,
+          6.783999968320131,
+          6.6639999859035015,
+          6.748000159859657,
+          6.552000064402819
+        ],
+        "topk": [
+          10.239999741315842,
+          10.664000175893307,
+          10.743999853730202,
+          10.552000254392624,
+          10.676000267267227,
+          10.692000389099121,
+          10.755999945104122
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+          "launch": {
+            "grid": [
+              16,
+              4,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 222016,
+            "registers per thread": 47
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        16,
+        24577
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "scan": [
+          7.935999892652035,
+          8.124000392854214,
+          8.13599955290556,
+          8.043999783694744,
+          8.00000037997961,
+          8.03999975323677,
+          8.051999844610691
+        ],
+        "topk": [
+          11.008000001311302,
+          11.43999956548214,
+          11.367999948561192,
+          11.455999687314034,
+          11.371999979019165,
+          11.455999687314034,
+          11.40000019222498
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+          "launch": {
+            "grid": [
+              16,
+              4,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 222016,
+            "registers per thread": 47
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        64,
+        2048
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "scan": [
+          5.247999913990498,
+          5.280000157654285,
+          5.464000161737204,
+          5.452000070363283,
+          5.2280002273619175,
+          5.404000170528889,
+          5.235999822616577
+        ],
+        "topk": [
+          1.9039999460801482,
+          2.2479998879134655,
+          2.2120000794529915,
+          2.2040000185370445,
+          2.088000066578388,
+          2.1639999467879534,
+          2.1840000990778208
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+          "launch": {
+            "grid": [
+              64,
+              2,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 222000,
+            "registers per thread": 47
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        64,
+        8197
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "scan": [
+          9.731999598443508,
+          9.712000377476215,
+          9.863999672234058,
+          9.584000334143639,
+          9.531999938189983,
+          9.53999999910593,
+          9.67200007289648
+        ],
+        "topk": [
+          5.888000130653381,
+          6.1160000041127205,
+          6.256000138819218,
+          6.271999794989824,
+          6.219999864697456,
+          6.215999834239483,
+          6.312000099569559
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+          "launch": {
+            "grid": [
+              64,
+              2,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 222000,
+            "registers per thread": 47
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        64,
+        12287
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "scan": [
+          17.920000478625298,
+          18.052000552415848,
+          17.99199916422367,
+          17.820000648498535,
+          17.64800027012825,
+          17.475999891757965,
+          17.764000222086906
+        ],
+        "topk": [
+          6.912000011652708,
+          7.368000224232674,
+          7.348000071942806,
+          7.096000015735626,
+          7.23200011998415,
+          7.275999989360571,
+          7.203999906778336
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+          "launch": {
+            "grid": [
+              64,
+              2,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 222000,
+            "registers per thread": 47
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        64,
+        16381
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "scan": [
+          26.11199952661991,
+          26.58800035715103,
+          26.499999687075615,
+          26.35600045323372,
+          26.528000831604004,
+          26.24399960041046,
+          26.27599984407425
+        ],
+        "topk": [
+          8.191999979317188,
+          8.376000449061394,
+          8.368000388145447,
+          8.452000096440315,
+          8.328000083565712,
+          8.29199980944395,
+          8.364000357687473
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+          "launch": {
+            "grid": [
+              64,
+              2,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 222000,
+            "registers per thread": 47
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        64,
+        16387
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "scan": [
+          26.367999613285065,
+          27.011999860405922,
+          27.108000591397285,
+          26.6759991645813,
+          26.412000879645348,
+          27.011999860405922,
+          26.48399956524372
+        ],
+        "topk": [
+          11.776000261306763,
+          12.244000099599361,
+          12.16800045222044,
+          12.244000099599361,
+          12.264000251889229,
+          12.211999855935574,
+          12.2079998254776
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+          "launch": {
+            "grid": [
+              64,
+              2,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 222000,
+            "registers per thread": 47
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        64,
+        24577
+      ],
+      "route": "cooperative",
+      "samples_us": {
+        "scan": [
+          36.86400130391121,
+          37.140000611543655,
+          37.23200038075447,
+          36.89999878406525,
+          37.036001682281494,
+          37.23200038075447,
+          36.931999027729034
+        ],
+        "topk": [
+          13.311999849975109,
+          13.543999753892422,
+          13.752000406384468,
+          13.651999644935131,
+          13.752000406384468,
+          13.736000284552574,
+          13.57599999755621
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+          "launch": {
+            "grid": [
+              64,
+              2,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 222000,
+            "registers per thread": 47
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        65,
+        2048
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "scan": [
+          4.991999827325344,
+          5.288000218570232,
+          5.412000231444836,
+          5.324000027030706,
+          5.251999944448471,
+          5.20800007507205,
+          5.419999826699495
+        ],
+        "topk": [
+          2.047999994829297,
+          2.2120000794529915,
+          2.41199997253716,
+          2.1720000077039003,
+          2.2360000293701887,
+          2.2279999684542418,
+          2.9959999956190586
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+          "launch": {
+            "grid": [
+              65,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 142848,
+            "registers per thread": 64
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        65,
+        8197
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "scan": [
+          9.472000412642956,
+          9.623999707400799,
+          9.643999859690666,
+          9.631999768316746,
+          9.639999829232693,
+          9.627999737858772,
+          10.052000172436237
+        ],
+        "topk": [
+          6.399999838322401,
+          6.84799998998642,
+          6.6200001165270805,
+          6.827999837696552,
+          6.572000216692686,
+          6.771999876946211,
+          6.72800000756979
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+          "launch": {
+            "grid": [
+              65,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 142848,
+            "registers per thread": 64
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        65,
+        12287
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "scan": [
+          18.94400082528591,
+          19.287999719381332,
+          18.991999328136444,
+          18.8400000333786,
+          18.831999972462654,
+          19.088000059127808,
+          18.883999437093735
+        ],
+        "topk": [
+          7.168000098317862,
+          7.431999780237675,
+          7.619999814778566,
+          7.600000128149986,
+          7.519999984651804,
+          7.588000036776066,
+          7.62399984523654
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+          "launch": {
+            "grid": [
+              65,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 142848,
+            "registers per thread": 64
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        65,
+        16381
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "scan": [
+          26.87999978661537,
+          27.01600082218647,
+          27.04799920320511,
+          27.06800028681755,
+          26.739999651908875,
+          26.944000273942947,
+          26.9399993121624
+        ],
+        "topk": [
+          11.008000001311302,
+          11.443999595940113,
+          11.308000423014164,
+          11.455999687314034,
+          11.231999844312668,
+          11.327999643981457,
+          11.191999539732933
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+          "launch": {
+            "grid": [
+              65,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 142848,
+            "registers per thread": 64
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        65,
+        16387
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "scan": [
+          26.623999699950218,
+          27.07199938595295,
+          26.96800045669079,
+          27.01999992132187,
+          26.871999725699425,
+          27.540000155568123,
+          27.01999992132187
+        ],
+        "topk": [
+          11.008000001311302,
+          11.168000288307667,
+          11.144000105559826,
+          11.136000044643879,
+          11.111999861896038,
+          11.191999539732933,
+          11.22399978339672
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+          "launch": {
+            "grid": [
+              65,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 142848,
+            "registers per thread": 64
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        65,
+        24577
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "scan": [
+          37.63199970126152,
+          37.65999898314476,
+          37.8279983997345,
+          37.53599897027016,
+          37.53599897027016,
+          37.56000101566315,
+          37.73599863052368
+        ],
+        "topk": [
+          13.311999849975109,
+          13.783999718725681,
+          14.196000061929226,
+          13.667999766767025,
+          13.72000016272068,
+          13.704000040888786,
+          13.736000284552574
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+          "launch": {
+            "grid": [
+              65,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 142848,
+            "registers per thread": 64
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        65,
+        32767
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "scan": [
+          48.38399961590767,
+          48.49199950695038,
+          48.62400144338608,
+          49.79600012302399,
+          48.4360009431839,
+          48.40800166130066,
+          48.41199889779091
+        ],
+        "topk": [
+          15.359999611973763,
+          15.572000294923782,
+          15.599999576807022,
+          15.48799965530634,
+          15.544000081717968,
+          15.607999637722969,
+          15.560000203549862
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+          "launch": {
+            "grid": [
+              65,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 142848,
+            "registers per thread": 64
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        65,
+        32771
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "scan": [
+          48.38399961590767,
+          48.659998923540115,
+          48.576001077890396,
+          48.847999423742294,
+          48.43999817967415,
+          48.551999032497406,
+          48.792000859975815
+        ],
+        "topk": [
+          20.735999569296837,
+          20.91600000858307,
+          21.104000508785248,
+          20.932000130414963,
+          21.188000217080116,
+          21.26000076532364,
+          20.904000848531723
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+          "launch": {
+            "grid": [
+              65,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 142848,
+            "registers per thread": 64
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        65,
+        49151
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "scan": [
+          69.49999928474426,
+          69.83999907970428,
+          69.65599954128265,
+          69.7920024394989,
+          69.91200149059296,
+          69.53199952840805,
+          69.77599859237671
+        ],
+        "topk": [
+          27.904000133275986,
+          28.200000524520874,
+          28.179999440908432,
+          28.356000781059265,
+          28.092000633478165,
+          27.984000742435455,
+          27.952000498771667
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+          "launch": {
+            "grid": [
+              65,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 142848,
+            "registers per thread": 64
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        65,
+        49155
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "scan": [
+          69.50400024652481,
+          69.83199715614319,
+          69.76799666881561,
+          69.63200122117996,
+          69.85600292682648,
+          69.33999806642532,
+          69.71599906682968
+        ],
+        "topk": [
+          26.87999978661537,
+          27.28400006890297,
+          27.351999655365944,
+          27.316000312566757,
+          27.28400006890297,
+          27.324000373482704,
+          27.351999655365944
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+          "launch": {
+            "grid": [
+              65,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 142848,
+            "registers per thread": 64
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        65,
+        57343
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "scan": [
+          80.25600016117096,
+          80.3920030593872,
+          80.30799776315689,
+          80.00800013542175,
+          80.29600232839584,
+          80.4160013794899,
+          80.27999848127365
+        ],
+        "topk": [
+          30.46399913728237,
+          30.73200024664402,
+          30.643999576568604,
+          30.667999759316444,
+          30.84399923682213,
+          30.904000625014305,
+          30.923999845981598
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+          "launch": {
+            "grid": [
+              65,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 142848,
+            "registers per thread": 64
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        65,
+        57347
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "scan": [
+          80.64000308513641,
+          80.55999875068665,
+          80.66800236701965,
+          80.60000091791153,
+          80.76799660921097,
+          81.07999712228775,
+          80.4160013794899
+        ],
+        "topk": [
+          29.69600073993206,
+          30.12000024318695,
+          30.163999646902084,
+          30.02000041306019,
+          30.215999111533165,
+          30.060000717639923,
+          30.347999185323715
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+          "launch": {
+            "grid": [
+              65,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 142848,
+            "registers per thread": 64
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        65,
+        65535
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "scan": [
+          90.62399715185165,
+          90.60800075531006,
+          90.7440036535263,
+          90.768001973629,
+          90.53999930620193,
+          90.54800122976303,
+          90.70000052452087
+        ],
+        "topk": [
+          32.00000151991844,
+          32.22399950027466,
+          32.78400003910065,
+          32.35600143671036,
+          32.21999853849411,
+          32.232001423835754,
+          32.40000084042549
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+          "launch": {
+            "grid": [
+              65,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 142848,
+            "registers per thread": 64
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        65,
+        65536
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "scan": [
+          90.6279981136322,
+          90.58400243520737,
+          91.04800224304199,
+          90.92400223016739,
+          90.96799790859222,
+          90.87199717760086,
+          90.7759964466095
+        ],
+        "topk": [
+          21.503999829292297,
+          21.800000220537186,
+          21.695999428629875,
+          21.70800045132637,
+          21.940000355243683,
+          21.92400023341179,
+          21.875999867916107
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::sampled_topk::sampled_topk_kernel<2048>(float const*, int const*, int*, long, int)",
+          "launch": {
+            "grid": [
+              65,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 142848,
+            "registers per thread": 63
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        96,
+        24577
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "scan": [
+          52.73599922657013,
+          52.960000932216644,
+          52.907999604940414,
+          53.37199941277504,
+          52.855998277664185,
+          52.95199900865555,
+          52.89199948310852
+        ],
+        "topk": [
+          13.307999819517136,
+          13.643999584019184,
+          13.451999984681606,
+          13.539999723434448,
+          13.555999845266342,
+          13.756000436842442,
+          13.492000289261341
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+          "launch": {
+            "grid": [
+              96,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 142848,
+            "registers per thread": 64
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        96,
+        32767
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "scan": [
+          68.2239979505539,
+          68.52000206708908,
+          68.23199987411499,
+          68.41199845075607,
+          68.3320015668869,
+          68.53999942541122,
+          68.3479979634285
+        ],
+        "topk": [
+          15.359999611973763,
+          15.879999846220016,
+          15.71200042963028,
+          15.84400050342083,
+          15.744000673294067,
+          15.799999237060547,
+          15.804000198841095
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+          "launch": {
+            "grid": [
+              96,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 142848,
+            "registers per thread": 64
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        96,
+        49155
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "scan": [
+          100.35599768161774,
+          100.00800341367722,
+          99.932000041008,
+          100.00400245189667,
+          100.00400245189667,
+          100.25200247764587,
+          99.99600052833557
+        ],
+        "topk": [
+          27.38800086081028,
+          27.83600054681301,
+          27.831999585032463,
+          27.49600075185299,
+          27.75599993765354,
+          27.712000533938408,
+          27.588000521063805
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+          "launch": {
+            "grid": [
+              96,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 142848,
+            "registers per thread": 64
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        96,
+        57347
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "scan": [
+          115.9679964184761,
+          116.05600267648697,
+          116.40399694442749,
+          116.13199859857559,
+          115.81999808549881,
+          116.28799885511398,
+          116.04399979114532
+        ],
+        "topk": [
+          29.69600073993206,
+          30.14400042593479,
+          30.112000182271004,
+          30.115999281406403,
+          30.023999512195587,
+          30.14799952507019,
+          30.12000024318695
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+          "launch": {
+            "grid": [
+              96,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 142848,
+            "registers per thread": 64
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        96,
+        65536
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "scan": [
+          131.32800161838531,
+          131.85599446296692,
+          131.25599920749664,
+          131.27200305461884,
+          131.73599541187286,
+          131.49599730968475,
+          131.3759982585907
+        ],
+        "topk": [
+          20.735999569296837,
+          21.136000752449036,
+          21.18000015616417,
+          21.14799991250038,
+          21.115999668836594,
+          21.196000277996063,
+          21.12800069153309
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::sampled_topk::sampled_topk_kernel<2048>(float const*, int const*, int*, long, int)",
+          "launch": {
+            "grid": [
+              96,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 142848,
+            "registers per thread": 63
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        112,
+        57347
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "scan": [
+          134.2719942331314,
+          134.60800051689148,
+          135.112002491951,
+          134.19599831104279,
+          134.58000123500824,
+          134.94400680065155,
+          134.60800051689148
+        ],
+        "topk": [
+          30.208000913262367,
+          30.392000451683998,
+          30.38400039076805,
+          30.41600063443184,
+          30.368000268936157,
+          30.33600002527237,
+          30.664000660181046
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+          "launch": {
+            "grid": [
+              112,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 142848,
+            "registers per thread": 64
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        112,
+        65533
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "scan": [
+          152.44799852371216,
+          153.31600606441498,
+          152.62800455093384,
+          152.7159959077835,
+          152.7079939842224,
+          152.73599326610565,
+          152.51600742340088
+        ],
+        "topk": [
+          32.255999743938446,
+          32.47600048780441,
+          32.444000244140625,
+          32.660000026226044,
+          32.600000500679016,
+          32.388001680374146,
+          32.607998698949814
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+          "launch": {
+            "grid": [
+              112,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 142848,
+            "registers per thread": 64
+          }
+        }
+      ]
+    },
+    {
+      "shape": [
+        112,
+        65536
+      ],
+      "route": "persistent",
+      "samples_us": {
+        "scan": [
+          152.96000242233276,
+          152.55999565124512,
+          152.79600024223328,
+          153.4319967031479,
+          153.24799716472626,
+          152.92400121688843,
+          153.09999883174896
+        ],
+        "topk": [
+          20.735999569296837,
+          21.183999255299568,
+          21.0999995470047,
+          21.115999668836594,
+          21.183999255299568,
+          21.20400033891201,
+          21.188000217080116
+        ]
+      },
+      "logits_stride": 65536,
+      "schedule_shape": [
+        149,
+        2
+      ],
+      "launch": [
+        {
+          "kernel": "void vllm::sampled_topk::sampled_topk_kernel<2048>(float const*, int const*, int*, long, int)",
+          "launch": {
+            "grid": [
+              112,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 142848,
+            "registers per thread": 63
+          }
+        }
+      ]
+    }
+  ],
+  "id": "9291981bc038f91c200c065361bac6d4ac8c217c39bdad8608760e019a27763b"
+}

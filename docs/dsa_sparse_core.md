@@ -9,7 +9,7 @@ attention-sim predict --backend vllm --problem configs/cases/dsa_sparse_core.jso
 ## 哪些工作进入计时
 
 1. **查页表。** 页长为 64。对逻辑 ID `i`，用 `page_table[i // 64] * 64 + i % 64` 得到 cache 中的物理行，保留原始顺序。每个请求的缓冲区有 2048 个槽，尾部 -1 表示无效。模型按 batch 估计原生映射的时间。
-2. **读取并计算。** 每个被选的物理行包含 576 个 BF16 元素。每头用 576 维 absorbed Q 和各行计算点积，以 192 的平方根作缩放，经 softmax 后对各行前 512 维求加权和。本机 vLLM 的 8、16 个 query head 走 FlashInfer，32、64、128 个头走 FlashMLA。32 头的原生实现会补齐到 64 头。模型使用各头数对应的 worker 微基准，将数据读取、QK、softmax 和 PV 的融合耗时加到映射耗时上。[CPU 预测](../attention_sim/paths/dsa_sparse_core.py) · [vLLM 实测入口](../benchmarks/vllm/dsa_sparse_core.py)
+2. **读取并计算。** 每个被选的物理行包含 576 个 BF16 元素。每头用 576 维 absorbed Q 和各行计算点积，以 192 的平方根作缩放，经 softmax 后对各行前 512 维求加权和。本机 vLLM 的 8、16 个 query head 走 FlashInfer，32、64、128 个头走 FlashMLA。32 头的原生实现会补齐到 64 头。模型使用各头数对应的 worker 微基准，将数据读取、QK、softmax 和 PV 的融合耗时加到映射耗时上。[CPU 预测](../attention_sim/paths/dsa/sparse_core.py) · [vLLM 实测入口](../benchmarks/vllm/dsa_sparse_core.py)
 3. **量化访问局部性。** 模型从物理行计算每请求涉及的页数、相邻行地址连续的比例、对数行间距和对数地址跨度，再用最接近的三个微基准点按距离插值，并在邻近 batch 和有效选择数之间插值。输入不需要指定“随机”或“聚集”。独立的 Triton gather 探针读取相同的 576 维行，按行输出 checksum，估计结果放在 `independent_gather_us`。融合 kernel 已完成这次读取，整段计时只相加 `index_mapping` 和 `fused_attention`。[原语采集](../microbench/dsa_sparse_core.py) · [固定参数生成](../harness/calibration/dsa_sparse_core.py)
 
 范围为单卡 B200、BF16 主 cache、已准备的 Q、每请求私有页，以及 batch 内相同的可见长度和有效选择数。B≤32 支持可见长度至 65536、选择数 1–2048。33≤B≤128 支持可见长度至 32768、选择数 2048。独立整段留出验证的有效选择数为 512 和 2048；基础组的其他选择数使用原语锚点与插值。返回的 `selected_payload_bytes` 为选中 KV 的逻辑字节数，实际 DRAM 读取另由计数器测量。完整 DSA 层还涉及投影、cache 写入、indexer 及输出变换。

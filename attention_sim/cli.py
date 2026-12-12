@@ -1,10 +1,14 @@
-from attention_sim.diagnostics.services import diagnose
 import argparse
 import json
 from pathlib import Path
-from attention_sim.problem import Problem
+
+from attention_sim import Options
+from attention_sim import predict as predict_resource
+from attention_sim.diagnostics.services import diagnose
 from attention_sim.hardware.loader import load
-from attention_sim.solvers.event_sim import predict
+from attention_sim.paths.sm100.fixed import requires_paged_simt
+from attention_sim.problem import Problem
+from attention_sim.solvers.event_sim import predict as predict_specialized
 
 
 def read(path):
@@ -19,13 +23,21 @@ def put(value, path=None):
         print(text, end="")
 
 
+def fixed_prediction(spec, profile, trace=False, solver="event", service_scale=None):
+    problem = Problem.parse(spec)
+    if profile is not None or requires_paged_simt(problem):
+        return predict_specialized(problem, load(profile), trace, solver=solver, service_scale=service_scale)
+    mode = "exact_fast" if solver == "fast" else "reference"
+    return predict_resource(spec, options=Options(trace=trace, solver=mode, service_scale=service_scale))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser("attention-sim")
     sub = parser.add_subparsers(dest="command", required=True)
     predict_cmd = sub.add_parser("predict")
     predict_cmd.add_argument("--problem", required=True)
     predict_cmd.add_argument("--profile")
-    predict_cmd.add_argument("--backend", choices=("fixed", "vllm"), default="fixed")
+    predict_cmd.add_argument("--backend", choices=("fixed", "vllm", "resource"), default="fixed")
     predict_cmd.add_argument("--runtime-profile", help="vLLM service profile (B200)")
     predict_cmd.add_argument(
         "--launch-sm-budget",
@@ -94,8 +106,6 @@ def main(argv=None):
                     raise ValueError(
                         "vLLM backend exposes stage services and a grid; event trace requires --backend fixed"
                     )
-                if spec.get("execution") != "vllm_worker":
-                    spec = {"layout": "paged", "page_size": 64, **spec}
                 result = runtime_predict(
                     spec,
                     args.profile,
@@ -112,14 +122,13 @@ def main(argv=None):
                     raise ValueError(
                         "runtime profile and launch budget require --backend vllm"
                     )
-                result = predict(
-                    Problem.parse(spec),
-                    load(args.profile),
-                    bool(args.trace),
-                    solver=args.solver,
-                )
+                if args.backend == "resource":
+                    solver = "exact_fast" if args.solver == "fast" else "reference"
+                    result = predict_resource(spec, hardware=args.profile, options=Options(trace=bool(args.trace), solver=solver))
+                else:
+                    result = fixed_prediction(spec, args.profile, bool(args.trace), args.solver)
             result["problem"] = spec
-            if spec.get("cache") == "cold" and result["status"] == "estimated":
+            if spec.get("cache") == "cold" and result["status"] == "estimated" and not result.get("engine"):
                 result["validation_scope"] = (
                     "experimental cold-cache estimate; large overprediction observed on B200"
                 )
@@ -137,20 +146,18 @@ def main(argv=None):
             result = read(args.result)
             report = diagnose(result)
             if args.sensitivity:
-                profile = load(args.profile)
-                if profile["id"] != result.get("profile_id") or not result.get(
-                    "route", ""
-                ).startswith("cutlass_"):
-                    raise ValueError(
-                        "sensitivity requires the original fixed CUTLASS profile and prediction"
-                    )
-                p = Problem.parse(result["problem"])
-                baseline = predict(p, profile)["latency_us"]
+                if not result.get("route", "").startswith("cutlass_"):
+                    raise ValueError("sensitivity requires a fixed CUTLASS prediction")
+                spec = result["problem"]
+                reference = fixed_prediction(spec, args.profile)
+                if reference.get("profile_id") != result.get("profile_id"):
+                    raise ValueError("sensitivity requires the original fixed profile")
+                baseline = reference["latency_us"]
                 if baseline != result["latency_us"]:
                     raise ValueError("prediction differs from current solver")
                 report["saved_us_if_service_10pct_shorter"] = {
                     service: baseline
-                    - predict(p, profile, service_scale={service: 0.9})["latency_us"]
+                    - fixed_prediction(spec, args.profile, service_scale={service: 0.9})["latency_us"]
                     for service in (
                         "setup",
                         "copy_mma_handoff",
@@ -207,6 +214,10 @@ def main(argv=None):
             from benchmarks.flashinfer.library import run
 
             run(args.suite, Path(args.raw) / "backend.json")
+    except ModuleNotFoundError as exc:
+        if exc.name not in ("harness", "benchmarks", "microbench"):
+            raise
+        parser.exit(2, "attention-sim: this development command requires the source checkout\n")
     except (ValueError, KeyError, OSError) as exc:
         parser.exit(2, f"attention-sim: {exc}\n")
 

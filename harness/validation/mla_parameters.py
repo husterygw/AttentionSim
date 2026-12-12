@@ -5,13 +5,7 @@ from copy import deepcopy
 from unittest.mock import patch
 
 from attention_sim.hardware.loader import read_profile
-from attention_sim.paths import (
-    mla,
-    mla_compact,
-    mla_fp8,
-    mla_module,
-    mla_projected,
-)
+from attention_sim.paths.mla import decode as mla, compact as mla_compact, fp8 as mla_fp8, module as mla_module, projected as mla_projected
 from attention_sim.runtime import predict
 from harness.native import persist
 from harness.validation.mla_confirmation import ROOT

@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 from attention_sim.runtime import predict
-from attention_sim.paths import dsa_prefill_core, mla_prefill
+from attention_sim.paths.dsa import prefill_core as dsa_prefill_core
+from attention_sim.paths.mla import prefill as mla_prefill
 from attention_sim.hardware.loader import read_profile
-from attention_sim.paths.dsa_prefill_indexer import service
 from harness.validation.dsa_prefill_core import problem
 
 
@@ -30,11 +30,9 @@ def test_causal_request_local_indices_and_pages():
     assert explicit["geometry"]["output_shape"] == [6, 128, 512]
     assert explicit["geometry"]["selected_pairs"] == 12
     s["requests"][1]["page_table"] = [17]
-    with pytest.raises(ValueError, match="private"):
-        predict(s)
+    assert "private" in predict(s)["reason"]
     s["requests"][1].pop("selected_ids")
-    with pytest.raises(ValueError, match="complete"):
-        predict(s)
+    assert "complete" in predict(s)["reason"]
 
 
 @pytest.mark.parametrize(
@@ -49,15 +47,14 @@ def test_causal_request_local_indices_and_pages():
 def test_invalid_selection(bad):
     s = problem(1, 3)
     s["requests"][0].update(page_table=[0], selected_ids=bad)
-    with pytest.raises(ValueError):
-        predict(s)
+    assert predict(s)["status"] == "unsupported"
 
 
 def test_sparse_selection_changes_latency_and_is_repeatable():
     n = 128
     p = problem(1, n)
     first = predict(p)
-    assert first["selection"] == "ordered_curve" and first == predict(p)
+    assert first["selection"] == "ordered_causal_suffix" and first == predict(p)
     assert first["geometry"]["near_slot_fraction"] is None
     rng = np.random.default_rng(459)
     p["requests"][0].update(
@@ -69,24 +66,15 @@ def test_sparse_selection_changes_latency_and_is_repeatable():
     assert second["latency_us"] != first["latency_us"]
 
 
-@pytest.mark.parametrize("n,group", [(256, "short"), (3072, "long")])
-def test_shape_only_uses_ordered_services_without_selection(monkeypatch, n, group):
+@pytest.mark.parametrize("n", [256, 3072])
+def test_sparse_core_does_not_call_curve_prediction(monkeypatch, n):
     def unexpected(*args):
-        pytest.fail("shape-only prediction requested an explicit selection")
+        pytest.fail("sparse prediction invoked the curve estimator")
 
-    monkeypatch.setattr(dsa_prefill_core, "access", unexpected)
-    profile = read_profile("dsa_prefill_core.json")
-    ordered = profile["workers"][group]["ordered"]
-    # Only the ordered timing curves are necessary for the default prediction.
-    profile["workers"][group] = {
-        "ordered": {k: v for k, v in ordered.items() if k != "locality"}
-    }
-    monkeypatch.setattr(dsa_prefill_core, "read_profile", lambda *args: profile)
+    monkeypatch.setattr(dsa_prefill_core, "predict", unexpected)
     result = predict(problem(2, n))
-    assert result["latency_us"] == service(ordered["linked"], 2, n)
-    assert result["service_us"] == {
-        stage: service(ordered[stage], 2, n) for stage in ("mapping", "attention")
-    }
+    assert result["profile_id"] == read_profile("dsa_resource.json")["id"]
+    assert result["latency_us"] == sum(result["service_us"].values())
 
 
 def test_resource_issued_work_and_scope():
@@ -101,7 +89,7 @@ def test_resource_issued_work_and_scope():
     assert result["geometry"]["selected_pairs"] == 4195328
     assert result["attention_resources"]["cluster_count"] == 74
     assert result["mapping_work"]["index_slots"] == 6291456
-    assert result["selection"] == "ordered_assumption"
+    assert result["selection"] == "ordered_causal_suffix"
     assert result["latency_us"] == sum(result["service_us"].values())
     assert predict(dict(problem(1, 4096), model="resource"))["status"] == "unsupported"
     with pytest.raises(ValueError):
@@ -155,8 +143,8 @@ def test_pipeline_calibration_and_critical_path():
     assert b["attention_us"] == pytest.approx(sum(b["critical_cluster_us"].values()))
     assert fused([256]*75, 256, base, profile)["attention_us"] > b["attention_us"]
     assert c["bottleneck"] == "undetermined"
-    assert predict(dict(problem(1, 127), model="resource"))["profile_id"] == read_profile("dsa_cluster_pipeline.json")["id"]
-    assert predict(problem(1, 127))["selection"] == "ordered_curve"
+    assert predict(dict(problem(1, 127), model="resource"))["profile_id"] == read_profile("dsa_resource.json")["id"]
+    assert predict(problem(1, 127))["selection"] == "ordered_causal_suffix"
 
 
 def test_resource_dispatch_accepts_pinned_reference_and_corrects_underfill():

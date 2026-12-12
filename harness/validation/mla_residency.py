@@ -1,7 +1,7 @@
 """Predeclare a fresh 128-head test and isolate launch budget and physical KV placement."""
 
 from attention_sim.hardware.loader import digest
-from attention_sim.paths.mla import shape_spec
+from attention_sim.paths.mla.decode import shape_spec
 from attention_sim.runtime import predict
 from harness.native import persist
 from harness.validation.mla_confirmation import ROOT

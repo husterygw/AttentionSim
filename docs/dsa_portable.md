@@ -14,7 +14,7 @@ result = predict(spec)
 print(result["latency_us"], result["scenario_us"], result["sensitivity_pct"])
 ```
 
-`target_spec` 接受 b200、b300、dv100p、dv105，或带 SKU 的物理参数覆盖，如 `{"sku":"dv105","sm":96}`。可覆盖的字段有 SM 数、L2 字节数、dense BF16 FLOP/s、标量 FLOP/s 和片外字节/s。省略目标时采用 B200。仅给 shape 使用有序、暖态回放假设。给每个请求补充 `selected_ids` 和 `page_table` 可计算不同物理 KV 行数和相邻访问比例。CPU 运行只读随包发布的冻结参数。[公开入口](../attention_sim/paths/dsa_prefill_core.py) · [模型](../attention_sim/microarch/dsa_portable.py)
+`target_spec` 接受 b200、b300、dv100p、dv105，或带 SKU 的物理参数覆盖，如 `{"sku":"dv105","sm":96}`。可覆盖的字段有 SM 数、L2 字节数、dense BF16 FLOP/s、标量 FLOP/s 和片外字节/s。省略目标时采用 B200。仅给 shape 使用有序、暖态回放假设。给每个请求补充 `selected_ids` 和 `page_table` 可计算不同物理 KV 行数和相邻访问比例。CPU 运行只读随包发布的冻结参数。[公开入口](../attention_sim/paths/dsa/prefill_core.py) · [模型](../attention_sim/microarch/dsa_portable.py)
 
 ## 计算、访存与并行度
 

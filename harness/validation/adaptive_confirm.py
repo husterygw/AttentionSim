@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from statistics import median
 import numpy as np
-from attention_sim.paths.delta import features
+from attention_sim.paths.delta.prepared import features
 from attention_sim.hardware.loader import read_profile
 from harness.calibration.adaptive import relative_design
 from harness.native import persist, sha

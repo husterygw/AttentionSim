@@ -1,18 +1,15 @@
 """CPU entry point for the local vLLM layer from prepared BF16 Q/K/V."""
 
-from attention_sim.problem import Problem
 from attention_sim.hardware.loader import (
     load,
-    read_profile,
-    paired_profile,
     page_profile,
+    paired_profile,
+    read_profile,
 )
+from attention_sim.microarch import decode_io, grouped_merge, page_pipeline, paired_split
 from attention_sim.paths import sm100 as bf16
 from attention_sim.paths.sm100 import fp8_kv
-from attention_sim.microarch import grouped_merge
-from attention_sim.microarch import decode_io
-from attention_sim.microarch import paired_split
-from attention_sim.microarch import page_pipeline
+from attention_sim.problem import Problem
 
 
 def predict(
@@ -23,6 +20,13 @@ def predict(
     *,
     decode_io_profile=None,
 ):
+    from attention_sim import predict as predict_resource
+    from attention_sim.routing import resource_request, runtime_result
+
+    if all(x is None for x in (profile_path, runtime_path, sm_budget, decode_io_profile)):
+        request = resource_request(spec)
+        if request is not None:
+            return runtime_result(request, predict_resource(request))
     if spec.get("execution") == "vllm_worker":
         from attention_sim.paths.sm100 import worker_attention, worker_attention_services
 
@@ -35,40 +39,40 @@ def predict(
             return worker_attention.predict(spec)
     geometry = {"layout": "paged", "page_size": 64, **spec}
     if geometry.get("family") in ("kda", "gdn"):
-        from attention_sim.paths import delta
+        from attention_sim.paths.delta import prepared as delta
 
         if any(x is not None for x in (profile_path, sm_budget, decode_io_profile)):
             raise ValueError("delta core requires fixed FLA hardware services")
         if geometry.get("route") == "packed_decode" and geometry["family"] == "gdn":
-            from attention_sim.paths import gdn_packed
+            from attention_sim.paths.delta import gdn_packed
 
             return gdn_packed.predict(geometry, runtime_path)
         if geometry.get("route") == "native_prefill":
-            from attention_sim.paths import delta_prompt
+            from attention_sim.paths.delta import prompt as delta_prompt
 
             return delta_prompt.predict(geometry, runtime_path)
         if geometry["family"] == "kda" and geometry.get("route") == "native_fused":
-            from attention_sim.paths import kda_fused
+            from attention_sim.paths.delta import kda_fused
 
             return kda_fused.predict(geometry, runtime_path)
         if geometry.get("cache") == "rotating":
-            from attention_sim.paths import delta_cache
+            from attention_sim.paths.delta import cache as delta_cache
 
             return delta_cache.predict(geometry, runtime_path)
         if geometry.get("route") == "speculative":
-            from attention_sim.paths import delta_draft
+            from attention_sim.paths.delta import draft as delta_draft
 
             return delta_draft.predict(geometry, runtime_path)
         return delta.predict(geometry, runtime_path)
     if geometry.get("family") == "deepseek_v41":
-        from attention_sim.paths import v41
+        from attention_sim.paths.deepseek_v41 import prepared_decode as v41
 
         if sm_budget is not None or decode_io_profile is not None:
             raise ValueError("V4.1 requires the fixed native schedule")
         if geometry.get("boundary") == "candidate_blocks":
             if profile_path:
                 raise ValueError("candidate blocks use the default hardware profile")
-            from attention_sim.paths import v41_candidates
+            from attention_sim.paths.deepseek_v41 import candidates as v41_candidates
 
             return v41_candidates.predict(geometry, runtime_path)
         for name, expected in (
@@ -89,21 +93,21 @@ def predict(
         if any(r.get("query_tokens", 1) > 1 for r in geometry["requests"]):
             if profile_path:
                 raise ValueError("V4.1 prefill uses fixed base services")
-            from attention_sim.paths import v41_swa
+            from attention_sim.paths.deepseek_v41 import swa as v41_swa
 
             return v41_swa.predict(geometry, runtime_path)
         return v41.predict(geometry, profile_path, runtime_path)
     if geometry.get("family") == "context_parallel":
-        from attention_sim.paths import cp
+        from attention_sim.paths.parallel import cp
 
         if any(x is not None for x in (profile_path, sm_budget, decode_io_profile)):
             raise ValueError("incompatible CP hardware overrides")
         if geometry.get("boundary") == "distributed_core":
-            from attention_sim.paths import cp_attention
+            from attention_sim.paths.parallel import cp_attention
 
             return cp_attention.predict(geometry, runtime_path)
         if geometry.get("boundary") == "dcp_head_scatter":
-            from attention_sim.paths import dcp_exchange
+            from attention_sim.paths.parallel import dcp_exchange
 
             return dcp_exchange.predict(geometry, runtime_path)
         return cp.predict(geometry, runtime_path)
@@ -111,21 +115,21 @@ def predict(
         if geometry.get("boundary") == "indexer":
             if any(x is not None for x in (profile_path, sm_budget, decode_io_profile)):
                 raise ValueError("CSA indexer uses the default hardware services")
-            from attention_sim.paths import v4_indexer
+            from attention_sim.paths.deepseek_v4 import indexer as v4_indexer
 
             return v4_indexer.predict(geometry, runtime_path)
         if geometry.get("boundary") == "module":
-            from attention_sim.paths import v4_module_interval
+            from attention_sim.paths.deepseek_v4 import module_interval as v4_module_interval
 
             if any(x is not None for x in (profile_path, sm_budget, decode_io_profile)):
                 raise ValueError("V4 module requires the fixed native schedule")
             return v4_module_interval.predict(geometry, runtime_path)
         if geometry.get("boundary") == "compressor":
-            from attention_sim.paths import compressor_timing
+            from attention_sim.paths.deepseek_v4 import compressor_timing
 
             if any(x is not None for x in (profile_path, sm_budget, decode_io_profile)):
                 raise ValueError("compressor requires the default hardware services")
-            from attention_sim.paths.v4_compressor import workload
+            from attention_sim.paths.deepseek_v4.prepared_compressor import workload
 
             if geometry.get("variant") in ("hca", "csa"):
                 tokens, _, _, _ = workload(
@@ -137,32 +141,32 @@ def predict(
                         reason="compressor probe envelope: up to 128 requests and 512 query tokens",
                     )
             return compressor_timing.predict(geometry, runtime_path)
-        from attention_sim.paths import v4_decode
+        from attention_sim.paths.deepseek_v4 import prepared_decode as v4_decode
 
         if sm_budget is not None or decode_io_profile is not None:
             raise ValueError("V4 decode uses the native B200 schedule")
         if geometry.get("variant") == "csa" or any(
             r.get("query_tokens", 1) > 1 for r in geometry["requests"]
         ):
-            from attention_sim.paths import v4_lengths
+            from attention_sim.paths.deepseek_v4 import lengths as v4_lengths
 
             return v4_lengths.predict(geometry, profile_path, runtime_path)
         return v4_decode.predict(geometry, profile_path, runtime_path)
     if geometry.get("family") == "dsa":
-        from attention_sim.paths import dsa_indexer
+        from attention_sim.paths.dsa import indexer as dsa_indexer
 
         if decode_io_profile is not None or sm_budget is not None:
             raise ValueError("DSA requires the default B200 execution budget")
         if geometry.get("boundary") == "module":
             if any(r.get("query_tokens", 1) != 1 for r in geometry["requests"]):
-                from attention_sim.paths import dsa_prefill_module
+                from attention_sim.paths.dsa import prefill_module as dsa_prefill_module
 
                 return dsa_prefill_module.predict(geometry, profile_path, runtime_path)
-            from attention_sim.paths import dsa_module
+            from attention_sim.paths.dsa import module as dsa_module
 
             return dsa_module.predict(geometry, profile_path, runtime_path)
         if geometry.get("boundary") == "core":
-            from attention_sim.paths import dsa_prefill_core
+            from attention_sim.paths.dsa import prefill_core as dsa_prefill_core
 
             return dsa_prefill_core.predict(geometry, profile_path, runtime_path)
         if geometry.get("boundary") == "physical_sparse_core":
@@ -170,38 +174,38 @@ def predict(
                 raise ValueError(
                     "physical sparse core uses fixed base hardware services"
                 )
-            from attention_sim.paths import dsa_reuse
+            from attention_sim.paths.dsa import reuse as dsa_reuse
 
             return dsa_reuse.predict(geometry, runtime_path)
         if geometry.get("boundary") == "sparse_core":
-            from attention_sim.paths import dsa_sparse_core
+            from attention_sim.paths.dsa import sparse_core as dsa_sparse_core
 
             return dsa_sparse_core.predict(geometry, profile_path, runtime_path)
         if any(r.get("query_tokens", 1) != 1 for r in geometry["requests"]):
-            from attention_sim.paths import dsa_prefill_indexer
+            from attention_sim.paths.dsa import prefill_indexer as dsa_prefill_indexer
 
             return dsa_prefill_indexer.predict(geometry, profile_path, runtime_path)
         return dsa_indexer.predict(geometry, profile_path, runtime_path)
     if geometry.get("family") == "mla":
-        from attention_sim.paths import mla
+        from attention_sim.paths.mla import decode as mla
 
         if decode_io_profile is not None:
             raise ValueError("dense decode overrides do not apply to MLA")
         if geometry.get("service_model") == "compact":
-            from attention_sim.paths import mla_compact
+            from attention_sim.paths.mla import compact as mla_compact
 
             if profile_path is not None or runtime_path is not None:
                 raise ValueError("compact MLA uses fixed profiles")
             geometry.pop("service_model")
             return mla_compact.predict(geometry, sm_budget)
         if geometry.get("boundary") == "module":
-            from attention_sim.paths import mla_module
+            from attention_sim.paths.mla import module as mla_module
 
             if any(x is not None for x in (profile_path, runtime_path, sm_budget)):
                 raise ValueError("MLA module uses fixed hardware profiles")
             execution = geometry.pop("execution", "isolated")
             if execution == "vllm_worker":
-                from attention_sim.paths import mla_worker_module
+                from attention_sim.paths.mla import worker_module as mla_worker_module
 
                 return mla_worker_module.predict(dict(geometry, page_size=spec.get("page_size", 32)))
             if execution != "isolated":
@@ -213,15 +217,15 @@ def predict(
                 "library",
                 "resident",
             ):
-                from attention_sim.paths import mla_target
+                from attention_sim.paths.mla import target as mla_target
 
                 return mla_target.bound(mla_module.predict(geometry, local=protocol=="local"), geometry)
             if protocol in ("local","native"):
-                from attention_sim.paths import mla_deepgemm
+                from attention_sim.paths.mla import deepgemm as mla_deepgemm
 
                 return mla_deepgemm.predict(geometry, local=protocol=="local")
             if protocol == "resident":
-                from attention_sim.paths import mla_resident
+                from attention_sim.paths.mla import resident as mla_resident
 
                 return mla_resident.predict(geometry)
             if protocol != "library":
@@ -231,14 +235,14 @@ def predict(
             geometry.get("boundary") == "gated_module"
             and geometry.get("fork_model") == "shared"
         ):
-            from attention_sim.paths import mla_gated_fork
+            from attention_sim.paths.mla import gated_fork as mla_gated_fork
 
             if any(x is not None for x in (profile_path, runtime_path, sm_budget)):
                 raise ValueError("K3 fork uses fixed native services")
             geometry.pop("fork_model")
             return mla_gated_fork.predict(geometry)
         if geometry.get("boundary") == "gated_module":
-            from attention_sim.paths import mla_gated
+            from attention_sim.paths.mla import gated as mla_gated
 
             if sm_budget is not None:
                 raise ValueError(
@@ -246,12 +250,12 @@ def predict(
                 )
             return mla_gated.predict(geometry, profile_path, runtime_path)
         if any(r.get("query_tokens", 1) != 1 for r in geometry["requests"]):
-            from attention_sim.paths import mla_prefill
+            from attention_sim.paths.mla import prefill as mla_prefill
 
             if sm_budget is not None:
                 raise ValueError("SM budget override applies to MLA decode only")
             if any(r.get("past_tokens", 0) for r in geometry["requests"]):
-                from attention_sim.paths import mla_chunk
+                from attention_sim.paths.mla import chunk as mla_chunk
 
                 return mla_chunk.predict(geometry, profile_path, runtime_path)
             if (
@@ -260,20 +264,20 @@ def predict(
                 or geometry.get("kv_dtype", "bf16") != "bf16"
                 or geometry.get("boundary", "core") != "core"
             ):
-                from attention_sim.paths import mla_prefill_precision
+                from attention_sim.paths.mla import prefill_precision as mla_prefill_precision
 
                 return mla_prefill_precision.predict(
                     geometry, profile_path, runtime_path
                 )
             return mla_prefill.predict(geometry, profile_path, runtime_path)
         if geometry.get("boundary") == "projected_decode":
-            from attention_sim.paths import mla_projected
+            from attention_sim.paths.mla import projected as mla_projected
 
             if sm_budget is not None:
                 raise ValueError("SM budget override requires the standalone MLA core")
             return mla_projected.predict(geometry, profile_path, runtime_path)
         if geometry.get("kv_dtype") in ("fp8", "fp8_e4m3"):
-            from attention_sim.paths import mla_fp8
+            from attention_sim.paths.mla import fp8 as mla_fp8
 
             if sm_budget is not None:
                 raise ValueError("FP8 MLA SM-budget interventions are unvalidated")

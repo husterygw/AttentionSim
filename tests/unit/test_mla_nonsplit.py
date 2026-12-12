@@ -1,7 +1,7 @@
 import json
 from attention_sim.hardware.loader import profile_path
 from attention_sim.microarch.mla_nonsplit import static_features, varlen_features
-from attention_sim.paths.mla_prefill import shape_spec
+from attention_sim.paths.mla.prefill import shape_spec
 from attention_sim.runtime import predict
 from harness.calibration.mla_nonsplit import build
 from harness.suites.mla_nonsplit import select

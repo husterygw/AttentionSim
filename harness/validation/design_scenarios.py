@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 from attention_sim.hardware.loader import read_profile
+from attention_sim.paths.deepseek_v41 import prepared_decode as v41
 from attention_sim.runtime import predict
 from harness.native import persist
 
@@ -45,7 +46,7 @@ def scenarios():
             name: dict(
                 request=spec,
                 predictions={
-                    target: predict(dict(spec, target_spec=target))
+                    target: (v41.predict if name == "v41_core" else predict)(dict(spec, target_spec=target))
                     for target in ("b200", "b300", "dv100p", "dv105")
                 },
             )

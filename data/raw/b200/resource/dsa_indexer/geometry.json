@@ -1,0 +1,410 @@
+{
+  "device": "NVIDIA B200",
+  "uuid": "0e56c6a9-0edb-64d8-f57b-571fe4fca0dd",
+  "vllm": "0.32.0",
+  "torch": "2.13.0+cu130",
+  "rows": [
+    {
+      "shape": [
+        4,
+        315
+      ],
+      "kernel": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+      "launch": {
+        "grid": [
+          4,
+          16,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ],
+        "shared memory": 156576,
+        "registers per thread": 47
+      }
+    },
+    {
+      "shape": [
+        5,
+        315
+      ],
+      "kernel": "void vllm::cooperative::cooperative_topk_cs8<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+      "launch": {
+        "grid": [
+          5,
+          8,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ],
+        "shared memory": 156512,
+        "registers per thread": 47
+      }
+    },
+    {
+      "shape": [
+        8,
+        315
+      ],
+      "kernel": "void vllm::cooperative::cooperative_topk_cs8<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+      "launch": {
+        "grid": [
+          8,
+          8,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ],
+        "shared memory": 156512,
+        "registers per thread": 47
+      }
+    },
+    {
+      "shape": [
+        9,
+        315
+      ],
+      "kernel": "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+      "launch": {
+        "grid": [
+          9,
+          4,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ],
+        "shared memory": 222016,
+        "registers per thread": 47
+      }
+    },
+    {
+      "shape": [
+        16,
+        315
+      ],
+      "kernel": "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+      "launch": {
+        "grid": [
+          16,
+          4,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ],
+        "shared memory": 222016,
+        "registers per thread": 47
+      }
+    },
+    {
+      "shape": [
+        17,
+        315
+      ],
+      "kernel": "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+      "launch": {
+        "grid": [
+          17,
+          4,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ],
+        "shared memory": 222016,
+        "registers per thread": 47
+      }
+    },
+    {
+      "shape": [
+        24,
+        315
+      ],
+      "kernel": "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+      "launch": {
+        "grid": [
+          24,
+          4,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ],
+        "shared memory": 222016,
+        "registers per thread": 47
+      }
+    },
+    {
+      "shape": [
+        31,
+        315
+      ],
+      "kernel": "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+      "launch": {
+        "grid": [
+          31,
+          4,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ],
+        "shared memory": 222016,
+        "registers per thread": 47
+      }
+    },
+    {
+      "shape": [
+        32,
+        315
+      ],
+      "kernel": "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+      "launch": {
+        "grid": [
+          32,
+          4,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ],
+        "shared memory": 222016,
+        "registers per thread": 47
+      }
+    },
+    {
+      "shape": [
+        33,
+        315
+      ],
+      "kernel": "void vllm::cooperative::cooperative_topk_cs4<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+      "launch": {
+        "grid": [
+          33,
+          4,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ],
+        "shared memory": 222016,
+        "registers per thread": 47
+      }
+    },
+    {
+      "shape": [
+        34,
+        315
+      ],
+      "kernel": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+      "launch": {
+        "grid": [
+          34,
+          2,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ],
+        "shared memory": 222000,
+        "registers per thread": 47
+      }
+    },
+    {
+      "shape": [
+        35,
+        315
+      ],
+      "kernel": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+      "launch": {
+        "grid": [
+          35,
+          2,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ],
+        "shared memory": 222000,
+        "registers per thread": 47
+      }
+    },
+    {
+      "shape": [
+        36,
+        315
+      ],
+      "kernel": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+      "launch": {
+        "grid": [
+          36,
+          2,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ],
+        "shared memory": 222000,
+        "registers per thread": 47
+      }
+    },
+    {
+      "shape": [
+        37,
+        315
+      ],
+      "kernel": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+      "launch": {
+        "grid": [
+          37,
+          2,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ],
+        "shared memory": 222000,
+        "registers per thread": 47
+      }
+    },
+    {
+      "shape": [
+        38,
+        315
+      ],
+      "kernel": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+      "launch": {
+        "grid": [
+          38,
+          2,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ],
+        "shared memory": 222000,
+        "registers per thread": 47
+      }
+    },
+    {
+      "shape": [
+        39,
+        315
+      ],
+      "kernel": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+      "launch": {
+        "grid": [
+          39,
+          2,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ],
+        "shared memory": 222000,
+        "registers per thread": 47
+      }
+    },
+    {
+      "shape": [
+        40,
+        315
+      ],
+      "kernel": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+      "launch": {
+        "grid": [
+          40,
+          2,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ],
+        "shared memory": 222000,
+        "registers per thread": 47
+      }
+    },
+    {
+      "shape": [
+        63,
+        315
+      ],
+      "kernel": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+      "launch": {
+        "grid": [
+          63,
+          2,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ],
+        "shared memory": 222000,
+        "registers per thread": 47
+      }
+    },
+    {
+      "shape": [
+        64,
+        315
+      ],
+      "kernel": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+      "launch": {
+        "grid": [
+          64,
+          2,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ],
+        "shared memory": 222000,
+        "registers per thread": 47
+      }
+    }
+  ],
+  "protocol": "cooperative_cluster_geometry",
+  "collector": "6e79cb672b2f499bd930264333600a567e492378ed2b9046b1a9864725d45dd6",
+  "id": "1916b5e6d6638013b1ce5d8e747f4eefe0a8d88d84dc09f138acc9240db081ae"
+}

@@ -23,7 +23,7 @@ HEADS = 128
 CAPTURE = 8192
 
 
-def kernel_timings(operation, prefix=None, *, launch_details=False):
+def kernel_timings(operation, prefix=None, *, launch_details=False, timeline=False):
     """Replay the same primitive as the worker and retain per-kernel activity."""
     operation()
     graph = torch.cuda.CUDAGraph()
@@ -65,6 +65,8 @@ def kernel_timings(operation, prefix=None, *, launch_details=False):
 
             item["launch"] = launch_geometry(times[0])
             item["samples_us"] = [t["dur"] for t in times]
+        if timeline:
+            item["starts_us"] = [t["ts"] - gpu[j * stride]["ts"] for j, t in enumerate(times)]
         per_kernel.append(item)
     return per_kernel
 

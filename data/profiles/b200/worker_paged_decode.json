@@ -1,0 +1,105 @@
+{
+  "kind": "b200_worker_paged_bf16_gqa",
+  "base_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926",
+  "waves_id": "c86575051a51db31114b9df19b01193cce1f604384b21e4acb45621b0f5c9516",
+  "dispatch": {
+    "1": {
+      "mode": "global_split",
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+      "grid": [
+        16,
+        8,
+        1
+      ],
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "cluster_size": 1,
+      "shared_memory": 141072,
+      "registers": 128
+    },
+    "4": {
+      "mode": "cluster",
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+      "grid": [
+        4,
+        8,
+        4
+      ],
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "cluster_size": 4,
+      "shared_memory": 174872,
+      "registers": 128
+    },
+    "8": {
+      "mode": "cluster",
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+      "grid": [
+        2,
+        8,
+        8
+      ],
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "cluster_size": 2,
+      "shared_memory": 174872,
+      "registers": 128
+    },
+    "16": {
+      "mode": "persistent",
+      "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+      "grid": [
+        1,
+        8,
+        16
+      ],
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "cluster_size": 1,
+      "shared_memory": 143232,
+      "registers": 128
+    }
+  },
+  "shell_us": {
+    "global_split": 7.442111018557496,
+    "cluster": 7.1531641811029605,
+    "persistent": 6.491166811459283
+  },
+  "update_us": {
+    "1": 1.744,
+    "4": 1.7755,
+    "8": 1.76,
+    "16": 2.1435
+  },
+  "cache": {
+    "resident_kv_bytes": 40295936,
+    "l2_miss_requests_per_byte": 0.49770178690816264,
+    "append_ready_credit_us": 0.7519999999999998
+  },
+  "provenance": {
+    "paired_core": "e2706cfe2aef8ae359ac3dd0f7597eebd30c061564fdae9b008ea9eff3cb3181",
+    "traffic": "8995e4e0bb30924da74abdf799f31f8148e4f5c6c98e4d2a610c3d2ab426124a",
+    "page_probe": "0444aae35f0324fc078cda56029fedf4f88ba82ffd4f5b75f30483ce6dc00729",
+    "layout": "HND, page 16, Q32/KV8 BF16",
+    "vllm": "0.32.0",
+    "survey_sha256": "ac4d00c716cc128821886ee64f148944295c5831e2d93546f5c88571b6fa85c9",
+    "base_candidate": "fd1c9552fbcb65b6c2d71ed2f9a49b2f476aa2dd9129cce8b773e6c3781d74b0",
+    "paired_readiness": "289920b1494c8d2e5fb30de81076b98d780dce2336b6a941523d39ef5fa098ec",
+    "candidate_id": "a24c46ec95af7d37f07c0253b0140984896ea0bbf036a56e73db94b8dbe26393",
+    "worker_validation": "8882e72f46fd879458b840e41f51ed613a46b529d2d8b621e89a414811098bb0"
+  },
+  "cluster_tail_probe": "0444aae35f0324fc078cda56029fedf4f88ba82ffd4f5b75f30483ce6dc00729",
+  "id": "71d4402ac660e670c428db796443e885ab2f3594c22576f1fc14185ff8d6a313"
+}

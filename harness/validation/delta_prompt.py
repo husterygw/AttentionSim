@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from statistics import median
 from argparse import ArgumentParser
-from attention_sim.paths.delta_prompt import demands, predict
+from attention_sim.paths.delta.prompt import demands, predict
 from attention_sim.hardware.loader import digest
 from harness.native import persist, sha
 from harness.scoring import summary
@@ -50,7 +50,7 @@ def freeze(f):
                         )
                     )
     return dict(
-        cases=cases, model_sha256=sha(ROOT / "attention_sim/paths/delta_prompt.py")
+        cases=cases, model_sha256=sha(ROOT / "attention_sim/paths/delta/prompt.py")
     )
 
 
@@ -91,7 +91,7 @@ def measure(f):
             rows.append(
                 dict(
                     case=digest(s),
-                    core=sample(lambda: case.core(case.mixed, g, beta)),
+                    core=sample(lambda case=case: case.core(case.mixed, g, beta)),
                     module=sample(case.run),
                     max_abs=err,
                 )

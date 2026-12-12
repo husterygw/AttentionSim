@@ -1,0 +1,184 @@
+{
+  "device": "NVIDIA B200",
+  "uuid": "9dd60cf4-71b0-6341-d053-338daf8ea7d6",
+  "vllm": "0.32.0",
+  "torch": "2.13.0+cu130",
+  "rows": [
+    {
+      "batch": 1,
+      "length": 427,
+      "query": {
+        "kernel": "void at::native::(anonymous namespace)::CatArrayBatchedCopy<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 3, 64, 64>(at::native::(anonymous namespace)::OpaqueType<2u>*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 64, 64>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+        "us": 2.784,
+        "launch": {
+          "grid": [
+            296,
+            2,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "shared memory": 0,
+          "registers per thread": 28
+        },
+        "samples_us": [
+          2.783,
+          2.784,
+          2.784,
+          2.816,
+          2.816
+        ]
+      }
+    },
+    {
+      "batch": 2,
+      "length": 427,
+      "query": {
+        "kernel": "void at::native::(anonymous namespace)::CatArrayBatchedCopy<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 3, 64, 64>(at::native::(anonymous namespace)::OpaqueType<2u>*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 64, 64>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+        "us": 3.168,
+        "launch": {
+          "grid": [
+            296,
+            2,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "shared memory": 0,
+          "registers per thread": 28
+        },
+        "samples_us": [
+          3.168,
+          3.168,
+          3.136,
+          3.168,
+          3.136
+        ]
+      }
+    },
+    {
+      "batch": 4,
+      "length": 427,
+      "query": {
+        "kernel": "void at::native::(anonymous namespace)::CatArrayBatchedCopy<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 3, 64, 64>(at::native::(anonymous namespace)::OpaqueType<2u>*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 64, 64>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+        "us": 3.616,
+        "launch": {
+          "grid": [
+            296,
+            2,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "shared memory": 0,
+          "registers per thread": 28
+        },
+        "samples_us": [
+          3.584,
+          3.616,
+          3.616,
+          3.648,
+          3.616
+        ]
+      }
+    },
+    {
+      "batch": 8,
+      "length": 427,
+      "query": {
+        "kernel": "void at::native::(anonymous namespace)::CatArrayBatchedCopy<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 3, 64, 64>(at::native::(anonymous namespace)::OpaqueType<2u>*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 64, 64>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+        "us": 5.633,
+        "launch": {
+          "grid": [
+            296,
+            2,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "shared memory": 0,
+          "registers per thread": 28
+        },
+        "samples_us": [
+          5.696,
+          5.633,
+          5.633,
+          5.633,
+          5.664
+        ]
+      }
+    },
+    {
+      "batch": 16,
+      "length": 427,
+      "query": {
+        "kernel": "void at::native::(anonymous namespace)::CatArrayBatchedCopy<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 3, 64, 64>(at::native::(anonymous namespace)::OpaqueType<2u>*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 64, 64>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+        "us": 8.671,
+        "launch": {
+          "grid": [
+            296,
+            2,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "shared memory": 0,
+          "registers per thread": 28
+        },
+        "samples_us": [
+          8.673,
+          8.671,
+          8.608,
+          8.64,
+          8.672
+        ]
+      }
+    },
+    {
+      "batch": 32,
+      "length": 427,
+      "query": {
+        "kernel": "void at::native::(anonymous namespace)::CatArrayBatchedCopy<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 3, 64, 64>(at::native::(anonymous namespace)::OpaqueType<2u>*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 64, 64>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+        "us": 14.56,
+        "launch": {
+          "grid": [
+            296,
+            2,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "shared memory": 0,
+          "registers per thread": 28
+        },
+        "samples_us": [
+          14.497,
+          14.56,
+          14.528,
+          14.624,
+          14.592
+        ]
+      }
+    }
+  ],
+  "collector": "7f6cd70e9aa3ccf70132a1be6a8d5cc61cc343fc09370945ba9894879e1b0170",
+  "id": "84c8ffe28eb0b8492a245df5676b7ab0d1ec5628cd5ca6496270fbaa7eb96325"
+}

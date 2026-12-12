@@ -1,6 +1,6 @@
 import pytest
 
-from attention_sim.paths.mla import shape_spec
+from attention_sim.paths.mla.decode import shape_spec
 from attention_sim.runtime import predict
 from harness.calibration.mla_gated import build
 from harness.validation.mla_eval import verified
@@ -25,7 +25,7 @@ def test_nope_and_supported_geometry():
 
 
 def test_native_gate_switch_and_accounting(monkeypatch):
-    from attention_sim.paths import mla_gated
+    from attention_sim.paths.mla import gated as mla_gated
 
     monkeypatch.setattr(mla_gated, "linear_us", lambda m, n, k: 120.0)
     monkeypatch.setattr(mla_gated, "gemm_profile", lambda: {"id": "fixture"})

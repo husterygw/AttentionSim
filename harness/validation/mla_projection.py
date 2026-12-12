@@ -6,8 +6,8 @@ from pathlib import Path
 from statistics import median
 
 from attention_sim.hardware.loader import digest
-from attention_sim.paths import mla_resident
-from attention_sim.paths.mla_module import linear
+from attention_sim.paths.mla import resident as mla_resident
+from attention_sim.paths.mla.module import linear
 from harness.native import persist
 from harness.suites.mla_projection import LOCK
 from harness.validation.mla_confirmation import RAW, ROOT

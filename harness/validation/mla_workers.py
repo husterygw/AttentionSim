@@ -11,7 +11,7 @@ import numpy as np
 from attention_sim.hardware.loader import load, read_profile
 from attention_sim.microarch.service_curve import curve
 from attention_sim.microarch.mla_worker import worker_time
-from attention_sim.paths.mla import predict, shape_spec
+from attention_sim.paths.mla.decode import predict, shape_spec
 from harness.native import persist
 from harness.suites.mla_suite import ROOT
 from harness.validation.mla_eval import score, verified

@@ -5,7 +5,7 @@ import hashlib
 import numpy as np
 import pytest
 
-from attention_sim.paths.mla import shape_spec
+from attention_sim.paths.mla.decode import shape_spec
 from attention_sim.runtime import predict
 from benchmarks.reference.mla import absorb, absorbed, expanded
 from harness.calibration.mla_profile import build

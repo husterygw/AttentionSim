@@ -30,7 +30,7 @@ vLLM 0.24 的历史参考误差为 prefill 5.28% / 14.52%，generation 8.64% / 2
 
 ## 一次预测如何得到
 
-从 BF16 隐藏状态和位置开始，先执行输入投影，分别归一化 query 与 KV 潜变量，展开 query 并施加 RoPE。generation 将 query 吸收到 512 维潜空间，更新分页缓存，在潜空间执行 QK、softmax 和 PV，再做 value 上投影。首次 prefill 将新 token 的 KV 投影到各个头并拼接位置分量，对展开后的 Q/K/V 做因果 attention。输出投影将结果送回 7168 维隐藏状态。模拟器按实际边界组合这些阶段的微秒数。[模块模型](../attention_sim/paths/mla_module.py)
+从 BF16 隐藏状态和位置开始，先执行输入投影，分别归一化 query 与 KV 潜变量，展开 query 并施加 RoPE。generation 将 query 吸收到 512 维潜空间，更新分页缓存，在潜空间执行 QK、softmax 和 PV，再做 value 上投影。首次 prefill 将新 token 的 KV 投影到各个头并拼接位置分量，对展开后的 Q/K/V 做因果 attention。输出投影将结果送回 7168 维隐藏状态。模拟器按实际边界组合这些阶段的微秒数。[模块模型](../attention_sim/paths/mla/module.py)
 
 | 组成 | 固定参数来自哪里 | 固定系数 |
 |---|---|---:|
@@ -78,7 +78,7 @@ DV100P、DV105 返回相同执行路径的情景区间。启动、SM 数、计�
 
 ```python
 from attention_sim.runtime import predict
-from attention_sim.paths.mla import shape_spec
+from attention_sim.paths.mla.decode import shape_spec
 
 case = dict(shape_spec(4, 64, 8192), boundary="module", projection_dtype="fp8_block")
 b200 = predict(case)

@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from attention_sim.hardware.loader import digest
-from attention_sim.paths.dsa_prefill_selection import synthetic, locality
+from attention_sim.paths.dsa.prefill_selection import synthetic, locality
 from benchmarks.vllm.dsa_prefill_core import Core, sample
 from benchmarks.vllm.dsa_prefill_indexer import Case as Prompt, Runner, module
 from harness.native import persist

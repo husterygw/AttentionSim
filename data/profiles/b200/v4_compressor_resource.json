@@ -1,0 +1,222 @@
+{
+  "kind": "b200_v4_compressor",
+  "base_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926",
+  "routes": {
+    "csa_main": {
+      "state_update": {
+        "setup_us": 1.4269384604267423
+      },
+      "commit": {
+        "setup_us": 1.3855702507800771,
+        "first_window_us": 4.216055314051452,
+        "overlapping_window_us": 6.576054350496381
+      }
+    },
+    "csa_index": {
+      "state_update": {
+        "setup_us": 1.5278628777335794
+      },
+      "commit": {
+        "setup_us": 1.5318081096983034,
+        "first_window_us": 3.103644233020568,
+        "overlapping_window_us": 2.6662839528821047
+      }
+    },
+    "hca_main": {
+      "state_update": {
+        "setup_us": 1.712811011498128
+      },
+      "pool": {
+        "setup_us": 1.0285324822893767,
+        "guard_wave_us": 0.16571363233163938,
+        "active_pool_us": 1.306144185590801,
+        "l2_useful_rate_inverse": 1.4586893145120639
+      },
+      "store": {
+        "setup_us": 1.4455261464092115,
+        "active_store_us": 0.7805977413657593
+      }
+    }
+  },
+  "graph_gap_us": 0.1934661316984414,
+  "layout": {
+    "hca_main": {
+      "state": {
+        "dtype": "torch.float32",
+        "shape": [
+          8,
+          1024
+        ],
+        "strides": [
+          11952,
+          1024,
+          1
+        ],
+        "page_tokens": 8,
+        "page_bytes": 32832
+      },
+      "cache": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          584
+        ],
+        "strides": [
+          47808,
+          584,
+          1
+        ],
+        "page_tokens": 256,
+        "page_bytes": 1728
+      }
+    },
+    "csa_main": {
+      "state": {
+        "dtype": "torch.float32",
+        "shape": [
+          4,
+          2048
+        ],
+        "strides": [
+          11952,
+          2048,
+          1
+        ],
+        "page_tokens": 4,
+        "page_bytes": 32832
+      },
+      "cache": {
+        "dtype": "torch.uint8",
+        "shape": [
+          64,
+          584
+        ],
+        "strides": [
+          47808,
+          584,
+          1
+        ],
+        "page_tokens": 256,
+        "page_bytes": 37440
+      }
+    },
+    "csa_index": {
+      "state": {
+        "dtype": "torch.float32",
+        "shape": [
+          4,
+          512
+        ],
+        "strides": [
+          11952,
+          512,
+          1
+        ],
+        "page_tokens": 4,
+        "page_bytes": 8640
+      },
+      "cache": {
+        "dtype": "torch.uint8",
+        "shape": [
+          64,
+          132
+        ],
+        "strides": [
+          47808,
+          132,
+          1
+        ],
+        "page_tokens": 256,
+        "page_bytes": 8640
+      }
+    }
+  },
+  "worker_observations": [
+    {
+      "batch": 1,
+      "past": 2,
+      "cuda_graphs": 1,
+      "csa_main_stream": 195,
+      "csa_index_stream": 196,
+      "hca_expected_commit": false,
+      "hca_pool_launches": 0,
+      "hca_store_launches": 0
+    },
+    {
+      "batch": 1,
+      "past": 3,
+      "cuda_graphs": 1,
+      "csa_main_stream": 195,
+      "csa_index_stream": 196,
+      "hca_expected_commit": false,
+      "hca_pool_launches": 0,
+      "hca_store_launches": 0
+    },
+    {
+      "batch": 1,
+      "past": 6,
+      "cuda_graphs": 1,
+      "csa_main_stream": 195,
+      "csa_index_stream": 196,
+      "hca_expected_commit": false,
+      "hca_pool_launches": 0,
+      "hca_store_launches": 0
+    },
+    {
+      "batch": 1,
+      "past": 7,
+      "cuda_graphs": 1,
+      "csa_main_stream": 195,
+      "csa_index_stream": 196,
+      "hca_expected_commit": false,
+      "hca_pool_launches": 0,
+      "hca_store_launches": 0
+    },
+    {
+      "batch": 1,
+      "past": 126,
+      "cuda_graphs": 1,
+      "csa_main_stream": 195,
+      "csa_index_stream": 196,
+      "hca_expected_commit": false,
+      "hca_pool_launches": 0,
+      "hca_store_launches": 0
+    },
+    {
+      "batch": 1,
+      "past": 127,
+      "cuda_graphs": 1,
+      "csa_main_stream": 195,
+      "csa_index_stream": 196,
+      "hca_expected_commit": true,
+      "hca_pool_launches": 0,
+      "hca_store_launches": 0
+    },
+    {
+      "batch": 4,
+      "past": 254,
+      "cuda_graphs": 1,
+      "csa_main_stream": 184,
+      "csa_index_stream": 183,
+      "hca_expected_commit": false,
+      "hca_pool_launches": 0,
+      "hca_store_launches": 0
+    },
+    {
+      "batch": 4,
+      "past": 255,
+      "cuda_graphs": 1,
+      "csa_main_stream": 184,
+      "csa_index_stream": 183,
+      "hca_expected_commit": true,
+      "hca_pool_launches": 0,
+      "hca_store_launches": 0
+    }
+  ],
+  "provenance": {
+    "probe_id": "a0ce73f159797bcb1fc7940447cef6db80597a660eee3839f5445d599998cdd3",
+    "worker_id": "8a59a9b148965606682f14f35e82787c65963e8e245519e54c7f4d083d1ceae8",
+    "vllm": "0.32.0"
+  },
+  "id": "52164bf2faf58a98487d0c0fa92c85c3ea6b17bd403cb3e9c45241c336d9ced3"
+}

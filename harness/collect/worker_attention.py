@@ -18,7 +18,8 @@ GDN_CORE = re.compile(
     r"flashinfergdn_kernelsblackwell|fused_recurrent_gated_delta_rule_packed_decode_kernel"
 )
 KDA_DECODE = re.compile(r"kda_decode_fusion(?:_many_heads)?_kernel")
-TIMED_CORES = {"dense": DENSE_CORE, "gdn": GDN_CORE, "kda": KDA_DECODE}
+MLA_PAGED_CORE = re.compile(r"fmhaSm.*PagedKvDenseP32.*ForGen|fmhaReduction", re.I)
+TIMED_CORES = {"dense": DENSE_CORE, "gdn": GDN_CORE, "kda": KDA_DECODE, "mla_paged": MLA_PAGED_CORE}
 
 
 def model_config(case):
@@ -53,7 +54,7 @@ def model_config(case):
             linear_num_key_heads=16,
             linear_num_value_heads=32,
         )
-    elif kind in ("mla", "dsa", "pcp"):
+    elif kind in ("mla", "mla_paged", "dsa", "pcp"):
         base = dict(DIMS)
         if kind == "dsa":
             base.update(
@@ -143,6 +144,9 @@ def model_config(case):
             quantization_config=dict(QUANT["fp8_block"], scale_fmt="ue8m0"),
         )
         if kind == "v41":
+            # Compressed YaRN tables use original_length * factor, even
+            # when max_position_embeddings is larger. Cover every test row.
+            base["rope_scaling"]["original_max_position_embeddings"] = base["max_position_embeddings"]
             # An SWA layer still lives in a model with compressed KV sources.
             # The split-projection model uses the last source as its cut point.
             sources = [0] if ratio else [1, 2]
@@ -156,6 +160,19 @@ def model_config(case):
                 candidate_block_size=128,
                 engram_layer_ids=[],
             )
+            if case.get("v41_index_sharing"):
+                base.update(
+                    num_hidden_layers=6,
+                    compress_ratios=[0, 2, 2, 1, 1, 1],
+                    kv_source_layer_ids=[1, 3],
+                    index_source_layer_ids=[1, 3, 4],
+                    candidate_source_layer_id=3,
+                    candidate_topk_blocks=2048,
+                    candidate_block_size=8,
+                    index_n_heads=32,
+                )
+            if case.get("v41_flash_dimensions"):
+                base.update(hidden_size=5120, q_lora_rank=1280, rms_norm_eps=1e-20)
             base["quantization_config"]["weight_block_size"] = [32, 32]
             base["quantization_config"]["expert_dtype"] = "fp4"
             top = {
@@ -231,7 +248,7 @@ def activity(events):
     return {"busy_us": busy, "span_us": end - begin, "timeline": trace}
 
 
-def inspect_trace(path, case, *, diagnostic=False):
+def inspect_trace(path, case, *, diagnostic=False, capture_pages=False):
     kernels, steps, partitions = gpu_events(path)
     last, graphs = partitions[-1] if partitions else ([], 0)
     if diagnostic:
@@ -290,15 +307,39 @@ def inspect_trace(path, case, *, diagnostic=False):
         ]
     if phase == "decode" and graphs != 1:
         raise ValueError("expected one CUDA graph in the final decode step")
-    return {
+    result = {
         "core": activity(selected),
         "schedule": [s[0] for s in steps],
         "graph_launches": graphs,
     }
+    if capture_pages:
+        writer = r"concat_and_cache_mla" if case["kind"] == "mla_paged" else r"reshape_and_cache|reshape.*kv_cache"
+        updates = [e for e in last if re.search(writer, e["name"], re.I)]
+        result["kv_update"] = activity(updates) if updates else None
+        if case.get("capture_decode_stages"):
+            core_index = last.index(selected[0])
+            stream = selected[0].get("args", {}).get("stream")
+            prior = [e for e in last[:core_index] if e.get("args", {}).get("stream") == stream]
+            if case["kind"] == "mla_paged":
+                q_pattern = (r"cat.*clamp.*(?:reciprocal|view)|mla_decode_concat_quant_fp8" if case["cache"] == "fp8"
+                             else r"CatArrayBatchedCopy|catArrayBatchedCopy|cat_cuda|CatArray")
+            else:
+                q_pattern = r"(?:static_)?scaled_fp8_quant|fused.*(?:qk|rope).*quant"
+            quant = [e for e in prior if re.search(q_pattern, e["name"], re.I)]
+            result["query_prepare"] = activity(quant) if quant else None
+            if case["kind"] == "mla_paged" and quant:
+                result["q_core"] = activity(sorted(quant + selected, key=lambda e: e["ts"]))
+            if updates:
+                result["writer_context"] = activity(
+                    last[max(0, last.index(updates[0])-3):core_index+1]
+                )
+    return result
 
 
 @contextmanager
-def engine(case, rows, trace_dir, audit_fast_start=False):
+def engine(case, rows, trace_dir, audit_fast_start=False, *,
+           worker_extension_cls="harness.collect.worker_attention.AttentionTraceWorkerExtension",
+           kv_cache_bytes=None, graph_sizes=None, max_batch_tokens=None):
     import torch
     import vllm
     from vllm import LLM
@@ -323,10 +364,10 @@ def engine(case, rows, trace_dir, audit_fast_start=False):
             max_model_len=max_len,
             max_num_batched_tokens=max(max_len, budget + max_seqs),
             max_num_seqs=max_seqs,
-            kv_cache_memory_bytes=cache_bytes,
+            kv_cache_memory_bytes=cache_bytes if kv_cache_bytes is None else kv_cache_bytes,
             enable_prefix_caching=any(c["phase"] == "chunk" for c in rows),
             kv_cache_dtype="fp8" if case.get("cache") == "fp8" else "auto",
-            worker_extension_cls="harness.collect.worker_attention.AttentionTraceWorkerExtension",
+            worker_extension_cls=worker_extension_cls,
             profiler_config={
                 "profiler": "torch",
                 "torch_profiler_dir": str(trace_dir),
@@ -352,6 +393,10 @@ def engine(case, rows, trace_dir, audit_fast_start=False):
             args["block_size"] = case["cache_block_size"]
         if kind == "v41":
             args.update(language_model_only=True)
+        if graph_sizes:
+            args["compilation_config"] = dict(cudagraph_capture_sizes=list(graph_sizes))
+        if max_batch_tokens:
+            args["max_num_batched_tokens"] = max_batch_tokens
         if audit_fast_start:
             args["kernel_config"] = {
                 "enable_jit_warmup": False,
@@ -395,13 +440,72 @@ class AttentionTraceWorkerExtension:
             for name, spec in self.get_kv_cache_spec().items()
         }
 
+    def attention_sim_enable_decode_pages(self, capture_bucket=False):
+        """Observe host-side paging state outside CUDA Graph capture."""
+        runner = self.model_runner
+        self._attention_sim_decode_pages = None
+        if self.use_v2_model_runner:
+            tables = runner.block_tables
+            if tables.num_kv_cache_groups != 1:
+                raise ValueError("the paging observer expects one full attention cache group")
+            physical = {}
+            append = tables.append_block_ids
+            prepare_attn = runner.prepare_attn
 
-def run(rows, out, repeat, raw, retry_errors=False, audit_fast_start=False):
+            def append_with_pages(req_index, new_block_ids, overwrite):
+                append(req_index, new_block_ids, overwrite)
+                if overwrite:
+                    physical[req_index] = []
+                physical.setdefault(req_index, []).extend(new_block_ids[0])
+
+            def prepare_v2(batch):
+                result = prepare_attn(batch)
+                past = batch.num_computed_tokens_np[:batch.num_reqs]
+                scheduled = batch.num_scheduled_tokens[:batch.num_reqs]
+                if batch.num_reqs and not batch.has_prefill and (scheduled == 1).all() and (past > 0).all():
+                    size = tables.block_sizes[0]
+                    lengths = (past + 1).tolist()
+                    rows = [physical[int(i)][: (length + size - 1)//size]
+                            for i, length in zip(batch.idx_mapping_np, lengths)]
+                    self._attention_sim_decode_pages = dict(lengths=lengths, rows=rows, page_size=size)
+                    if capture_bucket:
+                        self._attention_sim_decode_pages["graph_batch"] = batch.num_tokens_after_padding
+                return result
+
+            tables.append_block_ids = append_with_pages
+            runner.prepare_attn = prepare_v2
+            return
+        prepare = runner._prepare_inputs
+
+        def prepare_with_pages(scheduler_output, num_scheduled_tokens):
+            result = prepare(scheduler_output, num_scheduled_tokens)
+            batch = runner.input_batch
+            count = batch.num_reqs
+            past = batch.num_computed_tokens_cpu[:count]
+            if count and (num_scheduled_tokens[:count] == 1).all() and (past > 0).all():
+                table = batch.block_table[0]
+                # The copied CPU lengths include the current query token.
+                lengths = (past + 1).tolist()
+                cpu = table.get_cpu_tensor()
+                rows = [cpu[i, : (length + table.block_size - 1)//table.block_size].tolist()
+                        for i, length in enumerate(lengths)]
+                self._attention_sim_decode_pages = dict(lengths=lengths, rows=rows, page_size=table.block_size)
+            return result
+
+        runner._prepare_inputs = prepare_with_pages
+
+    def attention_sim_last_decode_pages(self):
+        return self._attention_sim_decode_pages
+
+
+def run(rows, out, repeat, raw, retry_errors=False, audit_fast_start=False, capture_pages=False):
     out.mkdir(parents=True, exist_ok=True)
     trace_dir = out / "traces"
     with engine(rows[0], rows, trace_dir, audit_fast_start=audit_fast_start) as llm:
         cfg = llm.llm_engine.vllm_config
         specs = llm.collective_rpc("attention_sim_cache_specs")
+        if capture_pages:
+            llm.collective_rpc("attention_sim_enable_decode_pages", args=(rows[0]["kind"] == "mla_paged",))
         for case in rows:
             key = str(case["id"])
             record = out / f"{key}.json"
@@ -422,6 +526,7 @@ def run(rows, out, repeat, raw, retry_errors=False, audit_fast_start=False):
                     for i in range(b)
                 ]
             results = []
+            pages = []
             try:
                 for r in range(-1, repeat):
                     if cfg.cache_config.enable_prefix_caching:
@@ -459,8 +564,13 @@ def run(rows, out, repeat, raw, retry_errors=False, audit_fast_start=False):
                     if len(paths) != (2 if case["kind"] in ("dcp", "pcp") else 1):
                         raise ValueError(f"unexpected worker rank count {len(paths)}")
                     results.append(
-                        [inspect_trace(path, case, diagnostic=raw) for path in paths]
+                        [inspect_trace(path, case, diagnostic=raw, capture_pages=capture_pages) for path in paths]
                     )
+                    if capture_pages:
+                        snapshots = llm.collective_rpc("attention_sim_last_decode_pages")
+                        if len(snapshots) != 1 or not snapshots[0] or snapshots[0]["lengths"] != [p+1]*b:
+                            raise ValueError("the observed CPU block table is not from the measured decode step")
+                        pages.append(snapshots[0])
                     if not raw:
                         for path in paths:
                             path.unlink()
@@ -474,6 +584,8 @@ def run(rows, out, repeat, raw, retry_errors=False, audit_fast_start=False):
                     "layer_cache_specs": specs,
                     "samples": results,
                 }
+                if capture_pages:
+                    row["decode_pages"] = pages
             except (RuntimeError, ValueError) as error:
                 row = {"case": case, "error": str(error)}
             record.unlink(missing_ok=True)

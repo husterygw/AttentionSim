@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 from statistics import median
 from attention_sim.hardware.loader import digest, read_profile
-from attention_sim.paths.mla_prefill import shape_spec
+from attention_sim.paths.mla.prefill import shape_spec
 from attention_sim.runtime import predict
 from harness.native import persist
 from harness.validation.mla_eval import verified

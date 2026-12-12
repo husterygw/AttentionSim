@@ -1,0 +1,1830 @@
+{
+  "family": "gdn",
+  "device": "b200",
+  "vllm": "0.32.0",
+  "states": [
+    {
+      "b": 1,
+      "put": [
+        {
+          "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorB",
+          "samples": [
+            2.08,
+            1.824,
+            1.792,
+            1.824,
+            1.792
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_put",
+          "samples": [
+            8.064,
+            5.952,
+            5.824,
+            6.016,
+            5.696
+          ],
+          "grid": [
+            1024,
+            1,
+            1
+          ]
+        }
+      ],
+      "hot_put": [
+        {
+          "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorB",
+          "samples": [
+            1.344,
+            1.344,
+            1.312,
+            1.312,
+            1.344
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_put",
+          "samples": [
+            3.713,
+            3.84,
+            3.84,
+            3.84,
+            3.808
+          ],
+          "grid": [
+            1024,
+            1,
+            1
+          ]
+        }
+      ],
+      "zero": [
+        {
+          "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorB",
+          "samples": [
+            1.952,
+            1.952,
+            2.112,
+            1.952,
+            1.984
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_ker",
+          "samples": [
+            5.856,
+            5.856,
+            5.6,
+            6.015,
+            5.792
+          ],
+          "grid": [
+            1024,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::bitwise_not_kernel_cuda(at::TensorIter",
+          "samples": [
+            1.792,
+            1.824,
+            1.792,
+            1.792,
+            1.792
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::(anonymou",
+          "samples": [
+            3.104,
+            3.103,
+            3.103,
+            3.103,
+            3.104
+          ],
+          "grid": [
+            2048,
+            1,
+            1
+          ]
+        }
+      ],
+      "read": [
+        {
+          "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorB",
+          "samples": [
+            2.016,
+            2.016,
+            1.984,
+            1.792,
+            1.824
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_ker",
+          "samples": [
+            5.728,
+            5.632,
+            5.472,
+            5.6,
+            5.696
+          ],
+          "grid": [
+            1024,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::bitwise_not_kernel_cuda(at::TensorIter",
+          "samples": [
+            1.664,
+            1.696,
+            2.048,
+            1.664,
+            1.664
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::(anonymou",
+          "samples": [
+            2.944,
+            2.944,
+            2.944,
+            2.944,
+            2.944
+          ],
+          "grid": [
+            2048,
+            1,
+            1
+          ]
+        }
+      ],
+      "hot_read": [
+        {
+          "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorB",
+          "samples": [
+            1.473,
+            1.472,
+            1.472,
+            1.472,
+            1.44
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_ker",
+          "samples": [
+            3.649,
+            3.584,
+            3.616,
+            3.616,
+            3.584
+          ],
+          "grid": [
+            1024,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::bitwise_not_kernel_cuda(at::TensorIter",
+          "samples": [
+            1.44,
+            1.44,
+            1.472,
+            1.44,
+            1.44
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::(anonymou",
+          "samples": [
+            2.975,
+            2.976,
+            2.976,
+            3.008,
+            3.008
+          ],
+          "grid": [
+            2048,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "b": 3,
+      "put": [
+        {
+          "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorB",
+          "samples": [
+            1.792,
+            1.792,
+            1.793,
+            1.824,
+            2.08
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_put",
+          "samples": [
+            11.904,
+            11.744,
+            11.904,
+            12.16,
+            12.128
+          ],
+          "grid": [
+            3072,
+            1,
+            1
+          ]
+        }
+      ],
+      "hot_put": [
+        {
+          "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorB",
+          "samples": [
+            1.312,
+            1.344,
+            1.313,
+            1.312,
+            1.28
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_put",
+          "samples": [
+            8.096,
+            8.255,
+            8.032,
+            8.032,
+            8.064
+          ],
+          "grid": [
+            3072,
+            1,
+            1
+          ]
+        }
+      ],
+      "zero": [
+        {
+          "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorB",
+          "samples": [
+            1.92,
+            2.016,
+            1.952,
+            2.175,
+            1.952
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long",
+          "samples": [
+            4.544,
+            4.351,
+            4.576,
+            4.416,
+            4.512
+          ],
+          "grid": [
+            3,
+            512,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::bitwise_not_kernel_cuda(at::TensorIter",
+          "samples": [
+            1.792,
+            1.792,
+            1.792,
+            1.76,
+            1.76
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::(anonymou",
+          "samples": [
+            5.76,
+            5.729,
+            5.728,
+            5.76,
+            5.696
+          ],
+          "grid": [
+            6144,
+            1,
+            1
+          ]
+        }
+      ],
+      "read": [
+        {
+          "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorB",
+          "samples": [
+            1.92,
+            2.049,
+            1.92,
+            1.92,
+            2.048
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long",
+          "samples": [
+            4.544,
+            4.287,
+            4.512,
+            4.48,
+            4.384
+          ],
+          "grid": [
+            3,
+            512,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::bitwise_not_kernel_cuda(at::TensorIter",
+          "samples": [
+            1.792,
+            1.791,
+            1.792,
+            1.76,
+            1.792
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::(anonymou",
+          "samples": [
+            5.568,
+            5.6,
+            5.6,
+            5.6,
+            5.568
+          ],
+          "grid": [
+            6144,
+            1,
+            1
+          ]
+        }
+      ],
+      "hot_read": [
+        {
+          "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorB",
+          "samples": [
+            1.44,
+            1.408,
+            1.44,
+            1.408,
+            1.44
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long",
+          "samples": [
+            2.944,
+            3.008,
+            2.848,
+            2.88,
+            2.816
+          ],
+          "grid": [
+            3,
+            512,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::bitwise_not_kernel_cuda(at::TensorIter",
+          "samples": [
+            1.44,
+            1.44,
+            1.44,
+            1.472,
+            1.44
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::(anonymou",
+          "samples": [
+            5.632,
+            5.6,
+            5.664,
+            5.664,
+            5.696
+          ],
+          "grid": [
+            6144,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "b": 5,
+      "put": [
+        {
+          "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorB",
+          "samples": [
+            1.792,
+            1.792,
+            1.792,
+            1.792,
+            1.792
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_put",
+          "samples": [
+            16.352,
+            16.16,
+            16.576,
+            16.416,
+            16.704
+          ],
+          "grid": [
+            5120,
+            1,
+            1
+          ]
+        }
+      ],
+      "hot_put": [
+        {
+          "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorB",
+          "samples": [
+            1.312,
+            1.344,
+            1.312,
+            1.345,
+            1.344
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_put",
+          "samples": [
+            12.032,
+            11.424,
+            12.129,
+            11.873,
+            11.936
+          ],
+          "grid": [
+            5120,
+            1,
+            1
+          ]
+        }
+      ],
+      "zero": [
+        {
+          "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorB",
+          "samples": [
+            2.08,
+            1.92,
+            1.92,
+            1.952,
+            1.92
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long",
+          "samples": [
+            5.792,
+            5.76,
+            5.952,
+            5.728,
+            5.856
+          ],
+          "grid": [
+            5,
+            512,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::bitwise_not_kernel_cuda(at::TensorIter",
+          "samples": [
+            1.6,
+            1.632,
+            1.632,
+            1.632,
+            1.632
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::(anonymou",
+          "samples": [
+            7.776,
+            7.808,
+            7.744,
+            7.776,
+            7.745
+          ],
+          "grid": [
+            10240,
+            1,
+            1
+          ]
+        }
+      ],
+      "read": [
+        {
+          "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorB",
+          "samples": [
+            1.92,
+            1.92,
+            1.92,
+            2.112,
+            1.952
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long",
+          "samples": [
+            5.728,
+            5.728,
+            5.792,
+            6.112,
+            5.824
+          ],
+          "grid": [
+            5,
+            512,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::bitwise_not_kernel_cuda(at::TensorIter",
+          "samples": [
+            1.792,
+            1.792,
+            1.76,
+            1.76,
+            1.792
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::(anonymou",
+          "samples": [
+            7.872,
+            7.936,
+            7.936,
+            7.872,
+            7.936
+          ],
+          "grid": [
+            10240,
+            1,
+            1
+          ]
+        }
+      ],
+      "hot_read": [
+        {
+          "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorB",
+          "samples": [
+            1.408,
+            1.44,
+            1.44,
+            1.44,
+            1.44
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long",
+          "samples": [
+            3.936,
+            3.872,
+            3.712,
+            3.776,
+            3.712
+          ],
+          "grid": [
+            5,
+            512,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::bitwise_not_kernel_cuda(at::TensorIter",
+          "samples": [
+            1.44,
+            1.44,
+            1.44,
+            1.44,
+            1.408
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::(anonymou",
+          "samples": [
+            7.936,
+            7.904,
+            7.84,
+            7.872,
+            7.872
+          ],
+          "grid": [
+            10240,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "b": 8,
+      "put": [
+        {
+          "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorB",
+          "samples": [
+            1.792,
+            1.792,
+            2.112,
+            1.825,
+            1.792
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_put",
+          "samples": [
+            24.161,
+            24.288,
+            24.032,
+            24.224,
+            24.0
+          ],
+          "grid": [
+            8192,
+            1,
+            1
+          ]
+        }
+      ],
+      "hot_put": [
+        {
+          "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorB",
+          "samples": [
+            1.312,
+            1.312,
+            1.312,
+            1.28,
+            1.312
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_put",
+          "samples": [
+            17.408,
+            16.8,
+            17.184,
+            17.12,
+            17.088
+          ],
+          "grid": [
+            8192,
+            1,
+            1
+          ]
+        }
+      ],
+      "zero": [
+        {
+          "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorB",
+          "samples": [
+            1.92,
+            1.92,
+            2.112,
+            1.889,
+            1.952
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long",
+          "samples": [
+            8.287,
+            8.032,
+            8.289,
+            8.192,
+            8.16
+          ],
+          "grid": [
+            8,
+            512,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::bitwise_not_kernel_cuda(at::TensorIter",
+          "samples": [
+            2.017,
+            1.76,
+            1.792,
+            1.76,
+            1.728
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::(anonymou",
+          "samples": [
+            11.104,
+            11.04,
+            11.071,
+            10.975,
+            10.976
+          ],
+          "grid": [
+            16384,
+            1,
+            1
+          ]
+        }
+      ],
+      "read": [
+        {
+          "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorB",
+          "samples": [
+            1.92,
+            1.92,
+            1.92,
+            2.144,
+            1.92
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long",
+          "samples": [
+            8.16,
+            8.256,
+            8.192,
+            8.224,
+            8.192
+          ],
+          "grid": [
+            8,
+            512,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::bitwise_not_kernel_cuda(at::TensorIter",
+          "samples": [
+            1.76,
+            1.792,
+            1.792,
+            1.856,
+            1.792
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::(anonymou",
+          "samples": [
+            11.264,
+            11.232,
+            11.233,
+            11.168,
+            11.136
+          ],
+          "grid": [
+            16384,
+            1,
+            1
+          ]
+        }
+      ],
+      "hot_read": [
+        {
+          "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorB",
+          "samples": [
+            1.408,
+            1.408,
+            1.408,
+            1.409,
+            1.407
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long",
+          "samples": [
+            4.832,
+            4.8,
+            4.832,
+            4.8,
+            4.833
+          ],
+          "grid": [
+            8,
+            512,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::bitwise_not_kernel_cuda(at::TensorIter",
+          "samples": [
+            1.44,
+            1.44,
+            1.408,
+            1.44,
+            1.409
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::(anonymou",
+          "samples": [
+            11.168,
+            11.168,
+            11.136,
+            11.136,
+            11.136
+          ],
+          "grid": [
+            16384,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "prepare": [
+    {
+      "n": 8,
+      "pack": [
+        {
+          "name": "_fused_post_conv_kernel",
+          "samples": [
+            1.696,
+            1.695,
+            1.695,
+            1.697,
+            1.664
+          ],
+          "grid": [
+            1,
+            48,
+            1
+          ]
+        }
+      ],
+      "exp": [
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<4, at::native::exp_kernel_cuda(at::TensorIteratorBase",
+          "samples": [
+            1.312,
+            1.344,
+            1.376,
+            1.376,
+            1.344
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "clear": [
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<c10::BFloat16>, std::array",
+          "samples": [
+            1.184,
+            1.216,
+            1.184,
+            1.184,
+            1.216
+          ],
+          "grid": [
+            32,
+            1,
+            1
+          ]
+        }
+      ],
+      "copy": [
+        {
+          "name": "Memcpy DtoD (Device -> Device)",
+          "samples": [
+            1.312,
+            1.312,
+            1.312,
+            1.312,
+            1.312
+          ],
+          "grid": null
+        }
+      ]
+    },
+    {
+      "n": 192,
+      "pack": [
+        {
+          "name": "_fused_post_conv_kernel",
+          "samples": [
+            2.304,
+            2.336,
+            2.304,
+            2.336,
+            2.303
+          ],
+          "grid": [
+            12,
+            48,
+            1
+          ]
+        }
+      ],
+      "exp": [
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<4, at::native::exp_kernel_cuda(at::TensorIteratorBase",
+          "samples": [
+            1.088,
+            1.088,
+            1.088,
+            1.088,
+            1.088
+          ],
+          "grid": [
+            6,
+            1,
+            1
+          ]
+        }
+      ],
+      "clear": [
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<c10::BFloat16>, std::array",
+          "samples": [
+            1.44,
+            1.44,
+            1.44,
+            1.473,
+            1.44
+          ],
+          "grid": [
+            768,
+            1,
+            1
+          ]
+        }
+      ],
+      "copy": [
+        {
+          "name": "Memcpy DtoD (Device -> Device)",
+          "samples": [
+            1.6,
+            1.6,
+            1.6,
+            1.6,
+            1.567
+          ],
+          "grid": null
+        }
+      ]
+    },
+    {
+      "n": 1536,
+      "pack": [
+        {
+          "name": "_fused_post_conv_kernel",
+          "samples": [
+            6.752,
+            6.751,
+            6.624,
+            6.592,
+            6.688
+          ],
+          "grid": [
+            96,
+            48,
+            1
+          ]
+        }
+      ],
+      "exp": [
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<4, at::native::exp_kernel_cuda(at::TensorIteratorBase",
+          "samples": [
+            1.44,
+            1.44,
+            1.44,
+            1.44,
+            1.44
+          ],
+          "grid": [
+            48,
+            1,
+            1
+          ]
+        }
+      ],
+      "clear": [
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<c10::BFloat16>, std::array",
+          "samples": [
+            4.32,
+            4.288,
+            4.351,
+            4.384,
+            4.32
+          ],
+          "grid": [
+            6144,
+            1,
+            1
+          ]
+        }
+      ],
+      "copy": [
+        {
+          "name": "Memcpy DtoD (Device -> Device)",
+          "samples": [
+            3.744,
+            3.68,
+            3.776,
+            3.712,
+            3.744
+          ],
+          "grid": null
+        }
+      ]
+    },
+    {
+      "n": 6144,
+      "pack": [
+        {
+          "name": "_fused_post_conv_kernel",
+          "samples": [
+            33.696,
+            33.825,
+            33.792,
+            33.792,
+            33.825
+          ],
+          "grid": [
+            384,
+            48,
+            1
+          ]
+        }
+      ],
+      "exp": [
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<4, at::native::exp_kernel_cuda(at::TensorIteratorBase",
+          "samples": [
+            1.568,
+            1.568,
+            1.536,
+            1.568,
+            1.568
+          ],
+          "grid": [
+            192,
+            1,
+            1
+          ]
+        }
+      ],
+      "clear": [
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<c10::BFloat16>, std::array",
+          "samples": [
+            13.824,
+            13.856,
+            13.888,
+            13.888,
+            13.888
+          ],
+          "grid": [
+            24576,
+            1,
+            1
+          ]
+        }
+      ],
+      "copy": [
+        {
+          "name": "Memcpy DtoD (Device -> Device)",
+          "samples": [
+            15.904,
+            16.033,
+            15.777,
+            15.777,
+            15.776
+          ],
+          "grid": null
+        }
+      ]
+    }
+  ],
+  "weights": [
+    {
+      "m": 1,
+      "n": 12288,
+      "k": 4096,
+      "kernels": [
+        "nvjet_sm100_tst_64x8_64x16_2x1_v_bz_splitK_TNT",
+        "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, f"
+      ],
+      "same": [
+        18.656000000000002,
+        18.287499999999998,
+        18.479833333333335,
+        18.714666666666666,
+        18.490666666666666
+      ],
+      "rotating": [
+        23.295833333333334,
+        22.997333333333334,
+        23.066666666666666,
+        23.162333333333333,
+        23.242666666666665
+      ]
+    },
+    {
+      "m": 4,
+      "n": 12288,
+      "k": 4096,
+      "kernels": [
+        "nvjet_sm100_tst_64x8_64x16_2x1_v_bz_splitK_TNT",
+        "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, f"
+      ],
+      "same": [
+        17.2,
+        17.402666666666665,
+        17.216166666666666,
+        17.397333333333332,
+        17.296
+      ],
+      "rotating": [
+        23.59483333333333,
+        23.519833333333334,
+        23.456,
+        23.648,
+        23.2535
+      ]
+    },
+    {
+      "m": 16,
+      "n": 12288,
+      "k": 4096,
+      "kernels": [
+        "nvjet_sm100_tst_64x16_64x16_2x1_2cta_v_bz_splitK_TNT",
+        "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, f"
+      ],
+      "same": [
+        18.629166666666666,
+        19.18883333333333,
+        19.066333333333333,
+        19.1415,
+        19.205333333333332
+      ],
+      "rotating": [
+        23.47683333333333,
+        23.333,
+        23.391666666666666,
+        23.364499999999996,
+        23.295833333333334
+      ]
+    },
+    {
+      "m": 48,
+      "n": 12288,
+      "k": 4096,
+      "kernels": [
+        "nvjet_sm100_tst_192x32_64x8_2x2_2cta_h_bz_TNT"
+      ],
+      "same": [
+        18.1175,
+        18.042833333333334,
+        18.346999999999998,
+        18.619,
+        18.272166666666667
+      ],
+      "rotating": [
+        21.1415,
+        20.8,
+        20.687833333333334,
+        20.789333333333335,
+        20.597333333333335
+      ]
+    },
+    {
+      "m": 112,
+      "n": 12288,
+      "k": 4096,
+      "kernels": [
+        "nvjet_sm100_tst_192x64_64x7_2x2_2cta_h_bz_TNT"
+      ],
+      "same": [
+        20.954333333333334,
+        21.43466666666667,
+        21.1095,
+        21.216,
+        20.464000000000002
+      ],
+      "rotating": [
+        22.181166666666666,
+        22.437166666666666,
+        22.304000000000002,
+        22.282666666666668,
+        22.080166666666667
+      ]
+    },
+    {
+      "m": 352,
+      "n": 12288,
+      "k": 4096,
+      "kernels": [
+        "nvjet_sm100_tst_256x128_64x5_2x1_2cta_v_bz_TNT"
+      ],
+      "same": [
+        30.645666666666667,
+        30.938666666666666,
+        31.28533333333333,
+        31.653333333333332,
+        32.101333333333336
+      ],
+      "rotating": [
+        30.522833333333335,
+        30.816166666666664,
+        31.376166666666666,
+        31.727999999999998,
+        32.000166666666665
+      ]
+    },
+    {
+      "m": 1024,
+      "n": 12288,
+      "k": 4096,
+      "kernels": [
+        "nvjet_sm100_tst_128x256_64x6_2x2_2cta_h_bz_TNT"
+      ],
+      "same": [
+        69.3165,
+        68.83116666666668,
+        69.66333333333334,
+        70.76166666666667,
+        70.85766666666667
+      ],
+      "rotating": [
+        69.984,
+        68.97066666666667,
+        69.69583333333334,
+        70.37866666666666,
+        70.49583333333334
+      ]
+    },
+    {
+      "m": 4096,
+      "n": 12288,
+      "k": 4096,
+      "kernels": [
+        "nvjet_sm100_tst_128x256_64x6_2x1_2cta_v_bz_TNT"
+      ],
+      "same": [
+        246.51250000000002,
+        251.53133333333335,
+        253.6916666666667,
+        254.04333333333332,
+        253.63816666666665
+      ],
+      "rotating": [
+        246.81550000000001,
+        252.27166666666668,
+        253.68499999999997,
+        254.005,
+        253.93016666666665
+      ]
+    },
+    {
+      "m": 1,
+      "n": 64,
+      "k": 4096,
+      "kernels": [
+        "nvjet_sm100_tst_32x64_64x16_2x1_v_bz_splitK_TNN",
+        "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, f"
+      ],
+      "same": [
+        5.210333333333334,
+        5.189,
+        5.242666666666667,
+        5.232,
+        5.248
+      ],
+      "rotating": [
+        5.120166666666667,
+        5.120166666666667,
+        5.157666666666667,
+        5.163,
+        5.152
+      ]
+    },
+    {
+      "m": 4,
+      "n": 64,
+      "k": 4096,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_80_tensorop_s16816gemm_bf16_64x64_64x6_tn_align8>(cutlass_80_tensorop_",
+        "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, _"
+      ],
+      "same": [
+        5.163166666666666,
+        5.1466666666666665,
+        5.146833333333333,
+        5.1625,
+        5.1466666666666665
+      ],
+      "rotating": [
+        4.895666666666667,
+        4.8955,
+        4.9014999999999995,
+        4.911833333333333,
+        4.9065
+      ]
+    },
+    {
+      "m": 16,
+      "n": 64,
+      "k": 4096,
+      "kernels": [
+        "nvjet_sm100_tst_32x64_64x16_2x1_v_bz_splitK_TNN",
+        "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, f"
+      ],
+      "same": [
+        5.471666666666667,
+        5.4558333333333335,
+        5.466166666666666,
+        5.493166666666667,
+        5.482833333333333
+      ],
+      "rotating": [
+        5.519666666666667,
+        5.541166666666666,
+        5.493333333333333,
+        5.557166666666666,
+        5.5625
+      ]
+    },
+    {
+      "m": 48,
+      "n": 64,
+      "k": 4096,
+      "kernels": [
+        "nvjet_sm100_tst_64x16_64x16_1x4_h_bz_splitK_TNT",
+        "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, f"
+      ],
+      "same": [
+        5.834666666666667,
+        5.802666666666667,
+        5.824000000000001,
+        5.8075,
+        5.840166666666666
+      ],
+      "rotating": [
+        5.8775,
+        5.8555,
+        5.893166666666667,
+        5.8934999999999995,
+        5.882666666666666
+      ]
+    },
+    {
+      "m": 112,
+      "n": 64,
+      "k": 4096,
+      "kernels": [
+        "nvjet_sm100_tst_64x16_64x16_1x4_h_bz_splitK_TNT",
+        "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, f"
+      ],
+      "same": [
+        6.416,
+        6.297999999999999,
+        6.325333333333333,
+        6.3518333333333326,
+        6.3305
+      ],
+      "rotating": [
+        7.0345,
+        7.045333333333333,
+        7.045166666666667,
+        7.0553333333333335,
+        7.050666666666667
+      ]
+    },
+    {
+      "m": 352,
+      "n": 64,
+      "k": 4096,
+      "kernels": [
+        "nvjet_sm100_tst_32x64_64x16_2x2_2cta_h_bz_splitK_TNN",
+        "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, f"
+      ],
+      "same": [
+        7.845166666666667,
+        7.770333333333333,
+        7.844833333333333,
+        7.834333333333333,
+        7.861
+      ],
+      "rotating": [
+        7.552,
+        7.551666666666667,
+        7.5680000000000005,
+        7.578666666666667,
+        7.589333333333333
+      ]
+    },
+    {
+      "m": 1024,
+      "n": 64,
+      "k": 4096,
+      "kernels": [
+        "nvjet_sm100_tst_32x64_64x16_2x2_2cta_h_bz_splitK_TNN",
+        "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, f"
+      ],
+      "same": [
+        8.4105,
+        8.368166666666667,
+        8.405166666666666,
+        8.405,
+        8.394666666666668
+      ],
+      "rotating": [
+        8.352,
+        8.346666666666666,
+        8.399833333333333,
+        8.352,
+        8.367833333333333
+      ]
+    },
+    {
+      "m": 4096,
+      "n": 64,
+      "k": 4096,
+      "kernels": [
+        "nvjet_sm100_tst_32x64_64x16_2x2_2cta_h_bz_TNN"
+      ],
+      "same": [
+        8.229166666666666,
+        8.229166666666666,
+        8.239666666666666,
+        8.192,
+        8.138
+      ],
+      "rotating": [
+        8.341333333333333,
+        8.352,
+        8.341333333333333,
+        8.357333333333335,
+        8.239666666666666
+      ]
+    },
+    {
+      "m": 1,
+      "n": 4096,
+      "k": 4096,
+      "kernels": [
+        "nvjet_sm100_tst_64x16_64x16_4x1_h_bz_TNT"
+      ],
+      "same": [
+        7.498666666666666,
+        7.482666666666667,
+        7.509333333333333,
+        7.5200000000000005,
+        7.493333333333333
+      ],
+      "rotating": [
+        9.754333333333333,
+        9.882333333333333,
+        9.994333333333334,
+        9.732666666666667,
+        9.637
+      ]
+    },
+    {
+      "m": 4,
+      "n": 4096,
+      "k": 4096,
+      "kernels": [
+        "nvjet_sm100_tst_64x8_64x16_4x1_v_bz_splitK_TNT",
+        "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, f"
+      ],
+      "same": [
+        9.456,
+        9.498666666666667,
+        9.456,
+        9.525166666666667,
+        9.477333333333332
+      ],
+      "rotating": [
+        12.255666666666668,
+        12.399500000000002,
+        12.468833333333334,
+        12.383333333333333,
+        12.270833333333334
+      ]
+    },
+    {
+      "m": 16,
+      "n": 4096,
+      "k": 4096,
+      "kernels": [
+        "nvjet_sm100_tst_32x64_64x16_4x1_v_bz_TNN"
+      ],
+      "same": [
+        12.597166666666666,
+        12.639833333333334,
+        12.661,
+        12.586333333333334,
+        12.688
+      ],
+      "rotating": [
+        13.077333333333334,
+        13.253,
+        13.215666666666666,
+        13.215666666666666,
+        13.370333333333333
+      ]
+    },
+    {
+      "m": 48,
+      "n": 4096,
+      "k": 4096,
+      "kernels": [
+        "nvjet_sm100_tst_64x32_64x16_2x2_2cta_h_bz_TNT"
+      ],
+      "same": [
+        8.149166666666668,
+        8.213166666666668,
+        8.1705,
+        8.197166666666666,
+        8.170333333333334
+      ],
+      "rotating": [
+        10.229166666666666,
+        10.112,
+        10.159666666666666,
+        10.2185,
+        10.207833333333333
+      ]
+    },
+    {
+      "m": 112,
+      "n": 4096,
+      "k": 4096,
+      "kernels": [
+        "nvjet_sm100_tst_64x64_64x16_2x2_2cta_h_bz_TNT"
+      ],
+      "same": [
+        8.805666666666667,
+        8.933333333333332,
+        8.975999999999999,
+        8.842666666666666,
+        8.837333333333333
+      ],
+      "rotating": [
+        10.490833333333333,
+        10.4695,
+        10.427333333333333,
+        10.475,
+        10.597666666666667
+      ]
+    },
+    {
+      "m": 352,
+      "n": 4096,
+      "k": 4096,
+      "kernels": [
+        "nvjet_sm100_tst_128x96_64x9_2x2_2cta_h_bz_TNT"
+      ],
+      "same": [
+        12.954166666666666,
+        12.927666666666667,
+        12.693,
+        12.709000000000001,
+        12.474166666666667
+      ],
+      "rotating": [
+        14.026166666666667,
+        13.999666666666668,
+        13.882166666666668,
+        13.8825,
+        13.749166666666667
+      ]
+    },
+    {
+      "m": 1024,
+      "n": 4096,
+      "k": 4096,
+      "kernels": [
+        "nvjet_sm100_tst_128x256_64x6_2x2_2cta_h_bz_TNT"
+      ],
+      "same": [
+        27.422666666666668,
+        26.995666666666665,
+        26.473166666666668,
+        26.174666666666667,
+        25.907833333333333
+      ],
+      "rotating": [
+        28.453000000000003,
+        28.042333333333332,
+        27.493333333333336,
+        26.991666666666664,
+        26.970166666666668
+      ]
+    },
+    {
+      "m": 4096,
+      "n": 4096,
+      "k": 4096,
+      "kernels": [
+        "nvjet_sm100_tst_128x256_64x6_2x2_2cta_h_bz_TNT"
+      ],
+      "same": [
+        88.62833333333333,
+        88.42066666666666,
+        89.423,
+        90.01483333333333,
+        90.1805
+      ],
+      "rotating": [
+        90.10583333333334,
+        88.55366666666667,
+        89.55649999999999,
+        89.711,
+        90.70299999999999
+      ]
+    }
+  ]
+}

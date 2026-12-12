@@ -1,8 +1,8 @@
 import pytest
 
-from attention_sim.paths import dsa_prefill_module
+from attention_sim.paths.dsa import prefill_module as dsa_prefill_module
 from attention_sim.hardware.loader import read_profile
-from attention_sim.paths.dsa_prefill_indexer import service
+from attention_sim.paths.dsa.prefill_indexer import service
 from attention_sim.runtime import predict
 from harness.validation.dsa_prefill_core import problem
 

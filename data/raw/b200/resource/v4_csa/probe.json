@@ -1,0 +1,6650 @@
+{
+  "device": "NVIDIA B200",
+  "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+  "vllm": "0.32.0",
+  "torch": "2.13.0+cu130",
+  "protocol": "native_csa_stage_probes",
+  "collector": "07be8adf997808f36c75db7efd807c7ab3380bbca195518aae955705927c90ca",
+  "rows": [
+    {
+      "past": [
+        0
+      ],
+      "hot": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 1.216,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            1.6,
+            1.184,
+            1.216,
+            1.216,
+            1.216
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 8.128,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            8.383,
+            8.032,
+            8.16,
+            8.128,
+            8.128
+          ],
+          "starts_us": [
+            1.79296875,
+            1.375,
+            1.408203125,
+            1.408203125,
+            1.408203125
+          ]
+        }
+      },
+      "cold": null
+    },
+    {
+      "past": [
+        119
+      ],
+      "hot": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 1.184,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            1.184,
+            1.152,
+            1.184,
+            1.216,
+            1.184
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 11.168,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            11.041,
+            11.04,
+            11.168,
+            11.168,
+            11.2
+          ],
+          "starts_us": [
+            1.375,
+            1.34375,
+            1.3759765625,
+            1.408203125,
+            1.3759765625
+          ]
+        }
+      },
+      "cold": null
+    },
+    {
+      "past": [
+        715
+      ],
+      "hot": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 1.216,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            1.152,
+            1.152,
+            1.216,
+            1.216,
+            1.216
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 14.367,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            14.367,
+            14.271,
+            14.399,
+            14.335,
+            14.4
+          ],
+          "starts_us": [
+            1.34375,
+            1.3759765625,
+            1.4091796875,
+            1.408203125,
+            1.408203125
+          ]
+        }
+      },
+      "cold": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 2.144,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            2.144,
+            2.016,
+            2.144,
+            1.984,
+            2.208
+          ],
+          "starts_us": [
+            66.3984375,
+            47.9033203125,
+            48.6396484375,
+            50.111328125,
+            49.3427734375
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 15.488,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            15.648,
+            15.456,
+            15.583,
+            15.488,
+            15.423
+          ],
+          "starts_us": [
+            68.4462890625,
+            49.8232421875,
+            50.6875,
+            51.9990234375,
+            51.2314453125
+          ]
+        }
+      }
+    },
+    {
+      "past": [
+        1993
+      ],
+      "hot": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 1.184,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            1.153,
+            1.215,
+            1.184,
+            1.184,
+            1.216
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 22.657,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            22.88,
+            22.657,
+            22.591,
+            22.688,
+            22.624
+          ],
+          "starts_us": [
+            1.376953125,
+            1.4072265625,
+            1.408203125,
+            1.3759765625,
+            1.408203125
+          ]
+        }
+      },
+      "cold": null
+    },
+    {
+      "past": [
+        3177
+      ],
+      "hot": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 1.184,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            1.152,
+            1.184,
+            1.184,
+            1.184,
+            1.184
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 22.559,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            22.559,
+            22.624,
+            22.528,
+            22.496,
+            22.56
+          ],
+          "starts_us": [
+            1.34375,
+            1.3759765625,
+            1.3759765625,
+            1.3759765625,
+            1.3759765625
+          ]
+        }
+      },
+      "cold": null
+    },
+    {
+      "past": [
+        65621
+      ],
+      "hot": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 1.216,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            1.184,
+            1.216,
+            1.217,
+            1.216,
+            1.216
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 22.496,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            22.432,
+            22.593,
+            22.56,
+            22.496,
+            22.464
+          ],
+          "starts_us": [
+            1.3759765625,
+            1.4072265625,
+            1.408203125,
+            1.4404296875,
+            1.408203125
+          ]
+        }
+      },
+      "cold": null
+    },
+    {
+      "past": [
+        97,
+        97,
+        97,
+        97
+      ],
+      "hot": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 1.183,
+          "launch": {
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            1.12,
+            1.152,
+            1.184,
+            1.183,
+            1.184
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 10.88,
+          "launch": {
+            "grid": [
+              1,
+              4,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            10.784,
+            10.784,
+            10.88,
+            10.912,
+            10.88
+          ],
+          "starts_us": [
+            1.34375,
+            1.34375,
+            1.3759765625,
+            1.3759765625,
+            1.4072265625
+          ]
+        }
+      },
+      "cold": null
+    },
+    {
+      "past": [
+        769,
+        769,
+        769,
+        769
+      ],
+      "hot": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 1.152,
+          "launch": {
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            1.152,
+            1.151,
+            1.216,
+            1.152,
+            1.184
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 14.208,
+          "launch": {
+            "grid": [
+              1,
+              4,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            14.176,
+            14.143,
+            14.272,
+            14.208,
+            14.272
+          ],
+          "starts_us": [
+            1.34375,
+            1.3447265625,
+            1.4072265625,
+            1.3759765625,
+            1.3759765625
+          ]
+        }
+      },
+      "cold": null
+    },
+    {
+      "past": [
+        1949,
+        1949,
+        1949,
+        1949
+      ],
+      "hot": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 1.216,
+          "launch": {
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            1.152,
+            1.216,
+            1.216,
+            1.184,
+            1.216
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 22.271,
+          "launch": {
+            "grid": [
+              1,
+              4,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            22.207,
+            22.24,
+            22.271,
+            22.336,
+            22.303
+          ],
+          "starts_us": [
+            1.345703125,
+            1.408203125,
+            1.408203125,
+            1.3759765625,
+            1.408203125
+          ]
+        }
+      },
+      "cold": null
+    },
+    {
+      "past": [
+        2267,
+        2267,
+        2267,
+        2267
+      ],
+      "hot": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 1.184,
+          "launch": {
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            1.184,
+            1.184,
+            1.184,
+            1.184,
+            1.184
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 22.176,
+          "launch": {
+            "grid": [
+              1,
+              4,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            22.24,
+            22.208,
+            22.175,
+            22.176,
+            22.176
+          ],
+          "starts_us": [
+            1.3759765625,
+            1.375,
+            1.3759765625,
+            1.3759765625,
+            1.375
+          ]
+        }
+      },
+      "cold": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 1.984,
+          "launch": {
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            1.984,
+            2.048,
+            1.952,
+            1.952,
+            2.016
+          ],
+          "starts_us": [
+            58.0146484375,
+            48.4140625,
+            49.9501953125,
+            50.078125,
+            49.91796875
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 23.391,
+          "launch": {
+            "grid": [
+              1,
+              4,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            23.359,
+            23.583,
+            23.583,
+            23.391,
+            23.391
+          ],
+          "starts_us": [
+            59.8701171875,
+            50.3662109375,
+            51.8056640625,
+            51.93359375,
+            51.837890625
+          ]
+        }
+      }
+    },
+    {
+      "past": [
+        17351,
+        17351,
+        17351,
+        17351
+      ],
+      "hot": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 1.216,
+          "launch": {
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            1.184,
+            1.216,
+            1.216,
+            1.216,
+            1.216
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 22.304,
+          "launch": {
+            "grid": [
+              1,
+              4,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            22.304,
+            22.399,
+            22.303,
+            22.336,
+            22.303
+          ],
+          "starts_us": [
+            1.3759765625,
+            1.408203125,
+            1.4091796875,
+            1.4404296875,
+            1.408203125
+          ]
+        }
+      },
+      "cold": null
+    },
+    {
+      "past": [
+        231,
+        231,
+        231,
+        231,
+        231,
+        231,
+        231,
+        231,
+        231,
+        231,
+        231,
+        231,
+        231,
+        231,
+        231,
+        231
+      ],
+      "hot": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 1.312,
+          "launch": {
+            "grid": [
+              16,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            1.28,
+            1.312,
+            1.344,
+            1.343,
+            1.312
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 11.263,
+          "launch": {
+            "grid": [
+              1,
+              16,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            11.231,
+            11.262,
+            11.264,
+            11.359,
+            11.263
+          ],
+          "starts_us": [
+            1.4736328125,
+            1.5048828125,
+            1.53515625,
+            1.5361328125,
+            1.50390625
+          ]
+        }
+      },
+      "cold": null
+    },
+    {
+      "past": [
+        1039,
+        1039,
+        1039,
+        1039,
+        1039,
+        1039,
+        1039,
+        1039,
+        1039,
+        1039,
+        1039,
+        1039,
+        1039,
+        1039,
+        1039,
+        1039
+      ],
+      "hot": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 1.312,
+          "launch": {
+            "grid": [
+              16,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            1.312,
+            1.312,
+            1.344,
+            1.344,
+            1.312
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 17.727,
+          "launch": {
+            "grid": [
+              1,
+              16,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            17.6,
+            17.824,
+            17.632,
+            17.888,
+            17.727
+          ],
+          "starts_us": [
+            1.50390625,
+            1.5361328125,
+            1.5361328125,
+            1.5361328125,
+            1.50390625
+          ]
+        }
+      },
+      "cold": null
+    },
+    {
+      "past": [
+        2099,
+        2099,
+        2099,
+        2099,
+        2099,
+        2099,
+        2099,
+        2099,
+        2099,
+        2099,
+        2099,
+        2099,
+        2099,
+        2099,
+        2099,
+        2099
+      ],
+      "hot": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 1.344,
+          "launch": {
+            "grid": [
+              16,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            1.344,
+            1.344,
+            1.344,
+            1.344,
+            1.344
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 22.879,
+          "launch": {
+            "grid": [
+              1,
+              16,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            22.751,
+            22.911,
+            22.815,
+            22.91,
+            22.879
+          ],
+          "starts_us": [
+            1.568359375,
+            1.5361328125,
+            1.5673828125,
+            1.568359375,
+            1.5361328125
+          ]
+        }
+      },
+      "cold": null
+    },
+    {
+      "past": [
+        8157,
+        8157,
+        8157,
+        8157,
+        8157,
+        8157,
+        8157,
+        8157,
+        8157,
+        8157,
+        8157,
+        8157,
+        8157,
+        8157,
+        8157,
+        8157
+      ],
+      "hot": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 1.344,
+          "launch": {
+            "grid": [
+              16,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            1.344,
+            1.344,
+            1.313,
+            1.312,
+            1.344
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 22.721,
+          "launch": {
+            "grid": [
+              1,
+              16,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            22.528,
+            22.656,
+            22.721,
+            22.784,
+            22.753
+          ],
+          "starts_us": [
+            1.5361328125,
+            1.5361328125,
+            1.5361328125,
+            1.5361328125,
+            1.5361328125
+          ]
+        }
+      },
+      "cold": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 2.368,
+          "launch": {
+            "grid": [
+              16,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            2.368,
+            2.368,
+            2.336,
+            2.399,
+            2.368
+          ],
+          "starts_us": [
+            58.3974609375,
+            48.158203125,
+            49.7265625,
+            49.7275390625,
+            50.5888671875
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 24.063,
+          "launch": {
+            "grid": [
+              1,
+              16,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            24.063,
+            24.159,
+            24.063,
+            23.776,
+            24.288
+          ],
+          "starts_us": [
+            60.509765625,
+            50.26953125,
+            51.837890625,
+            51.8701171875,
+            52.6689453125
+          ]
+        }
+      }
+    },
+    {
+      "past": [
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459,
+        459
+      ],
+      "hot": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 1.376,
+          "launch": {
+            "grid": [
+              48,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            1.408,
+            1.344,
+            1.376,
+            1.376,
+            1.376
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 13.184,
+          "launch": {
+            "grid": [
+              1,
+              48,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            13.184,
+            13.12,
+            13.184,
+            13.216,
+            13.215
+          ],
+          "starts_us": [
+            1.6005859375,
+            1.568359375,
+            1.568359375,
+            1.5673828125,
+            1.5693359375
+          ]
+        }
+      },
+      "cold": null
+    },
+    {
+      "past": [
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429,
+        1429
+      ],
+      "hot": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 1.407,
+          "launch": {
+            "grid": [
+              48,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            1.44,
+            1.344,
+            1.407,
+            1.408,
+            1.376
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 20.063,
+          "launch": {
+            "grid": [
+              1,
+              48,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            19.743,
+            20.031,
+            20.095,
+            20.096,
+            20.063
+          ],
+          "starts_us": [
+            1.6318359375,
+            1.568359375,
+            1.599609375,
+            1.599609375,
+            1.5673828125
+          ]
+        }
+      },
+      "cold": null
+    },
+    {
+      "past": [
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369,
+        4369
+      ],
+      "hot": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 1.376,
+          "launch": {
+            "grid": [
+              48,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            1.408,
+            1.376,
+            1.376,
+            1.376,
+            1.376
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 23.457,
+          "launch": {
+            "grid": [
+              1,
+              48,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            23.33,
+            23.65,
+            23.457,
+            23.394,
+            23.681
+          ],
+          "starts_us": [
+            1.6318359375,
+            1.568359375,
+            1.568359375,
+            1.599609375,
+            1.5673828125
+          ]
+        }
+      },
+      "cold": null
+    },
+    {
+      "past": [
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133,
+        1133
+      ],
+      "hot": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 1.472,
+          "launch": {
+            "grid": [
+              96,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            1.472,
+            1.44,
+            1.44,
+            1.472,
+            1.472
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 19.297,
+          "launch": {
+            "grid": [
+              1,
+              96,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            19.105,
+            19.424,
+            19.296,
+            19.521,
+            19.297
+          ],
+          "starts_us": [
+            1.6640625,
+            1.6318359375,
+            1.6318359375,
+            1.6640625,
+            1.6640625
+          ]
+        }
+      },
+      "cold": null
+    },
+    {
+      "past": [
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087,
+        8087
+      ],
+      "hot": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 1.44,
+          "launch": {
+            "grid": [
+              96,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            1.472,
+            1.44,
+            1.44,
+            1.471,
+            1.44
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 25.087,
+          "launch": {
+            "grid": [
+              1,
+              96,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            24.927,
+            25.12,
+            25.119,
+            25.087,
+            24.992
+          ],
+          "starts_us": [
+            1.6640625,
+            1.630859375,
+            1.6640625,
+            1.6640625,
+            1.6640625
+          ]
+        }
+      },
+      "cold": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 2.56,
+          "launch": {
+            "grid": [
+              96,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            2.592,
+            2.496,
+            2.368,
+            2.655,
+            2.56
+          ],
+          "starts_us": [
+            62.3974609375,
+            50.0771484375,
+            52.189453125,
+            51.93359375,
+            52.220703125
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 26.207,
+          "launch": {
+            "grid": [
+              1,
+              96,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            26.238,
+            26.367,
+            26.207,
+            26.111,
+            26.174
+          ],
+          "starts_us": [
+            64.6376953125,
+            52.31640625,
+            54.3330078125,
+            54.236328125,
+            54.556640625
+          ]
+        }
+      }
+    },
+    {
+      "past": [
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67
+      ],
+      "hot": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 1.441,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            1.44,
+            1.408,
+            1.441,
+            1.472,
+            1.472
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 12.64,
+          "launch": {
+            "grid": [
+              1,
+              128,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            12.513,
+            12.64,
+            12.641,
+            12.608,
+            12.8
+          ],
+          "starts_us": [
+            1.6318359375,
+            1.599609375,
+            1.6318359375,
+            1.6640625,
+            1.6953125
+          ]
+        }
+      },
+      "cold": null
+    },
+    {
+      "past": [
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071,
+        2071
+      ],
+      "hot": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 1.472,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            1.504,
+            1.44,
+            1.44,
+            1.472,
+            1.472
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 25.727,
+          "launch": {
+            "grid": [
+              1,
+              128,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            25.663,
+            25.663,
+            25.727,
+            25.855,
+            25.79
+          ],
+          "starts_us": [
+            1.6962890625,
+            1.6318359375,
+            1.6640625,
+            1.6640625,
+            1.6640625
+          ]
+        }
+      },
+      "cold": null
+    },
+    {
+      "past": [
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577,
+        6577
+      ],
+      "hot": {
+        "map_indices": {
+          "kernel": "Kernel",
+          "us": 1.472,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 31
+          },
+          "samples_us": [
+            1.504,
+            1.472,
+            1.471,
+            1.472,
+            1.472
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "us": 26.174,
+          "launch": {
+            "grid": [
+              1,
+              128,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            26.174,
+            26.239,
+            26.174,
+            26.142,
+            26.206
+          ],
+          "starts_us": [
+            1.6962890625,
+            1.6630859375,
+            1.6640625,
+            1.6640625,
+            1.6650390625
+          ]
+        }
+      },
+      "cold": null
+    }
+  ],
+  "locality": [
+    {
+      "past": [
+        28831
+      ],
+      "clustered": [
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.184,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.153,
+              1.184,
+              1.184,
+              1.216,
+              1.216
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.624,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.624,
+              22.528,
+              22.624,
+              22.657,
+              22.592
+            ],
+            "starts_us": [
+              1.3447265625,
+              1.3759765625,
+              1.4091796875,
+              1.408203125,
+              1.408203125
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.184,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.152,
+              1.184,
+              1.184,
+              1.216,
+              1.184
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.624,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.688,
+              22.56,
+              22.655,
+              22.591,
+              22.624
+            ],
+            "starts_us": [
+              1.34375,
+              1.3759765625,
+              1.3759765625,
+              1.4091796875,
+              1.4072265625
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.184,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.184,
+              1.184,
+              1.183,
+              1.184,
+              1.184
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.4,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.528,
+              22.4,
+              22.4,
+              22.496,
+              22.4
+            ],
+            "starts_us": [
+              1.3759765625,
+              1.3759765625,
+              1.3759765625,
+              1.408203125,
+              1.408203125
+            ]
+          }
+        }
+      ],
+      "scattered": [
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.216,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.152,
+              1.184,
+              1.216,
+              1.216,
+              1.217
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.464,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.497,
+              22.336,
+              22.497,
+              22.464,
+              22.369
+            ],
+            "starts_us": [
+              1.34375,
+              1.3759765625,
+              1.408203125,
+              1.408203125,
+              1.439453125
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.216,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.184,
+              1.184,
+              1.216,
+              1.248,
+              1.216
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.655,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.752,
+              22.528,
+              22.655,
+              22.623,
+              22.688
+            ],
+            "starts_us": [
+              1.3759765625,
+              1.3759765625,
+              1.4072265625,
+              1.439453125,
+              1.408203125
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.216,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.184,
+              1.183,
+              1.217,
+              1.217,
+              1.216
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.527,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.528,
+              22.4,
+              22.495,
+              22.592,
+              22.527
+            ],
+            "starts_us": [
+              1.3759765625,
+              1.3759765625,
+              1.4091796875,
+              1.4091796875,
+              1.408203125
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "past": [
+        61027,
+        61027,
+        61027,
+        61027
+      ],
+      "clustered": [
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.184,
+            "launch": {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.152,
+              1.152,
+              1.184,
+              1.184,
+              1.184
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.305,
+            "launch": {
+              "grid": [
+                1,
+                4,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.209,
+              22.176,
+              22.337,
+              22.337,
+              22.305
+            ],
+            "starts_us": [
+              1.3759765625,
+              1.34375,
+              1.3759765625,
+              1.3759765625,
+              1.3759765625
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.184,
+            "launch": {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.152,
+              1.152,
+              1.184,
+              1.184,
+              1.184
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.207,
+            "launch": {
+              "grid": [
+                1,
+                4,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.112,
+              22.111,
+              22.207,
+              22.207,
+              22.207
+            ],
+            "starts_us": [
+              1.3447265625,
+              1.34375,
+              1.376953125,
+              1.376953125,
+              1.376953125
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.152,
+            "launch": {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.12,
+              1.12,
+              1.184,
+              1.152,
+              1.184
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.143,
+            "launch": {
+              "grid": [
+                1,
+                4,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.143,
+              22.015,
+              22.112,
+              22.175,
+              22.272
+            ],
+            "starts_us": [
+              1.3115234375,
+              1.34375,
+              1.3759765625,
+              1.34375,
+              1.3759765625
+            ]
+          }
+        }
+      ],
+      "scattered": [
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.216,
+            "launch": {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.152,
+              1.152,
+              1.216,
+              1.216,
+              1.216
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.303,
+            "launch": {
+              "grid": [
+                1,
+                4,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.24,
+              22.208,
+              22.303,
+              22.336,
+              22.336
+            ],
+            "starts_us": [
+              1.34375,
+              1.3447265625,
+              1.408203125,
+              1.408203125,
+              1.408203125
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.184,
+            "launch": {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.152,
+              1.184,
+              1.216,
+              1.184,
+              1.184
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.143,
+            "launch": {
+              "grid": [
+                1,
+                4,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.048,
+              22.143,
+              22.144,
+              22.143,
+              22.208
+            ],
+            "starts_us": [
+              1.34375,
+              1.3759765625,
+              1.408203125,
+              1.3759765625,
+              1.3759765625
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.216,
+            "launch": {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.152,
+              1.152,
+              1.216,
+              1.216,
+              1.216
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.271,
+            "launch": {
+              "grid": [
+                1,
+                4,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.239,
+              22.239,
+              22.335,
+              22.303,
+              22.271
+            ],
+            "starts_us": [
+              1.34375,
+              1.34375,
+              1.408203125,
+              1.4091796875,
+              1.408203125
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "past": [
+        15713,
+        15713,
+        15713,
+        15713,
+        15713,
+        15713,
+        15713,
+        15713,
+        15713,
+        15713,
+        15713,
+        15713,
+        15713,
+        15713,
+        15713,
+        15713
+      ],
+      "clustered": [
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.344,
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.344,
+              1.312,
+              1.344,
+              1.344,
+              1.344
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.559,
+            "launch": {
+              "grid": [
+                1,
+                16,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.431,
+              22.431,
+              22.559,
+              22.623,
+              22.687
+            ],
+            "starts_us": [
+              1.5361328125,
+              1.50390625,
+              1.5361328125,
+              1.5361328125,
+              1.5361328125
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.312,
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.311,
+              1.312,
+              1.312,
+              1.344,
+              1.345
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.687,
+            "launch": {
+              "grid": [
+                1,
+                16,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.56,
+              22.559,
+              22.687,
+              22.752,
+              22.719
+            ],
+            "starts_us": [
+              1.5029296875,
+              1.50390625,
+              1.5361328125,
+              1.5361328125,
+              1.537109375
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.312,
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.28,
+              1.312,
+              1.312,
+              1.344,
+              1.312
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.527,
+            "launch": {
+              "grid": [
+                1,
+                16,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.463,
+              22.527,
+              22.56,
+              22.527,
+              22.592
+            ],
+            "starts_us": [
+              1.4716796875,
+              1.50390625,
+              1.5361328125,
+              1.5361328125,
+              1.50390625
+            ]
+          }
+        }
+      ],
+      "scattered": [
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.312,
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.28,
+              1.28,
+              1.344,
+              1.344,
+              1.312
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.464,
+            "launch": {
+              "grid": [
+                1,
+                16,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.368,
+              22.432,
+              22.496,
+              22.528,
+              22.464
+            ],
+            "starts_us": [
+              1.4716796875,
+              1.4716796875,
+              1.5361328125,
+              1.53515625,
+              1.50390625
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.312,
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.312,
+              1.28,
+              1.344,
+              1.344,
+              1.312
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.464,
+            "launch": {
+              "grid": [
+                1,
+                16,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.368,
+              22.496,
+              22.56,
+              22.464,
+              22.432
+            ],
+            "starts_us": [
+              1.50390625,
+              1.4716796875,
+              1.5361328125,
+              1.53515625,
+              1.53515625
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.312,
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.312,
+              1.28,
+              1.312,
+              1.312,
+              1.313
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.496,
+            "launch": {
+              "grid": [
+                1,
+                16,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.496,
+              22.496,
+              22.527,
+              22.463,
+              22.592
+            ],
+            "starts_us": [
+              1.50390625,
+              1.4716796875,
+              1.50390625,
+              1.5361328125,
+              1.50390625
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "past": [
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107,
+        9107
+      ],
+      "clustered": [
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.408,
+            "launch": {
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.44,
+              1.345,
+              1.409,
+              1.408,
+              1.376
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 23.648,
+            "launch": {
+              "grid": [
+                1,
+                64,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              23.264,
+              23.776,
+              23.712,
+              23.648,
+              23.615
+            ],
+            "starts_us": [
+              1.6318359375,
+              1.5693359375,
+              1.6005859375,
+              1.6318359375,
+              1.6005859375
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.408,
+            "launch": {
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.376,
+              1.408,
+              1.408,
+              1.408,
+              1.409
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 23.711,
+            "launch": {
+              "grid": [
+                1,
+                64,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              23.423,
+              23.711,
+              23.679,
+              23.776,
+              23.711
+            ],
+            "starts_us": [
+              1.5673828125,
+              1.599609375,
+              1.599609375,
+              1.599609375,
+              1.6328125
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.376,
+            "launch": {
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.376,
+              1.408,
+              1.376,
+              1.376,
+              1.408
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 23.871,
+            "launch": {
+              "grid": [
+                1,
+                64,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              23.582,
+              23.999,
+              23.871,
+              23.838,
+              23.935
+            ],
+            "starts_us": [
+              1.568359375,
+              1.599609375,
+              1.599609375,
+              1.599609375,
+              1.599609375
+            ]
+          }
+        }
+      ],
+      "scattered": [
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.408,
+            "launch": {
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.376,
+              1.344,
+              1.408,
+              1.408,
+              1.408
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 23.808,
+            "launch": {
+              "grid": [
+                1,
+                64,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              23.584,
+              23.808,
+              23.775,
+              24.128,
+              24.032
+            ],
+            "starts_us": [
+              1.568359375,
+              1.5361328125,
+              1.6005859375,
+              1.599609375,
+              1.6005859375
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.376,
+            "launch": {
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.376,
+              1.376,
+              1.407,
+              1.376,
+              1.407
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 23.967,
+            "launch": {
+              "grid": [
+                1,
+                64,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              23.807,
+              23.839,
+              23.967,
+              23.967,
+              24.03
+            ],
+            "starts_us": [
+              1.568359375,
+              1.568359375,
+              1.5986328125,
+              1.599609375,
+              1.599609375
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.376,
+            "launch": {
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.375,
+              1.408,
+              1.376,
+              1.376,
+              1.408
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 24.094,
+            "launch": {
+              "grid": [
+                1,
+                64,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              23.967,
+              23.87,
+              24.094,
+              24.094,
+              24.127
+            ],
+            "starts_us": [
+              1.56640625,
+              1.6005859375,
+              1.599609375,
+              1.599609375,
+              1.6005859375
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "past": [
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189,
+        5189
+      ],
+      "clustered": [
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.504,
+            "launch": {
+              "grid": [
+                128,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.504,
+              1.504,
+              1.505,
+              1.472,
+              1.472
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 25.855,
+            "launch": {
+              "grid": [
+                1,
+                128,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              25.856,
+              25.855,
+              25.631,
+              25.887,
+              25.728
+            ],
+            "starts_us": [
+              1.6962890625,
+              1.6962890625,
+              1.6953125,
+              1.6962890625,
+              1.6640625
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.471,
+            "launch": {
+              "grid": [
+                128,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.409,
+              1.505,
+              1.471,
+              1.471,
+              1.472
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 26.304,
+            "launch": {
+              "grid": [
+                1,
+                128,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              26.56,
+              26.175,
+              26.304,
+              26.143,
+              26.463
+            ],
+            "starts_us": [
+              1.6318359375,
+              1.697265625,
+              1.6630859375,
+              1.6640625,
+              1.6953125
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.472,
+            "launch": {
+              "grid": [
+                128,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.408,
+              1.472,
+              1.504,
+              1.471,
+              1.472
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 26.239,
+            "launch": {
+              "grid": [
+                1,
+                128,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              26.176,
+              26.271,
+              26.24,
+              26.239,
+              26.208
+            ],
+            "starts_us": [
+              1.6328125,
+              1.6962890625,
+              1.6962890625,
+              1.6630859375,
+              1.6953125
+            ]
+          }
+        }
+      ],
+      "scattered": [
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.471,
+            "launch": {
+              "grid": [
+                128,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.44,
+              1.44,
+              1.472,
+              1.471,
+              1.472
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 26.334,
+            "launch": {
+              "grid": [
+                1,
+                128,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              26.046,
+              26.206,
+              26.527,
+              26.526,
+              26.334
+            ],
+            "starts_us": [
+              1.6328125,
+              1.6318359375,
+              1.6953125,
+              1.6640625,
+              1.6640625
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.472,
+            "launch": {
+              "grid": [
+                128,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.44,
+              1.472,
+              1.472,
+              1.471,
+              1.472
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 26.464,
+            "launch": {
+              "grid": [
+                1,
+                128,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              26.207,
+              26.495,
+              26.464,
+              26.559,
+              26.335
+            ],
+            "starts_us": [
+              1.6328125,
+              1.6640625,
+              1.6630859375,
+              1.6630859375,
+              1.6640625
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.471,
+            "launch": {
+              "grid": [
+                128,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.44,
+              1.44,
+              1.472,
+              1.471,
+              1.472
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 26.176,
+            "launch": {
+              "grid": [
+                1,
+                128,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              26.047,
+              26.176,
+              26.335,
+              26.366,
+              26.047
+            ],
+            "starts_us": [
+              1.6318359375,
+              1.630859375,
+              1.6650390625,
+              1.6630859375,
+              1.6640625
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "past": [
+        772333
+      ],
+      "clustered": [
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.184,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.12,
+              1.184,
+              1.216,
+              1.184,
+              1.184
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.558,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.463,
+              22.558,
+              22.558,
+              22.622,
+              22.622
+            ],
+            "starts_us": [
+              1.34375,
+              1.3759765625,
+              1.408203125,
+              1.408203125,
+              1.408203125
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.184,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.152,
+              1.153,
+              1.184,
+              1.216,
+              1.216
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.56,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.593,
+              22.432,
+              22.624,
+              22.56,
+              22.56
+            ],
+            "starts_us": [
+              1.3759765625,
+              1.3447265625,
+              1.3759765625,
+              1.408203125,
+              1.408203125
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.184,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.152,
+              1.152,
+              1.184,
+              1.216,
+              1.184
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.462,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.335,
+              22.399,
+              22.462,
+              22.591,
+              22.463
+            ],
+            "starts_us": [
+              1.34375,
+              1.34375,
+              1.408203125,
+              1.4072265625,
+              1.3759765625
+            ]
+          }
+        }
+      ],
+      "scattered": [
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.344,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.28,
+              1.312,
+              1.344,
+              1.344,
+              1.344
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.528,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.561,
+              22.369,
+              22.465,
+              22.528,
+              22.528
+            ],
+            "starts_us": [
+              1.50390625,
+              1.50390625,
+              1.568359375,
+              1.537109375,
+              1.5361328125
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.343,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.312,
+              1.312,
+              1.344,
+              1.344,
+              1.343
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.432,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.369,
+              22.336,
+              22.529,
+              22.496,
+              22.432
+            ],
+            "starts_us": [
+              1.5048828125,
+              1.5361328125,
+              1.568359375,
+              1.5361328125,
+              1.5361328125
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.344,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.312,
+              1.312,
+              1.344,
+              1.344,
+              1.344
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.463,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.335,
+              22.463,
+              22.463,
+              22.4,
+              22.463
+            ],
+            "starts_us": [
+              1.50390625,
+              1.50390625,
+              1.568359375,
+              1.568359375,
+              1.5361328125
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "past": [
+        260011,
+        260011,
+        260011,
+        260011
+      ],
+      "clustered": [
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.184,
+            "launch": {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.183,
+              1.183,
+              1.216,
+              1.184,
+              1.184
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.334,
+            "launch": {
+              "grid": [
+                1,
+                4,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.239,
+              22.334,
+              22.366,
+              22.239,
+              22.367
+            ],
+            "starts_us": [
+              1.375,
+              1.3759765625,
+              1.4072265625,
+              1.408203125,
+              1.3759765625
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.184,
+            "launch": {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.152,
+              1.152,
+              1.184,
+              1.184,
+              1.184
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.303,
+            "launch": {
+              "grid": [
+                1,
+                4,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.303,
+              22.207,
+              22.303,
+              22.335,
+              22.27
+            ],
+            "starts_us": [
+              1.34375,
+              1.3759765625,
+              1.3759765625,
+              1.3759765625,
+              1.408203125
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.184,
+            "launch": {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.152,
+              1.152,
+              1.216,
+              1.184,
+              1.184
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.207,
+            "launch": {
+              "grid": [
+                1,
+                4,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.112,
+              22.111,
+              22.207,
+              22.239,
+              22.207
+            ],
+            "starts_us": [
+              1.34375,
+              1.34375,
+              1.408203125,
+              1.3759765625,
+              1.3759765625
+            ]
+          }
+        }
+      ],
+      "scattered": [
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.279,
+            "launch": {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.248,
+              1.248,
+              1.279,
+              1.28,
+              1.28
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.176,
+            "launch": {
+              "grid": [
+                1,
+                4,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.143,
+              22.144,
+              22.303,
+              22.176,
+              22.304
+            ],
+            "starts_us": [
+              1.4404296875,
+              1.4404296875,
+              1.47265625,
+              1.50390625,
+              1.470703125
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.28,
+            "launch": {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.216,
+              1.248,
+              1.28,
+              1.312,
+              1.312
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.335,
+            "launch": {
+              "grid": [
+                1,
+                4,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.303,
+              22.399,
+              22.302,
+              22.335,
+              22.431
+            ],
+            "starts_us": [
+              1.408203125,
+              1.439453125,
+              1.5048828125,
+              1.50390625,
+              1.50390625
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.279,
+            "launch": {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.248,
+              1.248,
+              1.279,
+              1.28,
+              1.28
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.335,
+            "launch": {
+              "grid": [
+                1,
+                4,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.367,
+              22.302,
+              22.431,
+              22.303,
+              22.335
+            ],
+            "starts_us": [
+              1.4404296875,
+              1.4404296875,
+              1.470703125,
+              1.5029296875,
+              1.4716796875
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "past": [
+        140367,
+        140367,
+        140367,
+        140367,
+        140367,
+        140367,
+        140367,
+        140367,
+        140367,
+        140367,
+        140367,
+        140367,
+        140367,
+        140367,
+        140367,
+        140367
+      ],
+      "clustered": [
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.312,
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.344,
+              1.312,
+              1.312,
+              1.312,
+              1.312
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.655,
+            "launch": {
+              "grid": [
+                1,
+                16,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.527,
+              22.592,
+              22.783,
+              22.656,
+              22.655
+            ],
+            "starts_us": [
+              1.53515625,
+              1.5048828125,
+              1.50390625,
+              1.50390625,
+              1.5361328125
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.312,
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.28,
+              1.28,
+              1.312,
+              1.344,
+              1.312
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.624,
+            "launch": {
+              "grid": [
+                1,
+                16,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.624,
+              22.528,
+              22.752,
+              22.624,
+              22.657
+            ],
+            "starts_us": [
+              1.4716796875,
+              1.47265625,
+              1.50390625,
+              1.537109375,
+              1.5361328125
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.312,
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.28,
+              1.312,
+              1.312,
+              1.312,
+              1.312
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.623,
+            "launch": {
+              "grid": [
+                1,
+                16,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.559,
+              22.527,
+              22.688,
+              22.751,
+              22.623
+            ],
+            "starts_us": [
+              1.4716796875,
+              1.50390625,
+              1.53515625,
+              1.50390625,
+              1.5361328125
+            ]
+          }
+        }
+      ],
+      "scattered": [
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.376,
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.344,
+              1.344,
+              1.376,
+              1.407,
+              1.408
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.559,
+            "launch": {
+              "grid": [
+                1,
+                16,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.399,
+              22.496,
+              22.687,
+              22.591,
+              22.559
+            ],
+            "starts_us": [
+              1.5361328125,
+              1.5361328125,
+              1.5693359375,
+              1.599609375,
+              1.599609375
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.376,
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.376,
+              1.376,
+              1.407,
+              1.376,
+              1.376
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.687,
+            "launch": {
+              "grid": [
+                1,
+                16,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.591,
+              22.623,
+              22.687,
+              22.688,
+              22.752
+            ],
+            "starts_us": [
+              1.5673828125,
+              1.568359375,
+              1.599609375,
+              1.599609375,
+              1.5673828125
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.376,
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.344,
+              1.344,
+              1.408,
+              1.376,
+              1.376
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 22.56,
+            "launch": {
+              "grid": [
+                1,
+                16,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              22.4,
+              22.528,
+              22.624,
+              22.56,
+              22.624
+            ],
+            "starts_us": [
+              1.5361328125,
+              1.5361328125,
+              1.599609375,
+              1.599609375,
+              1.599609375
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "past": [
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097,
+        72097
+      ],
+      "clustered": [
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.377,
+            "launch": {
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.408,
+              1.377,
+              1.376,
+              1.377,
+              1.344
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 23.937,
+            "launch": {
+              "grid": [
+                1,
+                64,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              23.329,
+              23.552,
+              24.096,
+              23.937,
+              24.001
+            ],
+            "starts_us": [
+              1.6005859375,
+              1.568359375,
+              1.599609375,
+              1.5673828125,
+              1.5673828125
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.376,
+            "launch": {
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.344,
+              1.376,
+              1.376,
+              1.376,
+              1.376
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 24.127,
+            "launch": {
+              "grid": [
+                1,
+                64,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              23.712,
+              23.967,
+              24.127,
+              24.16,
+              24.159
+            ],
+            "starts_us": [
+              1.5361328125,
+              1.568359375,
+              1.5673828125,
+              1.5673828125,
+              1.568359375
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.376,
+            "launch": {
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.344,
+              1.376,
+              1.376,
+              1.376,
+              1.376
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 23.935,
+            "launch": {
+              "grid": [
+                1,
+                64,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              23.904,
+              23.551,
+              24.127,
+              23.935,
+              24.063
+            ],
+            "starts_us": [
+              1.53515625,
+              1.56640625,
+              1.568359375,
+              1.599609375,
+              1.568359375
+            ]
+          }
+        }
+      ],
+      "scattered": [
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.44,
+            "launch": {
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.408,
+              1.44,
+              1.44,
+              1.44,
+              1.44
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 24.608,
+            "launch": {
+              "grid": [
+                1,
+                64,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              24.224,
+              24.288,
+              24.831,
+              24.608,
+              24.672
+            ],
+            "starts_us": [
+              1.599609375,
+              1.6318359375,
+              1.6318359375,
+              1.6318359375,
+              1.6328125
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.44,
+            "launch": {
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.408,
+              1.407,
+              1.44,
+              1.441,
+              1.44
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 24.32,
+            "launch": {
+              "grid": [
+                1,
+                64,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              24.033,
+              24.288,
+              24.32,
+              24.384,
+              24.385
+            ],
+            "starts_us": [
+              1.6005859375,
+              1.6005859375,
+              1.6318359375,
+              1.6328125,
+              1.6318359375
+            ]
+          }
+        },
+        {
+          "map_indices": {
+            "kernel": "Kernel",
+            "us": 1.44,
+            "launch": {
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            },
+            "samples_us": [
+              1.408,
+              1.44,
+              1.44,
+              1.44,
+              1.408
+            ],
+            "starts_us": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "main": {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "us": 24.511,
+            "launch": {
+              "grid": [
+                1,
+                64,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            },
+            "samples_us": [
+              24.191,
+              24.319,
+              24.511,
+              24.575,
+              24.575
+            ],
+            "starts_us": [
+              1.599609375,
+              1.6318359375,
+              1.6328125,
+              1.6318359375,
+              1.6318359375
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "id": "89cbf1d49c5f14630140ea710f5163ae6726e3a8eaa0a7af2854013f69bdedaa"
+}

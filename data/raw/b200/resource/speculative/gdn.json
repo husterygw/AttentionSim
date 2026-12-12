@@ -1,0 +1,1148 @@
+{
+  "family": "gdn",
+  "device": "NVIDIA B200",
+  "uuid": "00b9aa95-8372-b6d3-9dc9-cc9d7a0e80be",
+  "vllm": "0.32.0",
+  "rows": [
+    {
+      "b": 1,
+      "q": 1,
+      "h": 32,
+      "conv": {
+        "kernel": "_causal_conv1d_update_kernel",
+        "us": 4.543,
+        "launch": {
+          "grid": [
+            1,
+            32,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "shared memory": 0,
+          "registers per thread": 30
+        },
+        "samples_us": [
+          4.576,
+          4.608,
+          4.448,
+          4.543,
+          4.416
+        ]
+      },
+      "core": {
+        "kernel": "void (anonymous namespace)::gdn_decode_post_conv_mtp_kernel<float, 2, false>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, void const*, int const*, int const*, int const*, float*, __nv_bfloat16 const*, void const*, __nv_bfloat16*, int, int, int, int, bool, float, float, (anonymous namespace)::GdnDecodeStrides)",
+        "us": 8.768,
+        "launch": {
+          "grid": [
+            1,
+            32,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared memory": 45120,
+          "registers per thread": 71
+        },
+        "samples_us": [
+          8.32,
+          8.48,
+          8.768,
+          8.864,
+          8.992
+        ]
+      },
+      "hot": {
+        "kernel": "void (anonymous namespace)::gdn_decode_post_conv_mtp_kernel<float, 2, false>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, void const*, int const*, int const*, int const*, float*, __nv_bfloat16 const*, void const*, __nv_bfloat16*, int, int, int, int, bool, float, float, (anonymous namespace)::GdnDecodeStrides)",
+        "us": 6.4,
+        "launch": {
+          "grid": [
+            1,
+            32,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared memory": 45120,
+          "registers per thread": 71
+        },
+        "samples_us": [
+          6.4,
+          6.4,
+          6.368,
+          6.368,
+          6.4
+        ]
+      },
+      "last": {
+        "kernel": "void (anonymous namespace)::gdn_decode_post_conv_mtp_kernel<float, 2, false>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, void const*, int const*, int const*, int const*, float*, __nv_bfloat16 const*, void const*, __nv_bfloat16*, int, int, int, int, bool, float, float, (anonymous namespace)::GdnDecodeStrides)",
+        "us": 8.832,
+        "launch": {
+          "grid": [
+            1,
+            32,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared memory": 45120,
+          "registers per thread": 71
+        },
+        "samples_us": [
+          8.928,
+          8.832,
+          9.12,
+          8.608,
+          8.64
+        ]
+      }
+    },
+    {
+      "b": 4,
+      "q": 1,
+      "h": 32,
+      "conv": {
+        "kernel": "_causal_conv1d_update_kernel",
+        "us": 4.511,
+        "launch": {
+          "grid": [
+            4,
+            32,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "shared memory": 0,
+          "registers per thread": 30
+        },
+        "samples_us": [
+          4.416,
+          4.448,
+          4.544,
+          4.576,
+          4.511
+        ]
+      },
+      "core": {
+        "kernel": "void (anonymous namespace)::gdn_decode_post_conv_mtp_kernel<float, 2, false>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, void const*, int const*, int const*, int const*, float*, __nv_bfloat16 const*, void const*, __nv_bfloat16*, int, int, int, int, bool, float, float, (anonymous namespace)::GdnDecodeStrides)",
+        "us": 9.6,
+        "launch": {
+          "grid": [
+            4,
+            32,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared memory": 45120,
+          "registers per thread": 71
+        },
+        "samples_us": [
+          9.6,
+          9.567,
+          9.824,
+          9.568,
+          9.696
+        ]
+      }
+    },
+    {
+      "b": 9,
+      "q": 1,
+      "h": 32,
+      "conv": {
+        "kernel": "_causal_conv1d_update_kernel",
+        "us": 4.448,
+        "launch": {
+          "grid": [
+            9,
+            32,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "shared memory": 0,
+          "registers per thread": 30
+        },
+        "samples_us": [
+          4.448,
+          4.544,
+          4.576,
+          4.384,
+          4.448
+        ]
+      },
+      "core": {
+        "kernel": "void (anonymous namespace)::gdn_decode_post_conv_mtp_kernel<float, 2, false>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, void const*, int const*, int const*, int const*, float*, __nv_bfloat16 const*, void const*, __nv_bfloat16*, int, int, int, int, bool, float, float, (anonymous namespace)::GdnDecodeStrides)",
+        "us": 12.384,
+        "launch": {
+          "grid": [
+            9,
+            32,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared memory": 45120,
+          "registers per thread": 71
+        },
+        "samples_us": [
+          12.704,
+          12.256,
+          12.384,
+          12.512,
+          12.224
+        ]
+      }
+    },
+    {
+      "b": 13,
+      "q": 1,
+      "h": 32,
+      "conv": {
+        "kernel": "_causal_conv1d_update_kernel",
+        "us": 4.703,
+        "launch": {
+          "grid": [
+            13,
+            32,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "shared memory": 0,
+          "registers per thread": 30
+        },
+        "samples_us": [
+          4.64,
+          4.544,
+          4.832,
+          4.703,
+          4.768
+        ]
+      },
+      "core": {
+        "kernel": "void (anonymous namespace)::gdn_decode_post_conv_mtp_kernel<float, 2, false>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, void const*, int const*, int const*, int const*, float*, __nv_bfloat16 const*, void const*, __nv_bfloat16*, int, int, int, int, bool, float, float, (anonymous namespace)::GdnDecodeStrides)",
+        "us": 14.528,
+        "launch": {
+          "grid": [
+            13,
+            32,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared memory": 45120,
+          "registers per thread": 71
+        },
+        "samples_us": [
+          14.176,
+          14.496,
+          15.168,
+          14.688,
+          14.528
+        ]
+      }
+    },
+    {
+      "b": 29,
+      "q": 1,
+      "h": 32,
+      "conv": {
+        "kernel": "_causal_conv1d_update_kernel",
+        "us": 4.832,
+        "launch": {
+          "grid": [
+            29,
+            32,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "shared memory": 0,
+          "registers per thread": 30
+        },
+        "samples_us": [
+          4.832,
+          4.96,
+          4.768,
+          4.768,
+          4.832
+        ]
+      },
+      "core": {
+        "kernel": "void (anonymous namespace)::gdn_decode_post_conv_mtp_kernel<float, 2, false>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, void const*, int const*, int const*, int const*, float*, __nv_bfloat16 const*, void const*, __nv_bfloat16*, int, int, int, int, bool, float, float, (anonymous namespace)::GdnDecodeStrides)",
+        "us": 29.887,
+        "launch": {
+          "grid": [
+            29,
+            32,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared memory": 45120,
+          "registers per thread": 71
+        },
+        "samples_us": [
+          29.887,
+          29.536,
+          29.983,
+          30.464,
+          29.759
+        ]
+      }
+    },
+    {
+      "b": 63,
+      "q": 1,
+      "h": 32,
+      "conv": {
+        "kernel": "_causal_conv1d_update_kernel",
+        "us": 6.368,
+        "launch": {
+          "grid": [
+            63,
+            32,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "shared memory": 0,
+          "registers per thread": 30
+        },
+        "samples_us": [
+          6.464,
+          6.08,
+          6.144,
+          6.368,
+          6.464
+        ]
+      },
+      "core": {
+        "kernel": "void (anonymous namespace)::gdn_decode_post_conv_mtp_kernel<float, 2, false>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, void const*, int const*, int const*, int const*, float*, __nv_bfloat16 const*, void const*, __nv_bfloat16*, int, int, int, int, bool, float, float, (anonymous namespace)::GdnDecodeStrides)",
+        "us": 53.408,
+        "launch": {
+          "grid": [
+            63,
+            32,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared memory": 45120,
+          "registers per thread": 71
+        },
+        "samples_us": [
+          53.44,
+          54.08,
+          52.992,
+          52.608,
+          53.408
+        ]
+      }
+    },
+    {
+      "b": 1,
+      "q": 6,
+      "h": 32,
+      "conv": {
+        "kernel": "_causal_conv1d_update_kernel",
+        "us": 5.28,
+        "launch": {
+          "grid": [
+            1,
+            32,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "shared memory": 0,
+          "registers per thread": 32
+        },
+        "samples_us": [
+          5.248,
+          5.408,
+          5.152,
+          5.28,
+          5.28
+        ]
+      },
+      "core": {
+        "kernel": "void (anonymous namespace)::gdn_decode_post_conv_mtp_kernel<float, 2, false>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, void const*, int const*, int const*, int const*, float*, __nv_bfloat16 const*, void const*, __nv_bfloat16*, int, int, int, int, bool, float, float, (anonymous namespace)::GdnDecodeStrides)",
+        "us": 18.176,
+        "launch": {
+          "grid": [
+            1,
+            32,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared memory": 45120,
+          "registers per thread": 71
+        },
+        "samples_us": [
+          18.176,
+          18.431,
+          18.08,
+          18.079,
+          18.336
+        ]
+      },
+      "hot": {
+        "kernel": "void (anonymous namespace)::gdn_decode_post_conv_mtp_kernel<float, 2, false>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, void const*, int const*, int const*, int const*, float*, __nv_bfloat16 const*, void const*, __nv_bfloat16*, int, int, int, int, bool, float, float, (anonymous namespace)::GdnDecodeStrides)",
+        "us": 16.0,
+        "launch": {
+          "grid": [
+            1,
+            32,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared memory": 45120,
+          "registers per thread": 71
+        },
+        "samples_us": [
+          16.0,
+          16.064,
+          15.936,
+          16.032,
+          16.0
+        ]
+      },
+      "last": {
+        "kernel": "void (anonymous namespace)::gdn_decode_post_conv_mtp_kernel<float, 2, false>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, void const*, int const*, int const*, int const*, float*, __nv_bfloat16 const*, void const*, __nv_bfloat16*, int, int, int, int, bool, float, float, (anonymous namespace)::GdnDecodeStrides)",
+        "us": 17.888,
+        "launch": {
+          "grid": [
+            1,
+            32,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared memory": 45120,
+          "registers per thread": 71
+        },
+        "samples_us": [
+          17.983,
+          18.016,
+          17.888,
+          17.696,
+          17.76
+        ]
+      }
+    },
+    {
+      "b": 4,
+      "q": 6,
+      "h": 32,
+      "conv": {
+        "kernel": "_causal_conv1d_update_kernel",
+        "us": 5.28,
+        "launch": {
+          "grid": [
+            4,
+            32,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "shared memory": 0,
+          "registers per thread": 32
+        },
+        "samples_us": [
+          5.376,
+          5.312,
+          5.248,
+          5.152,
+          5.28
+        ]
+      },
+      "core": {
+        "kernel": "void (anonymous namespace)::gdn_decode_post_conv_mtp_kernel<float, 2, false>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, void const*, int const*, int const*, int const*, float*, __nv_bfloat16 const*, void const*, __nv_bfloat16*, int, int, int, int, bool, float, float, (anonymous namespace)::GdnDecodeStrides)",
+        "us": 18.912,
+        "launch": {
+          "grid": [
+            4,
+            32,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared memory": 45120,
+          "registers per thread": 71
+        },
+        "samples_us": [
+          19.104,
+          18.912,
+          19.296,
+          18.688,
+          18.912
+        ]
+      }
+    },
+    {
+      "b": 9,
+      "q": 6,
+      "h": 32,
+      "conv": {
+        "kernel": "_causal_conv1d_update_kernel",
+        "us": 5.472,
+        "launch": {
+          "grid": [
+            9,
+            32,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "shared memory": 0,
+          "registers per thread": 32
+        },
+        "samples_us": [
+          5.504,
+          5.664,
+          5.152,
+          5.344,
+          5.472
+        ]
+      },
+      "core": {
+        "kernel": "void (anonymous namespace)::gdn_decode_post_conv_mtp_kernel<float, 2, false>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, void const*, int const*, int const*, int const*, float*, __nv_bfloat16 const*, void const*, __nv_bfloat16*, int, int, int, int, bool, float, float, (anonymous namespace)::GdnDecodeStrides)",
+        "us": 28.064,
+        "launch": {
+          "grid": [
+            9,
+            32,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared memory": 45120,
+          "registers per thread": 71
+        },
+        "samples_us": [
+          28.288,
+          28.158,
+          28.03,
+          28.064,
+          27.616
+        ]
+      }
+    },
+    {
+      "b": 13,
+      "q": 6,
+      "h": 32,
+      "conv": {
+        "kernel": "_causal_conv1d_update_kernel",
+        "us": 5.568,
+        "launch": {
+          "grid": [
+            13,
+            32,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "shared memory": 0,
+          "registers per thread": 32
+        },
+        "samples_us": [
+          5.536,
+          5.568,
+          6.048,
+          5.472,
+          5.952
+        ]
+      },
+      "core": {
+        "kernel": "void (anonymous namespace)::gdn_decode_post_conv_mtp_kernel<float, 2, false>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, void const*, int const*, int const*, int const*, float*, __nv_bfloat16 const*, void const*, __nv_bfloat16*, int, int, int, int, bool, float, float, (anonymous namespace)::GdnDecodeStrides)",
+        "us": 39.072,
+        "launch": {
+          "grid": [
+            13,
+            32,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared memory": 45120,
+          "registers per thread": 71
+        },
+        "samples_us": [
+          40.48,
+          38.688,
+          39.072,
+          39.041,
+          39.328
+        ]
+      }
+    },
+    {
+      "b": 29,
+      "q": 6,
+      "h": 32,
+      "conv": {
+        "kernel": "_causal_conv1d_update_kernel",
+        "us": 6.912,
+        "launch": {
+          "grid": [
+            29,
+            32,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "shared memory": 0,
+          "registers per thread": 32
+        },
+        "samples_us": [
+          7.136,
+          7.04,
+          6.912,
+          6.912,
+          6.912
+        ]
+      },
+      "core": {
+        "kernel": "void (anonymous namespace)::gdn_decode_post_conv_mtp_kernel<float, 2, false>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, void const*, int const*, int const*, int const*, float*, __nv_bfloat16 const*, void const*, __nv_bfloat16*, int, int, int, int, bool, float, float, (anonymous namespace)::GdnDecodeStrides)",
+        "us": 82.88,
+        "launch": {
+          "grid": [
+            29,
+            32,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared memory": 45120,
+          "registers per thread": 71
+        },
+        "samples_us": [
+          82.752,
+          83.808,
+          82.88,
+          82.912,
+          82.656
+        ]
+      }
+    },
+    {
+      "b": 63,
+      "q": 6,
+      "h": 32,
+      "conv": {
+        "kernel": "_causal_conv1d_update_kernel",
+        "us": 9.728,
+        "launch": {
+          "grid": [
+            63,
+            32,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "shared memory": 0,
+          "registers per thread": 32
+        },
+        "samples_us": [
+          9.727,
+          10.016,
+          9.728,
+          9.727,
+          9.888
+        ]
+      },
+      "core": {
+        "kernel": "void (anonymous namespace)::gdn_decode_post_conv_mtp_kernel<float, 2, false>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, void const*, int const*, int const*, int const*, float*, __nv_bfloat16 const*, void const*, __nv_bfloat16*, int, int, int, int, bool, float, float, (anonymous namespace)::GdnDecodeStrides)",
+        "us": 168.415,
+        "launch": {
+          "grid": [
+            63,
+            32,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared memory": 45120,
+          "registers per thread": 71
+        },
+        "samples_us": [
+          170.432,
+          167.168,
+          168.415,
+          173.727,
+          167.84
+        ]
+      }
+    },
+    {
+      "b": 1,
+      "q": 7,
+      "h": 32,
+      "conv": {
+        "kernel": "_causal_conv1d_update_kernel",
+        "us": 5.344,
+        "launch": {
+          "grid": [
+            1,
+            32,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "shared memory": 0,
+          "registers per thread": 40
+        },
+        "samples_us": [
+          5.28,
+          5.471,
+          5.312,
+          5.344,
+          5.664
+        ]
+      },
+      "core": {
+        "kernel": "void (anonymous namespace)::gdn_decode_post_conv_mtp_kernel<float, 2, false>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, void const*, int const*, int const*, int const*, float*, __nv_bfloat16 const*, void const*, __nv_bfloat16*, int, int, int, int, bool, float, float, (anonymous namespace)::GdnDecodeStrides)",
+        "us": 20.096,
+        "launch": {
+          "grid": [
+            1,
+            32,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared memory": 45120,
+          "registers per thread": 71
+        },
+        "samples_us": [
+          20.001,
+          20.16,
+          19.84,
+          20.224,
+          20.096
+        ]
+      },
+      "hot": {
+        "kernel": "void (anonymous namespace)::gdn_decode_post_conv_mtp_kernel<float, 2, false>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, void const*, int const*, int const*, int const*, float*, __nv_bfloat16 const*, void const*, __nv_bfloat16*, int, int, int, int, bool, float, float, (anonymous namespace)::GdnDecodeStrides)",
+        "us": 17.919,
+        "launch": {
+          "grid": [
+            1,
+            32,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared memory": 45120,
+          "registers per thread": 71
+        },
+        "samples_us": [
+          17.919,
+          18.015,
+          17.919,
+          17.855,
+          17.983
+        ]
+      },
+      "last": {
+        "kernel": "void (anonymous namespace)::gdn_decode_post_conv_mtp_kernel<float, 2, false>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, void const*, int const*, int const*, int const*, float*, __nv_bfloat16 const*, void const*, __nv_bfloat16*, int, int, int, int, bool, float, float, (anonymous namespace)::GdnDecodeStrides)",
+        "us": 20.032,
+        "launch": {
+          "grid": [
+            1,
+            32,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared memory": 45120,
+          "registers per thread": 71
+        },
+        "samples_us": [
+          20.0,
+          20.032,
+          20.224,
+          19.872,
+          20.095
+        ]
+      }
+    },
+    {
+      "b": 4,
+      "q": 7,
+      "h": 32,
+      "conv": {
+        "kernel": "_causal_conv1d_update_kernel",
+        "us": 5.28,
+        "launch": {
+          "grid": [
+            4,
+            32,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "shared memory": 0,
+          "registers per thread": 40
+        },
+        "samples_us": [
+          5.216,
+          5.472,
+          5.152,
+          5.28,
+          5.344
+        ]
+      },
+      "core": {
+        "kernel": "void (anonymous namespace)::gdn_decode_post_conv_mtp_kernel<float, 2, false>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, void const*, int const*, int const*, int const*, float*, __nv_bfloat16 const*, void const*, __nv_bfloat16*, int, int, int, int, bool, float, float, (anonymous namespace)::GdnDecodeStrides)",
+        "us": 20.863,
+        "launch": {
+          "grid": [
+            4,
+            32,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared memory": 45120,
+          "registers per thread": 71
+        },
+        "samples_us": [
+          21.6,
+          20.736,
+          20.863,
+          20.575,
+          20.864
+        ]
+      }
+    },
+    {
+      "b": 9,
+      "q": 7,
+      "h": 32,
+      "conv": {
+        "kernel": "_causal_conv1d_update_kernel",
+        "us": 5.312,
+        "launch": {
+          "grid": [
+            9,
+            32,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "shared memory": 0,
+          "registers per thread": 40
+        },
+        "samples_us": [
+          5.6,
+          5.312,
+          5.185,
+          5.312,
+          5.727
+        ]
+      },
+      "core": {
+        "kernel": "void (anonymous namespace)::gdn_decode_post_conv_mtp_kernel<float, 2, false>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, void const*, int const*, int const*, int const*, float*, __nv_bfloat16 const*, void const*, __nv_bfloat16*, int, int, int, int, bool, float, float, (anonymous namespace)::GdnDecodeStrides)",
+        "us": 31.264,
+        "launch": {
+          "grid": [
+            9,
+            32,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared memory": 45120,
+          "registers per thread": 71
+        },
+        "samples_us": [
+          31.776,
+          31.264,
+          31.296,
+          31.072,
+          31.072
+        ]
+      }
+    },
+    {
+      "b": 13,
+      "q": 7,
+      "h": 32,
+      "conv": {
+        "kernel": "_causal_conv1d_update_kernel",
+        "us": 5.76,
+        "launch": {
+          "grid": [
+            13,
+            32,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "shared memory": 0,
+          "registers per thread": 40
+        },
+        "samples_us": [
+          5.92,
+          5.728,
+          5.856,
+          5.76,
+          5.696
+        ]
+      },
+      "core": {
+        "kernel": "void (anonymous namespace)::gdn_decode_post_conv_mtp_kernel<float, 2, false>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, void const*, int const*, int const*, int const*, float*, __nv_bfloat16 const*, void const*, __nv_bfloat16*, int, int, int, int, bool, float, float, (anonymous namespace)::GdnDecodeStrides)",
+        "us": 44.191,
+        "launch": {
+          "grid": [
+            13,
+            32,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared memory": 45120,
+          "registers per thread": 71
+        },
+        "samples_us": [
+          44.639,
+          44.128,
+          47.04,
+          44.191,
+          44.159
+        ]
+      }
+    },
+    {
+      "b": 29,
+      "q": 7,
+      "h": 32,
+      "conv": {
+        "kernel": "_causal_conv1d_update_kernel",
+        "us": 7.424,
+        "launch": {
+          "grid": [
+            29,
+            32,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "shared memory": 0,
+          "registers per thread": 40
+        },
+        "samples_us": [
+          7.583,
+          7.392,
+          7.456,
+          7.392,
+          7.424
+        ]
+      },
+      "core": {
+        "kernel": "void (anonymous namespace)::gdn_decode_post_conv_mtp_kernel<float, 2, false>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, void const*, int const*, int const*, int const*, float*, __nv_bfloat16 const*, void const*, __nv_bfloat16*, int, int, int, int, bool, float, float, (anonymous namespace)::GdnDecodeStrides)",
+        "us": 93.344,
+        "launch": {
+          "grid": [
+            29,
+            32,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared memory": 45120,
+          "registers per thread": 71
+        },
+        "samples_us": [
+          93.567,
+          92.992,
+          93.344,
+          94.175,
+          92.224
+        ]
+      }
+    },
+    {
+      "b": 63,
+      "q": 7,
+      "h": 32,
+      "conv": {
+        "kernel": "_causal_conv1d_update_kernel",
+        "us": 11.392,
+        "launch": {
+          "grid": [
+            63,
+            32,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "shared memory": 0,
+          "registers per thread": 40
+        },
+        "samples_us": [
+          11.488,
+          11.616,
+          10.976,
+          11.008,
+          11.392
+        ]
+      },
+      "core": {
+        "kernel": "void (anonymous namespace)::gdn_decode_post_conv_mtp_kernel<float, 2, false>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, void const*, int const*, int const*, int const*, float*, __nv_bfloat16 const*, void const*, __nv_bfloat16*, int, int, int, int, bool, float, float, (anonymous namespace)::GdnDecodeStrides)",
+        "us": 181.118,
+        "launch": {
+          "grid": [
+            63,
+            32,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared memory": 45120,
+          "registers per thread": 71
+        },
+        "samples_us": [
+          180.701,
+          181.118,
+          181.118,
+          179.741,
+          182.333
+        ]
+      }
+    }
+  ]
+}

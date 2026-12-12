@@ -1,5 +1,40 @@
 # 重建冻结参数和复核实测结果
 
+## 资源入口的离线回归
+
+从源码根目录执行。使用包含 NumPy、pytest 的环境，保留同级 GemmSim 以重放带投影的整层，完整审计还核对同级 ops_simu 中的归档摘要。
+
+```bash
+export PYTHONPATH="$PWD:$PWD/../gemm-sim${PYTHONPATH:+:$PYTHONPATH}"
+python -m pytest -q
+python -m harness.validation.closure --check
+python -m harness.validation.resource_audit --check
+```
+
+`closure` 核对[当前评分](resource_closure.md)，`resource_audit` 还核对冻结基线、参数敏感性和迁移证据。去掉 `--check` 会重新生成报告。两条检查均在 CPU 上执行。部分较大的归档使用 gzip 无损压缩。验证器优先读取原名 JSON，缺失时查找同名 `.json.gz`，解压后校验内容标识。自行读取可使用 `gzip -dc`。
+
+DSA 默认使用归档的物理索引重放值。若有独立保存的 32 份原始矩阵，将其解压到同一目录，追加 `--dsa-fixtures <目录>` 即可从页表和索引重新求解。下方独立采集命令无需在离线回归时执行。
+
+## 可选的 B200 worker 采集
+
+以下入口需要本机 vLLM 0.32.0 与 CUDA 环境。选定空闲设备后在新目录收集实测，避免覆盖已有证据。递归采集可将 `kda` 换成 `gdn`，Decode 可将 `swa` 换成 `hca`。压缩器可追加 `--metadata` 收集元数据。
+
+```bash
+run=$(mktemp -d)
+python -m microbench.recurrent_worker kda "$run/kda.json" --confirm
+python -m microbench.v4_compressor_worker "$run/compressor.json" "$run/compressor-traces"
+python -m microbench.v4_csa_indexer_worker "$run/indexer.json" "$run/indexer-traces"
+python -m microbench.v4_decode_worker swa "$run/swa.json" "$run/swa-traces"
+```
+
+## 冻结实验与当前实现
+
+离线评分保留原实验的输入、预测和测量摘要。目录调整会改变源码哈希。[重放清单](../configs/resource/replay.json)将指定的预测内容摘要绑定到当前源码摘要或完整重算结果的摘要。只有评分时允许这些组合。新采集和发布仍要求源码与本次冻结记录一致。
+
+分页 GQA 与 MLA 的[逐例回归](../tests/regression/test_worker_replay.py)核对冻结预测中的计算结果。对照列直接取自归档。Delta 的预测记录把引擎标签计入摘要，离线核对时沿用采集时的标签。
+
+## 独立路径与历史实验的重建和评分
+
 从源码目录运行，安装 Python、NumPy 和同目录的 gemm-sim 后可重建 B200 参数并复核发布评分。每条命令使用一个新的输出目录。日常预测直接从安装包读取冻结参数。
 
 ```bash
@@ -9,7 +44,7 @@ python -m harness.reproduce scores outputs/scores
 python -m pytest -q
 ```
 
-参数重建逐字节核对 `data/profiles/b200/*.json`。评分回放从冻结预测、原始样本和 suite 重算，覆盖固定 kernel、dense、MLA、DSA、DeepSeek V4、KDA/GDN 和双 rank 通信。新实验记录预测锁和采集文件的关联。评分器也重放中途未达标的候选，用最终分项表查询当前发布路径。日常预测只读取固定参数。[新增路径与测量命令](design_acceptance.md)
+`profiles` 从探针数据重建 64 份参数并逐字节核对。其余 24 份由各家族独立冻结，命令校验内容摘要后原样复制到输出目录。日志用 `rebuilt` 和 `frozen` 区分两类来源。评分回放从冻结预测、原始样本和 suite 重算，覆盖固定 kernel、dense、MLA、DSA、DeepSeek V4、KDA/GDN 和双 rank 通信。新实验记录预测锁和采集文件的关联。评分器也重放中途未达标的候选，用最终分项表查询当前发布路径。日常预测只读取固定参数。[新增路径与测量命令](design_acceptance.md)
 
 B300 回放另需 PyArrow、PyYAML 和 ops_simu 原始归档。可在另一台 CPU 主机上显式传入归档根目录。规格与目标容量已固化到工程，来源文件的摘要随配置保存。
 

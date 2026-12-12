@@ -10,32 +10,9 @@ profiles = {
 }
 
 setup(
-    packages=find_packages(
-        include=["attention_sim*", "harness*", "microbench*", "benchmarks*"]
-    )
-    + list(profiles)
-    + ["harness.catalog"],
-    package_dir={
-        **profiles,
-        "harness.catalog": "configs/suites",
-    },
-    package_data={
-        "microbench": ["cuda/mla/*.cu", "cuda/dsa/*.cu", "cuda/dsa/build.sh", "cuda/dsa/FlashMLA-LICENSE"],
-        **{package: ["*.json"] for package in profiles},
-        "harness.catalog": [
-            "ops_simu.csv.gz",
-            "mla/catalog.csv.gz",
-            "mla/context.csv.gz",
-            "mla/prefill_suite.json",
-            "mla/chunk.json",
-            "mla/prefill_nonsplit.json",
-            "mla/prefill_precision.json",
-            "mla/prefill_split.json",
-            "mla/suite.json",
-            "mla/confirmation.json",
-            "mla/fp8_decode.json",
-            "mla/module.json",
-            "mla/projection_confirmation.json",
-        ],
-    },
+    packages=find_packages(include=["attention_sim*"]) + list(profiles),
+    package_dir=profiles,
+    package_data={package: ["*.json"] for package in profiles},
+    # These two primitive inputs build other profiles offline.
+    exclude_package_data={"attention_sim.hardware.profiles.b200": ["mla.json", "vllm.json"]},
 )

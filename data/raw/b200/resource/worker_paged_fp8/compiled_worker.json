@@ -1,0 +1,3347 @@
+{
+  "vllm": "0.32.0",
+  "variants": {
+    "fp8": {
+      "graph_sha256": "b17707f2e48ad6dd4906f3cb7fba2ef3562b1e499b3be586ac72c042990eaca0",
+      "graph_excerpt": [
+        "split = linear.split([4096, 1024, 1024], dim = -1);  linear = None",
+        "reshape_1: \"bf16[s72, 1024]\" = cat_3.reshape(sym_size_int_1, 1024);  cat_3 = sym_size_int_1 = None",
+        "reciprocal: \"f32[]\" = to_5.reciprocal();  to_5 = None",
+        "clamp: \"f32[s72, 4096]\" = mul_8.clamp(-448.0, 448.0);  mul_8 = None",
+        "to_6: \"f8e4m3fn[s72, 4096]\" = clamp.to(torch.float8_e4m3fn);  clamp = None",
+        "view_2: \"f8e4m3fn[s72, 32, 128]\" = to_6.view(-1, 32, 128);  to_6 = None",
+        "view_4: \"bf16[s72, 8, 128]\" = reshape_1.view(-1, 8, 128);  reshape_1 = None",
+        "view_5: \"bf16[s72, 8, 128]\" = getitem_2.view(-1, 8, 128);  getitem_2 = None",
+        "unified_attention_with_output = torch.ops.vllm.unified_attention_with_output(query_2, key_2, value, output_3, synthetic_local_tmp_0_, kv_cache_dummy_dep = unified_kv_cache_update);  query_2 = key_2 = value = output_3 = synthetic_local_tmp_0_ = unified_kv_cache_update = unified_attention_with_output = None"
+      ],
+      "worker": [
+        {
+          "case": {
+            "id": "dispatch-1",
+            "kind": "dense",
+            "cohort": "dense-8-fp8-decode",
+            "b": 1,
+            "q": 1,
+            "p": 1428,
+            "phase": "decode",
+            "kv_heads": 8,
+            "cache": "fp8",
+            "capture_decode_stages": true
+          },
+          "page_size": 16,
+          "layer_cache_specs": [
+            {
+              "model.layers.0.self_attn.attn": {
+                "type": "FullAttentionSpec",
+                "block_size": 16,
+                "dtype": "torch.uint8",
+                "bytes_per_page": 32768
+              }
+            }
+          ],
+          "traces": [
+            {
+              "worker_context": {
+                "busy_us": 27.9033203125,
+                "span_us": 28.16015625,
+                "timeline": [
+                  {
+                    "kernel": "nvjet_sm100_tst_64x8_64x16_4x1_v_bz_TNT",
+                    "start_us": 0.0,
+                    "duration_us": 10.976,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        96,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        256,
+                        1,
+                        1
+                      ],
+                      "shared memory": 156168,
+                      "registers per thread": 255
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_1",
+                    "start_us": 11.0400390625,
+                    "duration_us": 1.76,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        4,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 48
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_2",
+                    "start_us": 12.8623046875,
+                    "duration_us": 1.6,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, unsigned char, (vllm::Fp8KVCacheDataType)1>(__nv_bfloat16 const*, __nv_bfloat16 const*, unsigned char*, unsigned char*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+                    "start_us": 14.52734375,
+                    "duration_us": 4.352,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 46
+                    }
+                  },
+                  {
+                    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+                    "start_us": 18.943359375,
+                    "duration_us": 1.056,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 16
+                    }
+                  },
+                  {
+                    "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+                    "start_us": 19.744140625,
+                    "duration_us": 8.416,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        16,
+                        8,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 153360,
+                      "registers per thread": 128
+                    }
+                  }
+                ]
+              },
+              "separate_q_quant": null
+            },
+            {
+              "worker_context": {
+                "busy_us": 27.6142578125,
+                "span_us": 27.83984375,
+                "timeline": [
+                  {
+                    "kernel": "nvjet_sm100_tst_64x8_64x16_4x1_v_bz_TNT",
+                    "start_us": 0.0,
+                    "duration_us": 10.785,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        96,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        256,
+                        1,
+                        1
+                      ],
+                      "shared memory": 156168,
+                      "registers per thread": 255
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_1",
+                    "start_us": 10.8486328125,
+                    "duration_us": 1.791,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        4,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 48
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_2",
+                    "start_us": 12.6728515625,
+                    "duration_us": 1.632,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, unsigned char, (vllm::Fp8KVCacheDataType)1>(__nv_bfloat16 const*, __nv_bfloat16 const*, unsigned char*, unsigned char*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+                    "start_us": 14.3681640625,
+                    "duration_us": 4.351,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 46
+                    }
+                  },
+                  {
+                    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+                    "start_us": 18.7841796875,
+                    "duration_us": 1.055,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 16
+                    }
+                  },
+                  {
+                    "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+                    "start_us": 19.5849609375,
+                    "duration_us": 8.255,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        16,
+                        8,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 153360,
+                      "registers per thread": 128
+                    }
+                  }
+                ]
+              },
+              "separate_q_quant": null
+            },
+            {
+              "worker_context": {
+                "busy_us": 27.83984375,
+                "span_us": 28.0,
+                "timeline": [
+                  {
+                    "kernel": "nvjet_sm100_tst_64x8_64x16_4x1_v_bz_TNT",
+                    "start_us": 0.0,
+                    "duration_us": 10.624,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        96,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        256,
+                        1,
+                        1
+                      ],
+                      "shared memory": 156168,
+                      "registers per thread": 255
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_1",
+                    "start_us": 10.65625,
+                    "duration_us": 1.792,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        4,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 48
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_2",
+                    "start_us": 12.4794921875,
+                    "duration_us": 1.632,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, unsigned char, (vllm::Fp8KVCacheDataType)1>(__nv_bfloat16 const*, __nv_bfloat16 const*, unsigned char*, unsigned char*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+                    "start_us": 14.17578125,
+                    "duration_us": 4.512,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 46
+                    }
+                  },
+                  {
+                    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+                    "start_us": 18.7197265625,
+                    "duration_us": 1.12,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 16
+                    }
+                  },
+                  {
+                    "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+                    "start_us": 19.583984375,
+                    "duration_us": 8.416,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        16,
+                        8,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 153360,
+                      "registers per thread": 128
+                    }
+                  }
+                ]
+              },
+              "separate_q_quant": null
+            }
+          ]
+        },
+        {
+          "case": {
+            "id": "dispatch-16",
+            "kind": "dense",
+            "cohort": "dense-8-fp8-decode",
+            "b": 16,
+            "q": 1,
+            "p": 1428,
+            "phase": "decode",
+            "kv_heads": 8,
+            "cache": "fp8",
+            "capture_decode_stages": true
+          },
+          "page_size": 16,
+          "layer_cache_specs": [
+            {
+              "model.layers.0.self_attn.attn": {
+                "type": "FullAttentionSpec",
+                "block_size": 16,
+                "dtype": "torch.uint8",
+                "bytes_per_page": 32768
+              }
+            }
+          ],
+          "traces": [
+            {
+              "worker_context": {
+                "busy_us": 33.9521484375,
+                "span_us": 33.9521484375,
+                "timeline": [
+                  {
+                    "kernel": "nvjet_sm100_tst_64x16_64x16_4x1_v_bz_TNT",
+                    "start_us": 0.0,
+                    "duration_us": 12.32,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        96,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        256,
+                        1,
+                        1
+                      ],
+                      "shared memory": 172552,
+                      "registers per thread": 255
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_1",
+                    "start_us": 12.1923828125,
+                    "duration_us": 2.016,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        64,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 48
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_2",
+                    "start_us": 14.1123046875,
+                    "duration_us": 1.76,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        16,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, unsigned char, (vllm::Fp8KVCacheDataType)1>(__nv_bfloat16 const*, __nv_bfloat16 const*, unsigned char*, unsigned char*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+                    "start_us": 15.7763671875,
+                    "duration_us": 4.224,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        16,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 46
+                    }
+                  },
+                  {
+                    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+                    "start_us": 19.904296875,
+                    "duration_us": 1.024,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 16
+                    }
+                  },
+                  {
+                    "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+                    "start_us": 20.51171875,
+                    "duration_us": 13.44,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        8,
+                        16
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 155520,
+                      "registers per thread": 128
+                    }
+                  }
+                ]
+              },
+              "separate_q_quant": null
+            },
+            {
+              "worker_context": {
+                "busy_us": 34.0478515625,
+                "span_us": 34.0478515625,
+                "timeline": [
+                  {
+                    "kernel": "nvjet_sm100_tst_64x16_64x16_4x1_v_bz_TNT",
+                    "start_us": 0.0,
+                    "duration_us": 12.448,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        96,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        256,
+                        1,
+                        1
+                      ],
+                      "shared memory": 172552,
+                      "registers per thread": 255
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_1",
+                    "start_us": 12.3525390625,
+                    "duration_us": 1.984,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        64,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 48
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_2",
+                    "start_us": 14.2724609375,
+                    "duration_us": 1.76,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        16,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, unsigned char, (vllm::Fp8KVCacheDataType)1>(__nv_bfloat16 const*, __nv_bfloat16 const*, unsigned char*, unsigned char*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+                    "start_us": 15.9365234375,
+                    "duration_us": 3.84,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        16,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 46
+                    }
+                  },
+                  {
+                    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+                    "start_us": 19.6806640625,
+                    "duration_us": 1.024,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 16
+                    }
+                  },
+                  {
+                    "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+                    "start_us": 20.2880859375,
+                    "duration_us": 13.76,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        8,
+                        16
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 155520,
+                      "registers per thread": 128
+                    }
+                  }
+                ]
+              },
+              "separate_q_quant": null
+            },
+            {
+              "worker_context": {
+                "busy_us": 34.2080078125,
+                "span_us": 34.2080078125,
+                "timeline": [
+                  {
+                    "kernel": "nvjet_sm100_tst_64x16_64x16_4x1_v_bz_TNT",
+                    "start_us": 0.0,
+                    "duration_us": 12.608,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        96,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        256,
+                        1,
+                        1
+                      ],
+                      "shared memory": 172552,
+                      "registers per thread": 255
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_1",
+                    "start_us": 12.51171875,
+                    "duration_us": 2.016,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        64,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 48
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_2",
+                    "start_us": 14.3994140625,
+                    "duration_us": 1.792,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        16,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, unsigned char, (vllm::Fp8KVCacheDataType)1>(__nv_bfloat16 const*, __nv_bfloat16 const*, unsigned char*, unsigned char*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+                    "start_us": 16.095703125,
+                    "duration_us": 3.808,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        16,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 46
+                    }
+                  },
+                  {
+                    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+                    "start_us": 19.8076171875,
+                    "duration_us": 1.024,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 16
+                    }
+                  },
+                  {
+                    "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+                    "start_us": 20.416015625,
+                    "duration_us": 13.792,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        8,
+                        16
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 155520,
+                      "registers per thread": 128
+                    }
+                  }
+                ]
+              },
+              "separate_q_quant": null
+            }
+          ]
+        },
+        {
+          "case": {
+            "id": "dispatch-4",
+            "kind": "dense",
+            "cohort": "dense-8-fp8-decode",
+            "b": 4,
+            "q": 1,
+            "p": 1428,
+            "phase": "decode",
+            "kv_heads": 8,
+            "cache": "fp8",
+            "capture_decode_stages": true
+          },
+          "page_size": 16,
+          "layer_cache_specs": [
+            {
+              "model.layers.0.self_attn.attn": {
+                "type": "FullAttentionSpec",
+                "block_size": 16,
+                "dtype": "torch.uint8",
+                "bytes_per_page": 32768
+              }
+            }
+          ],
+          "traces": [
+            {
+              "worker_context": {
+                "busy_us": 29.6962890625,
+                "span_us": 29.82421875,
+                "timeline": [
+                  {
+                    "kernel": "nvjet_sm100_tst_64x8_64x16_4x1_v_bz_TNT",
+                    "start_us": 0.0,
+                    "duration_us": 12.416,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        96,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        256,
+                        1,
+                        1
+                      ],
+                      "shared memory": 156168,
+                      "registers per thread": 255
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_1",
+                    "start_us": 12.4794921875,
+                    "duration_us": 2.24,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        16,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 48
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_2",
+                    "start_us": 14.7841796875,
+                    "duration_us": 1.792,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        4,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, unsigned char, (vllm::Fp8KVCacheDataType)1>(__nv_bfloat16 const*, __nv_bfloat16 const*, unsigned char*, unsigned char*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+                    "start_us": 16.4794921875,
+                    "duration_us": 4.192,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        4,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 46
+                    }
+                  },
+                  {
+                    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+                    "start_us": 20.576171875,
+                    "duration_us": 1.056,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 16
+                    }
+                  },
+                  {
+                    "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+                    "start_us": 21.3759765625,
+                    "duration_us": 8.448,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        4,
+                        8,
+                        4
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 187160,
+                      "registers per thread": 128
+                    }
+                  }
+                ]
+              },
+              "separate_q_quant": null
+            },
+            {
+              "worker_context": {
+                "busy_us": 30.11328125,
+                "span_us": 30.2080078125,
+                "timeline": [
+                  {
+                    "kernel": "nvjet_sm100_tst_64x8_64x16_4x1_v_bz_TNT",
+                    "start_us": 0.0,
+                    "duration_us": 12.64,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        96,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        256,
+                        1,
+                        1
+                      ],
+                      "shared memory": 156168,
+                      "registers per thread": 255
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_1",
+                    "start_us": 12.671875,
+                    "duration_us": 2.113,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        16,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 48
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_2",
+                    "start_us": 14.84765625,
+                    "duration_us": 1.728,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        4,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, unsigned char, (vllm::Fp8KVCacheDataType)1>(__nv_bfloat16 const*, __nv_bfloat16 const*, unsigned char*, unsigned char*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+                    "start_us": 16.4794921875,
+                    "duration_us": 4.352,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        4,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 46
+                    }
+                  },
+                  {
+                    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+                    "start_us": 20.7353515625,
+                    "duration_us": 1.056,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 16
+                    }
+                  },
+                  {
+                    "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+                    "start_us": 21.5361328125,
+                    "duration_us": 8.672,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        4,
+                        8,
+                        4
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 187160,
+                      "registers per thread": 128
+                    }
+                  }
+                ]
+              },
+              "separate_q_quant": null
+            },
+            {
+              "worker_context": {
+                "busy_us": 30.0478515625,
+                "span_us": 30.17578125,
+                "timeline": [
+                  {
+                    "kernel": "nvjet_sm100_tst_64x8_64x16_4x1_v_bz_TNT",
+                    "start_us": 0.0,
+                    "duration_us": 12.384,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        96,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        256,
+                        1,
+                        1
+                      ],
+                      "shared memory": 156168,
+                      "registers per thread": 255
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_1",
+                    "start_us": 12.4482421875,
+                    "duration_us": 2.112,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        16,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 48
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_2",
+                    "start_us": 14.6240234375,
+                    "duration_us": 1.728,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        4,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, unsigned char, (vllm::Fp8KVCacheDataType)1>(__nv_bfloat16 const*, __nv_bfloat16 const*, unsigned char*, unsigned char*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+                    "start_us": 16.255859375,
+                    "duration_us": 4.256,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        4,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 46
+                    }
+                  },
+                  {
+                    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+                    "start_us": 20.416015625,
+                    "duration_us": 1.056,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 16
+                    }
+                  },
+                  {
+                    "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+                    "start_us": 21.2158203125,
+                    "duration_us": 8.96,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        4,
+                        8,
+                        4
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 187160,
+                      "registers per thread": 128
+                    }
+                  }
+                ]
+              },
+              "separate_q_quant": null
+            }
+          ]
+        },
+        {
+          "case": {
+            "id": "dispatch-8",
+            "kind": "dense",
+            "cohort": "dense-8-fp8-decode",
+            "b": 8,
+            "q": 1,
+            "p": 1428,
+            "phase": "decode",
+            "kv_heads": 8,
+            "cache": "fp8",
+            "capture_decode_stages": true
+          },
+          "page_size": 16,
+          "layer_cache_specs": [
+            {
+              "model.layers.0.self_attn.attn": {
+                "type": "FullAttentionSpec",
+                "block_size": 16,
+                "dtype": "torch.uint8",
+                "bytes_per_page": 32768
+              }
+            }
+          ],
+          "traces": [
+            {
+              "worker_context": {
+                "busy_us": 31.80859375,
+                "span_us": 32.064453125,
+                "timeline": [
+                  {
+                    "kernel": "nvjet_sm100_tst_64x8_64x16_4x1_v_bz_TNT",
+                    "start_us": 0.0,
+                    "duration_us": 12.832,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        96,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        256,
+                        1,
+                        1
+                      ],
+                      "shared memory": 156168,
+                      "registers per thread": 255
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_1",
+                    "start_us": 12.896484375,
+                    "duration_us": 2.112,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        32,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 48
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_2",
+                    "start_us": 15.072265625,
+                    "duration_us": 1.6,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        8,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, unsigned char, (vllm::Fp8KVCacheDataType)1>(__nv_bfloat16 const*, __nv_bfloat16 const*, unsigned char*, unsigned char*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+                    "start_us": 16.736328125,
+                    "duration_us": 4.192,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        8,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 46
+                    }
+                  },
+                  {
+                    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+                    "start_us": 20.9921875,
+                    "duration_us": 1.12,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 16
+                    }
+                  },
+                  {
+                    "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+                    "start_us": 21.888671875,
+                    "duration_us": 10.176,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        2,
+                        8,
+                        8
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 187160,
+                      "registers per thread": 128
+                    }
+                  }
+                ]
+              },
+              "separate_q_quant": null
+            },
+            {
+              "worker_context": {
+                "busy_us": 31.423828125,
+                "span_us": 31.615234375,
+                "timeline": [
+                  {
+                    "kernel": "nvjet_sm100_tst_64x8_64x16_4x1_v_bz_TNT",
+                    "start_us": 0.0,
+                    "duration_us": 12.672,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        96,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        256,
+                        1,
+                        1
+                      ],
+                      "shared memory": 156168,
+                      "registers per thread": 255
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_1",
+                    "start_us": 12.703125,
+                    "duration_us": 2.144,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        32,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 48
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_2",
+                    "start_us": 14.8798828125,
+                    "duration_us": 1.6,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        8,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, unsigned char, (vllm::Fp8KVCacheDataType)1>(__nv_bfloat16 const*, __nv_bfloat16 const*, unsigned char*, unsigned char*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+                    "start_us": 16.54296875,
+                    "duration_us": 4.129,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        8,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 46
+                    }
+                  },
+                  {
+                    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+                    "start_us": 20.7353515625,
+                    "duration_us": 1.12,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 16
+                    }
+                  },
+                  {
+                    "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+                    "start_us": 21.599609375,
+                    "duration_us": 10.016,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        2,
+                        8,
+                        8
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 187160,
+                      "registers per thread": 128
+                    }
+                  }
+                ]
+              },
+              "separate_q_quant": null
+            },
+            {
+              "worker_context": {
+                "busy_us": 31.841796875,
+                "span_us": 32.095703125,
+                "timeline": [
+                  {
+                    "kernel": "nvjet_sm100_tst_64x8_64x16_4x1_v_bz_TNT",
+                    "start_us": 0.0,
+                    "duration_us": 12.896,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        96,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        256,
+                        1,
+                        1
+                      ],
+                      "shared memory": 156168,
+                      "registers per thread": 255
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_1",
+                    "start_us": 12.9599609375,
+                    "duration_us": 2.272,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        32,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 48
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_2",
+                    "start_us": 15.2958984375,
+                    "duration_us": 1.568,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        8,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, unsigned char, (vllm::Fp8KVCacheDataType)1>(__nv_bfloat16 const*, __nv_bfloat16 const*, unsigned char*, unsigned char*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+                    "start_us": 16.927734375,
+                    "duration_us": 4.064,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        8,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 46
+                    }
+                  },
+                  {
+                    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+                    "start_us": 21.0556640625,
+                    "duration_us": 1.12,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 16
+                    }
+                  },
+                  {
+                    "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+                    "start_us": 21.919921875,
+                    "duration_us": 10.176,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        2,
+                        8,
+                        8
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 187160,
+                      "registers per thread": 128
+                    }
+                  }
+                ]
+              },
+              "separate_q_quant": null
+            }
+          ]
+        }
+      ]
+    },
+    "bf16": {
+      "graph_sha256": "b795b75d82858922e52435074bd8a04aa1c0dfabb8ce6d944a555d05e639d66d",
+      "graph_excerpt": [
+        "split = linear.split([4096, 1024, 1024], dim = -1);  linear = None",
+        "reshape_1: \"bf16[s72, 1024]\" = cat_3.reshape(sym_size_int_1, 1024);  cat_3 = sym_size_int_1 = None",
+        "view_2: \"bf16[s72, 32, 128]\" = reshape.view(-1, 32, 128);  reshape = None",
+        "view_4: \"bf16[s72, 8, 128]\" = reshape_1.view(-1, 8, 128);  reshape_1 = None",
+        "view_5: \"bf16[s72, 8, 128]\" = getitem_2.view(-1, 8, 128);  getitem_2 = None",
+        "unified_attention_with_output = torch.ops.vllm.unified_attention_with_output(query_2, key_2, value, output_3, synthetic_local_tmp_0_, kv_cache_dummy_dep = unified_kv_cache_update);  query_2 = key_2 = value = output_3 = synthetic_local_tmp_0_ = unified_kv_cache_update = unified_attention_with_output = None"
+      ],
+      "worker": [
+        {
+          "case": {
+            "id": "dispatch-1",
+            "kind": "dense",
+            "cohort": "dense-8-bf16-decode",
+            "b": 1,
+            "q": 1,
+            "p": 1428,
+            "phase": "decode",
+            "kv_heads": 8,
+            "cache": "bf16",
+            "capture_decode_stages": true
+          },
+          "page_size": 16,
+          "layer_cache_specs": [
+            {
+              "model.layers.0.self_attn.attn": {
+                "type": "FullAttentionSpec",
+                "block_size": 16,
+                "dtype": "torch.bfloat16",
+                "bytes_per_page": 65536
+              }
+            }
+          ],
+          "traces": [
+            {
+              "worker_context": {
+                "busy_us": 26.431640625,
+                "span_us": 26.591796875,
+                "timeline": [
+                  {
+                    "kernel": "nvjet_sm100_tst_64x8_64x16_4x1_v_bz_TNT",
+                    "start_us": 0.0,
+                    "duration_us": 10.72,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        96,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        256,
+                        1,
+                        1
+                      ],
+                      "shared memory": 156168,
+                      "registers per thread": 255
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_1",
+                    "start_us": 10.751953125,
+                    "duration_us": 1.76,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        4,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_2",
+                    "start_us": 12.5439453125,
+                    "duration_us": 1.664,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+                    "start_us": 14.271484375,
+                    "duration_us": 2.272,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 32
+                    }
+                  },
+                  {
+                    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+                    "start_us": 16.576171875,
+                    "duration_us": 1.056,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 16
+                    }
+                  },
+                  {
+                    "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+                    "start_us": 17.439453125,
+                    "duration_us": 9.152,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        16,
+                        8,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 141072,
+                      "registers per thread": 128
+                    }
+                  }
+                ]
+              },
+              "separate_q_quant": null
+            },
+            {
+              "worker_context": {
+                "busy_us": 26.49609375,
+                "span_us": 26.751953125,
+                "timeline": [
+                  {
+                    "kernel": "nvjet_sm100_tst_64x8_64x16_4x1_v_bz_TNT",
+                    "start_us": 0.0,
+                    "duration_us": 10.624,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        96,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        256,
+                        1,
+                        1
+                      ],
+                      "shared memory": 156168,
+                      "registers per thread": 255
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_1",
+                    "start_us": 10.6884765625,
+                    "duration_us": 1.952,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        4,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_2",
+                    "start_us": 12.7041015625,
+                    "duration_us": 1.632,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+                    "start_us": 14.400390625,
+                    "duration_us": 2.272,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 32
+                    }
+                  },
+                  {
+                    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+                    "start_us": 16.736328125,
+                    "duration_us": 1.056,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 16
+                    }
+                  },
+                  {
+                    "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+                    "start_us": 17.568359375,
+                    "duration_us": 9.184,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        16,
+                        8,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 141072,
+                      "registers per thread": 128
+                    }
+                  }
+                ]
+              },
+              "separate_q_quant": null
+            },
+            {
+              "worker_context": {
+                "busy_us": 26.431640625,
+                "span_us": 26.6240234375,
+                "timeline": [
+                  {
+                    "kernel": "nvjet_sm100_tst_64x8_64x16_4x1_v_bz_TNT",
+                    "start_us": 0.0,
+                    "duration_us": 10.752,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        96,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        256,
+                        1,
+                        1
+                      ],
+                      "shared memory": 156168,
+                      "registers per thread": 255
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_1",
+                    "start_us": 10.783203125,
+                    "duration_us": 1.792,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        4,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_2",
+                    "start_us": 12.607421875,
+                    "duration_us": 1.632,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+                    "start_us": 14.3037109375,
+                    "duration_us": 2.304,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 32
+                    }
+                  },
+                  {
+                    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+                    "start_us": 16.671875,
+                    "duration_us": 1.056,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 16
+                    }
+                  },
+                  {
+                    "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+                    "start_us": 17.50390625,
+                    "duration_us": 9.12,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        16,
+                        8,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 141072,
+                      "registers per thread": 128
+                    }
+                  }
+                ]
+              },
+              "separate_q_quant": null
+            }
+          ]
+        },
+        {
+          "case": {
+            "id": "dispatch-16",
+            "kind": "dense",
+            "cohort": "dense-8-bf16-decode",
+            "b": 16,
+            "q": 1,
+            "p": 1428,
+            "phase": "decode",
+            "kv_heads": 8,
+            "cache": "bf16",
+            "capture_decode_stages": true
+          },
+          "page_size": 16,
+          "layer_cache_specs": [
+            {
+              "model.layers.0.self_attn.attn": {
+                "type": "FullAttentionSpec",
+                "block_size": 16,
+                "dtype": "torch.bfloat16",
+                "bytes_per_page": 65536
+              }
+            }
+          ],
+          "traces": [
+            {
+              "worker_context": {
+                "busy_us": 40.03125,
+                "span_us": 40.03125,
+                "timeline": [
+                  {
+                    "kernel": "nvjet_sm100_tst_64x16_64x16_4x1_v_bz_TNT",
+                    "start_us": 0.0,
+                    "duration_us": 12.864,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        96,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        256,
+                        1,
+                        1
+                      ],
+                      "shared memory": 172552,
+                      "registers per thread": 255
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_1",
+                    "start_us": 12.7353515625,
+                    "duration_us": 2.016,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        64,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_2",
+                    "start_us": 14.6552734375,
+                    "duration_us": 1.76,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        16,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+                    "start_us": 16.3193359375,
+                    "duration_us": 2.496,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        16,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 32
+                    }
+                  },
+                  {
+                    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+                    "start_us": 18.7197265625,
+                    "duration_us": 1.024,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 16
+                    }
+                  },
+                  {
+                    "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+                    "start_us": 19.359375,
+                    "duration_us": 20.672,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        8,
+                        16
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 143232,
+                      "registers per thread": 128
+                    }
+                  }
+                ]
+              },
+              "separate_q_quant": null
+            },
+            {
+              "worker_context": {
+                "busy_us": 39.904296875,
+                "span_us": 39.904296875,
+                "timeline": [
+                  {
+                    "kernel": "nvjet_sm100_tst_64x16_64x16_4x1_v_bz_TNT",
+                    "start_us": 0.0,
+                    "duration_us": 12.864,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        96,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        256,
+                        1,
+                        1
+                      ],
+                      "shared memory": 172552,
+                      "registers per thread": 255
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_1",
+                    "start_us": 12.767578125,
+                    "duration_us": 1.984,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        64,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_2",
+                    "start_us": 14.65625,
+                    "duration_us": 1.76,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        16,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+                    "start_us": 16.3203125,
+                    "duration_us": 2.528,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        16,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 32
+                    }
+                  },
+                  {
+                    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+                    "start_us": 18.751953125,
+                    "duration_us": 1.024,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 16
+                    }
+                  },
+                  {
+                    "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+                    "start_us": 19.3603515625,
+                    "duration_us": 20.544,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        8,
+                        16
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 143232,
+                      "registers per thread": 128
+                    }
+                  }
+                ]
+              },
+              "separate_q_quant": null
+            },
+            {
+              "worker_context": {
+                "busy_us": 39.90234375,
+                "span_us": 39.90234375,
+                "timeline": [
+                  {
+                    "kernel": "nvjet_sm100_tst_64x16_64x16_4x1_v_bz_TNT",
+                    "start_us": 0.0,
+                    "duration_us": 12.64,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        96,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        256,
+                        1,
+                        1
+                      ],
+                      "shared memory": 172552,
+                      "registers per thread": 255
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_1",
+                    "start_us": 12.54296875,
+                    "duration_us": 1.984,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        64,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_2",
+                    "start_us": 14.431640625,
+                    "duration_us": 1.76,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        16,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+                    "start_us": 16.095703125,
+                    "duration_us": 2.527,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        16,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 32
+                    }
+                  },
+                  {
+                    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+                    "start_us": 18.5263671875,
+                    "duration_us": 0.993,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 16
+                    }
+                  },
+                  {
+                    "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+                    "start_us": 19.1357421875,
+                    "duration_us": 20.767,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        8,
+                        16
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 143232,
+                      "registers per thread": 128
+                    }
+                  }
+                ]
+              },
+              "separate_q_quant": null
+            }
+          ]
+        },
+        {
+          "case": {
+            "id": "dispatch-4",
+            "kind": "dense",
+            "cohort": "dense-8-bf16-decode",
+            "b": 4,
+            "q": 1,
+            "p": 1428,
+            "phase": "decode",
+            "kv_heads": 8,
+            "cache": "bf16",
+            "capture_decode_stages": true
+          },
+          "page_size": 16,
+          "layer_cache_specs": [
+            {
+              "model.layers.0.self_attn.attn": {
+                "type": "FullAttentionSpec",
+                "block_size": 16,
+                "dtype": "torch.bfloat16",
+                "bytes_per_page": 65536
+              }
+            }
+          ],
+          "traces": [
+            {
+              "worker_context": {
+                "busy_us": 30.6875,
+                "span_us": 30.81640625,
+                "timeline": [
+                  {
+                    "kernel": "nvjet_sm100_tst_64x8_64x16_4x1_v_bz_TNT",
+                    "start_us": 0.0,
+                    "duration_us": 12.672,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        96,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        256,
+                        1,
+                        1
+                      ],
+                      "shared memory": 156168,
+                      "registers per thread": 255
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_1",
+                    "start_us": 12.7041015625,
+                    "duration_us": 2.08,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        16,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_2",
+                    "start_us": 14.880859375,
+                    "duration_us": 1.728,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        4,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+                    "start_us": 16.5126953125,
+                    "duration_us": 2.4,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        4,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 32
+                    }
+                  },
+                  {
+                    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+                    "start_us": 18.81640625,
+                    "duration_us": 1.184,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 16
+                    }
+                  },
+                  {
+                    "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+                    "start_us": 19.6162109375,
+                    "duration_us": 11.2,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        4,
+                        8,
+                        4
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 174872,
+                      "registers per thread": 128
+                    }
+                  }
+                ]
+              },
+              "separate_q_quant": null
+            },
+            {
+              "worker_context": {
+                "busy_us": 29.9833984375,
+                "span_us": 30.111328125,
+                "timeline": [
+                  {
+                    "kernel": "nvjet_sm100_tst_64x8_64x16_4x1_v_bz_TNT",
+                    "start_us": 0.0,
+                    "duration_us": 12.576,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        96,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        256,
+                        1,
+                        1
+                      ],
+                      "shared memory": 156168,
+                      "registers per thread": 255
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_1",
+                    "start_us": 12.640625,
+                    "duration_us": 2.08,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        16,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_2",
+                    "start_us": 14.7841796875,
+                    "duration_us": 1.728,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        4,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+                    "start_us": 16.416015625,
+                    "duration_us": 2.4,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        4,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 32
+                    }
+                  },
+                  {
+                    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+                    "start_us": 18.7197265625,
+                    "duration_us": 1.184,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 16
+                    }
+                  },
+                  {
+                    "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+                    "start_us": 19.5517578125,
+                    "duration_us": 10.56,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        4,
+                        8,
+                        4
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 174872,
+                      "registers per thread": 128
+                    }
+                  }
+                ]
+              },
+              "separate_q_quant": null
+            },
+            {
+              "worker_context": {
+                "busy_us": 29.984375,
+                "span_us": 30.1123046875,
+                "timeline": [
+                  {
+                    "kernel": "nvjet_sm100_tst_64x8_64x16_4x1_v_bz_TNT",
+                    "start_us": 0.0,
+                    "duration_us": 12.48,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        96,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        256,
+                        1,
+                        1
+                      ],
+                      "shared memory": 156168,
+                      "registers per thread": 255
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_1",
+                    "start_us": 12.5439453125,
+                    "duration_us": 2.08,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        16,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_2",
+                    "start_us": 14.6884765625,
+                    "duration_us": 1.728,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        4,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+                    "start_us": 16.3525390625,
+                    "duration_us": 2.4,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        4,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 32
+                    }
+                  },
+                  {
+                    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+                    "start_us": 18.65625,
+                    "duration_us": 1.184,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 16
+                    }
+                  },
+                  {
+                    "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+                    "start_us": 19.48828125,
+                    "duration_us": 10.624,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        4,
+                        8,
+                        4
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 174872,
+                      "registers per thread": 128
+                    }
+                  }
+                ]
+              },
+              "separate_q_quant": null
+            }
+          ]
+        },
+        {
+          "case": {
+            "id": "dispatch-8",
+            "kind": "dense",
+            "cohort": "dense-8-bf16-decode",
+            "b": 8,
+            "q": 1,
+            "p": 1428,
+            "phase": "decode",
+            "kv_heads": 8,
+            "cache": "bf16",
+            "capture_decode_stages": true
+          },
+          "page_size": 16,
+          "layer_cache_specs": [
+            {
+              "model.layers.0.self_attn.attn": {
+                "type": "FullAttentionSpec",
+                "block_size": 16,
+                "dtype": "torch.bfloat16",
+                "bytes_per_page": 65536
+              }
+            }
+          ],
+          "traces": [
+            {
+              "worker_context": {
+                "busy_us": 33.56640625,
+                "span_us": 33.8232421875,
+                "timeline": [
+                  {
+                    "kernel": "nvjet_sm100_tst_64x8_64x16_4x1_v_bz_TNT",
+                    "start_us": 0.0,
+                    "duration_us": 12.576,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        96,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        256,
+                        1,
+                        1
+                      ],
+                      "shared memory": 156168,
+                      "registers per thread": 255
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_1",
+                    "start_us": 12.6396484375,
+                    "duration_us": 2.112,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        32,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_2",
+                    "start_us": 14.8154296875,
+                    "duration_us": 1.6,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        8,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+                    "start_us": 16.4794921875,
+                    "duration_us": 2.207,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        8,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 32
+                    }
+                  },
+                  {
+                    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+                    "start_us": 18.751953125,
+                    "duration_us": 1.088,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 16
+                    }
+                  },
+                  {
+                    "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+                    "start_us": 19.646484375,
+                    "duration_us": 14.177,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        2,
+                        8,
+                        8
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 174872,
+                      "registers per thread": 128
+                    }
+                  }
+                ]
+              },
+              "separate_q_quant": null
+            },
+            {
+              "worker_context": {
+                "busy_us": 33.7265625,
+                "span_us": 33.9521484375,
+                "timeline": [
+                  {
+                    "kernel": "nvjet_sm100_tst_64x8_64x16_4x1_v_bz_TNT",
+                    "start_us": 0.0,
+                    "duration_us": 12.768,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        96,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        256,
+                        1,
+                        1
+                      ],
+                      "shared memory": 156168,
+                      "registers per thread": 255
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_1",
+                    "start_us": 12.7998046875,
+                    "duration_us": 2.208,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        32,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_2",
+                    "start_us": 15.072265625,
+                    "duration_us": 1.6,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        8,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+                    "start_us": 16.736328125,
+                    "duration_us": 2.176,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        8,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 32
+                    }
+                  },
+                  {
+                    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+                    "start_us": 18.9765625,
+                    "duration_us": 1.12,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 16
+                    }
+                  },
+                  {
+                    "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+                    "start_us": 19.8720703125,
+                    "duration_us": 14.08,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        2,
+                        8,
+                        8
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 174872,
+                      "registers per thread": 128
+                    }
+                  }
+                ]
+              },
+              "separate_q_quant": null
+            },
+            {
+              "worker_context": {
+                "busy_us": 34.0166015625,
+                "span_us": 34.208984375,
+                "timeline": [
+                  {
+                    "kernel": "nvjet_sm100_tst_64x8_64x16_4x1_v_bz_TNT",
+                    "start_us": 0.0,
+                    "duration_us": 13.089,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        96,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        256,
+                        1,
+                        1
+                      ],
+                      "shared memory": 156168,
+                      "registers per thread": 255
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_1",
+                    "start_us": 13.1201171875,
+                    "duration_us": 2.144,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        32,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "triton_poi_fused_2",
+                    "start_us": 15.2958984375,
+                    "duration_us": 1.6,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        8,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 44
+                    }
+                  },
+                  {
+                    "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+                    "start_us": 16.9599609375,
+                    "duration_us": 2.209,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        8,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 32
+                    }
+                  },
+                  {
+                    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",
+                    "start_us": 19.2333984375,
+                    "duration_us": 1.12,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "block": [
+                        128,
+                        1,
+                        1
+                      ],
+                      "shared memory": 0,
+                      "registers per thread": 16
+                    }
+                  },
+                  {
+                    "kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+                    "start_us": 20.12890625,
+                    "duration_us": 14.08,
+                    "stream": 7,
+                    "launch": {
+                      "grid": [
+                        2,
+                        8,
+                        8
+                      ],
+                      "block": [
+                        512,
+                        1,
+                        1
+                      ],
+                      "shared memory": 174872,
+                      "registers per thread": 128
+                    }
+                  }
+                ]
+              },
+              "separate_q_quant": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "id": "599fd09dffa9b0deb5318535e87f612af55bdaf7a06cb4fb051b82bff4b9f251"
+}

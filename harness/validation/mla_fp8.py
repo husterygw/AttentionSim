@@ -5,8 +5,8 @@ from pathlib import Path
 from statistics import median
 import numpy as np
 from attention_sim.hardware.loader import read_profile, digest
-from attention_sim.paths.mla import shape_spec
-from attention_sim.paths.mla_fp8 import boundaries, BOUNDARIES
+from attention_sim.paths.mla.decode import shape_spec
+from attention_sim.paths.mla.fp8 import boundaries, BOUNDARIES
 from attention_sim.runtime import predict
 from harness.native import persist
 from harness.validation.mla_eval import verified

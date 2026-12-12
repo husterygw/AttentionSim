@@ -8,7 +8,7 @@ from pathlib import Path
 from statistics import median
 
 from attention_sim.hardware.loader import digest, read_profile
-from attention_sim.paths.mla_worker_module import PROFILE
+from attention_sim.paths.mla.worker_module import PROFILE
 from attention_sim.runtime import predict
 from harness.calibration.mla_worker_module import build
 from harness.native import persist
@@ -209,7 +209,7 @@ def residual(row, predicted):
 
 
 def frozen_prediction(case, *, refined_decode=False, target="b200"):
-    from attention_sim.paths import mla_worker_module
+    from attention_sim.paths.mla import worker_module as mla_worker_module
 
     req = case_spec(case, target)
     del req["execution"]
@@ -343,7 +343,7 @@ def score(forecast=FORECAST, observations=OBSERVATIONS, *, regression=False):
     }
 
     if refined:
-        from attention_sim.paths.mla_worker_decode import PROFILE as DECODE_PROFILE
+        from attention_sim.paths.mla.worker_services import PROFILE as DECODE_PROFILE
 
         result["decode_profile_id"] = read_profile(DECODE_PROFILE)["id"]
         result["reduction_dispatch_matches"] = observed_reduction

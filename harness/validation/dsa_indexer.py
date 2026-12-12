@@ -8,7 +8,7 @@ from statistics import median
 
 import numpy as np
 from attention_sim.hardware.loader import digest
-from attention_sim.runtime import predict
+from attention_sim.paths.dsa.indexer import predict
 from harness.calibration.dsa_indexer import build
 from harness.native import persist
 from harness.suites.mla_suite import ROOT

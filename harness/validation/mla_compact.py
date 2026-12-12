@@ -9,7 +9,7 @@ import numpy as np
 from attention_sim.hardware.loader import load, read_profile
 from attention_sim.microarch.mla_worker import estimate, partial_time
 from attention_sim.microarch.service_curve import curve
-from attention_sim.paths.mla_projected import projection_times
+from attention_sim.paths.mla.projected import projection_times
 from harness.native import persist
 from harness.validation.mla_archive import stats
 from harness.validation.mla_confirmation import RAW, ROOT

@@ -6,7 +6,8 @@ from statistics import median
 import numpy as np
 
 from attention_sim.hardware.loader import digest, read_profile
-from attention_sim.paths.dsa_prefill_module import compose
+from attention_sim.paths.dsa import prefill_core as dsa_prefill_core
+from attention_sim.paths.dsa.prefill_module import compose
 from attention_sim.runtime import predict
 from harness.calibration.dsa_prefill_module import build
 from harness.native import persist
@@ -50,7 +51,7 @@ def score(lock, actual, *, replay=False):
         obs = median(a["samples_us"])
         total = p["latency_us"]
         if replay:
-            core = predict(problem(*f["shape"]))
+            core = dsa_prefill_core.predict(problem(*f["shape"]))
             if (profile["id"], core["profile_id"], core["route"]) != (
                 p["profile_ids"]["module"],
                 p["profile_ids"]["core"],

@@ -1,0 +1,635 @@
+{
+  "rows": [
+    {
+      "batch": 1,
+      "past": 0,
+      "cache": "hot",
+      "scan": {
+        "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "hbm_read_bytes": 256,
+        "hbm_write_bytes": 768,
+        "l2_read_sectors": 5228,
+        "l2_write_sectors": 5,
+        "bf16_flops": 0,
+        "fp8_path_flops": 0
+      },
+      "topk": {
+        "kernel": "void cooperative::cooperative_topk_cs16",
+        "grid": [
+          1,
+          16,
+          1
+        ],
+        "hbm_read_bytes": 0,
+        "hbm_write_bytes": 90880,
+        "l2_read_sectors": 16570,
+        "l2_write_sectors": 235,
+        "bf16_flops": 0,
+        "fp8_path_flops": 0
+      }
+    },
+    {
+      "batch": 1,
+      "past": 249,
+      "cache": "hot",
+      "scan": {
+        "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "hbm_read_bytes": 256,
+        "hbm_write_bytes": 1792,
+        "l2_read_sectors": 1922,
+        "l2_write_sectors": 203,
+        "bf16_flops": 0,
+        "fp8_path_flops": 8388608
+      },
+      "topk": {
+        "kernel": "void cooperative::cooperative_topk_cs16",
+        "grid": [
+          1,
+          16,
+          1
+        ],
+        "hbm_read_bytes": 0,
+        "hbm_write_bytes": 1536,
+        "l2_read_sectors": 216,
+        "l2_write_sectors": 140,
+        "bf16_flops": 0,
+        "fp8_path_flops": 0
+      }
+    },
+    {
+      "batch": 1,
+      "past": 5077,
+      "cache": "hot",
+      "scan": {
+        "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "hbm_read_bytes": 0,
+        "hbm_write_bytes": 0,
+        "l2_read_sectors": 6881,
+        "l2_write_sectors": 590,
+        "bf16_flops": 0,
+        "fp8_path_flops": 41943040
+      },
+      "topk": {
+        "kernel": "void cooperative::cooperative_topk_cs16",
+        "grid": [
+          1,
+          16,
+          1
+        ],
+        "hbm_read_bytes": 0,
+        "hbm_write_bytes": 1536,
+        "l2_read_sectors": 613,
+        "l2_write_sectors": 158,
+        "bf16_flops": 0,
+        "fp8_path_flops": 0
+      }
+    },
+    {
+      "batch": 1,
+      "past": 5077,
+      "cache": "cold",
+      "scan": {
+        "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "hbm_read_bytes": 199680,
+        "hbm_write_bytes": 512,
+        "l2_read_sectors": 17312,
+        "l2_write_sectors": 695,
+        "bf16_flops": 0,
+        "fp8_path_flops": 41943040
+      },
+      "topk": {
+        "kernel": "void cooperative::cooperative_topk_cs16",
+        "grid": [
+          1,
+          16,
+          1
+        ],
+        "hbm_read_bytes": 65536,
+        "hbm_write_bytes": 512,
+        "l2_read_sectors": 18926,
+        "l2_write_sectors": 254,
+        "bf16_flops": 0,
+        "fp8_path_flops": 0
+      }
+    },
+    {
+      "batch": 8,
+      "past": 62111,
+      "cache": "hot",
+      "scan": {
+        "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "hbm_read_bytes": 256,
+        "hbm_write_bytes": 49920,
+        "l2_read_sectors": 541078,
+        "l2_write_sectors": 23347,
+        "bf16_flops": 0,
+        "fp8_path_flops": 4093640704
+      },
+      "topk": {
+        "kernel": "void cooperative::cooperative_topk_cs8",
+        "grid": [
+          8,
+          8,
+          1
+        ],
+        "hbm_read_bytes": 0,
+        "hbm_write_bytes": 1536,
+        "l2_read_sectors": 16132,
+        "l2_write_sectors": 3418,
+        "bf16_flops": 0,
+        "fp8_path_flops": 0
+      }
+    },
+    {
+      "batch": 8,
+      "past": 62111,
+      "cache": "cold",
+      "scan": {
+        "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "hbm_read_bytes": 16732928,
+        "hbm_write_bytes": 15872,
+        "l2_read_sectors": 1030951,
+        "l2_write_sectors": 23622,
+        "bf16_flops": 0,
+        "fp8_path_flops": 4093640704
+      },
+      "topk": {
+        "kernel": "void cooperative::cooperative_topk_cs8",
+        "grid": [
+          8,
+          8,
+          1
+        ],
+        "hbm_read_bytes": 51200,
+        "hbm_write_bytes": 0,
+        "l2_read_sectors": 27250,
+        "l2_write_sectors": 3324,
+        "bf16_flops": 0,
+        "fp8_path_flops": 0
+      }
+    },
+    {
+      "batch": 16,
+      "past": 29875,
+      "cache": "hot",
+      "scan": {
+        "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "hbm_read_bytes": 256,
+        "hbm_write_bytes": 98304,
+        "l2_read_sectors": 526826,
+        "l2_write_sectors": 23136,
+        "bf16_flops": 0,
+        "fp8_path_flops": 4026531840
+      },
+      "topk": {
+        "kernel": "void cooperative::cooperative_topk_cs4",
+        "grid": [
+          16,
+          4,
+          1
+        ],
+        "hbm_read_bytes": 0,
+        "hbm_write_bytes": 8960,
+        "l2_read_sectors": 18503,
+        "l2_write_sectors": 4147,
+        "bf16_flops": 0,
+        "fp8_path_flops": 0
+      }
+    },
+    {
+      "batch": 16,
+      "past": 29875,
+      "cache": "cold",
+      "scan": {
+        "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "hbm_read_bytes": 16173568,
+        "hbm_write_bytes": 16128,
+        "l2_read_sectors": 994234,
+        "l2_write_sectors": 22989,
+        "bf16_flops": 0,
+        "fp8_path_flops": 4026531840
+      },
+      "topk": {
+        "kernel": "void cooperative::cooperative_topk_cs4",
+        "grid": [
+          16,
+          4,
+          1
+        ],
+        "hbm_read_bytes": 50688,
+        "hbm_write_bytes": 0,
+        "l2_read_sectors": 31668,
+        "l2_write_sectors": 4341,
+        "bf16_flops": 0,
+        "fp8_path_flops": 0
+      }
+    },
+    {
+      "batch": 32,
+      "past": 16397,
+      "cache": "hot",
+      "scan": {
+        "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "hbm_read_bytes": 0,
+        "hbm_write_bytes": 24576,
+        "l2_read_sectors": 604128,
+        "l2_write_sectors": 26589,
+        "bf16_flops": 0,
+        "fp8_path_flops": 4563402752
+      },
+      "topk": {
+        "kernel": "void cooperative::cooperative_topk_cs4",
+        "grid": [
+          32,
+          4,
+          1
+        ],
+        "hbm_read_bytes": 0,
+        "hbm_write_bytes": 10752,
+        "l2_read_sectors": 21704,
+        "l2_write_sectors": 4900,
+        "bf16_flops": 0,
+        "fp8_path_flops": 0
+      }
+    },
+    {
+      "batch": 32,
+      "past": 16397,
+      "cache": "cold",
+      "scan": {
+        "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "hbm_read_bytes": 18091008,
+        "hbm_write_bytes": 20736,
+        "l2_read_sectors": 1119749,
+        "l2_write_sectors": 26556,
+        "bf16_flops": 0,
+        "fp8_path_flops": 4563402752
+      },
+      "topk": {
+        "kernel": "void cooperative::cooperative_topk_cs4",
+        "grid": [
+          32,
+          4,
+          1
+        ],
+        "hbm_read_bytes": 52480,
+        "hbm_write_bytes": 0,
+        "l2_read_sectors": 34947,
+        "l2_write_sectors": 5127,
+        "bf16_flops": 0,
+        "fp8_path_flops": 0
+      }
+    },
+    {
+      "batch": 64,
+      "past": 28777,
+      "cache": "hot",
+      "scan": {
+        "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "hbm_read_bytes": 1934592,
+        "hbm_write_bytes": 553216,
+        "l2_read_sectors": 2076797,
+        "l2_write_sectors": 89597,
+        "bf16_flops": 0,
+        "fp8_path_flops": 15569256448
+      },
+      "topk": {
+        "kernel": "void cooperative::cooperative_topk_cs2",
+        "grid": [
+          64,
+          2,
+          1
+        ],
+        "hbm_read_bytes": 512,
+        "hbm_write_bytes": 31488,
+        "l2_read_sectors": 72323,
+        "l2_write_sectors": 13595,
+        "bf16_flops": 0,
+        "fp8_path_flops": 0
+      }
+    },
+    {
+      "batch": 64,
+      "past": 28777,
+      "cache": "cold",
+      "scan": {
+        "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "hbm_read_bytes": 62542336,
+        "hbm_write_bytes": 154880,
+        "l2_read_sectors": 3790068,
+        "l2_write_sectors": 89693,
+        "bf16_flops": 0,
+        "fp8_path_flops": 15569256448
+      },
+      "topk": {
+        "kernel": "void cooperative::cooperative_topk_cs2",
+        "grid": [
+          64,
+          2,
+          1
+        ],
+        "hbm_read_bytes": 47104,
+        "hbm_write_bytes": 5120,
+        "l2_read_sectors": 84241,
+        "l2_write_sectors": 13709,
+        "bf16_flops": 0,
+        "fp8_path_flops": 0
+      }
+    },
+    {
+      "batch": 65,
+      "past": 10903,
+      "cache": "hot",
+      "scan": {
+        "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "hbm_read_bytes": 0,
+        "hbm_write_bytes": 64768,
+        "l2_read_sectors": 813753,
+        "l2_write_sectors": 34556,
+        "bf16_flops": 0,
+        "fp8_path_flops": 5997854720
+      },
+      "topk": {
+        "kernel": "void filtered_topk::FilteredTopKUnifiedKernel",
+        "grid": [
+          65,
+          1,
+          1
+        ],
+        "hbm_read_bytes": 0,
+        "hbm_write_bytes": 25088,
+        "l2_read_sectors": 26239,
+        "l2_write_sectors": 9570,
+        "bf16_flops": 0,
+        "fp8_path_flops": 0
+      }
+    },
+    {
+      "batch": 65,
+      "past": 10903,
+      "cache": "cold",
+      "scan": {
+        "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "hbm_read_bytes": 24476160,
+        "hbm_write_bytes": 39424,
+        "l2_read_sectors": 1489677,
+        "l2_write_sectors": 34425,
+        "bf16_flops": 0,
+        "fp8_path_flops": 5997854720
+      },
+      "topk": {
+        "kernel": "void filtered_topk::FilteredTopKUnifiedKernel",
+        "grid": [
+          65,
+          1,
+          1
+        ],
+        "hbm_read_bytes": 35328,
+        "hbm_write_bytes": 0,
+        "l2_read_sectors": 36216,
+        "l2_write_sectors": 9402,
+        "bf16_flops": 0,
+        "fp8_path_flops": 0
+      }
+    },
+    {
+      "batch": 80,
+      "past": 65439,
+      "cache": "hot",
+      "scan": {
+        "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "hbm_read_bytes": 173856768,
+        "hbm_write_bytes": 5777664,
+        "l2_read_sectors": 10503217,
+        "l2_write_sectors": 246080,
+        "bf16_flops": 0,
+        "fp8_path_flops": 42949672960
+      },
+      "topk": {
+        "kernel": "void filtered_topk::FilteredTopKUnifiedKernel",
+        "grid": [
+          80,
+          1,
+          1
+        ],
+        "hbm_read_bytes": 2067200,
+        "hbm_write_bytes": 93440,
+        "l2_read_sectors": 215552,
+        "l2_write_sectors": 27236,
+        "bf16_flops": 0,
+        "fp8_path_flops": 0
+      }
+    },
+    {
+      "batch": 80,
+      "past": 65439,
+      "cache": "cold",
+      "scan": {
+        "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "hbm_read_bytes": 176451840,
+        "hbm_write_bytes": 2894848,
+        "l2_read_sectors": 10578219,
+        "l2_write_sectors": 246095,
+        "bf16_flops": 0,
+        "fp8_path_flops": 42949672960
+      },
+      "topk": {
+        "kernel": "void filtered_topk::FilteredTopKUnifiedKernel",
+        "grid": [
+          80,
+          1,
+          1
+        ],
+        "hbm_read_bytes": 2090752,
+        "hbm_write_bytes": 99584,
+        "l2_read_sectors": 224341,
+        "l2_write_sectors": 27083,
+        "bf16_flops": 0,
+        "fp8_path_flops": 0
+      }
+    },
+    {
+      "batch": 80,
+      "past": 65543,
+      "cache": "hot",
+      "scan": {
+        "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "hbm_read_bytes": 174548736,
+        "hbm_write_bytes": 5628416,
+        "l2_read_sectors": 10567194,
+        "l2_write_sectors": 250452,
+        "bf16_flops": 0,
+        "fp8_path_flops": 43620761600
+      },
+      "topk": {
+        "kernel": "void filtered_topk::FilteredTopKUnifiedKernel",
+        "grid": [
+          80,
+          1,
+          1
+        ],
+        "hbm_read_bytes": 2043136,
+        "hbm_write_bytes": 93952,
+        "l2_read_sectors": 216024,
+        "l2_write_sectors": 27205,
+        "bf16_flops": 0,
+        "fp8_path_flops": 0
+      }
+    },
+    {
+      "batch": 128,
+      "past": 237733,
+      "cache": "hot",
+      "scan": {
+        "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "hbm_read_bytes": 1021371136,
+        "hbm_write_bytes": 31045376,
+        "l2_read_sectors": 61173135,
+        "l2_write_sectors": 1432388,
+        "bf16_flops": 0,
+        "fp8_path_flops": 250181844992
+      },
+      "topk": {
+        "kernel": "void sampled_topk::sampled_topk_kernel",
+        "grid": [
+          128,
+          1,
+          1
+        ],
+        "hbm_read_bytes": 27639296,
+        "hbm_write_bytes": 568320,
+        "l2_read_sectors": 2395114,
+        "l2_write_sectors": 12959,
+        "bf16_flops": 0,
+        "fp8_path_flops": 0
+      }
+    },
+    {
+      "batch": 128,
+      "past": 237733,
+      "cache": "cold",
+      "scan": {
+        "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "hbm_read_bytes": 1021409536,
+        "hbm_write_bytes": 28321536,
+        "l2_read_sectors": 61178524,
+        "l2_write_sectors": 1432065,
+        "bf16_flops": 0,
+        "fp8_path_flops": 250181844992
+      },
+      "topk": {
+        "kernel": "void sampled_topk::sampled_topk_kernel",
+        "grid": [
+          128,
+          1,
+          1
+        ],
+        "hbm_read_bytes": 27690496,
+        "hbm_write_bytes": 552448,
+        "l2_read_sectors": 2413569,
+        "l2_write_sectors": 12293,
+        "bf16_flops": 0,
+        "fp8_path_flops": 0
+      }
+    }
+  ],
+  "source_sha256": "47c1516146d72b021666a31fa760f68383d5ca0c59d51fbee2285717e62ce9a2",
+  "uuid": "00b9aa95-8372-b6d3-9dc9-cc9d7a0e80be",
+  "l2_sector_bytes": 32,
+  "id": "90611046ef1305fd86eae4a2fc5a181d3306acb7d22dd1f8e668aacaf09185b4"
+}

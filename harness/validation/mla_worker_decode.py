@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from attention_sim.hardware.loader import digest, read_profile
-from attention_sim.paths.mla_worker_decode import PROFILE
+from attention_sim.paths.mla.worker_services import PROFILE
 from harness.calibration.mla_worker_decode import build
 from harness.native import persist
 from harness.suites.mla_worker_decode import DECODE_PANEL

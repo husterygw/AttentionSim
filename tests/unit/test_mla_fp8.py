@@ -1,6 +1,6 @@
 import pytest
 from attention_sim.runtime import predict
-from attention_sim.paths.mla import shape_spec
+from attention_sim.paths.mla.decode import shape_spec
 from harness.suites.mla_suite import ROOT, SUITE
 from harness.validation.mla_eval import verified
 from harness.validation.mla_fp8 import freeze, score

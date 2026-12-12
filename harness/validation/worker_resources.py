@@ -624,7 +624,12 @@ def inventory():
 
 
 def scenario_examples():
-    from attention_sim.runtime import predict
+    from attention_sim.paths.sm100 import worker_attention, worker_attention_services
+
+    def predict(spec):
+        # This historical study reports specification bounds, not kernel scenarios.
+        native = worker_attention_services.lookup(spec)
+        return worker_attention.predict(spec) if native is None else native
 
     cases = (
         ("dense_prefill", 4, 128, 0, {"family": "dense", "q_heads": 32, "kv_heads": 8}),

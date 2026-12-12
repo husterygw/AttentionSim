@@ -1,0 +1,79 @@
+{
+  "kind": "b200_v4_worker_module",
+  "base_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926",
+  "dependencies": {
+    "decode": "33424e8ff641681b7ca3a9c12e3288600a6e986c91500b7d54fba5564d9e7bdc",
+    "csa": "945e7cac7a467c08a81b8a178ffed9ff4e7f916836b5089a665c203f5e62c441",
+    "scan": "9c3dcb9d87e2cd315090d4dd5df9f18955a72e4bea1e2057e59d448d6ce0b87e",
+    "indexer": "ed5b50971dbf4b39876e40d477b31ffa64e214e26310139d4a2a6ca2888fb74f",
+    "compression": "52164bf2faf58a98487d0c0fa92c85c3ea6b17bd403cb3e9c45241c336d9ced3",
+    "gemm_bf16": "70e5e0a6edf66b714cc04df52cca2b681ea35e7facc2cc9ab48fcbd8aabd05da",
+    "gemm_fp8_block": "d14f0b4b79e581b167941df13b4db82882c045df17f549c678eb74c5352a57f5"
+  },
+  "capture_sizes": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    24,
+    32,
+    40,
+    48,
+    56,
+    64,
+    72,
+    80,
+    88,
+    96,
+    104,
+    112,
+    120,
+    128
+  ],
+  "local": {
+    "rmsnorm": [
+      2.049
+    ],
+    "window_update": [
+      2.5381858176038508,
+      2.648109963354328
+    ],
+    "inverse_rope": [
+      1.7568136668055385,
+      7.040273950869556
+    ],
+    "grouped_projection": [
+      6.929512349283282,
+      1.7838962323850922
+    ],
+    "index_rope": [
+      2.088292093290429
+    ],
+    "fp8_quant": [
+      2.4142361643022743,
+      0.6200451280452298
+    ]
+  },
+  "cublas_protocol": {
+    "fp32_output": 1.529575588894878,
+    "bf16_output": 1.3103967859378634
+  },
+  "verified_variants": [
+    "swa",
+    "csa"
+  ],
+  "probe_id": "2617b4c61e2a887aa6923a6c6a39dd82a5cef32e721a9b3ab8b2cf9c44deacbd",
+  "stage_probe_id": "2ecb2f891c72fc03436006ee1a0f6dc6dbd6ecbf4b491946890cd4bc18fc3194",
+  "hca_audit_id": "d7528ec23e0e213773c8bea0329747168bf43958393b8f1413d2386412274ebb",
+  "projection_refill_fraction": 0.4568886612852874,
+  "prepare_contention": 0.30376274464943653,
+  "publication_contention": 1.2848438358090288,
+  "input_contention": [
+    0.17520486046998623,
+    5.487299230545066
+  ],
+  "indexer_handoff_us": 1.7378966993653049,
+  "single_input_handoff_us": 1.4556065014881643,
+  "id": "4b0bd1111e77bc3d214e816e093643983dada47d928bb96a0f21c236816117b8"
+}

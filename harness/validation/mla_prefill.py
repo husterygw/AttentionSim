@@ -9,7 +9,7 @@ from statistics import median
 
 import numpy as np
 from attention_sim.hardware.loader import digest
-from attention_sim.paths import mla_prefill
+from attention_sim.paths.mla import prefill as mla_prefill
 from attention_sim.runtime import predict
 from attention_sim.schedules import mla_prefill as scheduler
 from harness.native import persist, sha

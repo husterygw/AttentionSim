@@ -51,7 +51,7 @@ def update(latent, rope, cache, slots, scale, fp8):
     )
 
 
-def paired(b, h, k, quant, *, page_size=64, capture_max_length=None):
+def paired(b, h, k, quant, *, page_size=64, capture_max_length=None, precisions=(False, True), scratch_write=False):
     pages = ceil(k / page_size)
     opts = dict(device="cuda", dtype=torch.bfloat16)
     parts = operands(b, h)
@@ -64,9 +64,11 @@ def paired(b, h, k, quant, *, page_size=64, capture_max_length=None):
     latent = torch.randn(b, 512, **opts)
     rope = torch.randn(b, 1, 64, **opts)
     cache = torch.randn(b * pages, page_size, 576, **opts)
-    cache8 = torch.empty_like(cache, dtype=FP8)
-    for dst, src in zip(cache8.split(256), cache.split(256)):
-        dst.copy_(src / KS)
+    cache8 = None
+    if True in precisions:
+        cache8 = torch.empty_like(cache, dtype=FP8)
+        for dst, src in zip(cache8.split(256), cache.split(256)):
+            dst.copy_(src / KS)
     qscale = torch.tensor(QS, device="cuda")
     kscale = torch.tensor(KS, device="cuda")
     decode = SimpleNamespace(
@@ -103,6 +105,12 @@ def paired(b, h, k, quant, *, page_size=64, capture_max_length=None):
 
         def write():
             update(latent, rope, storage, slots, kscale, fp8)
+
+        if scratch_write:
+            scratch = torch.empty_like(storage)
+
+            def write_scratch():
+                update(latent, rope, scratch, slots, kscale, fp8)
 
         def prep():
             return prepare(parts, quant, qscale, fp8)
@@ -161,12 +169,15 @@ def paired(b, h, k, quant, *, page_size=64, capture_max_length=None):
                 within_reference_tolerance=(mismatched == 0),
             )
 
-        return dict(
+        ops = dict(
             core=lambda: core(q),
             q_prepare=prep,
             kv_update=write,
             q_core=lambda: core(prep()),
             total=total,
-        ), verify
+        )
+        if scratch_write:
+            ops.update(kv_update_scratch=write_scratch, page_table=table[:, :pages].tolist(), slots=slots.tolist())
+        return ops, verify
 
-    return make(False), make(True)
+    return tuple(make(fp8) for fp8 in precisions)

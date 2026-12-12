@@ -4,7 +4,7 @@ from functools import lru_cache
 from math import ceil
 
 from attention_sim.hardware.loader import read_profile
-from attention_sim.paths import mla_module, mla_worker_module
+from attention_sim.paths.mla import module as mla_module, worker_module as mla_worker_module
 from attention_sim.problem import integer
 
 
@@ -143,7 +143,7 @@ def prediction(case, boundary, frozen):
     source_group = frozen.get("service_aliases", {}).get(group, group)
     coeffs = frozen["services"][source_group]
     if case["kind"] == "gated" and boundary == "module":
-        from attention_sim.paths import mla_gated_fork
+        from attention_sim.paths.mla import gated_fork as mla_gated_fork
 
         core = linear(coeffs["core"], demands(case, "core"))
         b, h, p = (case[k] for k in ("b", "heads", "p"))

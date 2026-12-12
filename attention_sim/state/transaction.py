@@ -21,6 +21,7 @@ class StateStore:
         self._history = {}
         self._epoch = 0
         self._indices = {}
+        self._candidates = {}
 
     def begin(self, request, group):
         if not all(isinstance(v, str) and v for v in (request, group)):
@@ -40,6 +41,7 @@ class Transaction:
         self.pending = []
         self.closed = False
         self.versions = {}
+        self.candidates = {}
 
     def _open(self):
         if self.closed:
@@ -79,12 +81,39 @@ class Transaction:
             raise ValueError("stale or unrelated cache/index version")
         return view
 
-    def reindex(self, view, indices):
+    def publish_candidates(self, view, blocks, block_size):
+        self.reuse(view)
+        size = integer(block_size, "candidate block size")
+        if view.token < len(self.base) or view.index_epoch != view.epoch:
+            raise ValueError("candidate publication requires a pending Full producer")
+        key = view.epoch, view.token
+        if key in self.candidates:
+            raise ValueError("candidate blocks already published for this producer")
+        selected = self._indices(blocks, (view.pool_size + size - 1) // size)
+        self.candidates[key] = (size, selected)
+
+    def candidate_blocks(self, view):
+        self.reuse(view)
+        key = view.epoch, view.token
+        publication = self.candidates.get(key) or self.store._candidates.get(key)
+        if publication is None:
+            raise ValueError("no visible candidate blocks for this producer")
+        return publication
+
+    def reindex(self, view, indices, *, candidate_view=None):
         self.reuse(view)
         if view.token < len(self.base):
             raise ValueError("reindex requires a pending layer step")
         selected = self._indices(indices, view.pool_size)
-        if not set(selected).issubset(view.selected):
+        if candidate_view is None:
+            valid = set(selected).issubset(view.selected)
+        else:
+            size, blocks = self.candidate_blocks(candidate_view)
+            valid = (
+                (candidate_view.epoch, candidate_view.token) == (view.epoch, view.token)
+                and all(i // size in blocks for i in selected)
+            )
+        if not valid:
             raise ValueError(
                 "hierarchical selection must stay inside its parent candidates"
             )
@@ -113,10 +142,12 @@ class Transaction:
         self.store._indices.update(
             {k: v for k, v in self.versions.items() if v.token < end}
         )
+        self.store._candidates.update({k: v for k, v in self.candidates.items() if k[1] < end})
         self.closed = True
         return result
 
     def rollback(self):
         self._open()
         self.pending.clear()
+        self.candidates.clear()
         self.closed = True

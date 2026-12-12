@@ -7,7 +7,7 @@ import numpy as np
 from attention_sim.hardware.loader import digest
 from attention_sim.microarch import dsa_cluster_fill as cluster
 from attention_sim.microarch import dsa_pipeline as pipe
-from attention_sim.runtime import predict
+from attention_sim.paths.dsa.prefill_core import predict
 from harness.native import persist, sha
 from harness.validation import dsa_pipeline as initial
 from harness.validation.dsa_prefill_core import problem

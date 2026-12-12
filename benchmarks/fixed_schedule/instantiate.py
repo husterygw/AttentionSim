@@ -96,6 +96,18 @@ end = text.index(
     "    double flops;" if route == "prefill" else "    double bytes;", start
 )
 timer = Path(__file__).with_name("graph_timer.inc").read_text()
+if target_name.endswith("_resource_counters"):
+    timer = timer.replace(
+        "      check(cudaEventRecord(events[0], stream));",
+        """      if (!i) { check(cudaStreamSynchronize(stream)); check(cudaProfilerStart()); }
+      check(cudaEventRecord(events[0], stream));""",
+        1,
+    )
+    timer = timer.replace(
+        "      check(cudaEventSynchronize(events[1]));",
+        "      check(cudaEventSynchronize(events[1]));\n      if (!i) check(cudaProfilerStop());",
+        1,
+    )
 text = text[:start] + "\n" + timer + "\n" + text[end:]
 if target_name.endswith(("_stats", "_common")):
     suffix = (
@@ -125,6 +137,13 @@ if target_name.endswith(("_stats", "_common")):
     local.parent.mkdir(exist_ok=True)
     local.write_text(original)
 entry = "int main(int argc, char const **args) {"
+if target_name.endswith("_resource_counters"):
+    text = "#include <cuda_profiler_api.h>\n" + text
+elif "_resource_" in target_name:
+    from resource_probe import instrument
+
+    text = instrument(text, Path(source).parent, build, route,
+                      isolate_mma=target_name.endswith("_pipe"))
 text = text.replace(
     "using namespace cute;",
     Path(__file__).with_name("eviction.inc").read_text() + "\nusing namespace cute;",

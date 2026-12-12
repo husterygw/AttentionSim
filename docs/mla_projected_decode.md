@@ -16,7 +16,7 @@ python -m attention_sim.cli predict --backend vllm --problem configs/cases/mla_p
 | Absorbed core | `forward_mqa` 查分页 cache，完成 QK、softmax、PV 及实际需要的分片归并，返回每头 512 维 latent |
 | V-up | 每头执行 `[B,512] × [512,128]`，将结果直接写到输出 view |
 
-两个 BMM 的逻辑 FLOP 均为 2×B×H×128×512。其工作量由本轮的新 token 数和头数决定；历史 KV 长度改变的是 core 工作量。[预测入口](../attention_sim/paths/mla_projected.py) · [vLLM 测量入口](../benchmarks/flashinfer/mla_projected.py)
+两个 BMM 的逻辑 FLOP 均为 2×B×H×128×512。其工作量由本轮的新 token 数和头数决定；历史 KV 长度改变的是 core 工作量。[预测入口](../attention_sim/paths/mla/projected.py) · [vLLM 测量入口](../benchmarks/flashinfer/mla_projected.py)
 
 ## 部件校准
 

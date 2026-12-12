@@ -1,0 +1,176 @@
+{
+  "vllm": "0.32.0",
+  "protocol": "default_backend_worker_cuda_graph",
+  "variant": "swa",
+  "layout": {
+    "model.layers.0.attn.swa_cache": {
+      "backend": "DEEPSEEK_SPARSE_SWA",
+      "shape": [
+        14339,
+        64,
+        584
+      ],
+      "strides": [
+        37440,
+        584,
+        1
+      ],
+      "dtype": "torch.uint8",
+      "logical_page_tokens": 64,
+      "bytes_per_page": 37440,
+      "tokens_per_state": 1,
+      "kernel_block_size": null
+    }
+  },
+  "rows": [
+    {
+      "batch": 1,
+      "past": 124,
+      "schedule": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "graph_launches": 1,
+      "kernels": [
+        {
+          "kernel": "_compute_swa_indices_and_lens_kernel",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          }
+        },
+        {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          }
+        }
+      ],
+      "compressed": null,
+      "source_sha256": "6e2197714415bbc14e81bb1afb2c11037b8c8649a104d21a8b57bde81b4b6692"
+    },
+    {
+      "batch": 1,
+      "past": 130,
+      "schedule": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "graph_launches": 1,
+      "kernels": [
+        {
+          "kernel": "_compute_swa_indices_and_lens_kernel",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          }
+        },
+        {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          }
+        }
+      ],
+      "compressed": null,
+      "source_sha256": "16f584a42f03033f3427a66a237a9c42e176e083489046075f71659c04443f8f"
+    },
+    {
+      "batch": 4,
+      "past": 1025,
+      "schedule": [
+        0,
+        0,
+        4,
+        4
+      ],
+      "graph_launches": 1,
+      "kernels": [
+        {
+          "kernel": "_compute_swa_indices_and_lens_kernel",
+          "launch": {
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          }
+        },
+        {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "launch": {
+            "grid": [
+              1,
+              4,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          }
+        }
+      ],
+      "compressed": null,
+      "source_sha256": "7d94d9fcc6cfa0007f1d9296a246cf0950d307fed1fb85456c6caf6c0b557469"
+    }
+  ],
+  "collector": "c7e64bcfb8bf7881afaa68eeee5fcf49bee09774c5c7744896971c5255fb8b1e",
+  "id": "244e997b491d70889439b6a45d587bb92a026e4bd972cb76d037d8f0ce57ec8d"
+}

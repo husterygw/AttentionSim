@@ -1,0 +1,2091 @@
+{
+  "family": "gdn",
+  "profile_id": "26419daa063982b84e6a960f5af68aae5a95440010f95ecb843ad4ab29a1f528",
+  "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+  "vllm": "0.32.0",
+  "archive": {
+    "source": "data/gdn/calibration/b200_sxm/vllm/0.24.0/gdn_perf.parquet",
+    "sha256": "ea3108e8ba733cd1331054694e714c253d625c4a468f396b4a5d25a402994dcc",
+    "shapes": [
+      [
+        16,
+        1
+      ],
+      [
+        16,
+        2
+      ],
+      [
+        16,
+        4
+      ],
+      [
+        16,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        16,
+        32
+      ],
+      [
+        16,
+        64
+      ],
+      [
+        16,
+        128
+      ],
+      [
+        16,
+        256
+      ],
+      [
+        16,
+        512
+      ],
+      [
+        16,
+        1024
+      ],
+      [
+        32,
+        1
+      ],
+      [
+        32,
+        2
+      ],
+      [
+        32,
+        4
+      ],
+      [
+        32,
+        8
+      ],
+      [
+        32,
+        16
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        32,
+        64
+      ],
+      [
+        32,
+        128
+      ],
+      [
+        32,
+        256
+      ],
+      [
+        32,
+        512
+      ],
+      [
+        32,
+        1024
+      ],
+      [
+        48,
+        1
+      ],
+      [
+        48,
+        2
+      ],
+      [
+        48,
+        4
+      ],
+      [
+        48,
+        8
+      ],
+      [
+        48,
+        16
+      ],
+      [
+        48,
+        32
+      ],
+      [
+        48,
+        64
+      ],
+      [
+        48,
+        128
+      ],
+      [
+        48,
+        256
+      ],
+      [
+        48,
+        512
+      ],
+      [
+        48,
+        1024
+      ],
+      [
+        64,
+        1
+      ],
+      [
+        64,
+        2
+      ],
+      [
+        64,
+        4
+      ],
+      [
+        64,
+        8
+      ],
+      [
+        64,
+        16
+      ],
+      [
+        64,
+        32
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        64,
+        128
+      ],
+      [
+        64,
+        256
+      ],
+      [
+        64,
+        512
+      ],
+      [
+        64,
+        1024
+      ]
+    ]
+  },
+  "checks": [
+    {
+      "heads": 16,
+      "max_abs_output_error": [
+        2.6345106486381012e-05,
+        2.9434516899230073e-05
+      ],
+      "reserved_slot_unchanged": true
+    },
+    {
+      "heads": 32,
+      "max_abs_output_error": [
+        2.326137946032699e-05,
+        2.7893261808692102e-05
+      ],
+      "reserved_slot_unchanged": true
+    },
+    {
+      "heads": 48,
+      "max_abs_output_error": [
+        2.388814706126216e-05,
+        2.4186495630373157e-05
+      ],
+      "reserved_slot_unchanged": true
+    },
+    {
+      "heads": 64,
+      "max_abs_output_error": [
+        2.2599794679166972e-05,
+        3.7684836764588676e-05
+      ],
+      "reserved_slot_unchanged": true
+    }
+  ],
+  "rows": [
+    {
+      "batch": 1,
+      "heads": 16,
+      "samples_us": {
+        "hot": [
+          4.671,
+          4.449,
+          4.48,
+          4.448,
+          4.48
+        ],
+        "cold": [
+          5.825,
+          5.952,
+          5.952,
+          5.824,
+          5.696
+        ],
+        "rotating": [
+          5.216,
+          5.407,
+          5.183,
+          5.408,
+          5.376
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          16,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 2,
+      "heads": 16,
+      "samples_us": {
+        "hot": [
+          4.608,
+          4.607,
+          4.64,
+          4.608,
+          4.608
+        ],
+        "cold": [
+          5.984,
+          6.112,
+          6.303,
+          6.112,
+          6.047
+        ],
+        "rotating": [
+          5.471,
+          5.504,
+          5.472,
+          5.503,
+          5.504
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          32,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 3,
+      "heads": 16,
+      "samples_us": {
+        "hot": [
+          4.64,
+          4.896,
+          4.896,
+          4.864,
+          4.896
+        ],
+        "cold": [
+          6.016,
+          6.176,
+          6.271,
+          6.047,
+          6.304
+        ],
+        "rotating": [
+          5.568,
+          5.6,
+          5.664,
+          5.6,
+          5.568
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          48,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 4,
+      "heads": 16,
+      "samples_us": {
+        "hot": [
+          4.704,
+          4.96,
+          4.96,
+          4.961,
+          4.96
+        ],
+        "cold": [
+          6.592,
+          6.688,
+          6.464,
+          6.464,
+          6.465
+        ],
+        "rotating": [
+          5.727,
+          5.76,
+          5.664,
+          5.696,
+          5.76
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          64,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 8,
+      "heads": 16,
+      "samples_us": {
+        "hot": [
+          5.632,
+          5.856,
+          5.824,
+          5.792,
+          5.888
+        ],
+        "cold": [
+          7.488,
+          7.52,
+          7.488,
+          7.552,
+          7.456
+        ],
+        "rotating": [
+          7.104,
+          7.008,
+          7.327,
+          7.584,
+          7.84
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          128,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 16,
+      "heads": 16,
+      "samples_us": {
+        "hot": [
+          7.04,
+          7.36,
+          7.392,
+          7.392,
+          7.392
+        ],
+        "cold": [
+          9.568,
+          9.568,
+          9.408,
+          9.471,
+          9.44
+        ],
+        "rotating": [
+          9.6,
+          10.464,
+          10.08,
+          9.984,
+          9.92
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          256,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 32,
+      "heads": 16,
+      "samples_us": {
+        "hot": [
+          13.632,
+          13.728,
+          13.857,
+          13.76,
+          13.76
+        ],
+        "cold": [
+          16.864,
+          16.704,
+          17.44,
+          16.48,
+          16.768
+        ],
+        "rotating": [
+          16.799,
+          16.928,
+          17.248,
+          17.408,
+          17.216
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          512,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 8
+    },
+    {
+      "batch": 64,
+      "heads": 16,
+      "samples_us": {
+        "hot": [
+          24.287,
+          24.415,
+          24.576,
+          24.415,
+          24.543
+        ],
+        "cold": [
+          27.231,
+          27.391,
+          27.039,
+          26.655,
+          27.264
+        ],
+        "rotating": [
+          27.455,
+          27.807,
+          28.063,
+          27.839,
+          27.806
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          1024,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 4
+    },
+    {
+      "batch": 128,
+      "heads": 16,
+      "samples_us": {
+        "hot": [
+          49.886,
+          51.197,
+          50.813,
+          52.029,
+          51.645
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          2048,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel"
+    },
+    {
+      "batch": 256,
+      "heads": 16,
+      "samples_us": {
+        "hot": [
+          93.277,
+          93.405,
+          93.596,
+          94.141,
+          93.372
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          4096,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel"
+    },
+    {
+      "batch": 512,
+      "heads": 16,
+      "samples_us": {
+        "hot": [
+          178.428,
+          177.436,
+          177.82,
+          176.476,
+          178.108
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          8192,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel"
+    },
+    {
+      "batch": 1024,
+      "heads": 16,
+      "samples_us": {
+        "hot": [
+          347.312,
+          346.832,
+          346.32,
+          346.512,
+          344.593
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          16384,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel"
+    },
+    {
+      "batch": 1,
+      "heads": 32,
+      "samples_us": {
+        "hot": [
+          4.319,
+          4.576,
+          4.575,
+          4.576,
+          4.608
+        ],
+        "cold": [
+          5.856,
+          6.015,
+          5.951,
+          5.92,
+          5.92
+        ],
+        "rotating": [
+          5.216,
+          5.279,
+          5.215,
+          5.344,
+          5.6
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          32,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 2,
+      "heads": 32,
+      "samples_us": {
+        "hot": [
+          4.704,
+          4.96,
+          4.991,
+          4.992,
+          4.96
+        ],
+        "cold": [
+          6.239,
+          6.207,
+          6.272,
+          6.368,
+          6.304
+        ],
+        "rotating": [
+          5.856,
+          5.792,
+          5.791,
+          5.76,
+          5.824
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          64,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 4,
+      "heads": 32,
+      "samples_us": {
+        "hot": [
+          5.568,
+          5.887,
+          5.887,
+          5.856,
+          5.824
+        ],
+        "cold": [
+          7.584,
+          7.36,
+          7.488,
+          7.424,
+          7.583
+        ],
+        "rotating": [
+          6.847,
+          6.848,
+          7.071,
+          7.712,
+          7.583
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          128,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 8,
+      "heads": 32,
+      "samples_us": {
+        "hot": [
+          7.071,
+          7.295,
+          7.391,
+          7.328,
+          7.392
+        ],
+        "cold": [
+          9.471,
+          9.535,
+          9.567,
+          9.535,
+          9.535
+        ],
+        "rotating": [
+          9.471,
+          9.791,
+          9.824,
+          9.825,
+          9.92
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          256,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 16,
+      "heads": 32,
+      "samples_us": {
+        "hot": [
+          13.44,
+          13.727,
+          13.759,
+          13.663,
+          13.727
+        ],
+        "cold": [
+          16.704,
+          16.895,
+          16.735,
+          17.023,
+          16.927
+        ],
+        "rotating": [
+          16.926,
+          17.151,
+          17.439,
+          16.895,
+          16.894
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          512,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 8
+    },
+    {
+      "batch": 32,
+      "heads": 32,
+      "samples_us": {
+        "hot": [
+          23.967,
+          23.998,
+          23.967,
+          24.062,
+          24.094
+        ],
+        "cold": [
+          26.75,
+          26.399,
+          26.559,
+          26.431,
+          26.782
+        ],
+        "rotating": [
+          27.773,
+          27.517,
+          27.645,
+          28.99,
+          27.645
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          1024,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 4
+    },
+    {
+      "batch": 63,
+      "heads": 32,
+      "samples_us": {
+        "hot": [
+          49.211,
+          51.003,
+          49.787,
+          49.371,
+          50.107
+        ],
+        "cold": [
+          46.558,
+          45.95,
+          46.111,
+          45.918,
+          45.79
+        ],
+        "rotating": [
+          48.987,
+          49.371,
+          50.683,
+          49.979,
+          49.627
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          2016,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 3
+    },
+    {
+      "batch": 64,
+      "heads": 32,
+      "samples_us": {
+        "hot": [
+          49.212,
+          49.915,
+          50.14,
+          49.883,
+          51.035
+        ],
+        "cold": [
+          46.816,
+          46.431,
+          46.432,
+          46.624,
+          47.136
+        ],
+        "rotating": [
+          49.824,
+          51.137,
+          50.625,
+          50.688,
+          50.785
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          2048,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 2
+    },
+    {
+      "batch": 128,
+      "heads": 32,
+      "samples_us": {
+        "hot": [
+          92.0,
+          92.959,
+          92.191,
+          91.903,
+          92.096
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          4096,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel"
+    },
+    {
+      "batch": 256,
+      "heads": 32,
+      "samples_us": {
+        "hot": [
+          175.84,
+          176.287,
+          175.359,
+          175.934,
+          174.912
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          8192,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel"
+    },
+    {
+      "batch": 512,
+      "heads": 32,
+      "samples_us": {
+        "hot": [
+          343.199,
+          341.471,
+          339.903,
+          340.287,
+          340.607
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          16384,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel"
+    },
+    {
+      "batch": 1024,
+      "heads": 32,
+      "samples_us": {
+        "hot": [
+          674.111,
+          670.88,
+          670.752,
+          670.431,
+          671.327
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          32768,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel"
+    },
+    {
+      "batch": 1,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          4.608,
+          4.896,
+          4.896,
+          4.864,
+          4.864
+        ],
+        "cold": [
+          6.432,
+          6.272,
+          5.951,
+          6.016,
+          6.016
+        ],
+        "rotating": [
+          5.664,
+          5.76,
+          5.728,
+          5.728,
+          5.664
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          48,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 2,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          5.152,
+          5.472,
+          5.408,
+          5.407,
+          5.471
+        ],
+        "cold": [
+          7.072,
+          6.976,
+          6.784,
+          6.944,
+          6.848
+        ],
+        "rotating": [
+          6.272,
+          6.24,
+          6.335,
+          6.272,
+          6.368
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          96,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 4,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          6.592,
+          6.719,
+          6.752,
+          6.687,
+          6.784
+        ],
+        "cold": [
+          8.512,
+          8.48,
+          8.448,
+          8.608,
+          8.512
+        ],
+        "rotating": [
+          8.288,
+          9.056,
+          9.088,
+          9.44,
+          9.056
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          192,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 8,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          11.872,
+          12.256,
+          12.192,
+          12.16,
+          12.128
+        ],
+        "cold": [
+          14.976,
+          14.911,
+          14.816,
+          14.944,
+          14.88
+        ],
+        "rotating": [
+          14.656,
+          14.848,
+          14.464,
+          14.368,
+          14.463
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          384,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 16,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          18.784,
+          18.848,
+          19.04,
+          19.072,
+          19.072
+        ],
+        "cold": [
+          22.401,
+          21.889,
+          22.048,
+          22.049,
+          22.241
+        ],
+        "rotating": [
+          22.143,
+          22.4,
+          22.432,
+          22.848,
+          23.039
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          768,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 6
+    },
+    {
+      "batch": 32,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          38.687,
+          39.135,
+          39.135,
+          39.358,
+          39.04
+        ],
+        "cold": [
+          36.831,
+          37.023,
+          37.119,
+          37.279,
+          36.991
+        ],
+        "rotating": [
+          40.0,
+          40.0,
+          40.608,
+          40.288,
+          39.968
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          1536,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 3
+    },
+    {
+      "batch": 42,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          50.336,
+          50.815,
+          50.4,
+          51.135,
+          50.048
+        ],
+        "cold": [
+          47.232,
+          47.04,
+          47.072,
+          47.136,
+          47.328
+        ],
+        "rotating": [
+          50.176,
+          50.432,
+          50.4,
+          50.176,
+          49.792
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          2016,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 3
+    },
+    {
+      "batch": 43,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          50.911,
+          51.519,
+          51.392,
+          51.936,
+          51.168
+        ],
+        "cold": [
+          47.807,
+          47.903,
+          47.839,
+          47.583,
+          47.711
+        ],
+        "rotating": [
+          51.102,
+          52.095,
+          51.327,
+          51.263,
+          50.975
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          2064,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 2
+    },
+    {
+      "batch": 64,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          71.68,
+          72.095,
+          73.024,
+          72.607,
+          71.616
+        ],
+        "cold": [
+          68.671,
+          68.159,
+          68.351,
+          68.447,
+          68.192
+        ],
+        "rotating": [
+          71.23,
+          71.903,
+          71.423,
+          71.55,
+          71.583
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          3072,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 2
+    },
+    {
+      "batch": 128,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          134.269,
+          134.462,
+          135.389,
+          133.245,
+          133.63
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          6144,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel"
+    },
+    {
+      "batch": 256,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          261.343,
+          258.175,
+          258.943,
+          259.551,
+          258.079
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          12288,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel"
+    },
+    {
+      "batch": 512,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          510.205,
+          507.965,
+          505.852,
+          506.237,
+          506.236
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          24576,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel"
+    },
+    {
+      "batch": 1024,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          1007.903,
+          1003.615,
+          1001.95,
+          1003.935,
+          1002.942
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          49152,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel"
+    },
+    {
+      "batch": 1,
+      "heads": 64,
+      "samples_us": {
+        "hot": [
+          4.704,
+          4.96,
+          4.992,
+          4.96,
+          4.993
+        ],
+        "cold": [
+          6.208,
+          6.336,
+          6.304,
+          6.208,
+          6.336
+        ],
+        "rotating": [
+          5.728,
+          5.664,
+          5.76,
+          5.663,
+          5.792
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          64,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 2,
+      "heads": 64,
+      "samples_us": {
+        "hot": [
+          5.664,
+          5.92,
+          5.888,
+          5.888,
+          5.856
+        ],
+        "cold": [
+          7.424,
+          7.456,
+          7.456,
+          7.36,
+          7.36
+        ],
+        "rotating": [
+          7.04,
+          7.104,
+          7.297,
+          7.872,
+          7.904
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          128,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 4,
+      "heads": 64,
+      "samples_us": {
+        "hot": [
+          7.136,
+          7.423,
+          7.296,
+          7.36,
+          7.328
+        ],
+        "cold": [
+          9.792,
+          9.44,
+          9.599,
+          9.408,
+          9.408
+        ],
+        "rotating": [
+          9.696,
+          10.016,
+          9.985,
+          9.824,
+          10.08
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          256,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 8,
+      "heads": 64,
+      "samples_us": {
+        "hot": [
+          13.599,
+          13.76,
+          13.664,
+          13.696,
+          13.599
+        ],
+        "cold": [
+          16.575,
+          16.288,
+          16.64,
+          16.447,
+          16.447
+        ],
+        "rotating": [
+          16.735,
+          17.119,
+          17.44,
+          16.8,
+          17.152
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          512,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 8
+    },
+    {
+      "batch": 16,
+      "heads": 64,
+      "samples_us": {
+        "hot": [
+          23.84,
+          23.84,
+          23.999,
+          24.031,
+          23.808
+        ],
+        "cold": [
+          26.559,
+          26.751,
+          26.974,
+          26.591,
+          26.623
+        ],
+        "rotating": [
+          27.327,
+          28.095,
+          28.192,
+          28.351,
+          27.423
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          1024,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 4
+    },
+    {
+      "batch": 31,
+      "heads": 64,
+      "samples_us": {
+        "hot": [
+          48.416,
+          48.703,
+          49.312,
+          49.216,
+          48.703
+        ],
+        "cold": [
+          46.239,
+          45.183,
+          45.568,
+          45.183,
+          45.023
+        ],
+        "rotating": [
+          48.607,
+          48.543,
+          49.086,
+          49.087,
+          48.319
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          1984,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 3
+    },
+    {
+      "batch": 32,
+      "heads": 64,
+      "samples_us": {
+        "hot": [
+          49.599,
+          50.304,
+          50.783,
+          50.751,
+          49.759
+        ],
+        "cold": [
+          47.423,
+          46.911,
+          47.039,
+          46.784,
+          47.359
+        ],
+        "rotating": [
+          49.759,
+          49.919,
+          50.431,
+          49.95,
+          49.791
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          2048,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 2
+    },
+    {
+      "batch": 64,
+      "heads": 64,
+      "samples_us": {
+        "hot": [
+          90.365,
+          91.005,
+          91.965,
+          91.485,
+          92.285
+        ],
+        "cold": [
+          88.704,
+          88.672,
+          88.576,
+          88.0,
+          88.353
+        ],
+        "rotating": [
+          92.096,
+          91.807,
+          91.679,
+          90.975,
+          90.687
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          4096,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "ring": 2
+    },
+    {
+      "batch": 128,
+      "heads": 64,
+      "samples_us": {
+        "hot": [
+          174.367,
+          174.4,
+          174.623,
+          173.151,
+          173.599
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          8192,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel"
+    },
+    {
+      "batch": 256,
+      "heads": 64,
+      "samples_us": {
+        "hot": [
+          340.195,
+          339.043,
+          338.531,
+          338.178,
+          337.443
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          16384,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel"
+    },
+    {
+      "batch": 512,
+      "heads": 64,
+      "samples_us": {
+        "hot": [
+          670.716,
+          666.972,
+          668.123,
+          665.756,
+          667.643
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          32768,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel"
+    },
+    {
+      "batch": 1024,
+      "heads": 64,
+      "samples_us": {
+        "hot": [
+          1328.38,
+          1324.22,
+          1323.676,
+          1323.644,
+          1324.828
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          64,
+          1024
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared memory": 64,
+        "registers per thread": 211
+      },
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel"
+    }
+  ]
+}

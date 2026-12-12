@@ -22,7 +22,7 @@ def collect(lock):
     if (
         frozen["profile_sha256"] != sha(PROFILE)
         or frozen["suite_sha256"] != sha(SUITE)
-        or frozen["solver_sha256"] != sha(ROOT / "attention_sim/paths/v4_decode.py")
+        or frozen["solver_sha256"] != sha(ROOT / "attention_sim/paths/deepseek_v4/prepared_decode.py")
     ):
         raise ValueError("prediction inputs changed after freeze")
     device = torch.cuda.get_device_properties(0)

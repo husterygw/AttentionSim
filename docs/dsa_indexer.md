@@ -6,7 +6,59 @@
 attention-sim predict --backend vllm --problem configs/cases/dsa_indexer.json
 ```
 
-例如 B=1、可见长度 8192 时，模型预测打分 3.77 µs、Top-K 5.27 µs、整段 9.04 µs，本机实测整段 8.37 µs。[算例](../configs/cases/dsa_indexer.json) · [CPU 建模](../attention_sim/paths/dsa_indexer.py)
+例如 B=1、可见长度 8192 时，当前资源模型预测打分 3.99 µs、Top-K 5.06 µs、整段 9.05 µs，本机实测整段 8.37 µs。[算例](../configs/cases/dsa_indexer.json) · [CPU 建模](../attention_sim/paths/dsa/decode_indexer.py)
+
+## B200 decode 资源模型
+
+通过 `predict` 选择 `Options(model="resource")`，输入沿用 `family="dsa"`、`boundary="indexer"` 和单 token 请求，可显式指定 `phase="decode"`、`cache="warm"` 或 `cache="cold"`。默认暖态表示原生算子 CUDA Graph 稳定重放。入口覆盖当前已准备好的 E4M3 index Q、私有 64-token index K 页和已构造的调度元数据。主 sparse attention、投影、cache 写入、worker 调度和 eager 计时属于其他边界。
+
+```python
+from attention_sim import Options, predict
+
+result = predict(
+    {"family": "dsa", "phase": "decode", "boundary": "indexer",
+     "requests": [{"id": "request-0", "query_tokens": 1, "past_tokens": 8191}]},
+    options=Options(model="resource", trace=True),
+)
+```
+
+- **打分。** DeepGEMM 把每个请求分成 256-token split，均衡分给 148 个 CTA。尾部仍发射完整 Tensor tile，只有可见位置提供有效分数。模型分别统计有效 K、物理页、补齐页请求、Q/权重与 FP32 logits 写入。首读和稳态分开计量。Tensor 加权归约仍作为一个融合服务，与 L2 和 HBM 流量服务并行取最大值。热工作集跨过测得的 L2 驻留区间时，模型逐步将读量转入 HBM。可用 `scan_critical_service` 查看占用扫描关键路径的服务。[原语硬件计数器](../data/raw/b200/resource/dsa_indexer/counter_evidence.json) · [首读冷热探针](../data/raw/b200/resource/dsa_indexer/readiness.json)
+- **Top-K。** 选择依赖打分产生的 logits。`B≤64` 使用 cooperative，按实际行数选择每行 16、8、4 或 2 个 CTA。`B>64` 在长度小于 65536 时使用 filtered，在长度等于 65536 时使用 sampled。候选不超过 2048 时仍执行填充和选择 kernel。模型根据选择分支计入候选读取、独立测得的选择服务、工作区和输出写入。所有候选都输出固定的 2048 个 int32 槽位。[选择器分派](../data/raw/b200/resource/dsa_indexer/dispatch.json) · [cooperative CTA 边界](../data/raw/b200/resource/dsa_indexer/geometry.json)
+- **原生 worker 对照。** 本机 vLLM 0.32.0 的 V3.2 worker 先构造 metadata，再调用相同角色的 SM100 paged MQA 打分及对应的原生 Top-K。实际 CUDA Graph 中，63 个请求补到 64 行，65 个请求补到 72 行。该输入合同描述算子的准备边界，worker 的有效行数应从实际调度取得。[真实 worker 轨迹核对](../data/raw/b200/resource/dsa_indexer/worker.json)
+
+### 资源模型的本机验收
+
+确认轮用 `ops_simu` 的批量和上下文分布选出 32 个新形状，与校准、此前曲线验证及首轮资源验证均无重叠。每个形状先冻结预测，在同一张 B200 上取七组 CUDA Event 样本，再单独抓原生轨迹校验 kernel 和网格。26 组 Nsight 计数均符合打分发射量。七组并列分数案例覆盖三种选择路径，其中 sampled 的案例包含 65536 个候选。 [冻结预测](../reports/b200/resource/dsa_indexer/frozen.json) · [原生样本](../data/raw/b200/resource/dsa_indexer/native.json)
+
+| 确认轮边界或分派 | 形状数 | 资源模型 P50 / P90 | 同批曲线模型 P50 / P90 |
+|---|---:|---:|---:|
+| Indexer 整段 | 32 | 3.56% / 9.76% | 5.76% / 12.24% |
+| 打分 | 32 | 2.03% / 4.90% | 2.48% / 6.99% |
+| Top-K | 32 | 2.83% / 7.89% | 3.17% / 51.83% |
+| Cooperative 整段 | 20 | 4.29% / 9.87% | 5.69% / 11.96% |
+| Filtered 整段 | 8 | 3.18% / 7.08% | 3.81% / 13.23% |
+| Sampled 整段 | 4 | 0.44% / 0.70% | 6.36% / 8.22% |
+
+冷缓存打分方向和上下文增长方向各判对 7/7。一个 B=96、N=13211 的对照中，两种初始缓存状态的差值落在实测噪声内。B=83、N=65536 的 sampled Top-K 实测 21.04 µs，资源模型预测 21.17 µs，同批曲线模型预测 34.14 µs。三种路径均通过发布门槛。档案共 29 个标量，打分共用 9 个，选择按分派只查对应的一组。验收范围为本机 B200 和准备好的 decode indexer。 [逐项验收](../reports/b200/resource/dsa_indexer/score.json) · [固定档案](../data/profiles/b200/dsa_indexer_resource.json)
+
+### 从固定数据复现
+
+```bash
+raw=data/raw/b200/resource/dsa_indexer
+out=$(mktemp -d)
+python -m harness.calibration.dsa_indexer_resource counters \
+  "$raw/counters.csv" "$raw/counter_markers.txt" "$raw/dispatch_counters.csv" \
+  "$raw/dispatch_counter_markers.txt" "$out/counters.json"
+python -m harness.calibration.dsa_indexer_resource build \
+  --readiness "$raw/readiness.json" --geometry "$raw/geometry.json" \
+  "$raw/probe.json" "$raw/dispatch.json" "$out/counters.json" "$raw/worker.json" "$out/candidate.json"
+python -m harness.validation.dsa_indexer_resource freeze --confirmation \
+  "$out/candidate.json" "$raw/probe.json" "$raw/dispatch.json" "$out/frozen.json"
+python -m harness.validation.dsa_indexer_resource score \
+  "$out/frozen.json" "$raw/native.json" "$raw/controls.json" "$out/score.json"
+python -m harness.validation.dsa_indexer_resource publish \
+  "$out/frozen.json" "$out/score.json" "$out/profile.json"
+```
 
 ## 打分与选择怎样执行
 

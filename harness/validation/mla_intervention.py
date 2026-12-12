@@ -6,7 +6,7 @@ from pathlib import Path
 from statistics import median
 from unittest.mock import patch
 from attention_sim.hardware.loader import digest
-from attention_sim.paths import mla
+from attention_sim.paths.mla import decode as mla
 from harness.native import persist, sha
 from harness.suites.mla_suite import ROOT
 from harness.validation.mla_eval import verified

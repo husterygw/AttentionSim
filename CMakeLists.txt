@@ -3,7 +3,7 @@ project(attention_sim LANGUAGES CXX CUDA)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 set(CUTLASS_ROOT "" CACHE PATH "CUTLASS checkout with example 77 (tested commit 098de2a)")
 set(fmha ${CUTLASS_ROOT}/examples/77_blackwell_fmha)
-foreach(target prefill decode prefill_pipe decode_pipe prefill_stats decode_stats prefill_common decode_common decode_wide_pipe decode_wide_stats decode_wide_common prefill_fp8_pipe prefill_fp8_stats decode_fp8_pipe decode_fp8_stats)
+foreach(target prefill decode prefill_pipe decode_pipe prefill_stats decode_stats prefill_common decode_common decode_wide_pipe decode_wide_stats decode_wide_common prefill_fp8_pipe prefill_fp8_stats decode_fp8_pipe decode_fp8_stats prefill_resource_pipe decode_resource_pipe prefill_resource_stats decode_resource_stats prefill_resource_counters decode_resource_counters)
   string(REGEX REPLACE "_.*$" "" route ${target})
   set(src ${CMAKE_CURRENT_BINARY_DIR}/generated/${target}/driver.cu)
   if(route STREQUAL "prefill")
@@ -13,7 +13,7 @@ foreach(target prefill decode prefill_pipe decode_pipe prefill_stats decode_stat
   endif()
   add_custom_command(OUTPUT ${src} COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/fixed_schedule/instantiate.py
-    ${target} ${driver} ${src} DEPENDS ${driver} benchmarks/fixed_schedule/eviction.inc benchmarks/fixed_schedule/batch_main.inc benchmarks/fixed_schedule/graph_timer.inc benchmarks/fixed_schedule/instantiate.py)
+    ${target} ${driver} ${src} DEPENDS ${driver} benchmarks/fixed_schedule/eviction.inc benchmarks/fixed_schedule/batch_main.inc benchmarks/fixed_schedule/graph_timer.inc benchmarks/fixed_schedule/instantiate.py benchmarks/fixed_schedule/resource_probe.py benchmarks/fixed_schedule/resource_probe.inc)
   add_executable(${target} ${src})
   set_target_properties(${target} PROPERTIES CUDA_ARCHITECTURES OFF CUDA_STANDARD 17)
   target_compile_options(${target} PRIVATE -arch=sm_100a --expt-relaxed-constexpr --expt-extended-lambda -O3 -lineinfo -Xptxas=-v)

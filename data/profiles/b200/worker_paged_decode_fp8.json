@@ -1,0 +1,110 @@
+{
+  "kind": "b200_worker_paged_fp8_gqa",
+  "base_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926",
+  "waves_id": "c86575051a51db31114b9df19b01193cce1f604384b21e4acb45621b0f5c9516",
+  "dispatch": {
+    "1": {
+      "mode": "global_split",
+      "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+      "grid": [
+        16,
+        8,
+        1
+      ],
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "cluster_size": 1,
+      "shared_memory": 153360,
+      "registers": 128
+    },
+    "4": {
+      "mode": "cluster",
+      "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+      "grid": [
+        4,
+        8,
+        4
+      ],
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "cluster_size": 4,
+      "shared_memory": 187160,
+      "registers": 128
+    },
+    "8": {
+      "mode": "cluster",
+      "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+      "grid": [
+        2,
+        8,
+        8
+      ],
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "cluster_size": 2,
+      "shared_memory": 187160,
+      "registers": 128
+    },
+    "16": {
+      "mode": "persistent",
+      "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+      "grid": [
+        1,
+        8,
+        16
+      ],
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "cluster_size": 1,
+      "shared_memory": 155520,
+      "registers": 128
+    }
+  },
+  "shell_us": {
+    "global_split": 6.499335934834605,
+    "cluster": 6.11534375039509,
+    "persistent": 5.442439792859502
+  },
+  "update_us": {
+    "1": 3.168,
+    "4": 3.2,
+    "8": 3.008,
+    "16": 3.136
+  },
+  "q_quant_us": {
+    "1": 2.016,
+    "4": 1.984,
+    "8": 2.016,
+    "16": 2.015
+  },
+  "cache": {
+    "resident_kv_bytes": 60575488,
+    "l2_miss_requests_per_byte": 0.5010576397088055,
+    "append_ready_credit_us": 0.6724999999999999
+  },
+  "cluster_tail_probe": "0444aae35f0324fc078cda56029fedf4f88ba82ffd4f5b75f30483ce6dc00729",
+  "provenance": {
+    "paired_core": "92e8a49fa653e9802b53e5cbf9ec5afefbb886969e3393ff6830665fb86eabde",
+    "traffic": "74ac9a37a6284fd3e34a7fb3ad5c2b8209508462fa9923e655c1604def5c06b1",
+    "writers": "c4a14bd67fa45169f5c9d9734e2f2f735d96bc8a0a63f68d3b165d74b9f5b3a9",
+    "layout": "HND16 E4M3 static tensor scales",
+    "vllm": "0.32.0",
+    "survey_sha256": "56aefa7a42fa41abf30ab221f1dbdff23fad93ad4689fcb57de248258cd0eb7b",
+    "worker_validation": "aba149ce9e9e8faa4cb25745fdf84ca6bf81eb04725574374f2e4f2c3af5859a"
+  },
+  "memory_service_scale": 0.7963132914102711,
+  "writer_pass": false,
+  "id": "b05b5a6918c6f1a91b1b1c324e56f3b336734b4ac8c67bc9002a131eb48384cb"
+}

@@ -1,0 +1,2446 @@
+{
+  "device": "NVIDIA B200",
+  "uuid": "0e56c6a9-0edb-64d8-f57b-571fe4fca0dd",
+  "vllm": "0.32.0",
+  "torch": "2.13.0+cu130",
+  "forecast_id": "563bacaf0cd9872a38bdbcbad9ce9c14565c1f753db49876a897bb670f00401e",
+  "rows": {
+    "b1-k1152": {
+      "stages": {
+        "warm": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+            "us": 7.393,
+            "launch": {
+              "grid": [
+                16,
+                8,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 153360,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              7.2,
+              7.264,
+              7.393,
+              7.36,
+              7.296,
+              7.616,
+              7.584,
+              7.552,
+              7.52,
+              7.52,
+              7.52,
+              7.424,
+              7.391,
+              7.392,
+              7.392
+            ]
+          }
+        ],
+        "cold": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+            "us": 8.704,
+            "launch": {
+              "grid": [
+                16,
+                8,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 153360,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              8.864,
+              8.576,
+              8.416,
+              8.48,
+              8.735,
+              8.544,
+              8.768,
+              8.704,
+              8.512,
+              8.48,
+              8.576,
+              8.8,
+              9.216,
+              8.8,
+              8.704
+            ]
+          }
+        ],
+        "after_kv_write": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+            "us": 7.872,
+            "launch": {
+              "grid": [
+                16,
+                8,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 153360,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              8.576,
+              8.831,
+              8.8,
+              8.64,
+              8.704,
+              7.713,
+              7.872,
+              7.744,
+              7.584,
+              7.743,
+              7.872,
+              7.904,
+              7.872,
+              7.808,
+              7.872
+            ]
+          }
+        ]
+      },
+      "times_us": {
+        "warm": [
+          7.2,
+          7.264,
+          7.393,
+          7.36,
+          7.296,
+          7.616,
+          7.584,
+          7.552,
+          7.52,
+          7.52,
+          7.52,
+          7.424,
+          7.391,
+          7.392,
+          7.392
+        ],
+        "cold": [
+          8.864,
+          8.576,
+          8.416,
+          8.48,
+          8.735,
+          8.544,
+          8.768,
+          8.704,
+          8.512,
+          8.48,
+          8.576,
+          8.8,
+          9.216,
+          8.8,
+          8.704
+        ],
+        "after_kv_write": [
+          8.576,
+          8.831,
+          8.8,
+          8.64,
+          8.704,
+          7.713,
+          7.872,
+          7.744,
+          7.584,
+          7.743,
+          7.872,
+          7.904,
+          7.872,
+          7.808,
+          7.872
+        ]
+      }
+    },
+    "b4-k2584": {
+      "stages": {
+        "warm": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+            "us": 8.32,
+            "launch": {
+              "grid": [
+                4,
+                8,
+                4
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 187160,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              8.288,
+              8.32,
+              8.192,
+              8.16,
+              8.256,
+              8.32,
+              8.32,
+              8.576,
+              8.32,
+              8.288,
+              8.351,
+              8.32,
+              8.32,
+              8.256,
+              8.352
+            ]
+          }
+        ],
+        "cold": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+            "us": 9.6,
+            "launch": {
+              "grid": [
+                4,
+                8,
+                4
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 187160,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              9.728,
+              9.535,
+              9.6,
+              9.536,
+              9.472,
+              9.696,
+              9.664,
+              9.984,
+              9.568,
+              9.6,
+              9.6,
+              9.792,
+              9.631,
+              9.439,
+              9.695
+            ]
+          }
+        ],
+        "after_kv_write": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+            "us": 8.832,
+            "launch": {
+              "grid": [
+                4,
+                8,
+                4
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 187160,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              9.6,
+              9.536,
+              9.6,
+              9.599,
+              9.6,
+              8.832,
+              8.8,
+              8.992,
+              9.056,
+              8.8,
+              8.736,
+              8.64,
+              8.543,
+              8.64,
+              8.799
+            ]
+          }
+        ]
+      },
+      "times_us": {
+        "warm": [
+          8.288,
+          8.32,
+          8.192,
+          8.16,
+          8.256,
+          8.32,
+          8.32,
+          8.576,
+          8.32,
+          8.288,
+          8.351,
+          8.32,
+          8.32,
+          8.256,
+          8.352
+        ],
+        "cold": [
+          9.728,
+          9.535,
+          9.6,
+          9.536,
+          9.472,
+          9.696,
+          9.664,
+          9.984,
+          9.568,
+          9.6,
+          9.6,
+          9.792,
+          9.631,
+          9.439,
+          9.695
+        ],
+        "after_kv_write": [
+          9.6,
+          9.536,
+          9.6,
+          9.599,
+          9.6,
+          8.832,
+          8.8,
+          8.992,
+          9.056,
+          8.8,
+          8.736,
+          8.64,
+          8.543,
+          8.64,
+          8.799
+        ]
+      }
+    },
+    "b8-k3008": {
+      "stages": {
+        "warm": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+            "us": 10.336,
+            "launch": {
+              "grid": [
+                2,
+                8,
+                8
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 187160,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              10.24,
+              10.272,
+              10.272,
+              10.176,
+              10.144,
+              10.336,
+              10.336,
+              10.368,
+              10.368,
+              10.336,
+              10.336,
+              10.4,
+              10.432,
+              10.368,
+              10.272
+            ]
+          }
+        ],
+        "cold": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+            "us": 13.247,
+            "launch": {
+              "grid": [
+                2,
+                8,
+                8
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 187160,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              13.503,
+              13.28,
+              13.44,
+              13.343,
+              13.216,
+              13.536,
+              13.344,
+              13.248,
+              13.088,
+              13.12,
+              13.216,
+              13.183,
+              13.216,
+              13.247,
+              13.152
+            ]
+          }
+        ],
+        "after_kv_write": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+            "us": 12.704,
+            "launch": {
+              "grid": [
+                2,
+                8,
+                8
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 187160,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              13.568,
+              13.376,
+              13.44,
+              13.536,
+              13.344,
+              12.512,
+              12.896,
+              12.544,
+              12.703,
+              12.384,
+              12.832,
+              12.639,
+              12.448,
+              12.704,
+              12.639
+            ]
+          }
+        ]
+      },
+      "times_us": {
+        "warm": [
+          10.24,
+          10.272,
+          10.272,
+          10.176,
+          10.144,
+          10.336,
+          10.336,
+          10.368,
+          10.368,
+          10.336,
+          10.336,
+          10.4,
+          10.432,
+          10.368,
+          10.272
+        ],
+        "cold": [
+          13.503,
+          13.28,
+          13.44,
+          13.343,
+          13.216,
+          13.536,
+          13.344,
+          13.248,
+          13.088,
+          13.12,
+          13.216,
+          13.183,
+          13.216,
+          13.247,
+          13.152
+        ],
+        "after_kv_write": [
+          13.568,
+          13.376,
+          13.44,
+          13.536,
+          13.344,
+          12.512,
+          12.896,
+          12.544,
+          12.703,
+          12.384,
+          12.832,
+          12.639,
+          12.448,
+          12.704,
+          12.639
+        ]
+      }
+    },
+    "b16-k1504": {
+      "stages": {
+        "warm": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "us": 9.312,
+            "launch": {
+              "grid": [
+                1,
+                8,
+                16
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 155520,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              9.6,
+              9.312,
+              9.472,
+              9.44,
+              9.408,
+              9.28,
+              9.28,
+              9.312,
+              9.312,
+              9.247,
+              9.248,
+              9.248,
+              9.216,
+              9.344,
+              9.28
+            ]
+          }
+        ],
+        "cold": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "us": 12.511,
+            "launch": {
+              "grid": [
+                1,
+                8,
+                16
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 155520,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              12.704,
+              12.8,
+              12.832,
+              12.672,
+              12.672,
+              12.416,
+              12.992,
+              12.511,
+              12.48,
+              12.352,
+              12.32,
+              12.448,
+              12.192,
+              12.385,
+              13.024
+            ]
+          }
+        ],
+        "after_kv_write": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "us": 11.808,
+            "launch": {
+              "grid": [
+                1,
+                8,
+                16
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 155520,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              12.672,
+              12.703,
+              12.575,
+              12.768,
+              12.512,
+              11.808,
+              11.744,
+              11.68,
+              11.808,
+              11.584,
+              11.776,
+              11.776,
+              11.841,
+              11.776,
+              11.551
+            ]
+          }
+        ]
+      },
+      "times_us": {
+        "warm": [
+          9.6,
+          9.312,
+          9.472,
+          9.44,
+          9.408,
+          9.28,
+          9.28,
+          9.312,
+          9.312,
+          9.247,
+          9.248,
+          9.248,
+          9.216,
+          9.344,
+          9.28
+        ],
+        "cold": [
+          12.704,
+          12.8,
+          12.832,
+          12.672,
+          12.672,
+          12.416,
+          12.992,
+          12.511,
+          12.48,
+          12.352,
+          12.32,
+          12.448,
+          12.192,
+          12.385,
+          13.024
+        ],
+        "after_kv_write": [
+          12.672,
+          12.703,
+          12.575,
+          12.768,
+          12.512,
+          11.808,
+          11.744,
+          11.68,
+          11.808,
+          11.584,
+          11.776,
+          11.776,
+          11.841,
+          11.776,
+          11.551
+        ]
+      }
+    },
+    "b16-k6432": {
+      "stages": {
+        "warm": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "us": 35.36,
+            "launch": {
+              "grid": [
+                1,
+                8,
+                16
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 155520,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              35.104,
+              35.648,
+              35.84,
+              35.104,
+              35.135,
+              35.52,
+              35.777,
+              35.456,
+              35.104,
+              35.264,
+              35.263,
+              35.808,
+              35.36,
+              35.073,
+              35.425
+            ]
+          }
+        ],
+        "cold": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "us": 35.2,
+            "launch": {
+              "grid": [
+                1,
+                8,
+                16
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 155520,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              35.488,
+              35.328,
+              34.88,
+              34.784,
+              34.656,
+              35.232,
+              34.784,
+              35.457,
+              34.625,
+              34.657,
+              34.592,
+              35.52,
+              35.2,
+              35.264,
+              35.712
+            ]
+          }
+        ],
+        "after_kv_write": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "us": 34.624,
+            "launch": {
+              "grid": [
+                1,
+                8,
+                16
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 155520,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              36.384,
+              35.168,
+              35.296,
+              36.128,
+              35.232,
+              35.233,
+              34.401,
+              34.497,
+              34.624,
+              34.496,
+              34.432,
+              34.528,
+              34.656,
+              34.368,
+              34.048
+            ]
+          }
+        ]
+      },
+      "times_us": {
+        "warm": [
+          35.104,
+          35.648,
+          35.84,
+          35.104,
+          35.135,
+          35.52,
+          35.777,
+          35.456,
+          35.104,
+          35.264,
+          35.263,
+          35.808,
+          35.36,
+          35.073,
+          35.425
+        ],
+        "cold": [
+          35.488,
+          35.328,
+          34.88,
+          34.784,
+          34.656,
+          35.232,
+          34.784,
+          35.457,
+          34.625,
+          34.657,
+          34.592,
+          35.52,
+          35.2,
+          35.264,
+          35.712
+        ],
+        "after_kv_write": [
+          36.384,
+          35.168,
+          35.296,
+          36.128,
+          35.232,
+          35.233,
+          34.401,
+          34.497,
+          34.624,
+          34.496,
+          34.432,
+          34.528,
+          34.656,
+          34.368,
+          34.048
+        ]
+      }
+    },
+    "b16-k111": {
+      "stages": {
+        "warm": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "us": 5.568,
+            "launch": {
+              "grid": [
+                1,
+                8,
+                16
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 155520,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              5.536,
+              5.632,
+              5.568,
+              5.567,
+              5.536,
+              5.569,
+              5.536,
+              5.664,
+              5.6,
+              5.568,
+              5.536,
+              5.6,
+              5.6,
+              5.6,
+              5.567
+            ]
+          }
+        ],
+        "cold": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "us": 6.367,
+            "launch": {
+              "grid": [
+                1,
+                8,
+                16
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 155520,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              6.367,
+              6.56,
+              6.88,
+              6.464,
+              6.368,
+              6.304,
+              6.336,
+              6.528,
+              6.336,
+              6.368,
+              6.271,
+              6.367,
+              6.24,
+              6.208,
+              6.304
+            ]
+          }
+        ],
+        "after_kv_write": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "us": 5.568,
+            "launch": {
+              "grid": [
+                1,
+                8,
+                16
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 155520,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              6.336,
+              6.239,
+              6.272,
+              6.464,
+              6.304,
+              5.408,
+              5.665,
+              5.536,
+              5.824,
+              5.44,
+              5.408,
+              5.504,
+              5.568,
+              5.568,
+              5.567
+            ]
+          }
+        ]
+      },
+      "times_us": {
+        "warm": [
+          5.536,
+          5.632,
+          5.568,
+          5.567,
+          5.536,
+          5.569,
+          5.536,
+          5.664,
+          5.6,
+          5.568,
+          5.536,
+          5.6,
+          5.6,
+          5.6,
+          5.567
+        ],
+        "cold": [
+          6.367,
+          6.56,
+          6.88,
+          6.464,
+          6.368,
+          6.304,
+          6.336,
+          6.528,
+          6.336,
+          6.368,
+          6.271,
+          6.367,
+          6.24,
+          6.208,
+          6.304
+        ],
+        "after_kv_write": [
+          6.336,
+          6.239,
+          6.272,
+          6.464,
+          6.304,
+          5.408,
+          5.665,
+          5.536,
+          5.824,
+          5.44,
+          5.408,
+          5.504,
+          5.568,
+          5.568,
+          5.567
+        ]
+      }
+    },
+    "b16-k112": {
+      "stages": {
+        "warm": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "us": 5.696,
+            "launch": {
+              "grid": [
+                1,
+                8,
+                16
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 155520,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              5.568,
+              5.408,
+              5.44,
+              5.344,
+              5.44,
+              5.696,
+              5.696,
+              5.696,
+              5.664,
+              5.696,
+              5.792,
+              5.759,
+              5.696,
+              5.824,
+              5.696
+            ]
+          }
+        ],
+        "cold": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "us": 6.336,
+            "launch": {
+              "grid": [
+                1,
+                8,
+                16
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 155520,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              6.336,
+              6.304,
+              6.495,
+              6.272,
+              6.368,
+              6.24,
+              6.176,
+              6.272,
+              6.112,
+              6.24,
+              6.688,
+              6.432,
+              6.4,
+              6.688,
+              6.56
+            ]
+          }
+        ],
+        "after_kv_write": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "us": 5.632,
+            "launch": {
+              "grid": [
+                1,
+                8,
+                16
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 155520,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              6.56,
+              6.4,
+              6.431,
+              6.4,
+              6.56,
+              5.76,
+              5.536,
+              5.632,
+              5.536,
+              5.664,
+              5.44,
+              5.472,
+              5.472,
+              5.503,
+              5.408
+            ]
+          }
+        ]
+      },
+      "times_us": {
+        "warm": [
+          5.568,
+          5.408,
+          5.44,
+          5.344,
+          5.44,
+          5.696,
+          5.696,
+          5.696,
+          5.664,
+          5.696,
+          5.792,
+          5.759,
+          5.696,
+          5.824,
+          5.696
+        ],
+        "cold": [
+          6.336,
+          6.304,
+          6.495,
+          6.272,
+          6.368,
+          6.24,
+          6.176,
+          6.272,
+          6.112,
+          6.24,
+          6.688,
+          6.432,
+          6.4,
+          6.688,
+          6.56
+        ],
+        "after_kv_write": [
+          6.56,
+          6.4,
+          6.431,
+          6.4,
+          6.56,
+          5.76,
+          5.536,
+          5.632,
+          5.536,
+          5.664,
+          5.44,
+          5.472,
+          5.472,
+          5.503,
+          5.408
+        ]
+      }
+    },
+    "b16-k113": {
+      "stages": {
+        "warm": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "us": 5.695,
+            "launch": {
+              "grid": [
+                1,
+                8,
+                16
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 155520,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              5.504,
+              5.6,
+              5.568,
+              5.567,
+              5.536,
+              5.696,
+              5.76,
+              5.664,
+              5.728,
+              5.695,
+              5.76,
+              5.728,
+              5.76,
+              5.696,
+              5.695
+            ]
+          }
+        ],
+        "cold": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "us": 6.464,
+            "launch": {
+              "grid": [
+                1,
+                8,
+                16
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 155520,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              6.464,
+              6.688,
+              6.496,
+              6.72,
+              6.624,
+              6.304,
+              6.207,
+              6.208,
+              6.208,
+              6.176,
+              6.592,
+              6.336,
+              6.624,
+              6.496,
+              6.432
+            ]
+          }
+        ],
+        "after_kv_write": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+            "us": 5.696,
+            "launch": {
+              "grid": [
+                1,
+                8,
+                16
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 155520,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              6.496,
+              6.4,
+              6.399,
+              6.335,
+              6.303,
+              5.632,
+              5.504,
+              5.6,
+              5.632,
+              5.663,
+              5.696,
+              5.728,
+              5.568,
+              5.728,
+              5.696
+            ]
+          }
+        ]
+      },
+      "times_us": {
+        "warm": [
+          5.504,
+          5.6,
+          5.568,
+          5.567,
+          5.536,
+          5.696,
+          5.76,
+          5.664,
+          5.728,
+          5.695,
+          5.76,
+          5.728,
+          5.76,
+          5.696,
+          5.695
+        ],
+        "cold": [
+          6.464,
+          6.688,
+          6.496,
+          6.72,
+          6.624,
+          6.304,
+          6.207,
+          6.208,
+          6.208,
+          6.176,
+          6.592,
+          6.336,
+          6.624,
+          6.496,
+          6.432
+        ],
+        "after_kv_write": [
+          6.496,
+          6.4,
+          6.399,
+          6.335,
+          6.303,
+          5.632,
+          5.504,
+          5.6,
+          5.632,
+          5.663,
+          5.696,
+          5.728,
+          5.568,
+          5.728,
+          5.696
+        ]
+      }
+    },
+    "b4-k4607": {
+      "stages": {
+        "warm": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+            "us": 9.824,
+            "launch": {
+              "grid": [
+                4,
+                8,
+                4
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 187160,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              10.016,
+              9.984,
+              9.92,
+              9.92,
+              9.952,
+              9.824,
+              9.76,
+              9.952,
+              9.695,
+              9.76,
+              9.696,
+              9.824,
+              9.759,
+              9.823,
+              9.792
+            ]
+          }
+        ],
+        "cold": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+            "us": 11.872,
+            "launch": {
+              "grid": [
+                4,
+                8,
+                4
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 187160,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              11.807,
+              11.872,
+              11.968,
+              11.807,
+              11.904,
+              12.288,
+              11.872,
+              12.0,
+              11.968,
+              11.712,
+              11.743,
+              11.904,
+              11.584,
+              12.223,
+              11.808
+            ]
+          }
+        ],
+        "after_kv_write": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+            "us": 11.136,
+            "launch": {
+              "grid": [
+                4,
+                8,
+                4
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 187160,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              11.904,
+              12.095,
+              11.936,
+              11.936,
+              11.905,
+              10.976,
+              11.168,
+              11.168,
+              11.072,
+              10.976,
+              11.136,
+              11.072,
+              11.04,
+              11.072,
+              11.135
+            ]
+          }
+        ]
+      },
+      "times_us": {
+        "warm": [
+          10.016,
+          9.984,
+          9.92,
+          9.92,
+          9.952,
+          9.824,
+          9.76,
+          9.952,
+          9.695,
+          9.76,
+          9.696,
+          9.824,
+          9.759,
+          9.823,
+          9.792
+        ],
+        "cold": [
+          11.807,
+          11.872,
+          11.968,
+          11.807,
+          11.904,
+          12.288,
+          11.872,
+          12.0,
+          11.968,
+          11.712,
+          11.743,
+          11.904,
+          11.584,
+          12.223,
+          11.808
+        ],
+        "after_kv_write": [
+          11.904,
+          12.095,
+          11.936,
+          11.936,
+          11.905,
+          10.976,
+          11.168,
+          11.168,
+          11.072,
+          10.976,
+          11.136,
+          11.072,
+          11.04,
+          11.072,
+          11.135
+        ]
+      }
+    },
+    "b4-k4608": {
+      "stages": {
+        "warm": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+            "us": 9.92,
+            "launch": {
+              "grid": [
+                4,
+                8,
+                4
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 187160,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              9.792,
+              9.823,
+              9.728,
+              9.856,
+              9.76,
+              9.92,
+              10.048,
+              10.08,
+              9.952,
+              9.919,
+              9.952,
+              9.984,
+              10.048,
+              9.92,
+              9.952
+            ]
+          }
+        ],
+        "cold": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+            "us": 11.839,
+            "launch": {
+              "grid": [
+                4,
+                8,
+                4
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 187160,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              11.936,
+              11.872,
+              11.809,
+              11.84,
+              12.096,
+              11.872,
+              11.648,
+              11.776,
+              11.648,
+              12.16,
+              11.584,
+              11.776,
+              12.095,
+              11.807,
+              11.839
+            ]
+          }
+        ],
+        "after_kv_write": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+            "us": 11.135,
+            "launch": {
+              "grid": [
+                4,
+                8,
+                4
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 187160,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              12.416,
+              12.064,
+              12.0,
+              12.128,
+              11.904,
+              10.944,
+              11.136,
+              11.136,
+              10.944,
+              11.04,
+              11.008,
+              11.072,
+              11.135,
+              11.04,
+              11.103
+            ]
+          }
+        ]
+      },
+      "times_us": {
+        "warm": [
+          9.792,
+          9.823,
+          9.728,
+          9.856,
+          9.76,
+          9.92,
+          10.048,
+          10.08,
+          9.952,
+          9.919,
+          9.952,
+          9.984,
+          10.048,
+          9.92,
+          9.952
+        ],
+        "cold": [
+          11.936,
+          11.872,
+          11.809,
+          11.84,
+          12.096,
+          11.872,
+          11.648,
+          11.776,
+          11.648,
+          12.16,
+          11.584,
+          11.776,
+          12.095,
+          11.807,
+          11.839
+        ],
+        "after_kv_write": [
+          12.416,
+          12.064,
+          12.0,
+          12.128,
+          11.904,
+          10.944,
+          11.136,
+          11.136,
+          10.944,
+          11.04,
+          11.008,
+          11.072,
+          11.135,
+          11.04,
+          11.103
+        ]
+      }
+    },
+    "b4-k4609": {
+      "stages": {
+        "warm": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+            "us": 9.92,
+            "launch": {
+              "grid": [
+                4,
+                8,
+                4
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 187160,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              9.855,
+              9.888,
+              9.92,
+              9.888,
+              9.824,
+              9.951,
+              9.92,
+              9.824,
+              9.856,
+              9.952,
+              9.984,
+              9.952,
+              10.016,
+              10.048,
+              9.856
+            ]
+          }
+        ],
+        "cold": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+            "us": 11.807,
+            "launch": {
+              "grid": [
+                4,
+                8,
+                4
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 187160,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              11.744,
+              11.808,
+              11.712,
+              11.776,
+              11.616,
+              11.711,
+              12.192,
+              11.712,
+              11.807,
+              11.616,
+              12.128,
+              11.904,
+              11.808,
+              11.936,
+              11.84
+            ]
+          }
+        ],
+        "after_kv_write": [
+          {
+            "kernel": "fmhaSm100fKernel_QkvE4m3OBfloat16H128PagedKvCausalP16MultiCtasKvCgaVarSeqQ8Kv256StaticGroupedSwapsAbForGen",
+            "us": 11.168,
+            "launch": {
+              "grid": [
+                4,
+                8,
+                4
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 187160,
+              "registers per thread": 128
+            },
+            "samples_us": [
+              11.744,
+              11.936,
+              11.776,
+              11.776,
+              11.648,
+              11.103,
+              11.008,
+              11.104,
+              11.007,
+              10.944,
+              11.168,
+              11.136,
+              11.232,
+              11.072,
+              11.232
+            ]
+          }
+        ]
+      },
+      "times_us": {
+        "warm": [
+          9.855,
+          9.888,
+          9.92,
+          9.888,
+          9.824,
+          9.951,
+          9.92,
+          9.824,
+          9.856,
+          9.952,
+          9.984,
+          9.952,
+          10.016,
+          10.048,
+          9.856
+        ],
+        "cold": [
+          11.744,
+          11.808,
+          11.712,
+          11.776,
+          11.616,
+          11.711,
+          12.192,
+          11.712,
+          11.807,
+          11.616,
+          12.128,
+          11.904,
+          11.808,
+          11.936,
+          11.84
+        ],
+        "after_kv_write": [
+          11.744,
+          11.936,
+          11.776,
+          11.776,
+          11.648,
+          11.103,
+          11.008,
+          11.104,
+          11.007,
+          10.944,
+          11.168,
+          11.136,
+          11.232,
+          11.072,
+          11.232
+        ]
+      }
+    }
+  },
+  "bf16_writer_controls": {
+    "1": {
+      "update": [
+        {
+          "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+          "us": 2.24,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            2.144,
+            2.24,
+            2.24,
+            2.24,
+            2.24
+          ]
+        }
+      ],
+      "worker_layout": [
+        {
+          "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+          "us": 2.368,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            2.367,
+            2.368,
+            2.336,
+            2.368,
+            2.368
+          ]
+        }
+      ],
+      "conditioned": [
+        {
+          "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul>)",
+          "us": 1.44,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            1.44,
+            1.44,
+            1.44,
+            1.44,
+            1.44
+          ]
+        },
+        {
+          "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul>)",
+          "us": 1.408,
+          "launch": {
+            "grid": [
+              6,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            1.44,
+            1.408,
+            1.408,
+            1.44,
+            1.408
+          ]
+        },
+        {
+          "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+          "us": 2.592,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            2.592,
+            2.592,
+            2.624,
+            2.592,
+            2.623
+          ]
+        }
+      ],
+      "strides": {
+        "key": [
+          1024,
+          128,
+          1
+        ],
+        "value": [
+          1024,
+          128,
+          1
+        ]
+      },
+      "q_quant": []
+    },
+    "4": {
+      "update": [
+        {
+          "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+          "us": 2.208,
+          "launch": {
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            2.112,
+            2.208,
+            2.176,
+            2.208,
+            2.208
+          ]
+        }
+      ],
+      "worker_layout": [
+        {
+          "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+          "us": 2.336,
+          "launch": {
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            2.336,
+            2.336,
+            2.335,
+            2.336,
+            2.336
+          ]
+        }
+      ],
+      "conditioned": [
+        {
+          "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul>)",
+          "us": 1.248,
+          "launch": {
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            1.249,
+            1.249,
+            1.216,
+            1.216,
+            1.248
+          ]
+        },
+        {
+          "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul>)",
+          "us": 1.248,
+          "launch": {
+            "grid": [
+              24,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            1.249,
+            1.249,
+            1.216,
+            1.248,
+            1.216
+          ]
+        },
+        {
+          "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+          "us": 2.433,
+          "launch": {
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            2.433,
+            2.433,
+            2.4,
+            2.432,
+            2.433
+          ]
+        }
+      ],
+      "strides": {
+        "key": [
+          1024,
+          128,
+          1
+        ],
+        "value": [
+          6144,
+          128,
+          1
+        ]
+      },
+      "q_quant": []
+    },
+    "8": {
+      "update": [
+        {
+          "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+          "us": 2.175,
+          "launch": {
+            "grid": [
+              8,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            2.112,
+            2.176,
+            2.176,
+            2.175,
+            2.175
+          ]
+        }
+      ],
+      "worker_layout": [
+        {
+          "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+          "us": 2.337,
+          "launch": {
+            "grid": [
+              8,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            2.336,
+            2.337,
+            2.337,
+            2.336,
+            2.337
+          ]
+        }
+      ],
+      "conditioned": [
+        {
+          "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul>)",
+          "us": 1.28,
+          "launch": {
+            "grid": [
+              8,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            1.28,
+            1.28,
+            1.247,
+            1.28,
+            1.28
+          ]
+        },
+        {
+          "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul>)",
+          "us": 1.249,
+          "launch": {
+            "grid": [
+              48,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            1.28,
+            1.247,
+            1.28,
+            1.249,
+            1.248
+          ]
+        },
+        {
+          "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+          "us": 2.431,
+          "launch": {
+            "grid": [
+              8,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            2.4,
+            2.431,
+            2.431,
+            2.433,
+            2.432
+          ]
+        }
+      ],
+      "strides": {
+        "key": [
+          1024,
+          128,
+          1
+        ],
+        "value": [
+          6144,
+          128,
+          1
+        ]
+      },
+      "q_quant": []
+    },
+    "16": {
+      "update": [
+        {
+          "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+          "us": 2.208,
+          "launch": {
+            "grid": [
+              16,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            2.112,
+            2.209,
+            2.208,
+            2.208,
+            2.208
+          ]
+        }
+      ],
+      "worker_layout": [
+        {
+          "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+          "us": 2.368,
+          "launch": {
+            "grid": [
+              16,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            2.336,
+            2.4,
+            2.368,
+            2.368,
+            2.368
+          ]
+        }
+      ],
+      "conditioned": [
+        {
+          "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul>)",
+          "us": 1.44,
+          "launch": {
+            "grid": [
+              16,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            1.44,
+            1.44,
+            1.471,
+            1.472,
+            1.44
+          ]
+        },
+        {
+          "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul>)",
+          "us": 1.44,
+          "launch": {
+            "grid": [
+              96,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            1.439,
+            1.44,
+            1.44,
+            1.44,
+            1.408
+          ]
+        },
+        {
+          "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+          "us": 2.592,
+          "launch": {
+            "grid": [
+              16,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          },
+          "samples_us": [
+            2.56,
+            2.592,
+            2.592,
+            2.592,
+            2.56
+          ]
+        }
+      ],
+      "strides": {
+        "key": [
+          1024,
+          128,
+          1
+        ],
+        "value": [
+          6144,
+          128,
+          1
+        ]
+      },
+      "q_quant": []
+    }
+  },
+  "eviction": "read",
+  "sampling": "balanced_same_graph",
+  "id": "9fffada64e82b86024cc1a49ab4ad34a47c7214445412e3a163c5f2731816f24"
+}

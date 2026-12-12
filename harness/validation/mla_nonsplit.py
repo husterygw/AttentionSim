@@ -8,7 +8,7 @@ from statistics import median
 from attention_sim.hardware.loader import digest, profile_path, read_profile
 from attention_sim.microarch import mla_nonsplit
 from attention_sim.runtime import predict
-from attention_sim.paths.mla_prefill import shape_spec
+from attention_sim.paths.mla.prefill import shape_spec
 from harness.native import persist, sha
 from harness.calibration.mla_nonsplit import group, reserved
 from harness.validation.mla_eval import verified

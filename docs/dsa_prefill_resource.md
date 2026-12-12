@@ -1,5 +1,7 @@
 # B200 DSA 稀疏 prefill 的双 CTA 资源模型
 
+本页保留早期双 CTA 探针和评分的解释。独立预测请使用[当前稀疏资源模型](resource_dsa.md)。
+
 准备好的 BF16 Q、主 KV cache 及每行的逻辑 Top-K 进入 vLLM 后，先执行索引映射，再执行 SM100 head128 融合 attention。模拟器可以按这两个 kernel 估计设备时间。适用范围为首次等长 prefill、128 个主头、64-token 私有页、Top-K 容量 2048、单卡稀疏 MQA 路由。稠密和带掩码路由返回 `unsupported`。完整计算前后投影、indexer 和 KV 更新时分别使用对应边界。
 
 ```python
@@ -10,8 +12,8 @@ result = predict({
     "requests": [{"id": "r0", "query_tokens": 3072, "past_tokens": 0}],
 })
 print(result["service_us"])
-print(result["attention_resources"]["critical_cluster_us"])
-print(result["calibrated_parameters"])
+print(result["attention_resources"]["resource_bounds_us"])
+print(result["profile_id"])
 ```
 
 ## 从一个 query 到整个 kernel

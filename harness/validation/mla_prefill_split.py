@@ -7,7 +7,7 @@ from statistics import median
 
 from attention_sim.hardware.loader import digest, profile_path
 from attention_sim.microarch import mla_prefill_split
-from attention_sim.paths import mla_prefill
+from attention_sim.paths.mla import prefill as mla_prefill
 from attention_sim.runtime import predict
 from harness.native import persist, sha
 from harness.validation.mla_eval import verified

@@ -1,0 +1,307 @@
+{
+  "vllm": "0.32.0",
+  "page_size": 64,
+  "rows": [
+    {
+      "batch": 1,
+      "launch_rows": 1,
+      "length": 259,
+      "graph_launches": 1,
+      "native": [
+        {
+          "kernel": "void deep_gemm::sched::sm100_paged_mqa_logits_metadata<1u, true, true, 256u, 148u>(unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int*)",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 140,
+            "registers per thread": 40
+          }
+        },
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, true, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          }
+        },
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs16<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+          "launch": {
+            "grid": [
+              1,
+              16,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 156576,
+            "registers per thread": 47
+          }
+        }
+      ],
+      "row_sha256": "4f7f193964ad74a86d946356047ee6c768304044f41711a73847b1c42ee95e60"
+    },
+    {
+      "batch": 63,
+      "launch_rows": 64,
+      "length": 259,
+      "graph_launches": 1,
+      "native": [
+        {
+          "kernel": "void deep_gemm::sched::sm100_paged_mqa_logits_metadata<1u, true, true, 256u, 148u>(unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int*)",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 644,
+            "registers per thread": 40
+          }
+        },
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, true, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          }
+        },
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+          "launch": {
+            "grid": [
+              64,
+              2,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 222000,
+            "registers per thread": 47
+          }
+        }
+      ],
+      "row_sha256": "156ee336c50c32058f63d01f4ff7cf97100b56ccc6a9ac83284a640dc1052bb0"
+    },
+    {
+      "batch": 64,
+      "launch_rows": 64,
+      "length": 259,
+      "graph_launches": 1,
+      "native": [
+        {
+          "kernel": "void deep_gemm::sched::sm100_paged_mqa_logits_metadata<1u, true, true, 256u, 148u>(unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int*)",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 644,
+            "registers per thread": 40
+          }
+        },
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, true, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          }
+        },
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs2<2048u>(vllm::cooperative::CooperativeTopKParams<2048u>)",
+          "launch": {
+            "grid": [
+              64,
+              2,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 222000,
+            "registers per thread": 47
+          }
+        }
+      ],
+      "row_sha256": "5efaeea061fa093997138a9034b94abe0b96a353615ac7fba53937e1463df25c"
+    },
+    {
+      "batch": 65,
+      "launch_rows": 72,
+      "length": 259,
+      "graph_launches": 1,
+      "native": [
+        {
+          "kernel": "void deep_gemm::sched::sm100_paged_mqa_logits_metadata<1u, true, true, 256u, 148u>(unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int*)",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 708,
+            "registers per thread": 40
+          }
+        },
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, true, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          }
+        },
+        {
+          "kernel": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+          "launch": {
+            "grid": [
+              72,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 142848,
+            "registers per thread": 64
+          }
+        }
+      ],
+      "row_sha256": "26e853fae9d20aaf00c1ba49abc46b5313e34837f2c4da2a0f4adefe1e011830"
+    },
+    {
+      "batch": 96,
+      "launch_rows": 96,
+      "length": 259,
+      "graph_launches": 1,
+      "native": [
+        {
+          "kernel": "void deep_gemm::sched::sm100_paged_mqa_logits_metadata<1u, true, true, 256u, 148u>(unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int*)",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 900,
+            "registers per thread": 40
+          }
+        },
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, true, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          }
+        },
+        {
+          "kernel": "void vllm::filtered_topk::FilteredTopKUnifiedKernel<float, int, 4, 2048u, false>(float const*, int*, int const*, unsigned int, unsigned int, unsigned int)",
+          "launch": {
+            "grid": [
+              96,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 142848,
+            "registers per thread": 64
+          }
+        }
+      ],
+      "row_sha256": "68d5d59a1be665a182552ceca8dff4853b3a33c910007bdb277bda0ac576e4ec"
+    }
+  ],
+  "id": "98d27b50c6e18d729ac5bb86f3e22aec151835279bf68050129188f6b376a57d"
+}

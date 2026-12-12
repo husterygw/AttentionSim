@@ -7,7 +7,7 @@ import numpy as np
 from harness.calibration.mla_nonsplit import fit
 
 from attention_sim.hardware.loader import digest, load, read_profile
-from attention_sim.paths.mla_chunk import features
+from attention_sim.paths.mla.chunk import features
 from harness.native import persist
 from harness.validation.mla_eval import verified
 

@@ -1,0 +1,5163 @@
+{
+  "rows": [
+    {
+      "shape": [
+        1,
+        65
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        1,
+        64
+      ],
+      "catalog_id": "context-1-1-1-64-64-0-0-bfloat16-bfloat16",
+      "id": "prefill-b1-n65-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 6.8250034375009605,
+        "service_us": {
+          "gather": 1.7211930871231291,
+          "scan": 3.3875221579073203,
+          "topk": 1.7162881924705111
+        },
+        "traffic": {
+          "gathered_index_bytes": 8580,
+          "gather_l2_bytes": 26044.784688995212,
+          "scan_l2_bytes": 773899.9497463431,
+          "scan_hbm_bytes": 0.0,
+          "logits_workspace_bytes": 133120,
+          "logits_payload_bytes": 8580,
+          "logits_tile_bytes": 67584,
+          "topk_l2_bytes": 870810.8622398414,
+          "topk_hbm_bytes": 0.0,
+          "output_index_bytes": 532480,
+          "valid_index_bytes": 8580,
+          "peak_logits_workspace_bytes": 133120
+        },
+        "limits": [
+          {
+            "scan": "l2",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 1,
+          "query_per_request": 65,
+          "chunk_requests": [
+            1
+          ],
+          "valid_pairs": 2145,
+          "issued_tensor_flops": 276824064,
+          "chunks": [
+            {
+              "tokens": 65,
+              "valid_pairs": 2145,
+              "selected_ids": 2145,
+              "select_scores": 0,
+              "tiles": 33,
+              "splits": 33,
+              "active_scan_ctas": 33,
+              "max_splits_per_cta": 1,
+              "max_tiles_per_cta": 1,
+              "gather_ctas": 17,
+              "logits_stride": 512,
+              "issued_flops": 276824064,
+              "tma_k_bytes": 283140
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 12.27300032041967,
+        "composition_us": 3.814875388343353,
+        "service_us": {
+          "gather": 2.753624983597547,
+          "scan": 3.5256250121165067,
+          "topk": 2.178874936362263
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 1,
+          "query_per_request": 65,
+          "visible_pairs": 2145,
+          "selected_pairs": 2145,
+          "executed_score_pairs": 2145,
+          "logical_indices_shape": [
+            65,
+            2048
+          ],
+          "chunk_requests": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        961
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        1,
+        1024
+      ],
+      "catalog_id": "context-1-1-1-64-1024-0-0-bfloat16-bfloat16",
+      "id": "prefill-b1-n961-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 15.599472987270238,
+        "service_us": {
+          "gather": 2.4105592430536595,
+          "scan": 9.293166092286606,
+          "topk": 3.8957476519299714
+        },
+        "traffic": {
+          "gathered_index_bytes": 126852,
+          "gather_l2_bytes": 385062.12440191384,
+          "scan_l2_bytes": 40412926.31390178,
+          "scan_hbm_bytes": 0.0,
+          "logits_workspace_bytes": 4920320,
+          "logits_payload_bytes": 1848964,
+          "logits_tile_bytes": 2367488,
+          "topk_l2_bytes": 12874603.670961346,
+          "topk_hbm_bytes": 0.0,
+          "output_index_bytes": 7872512,
+          "valid_index_bytes": 1848964,
+          "peak_logits_workspace_bytes": 4920320
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 1,
+          "query_per_request": 961,
+          "chunk_requests": [
+            1
+          ],
+          "valid_pairs": 462241,
+          "issued_tensor_flops": 9697230848,
+          "chunks": [
+            {
+              "tokens": 961,
+              "valid_pairs": 462241,
+              "selected_ids": 462241,
+              "select_scores": 0,
+              "tiles": 481,
+              "splits": 1156,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 10,
+              "max_tiles_per_cta": 4,
+              "gather_ctas": 31,
+              "logits_stride": 1280,
+              "issued_flops": 9697230848,
+              "tma_k_bytes": 38256900
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 21.048749556939583,
+        "composition_us": 4.189437347122293,
+        "service_us": {
+          "gather": 2.9194999415267375,
+          "scan": 10.032030961156124,
+          "topk": 3.907781307134428
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 1,
+          "query_per_request": 961,
+          "visible_pairs": 462241,
+          "selected_pairs": 462241,
+          "executed_score_pairs": 462241,
+          "logical_indices_shape": [
+            961,
+            2048
+          ],
+          "chunk_requests": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        3073
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        1,
+        3072
+      ],
+      "catalog_id": "context-1-1-1-64-3072-0-0-bfloat16-bfloat16",
+      "id": "prefill-b1-n3073-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 68.6573197881419,
+        "service_us": {
+          "gather": 2.4385012466280105,
+          "scan": 45.89816609228662,
+          "topk": 20.320652449227275
+        },
+        "traffic": {
+          "gathered_index_bytes": 405636,
+          "gather_l2_bytes": 1231317.2822966506,
+          "scan_l2_bytes": 320130116.0173433,
+          "scan_hbm_bytes": 0.0,
+          "logits_workspace_bytes": 44054528,
+          "logits_payload_bytes": 18892804,
+          "logits_tile_bytes": 20473856,
+          "topk_l2_bytes": 58273596.7938029,
+          "topk_hbm_bytes": 0.0,
+          "output_index_bytes": 25174016,
+          "valid_index_bytes": 16789504,
+          "peak_logits_workspace_bytes": 44054528
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 1,
+          "query_per_request": 3073,
+          "chunk_requests": [
+            1
+          ],
+          "valid_pairs": 4723201,
+          "issued_tensor_flops": 83860914176,
+          "chunks": [
+            {
+              "tokens": 3073,
+              "valid_pairs": 4723201,
+              "selected_ids": 4197376,
+              "select_scores": 2625025,
+              "tiles": 1537,
+              "splits": 9997,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 74,
+              "max_tiles_per_cta": 11,
+              "gather_ctas": 97,
+              "logits_stride": 3584,
+              "issued_flops": 83860914176,
+              "tma_k_bytes": 337784964
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 78.55475058022421,
+        "composition_us": 9.793499721126864,
+        "service_us": {
+          "gather": 2.934640619059792,
+          "scan": 43.478297782712616,
+          "topk": 22.348312457324937
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 1,
+          "query_per_request": 3073,
+          "visible_pairs": 4723201,
+          "selected_pairs": 4197376,
+          "executed_score_pairs": 4723201,
+          "logical_indices_shape": [
+            3073,
+            2048
+          ],
+          "chunk_requests": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        8065
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        1,
+        8192
+      ],
+      "catalog_id": "context-1-1-1-64-8192-0-0-bfloat16-bfloat16",
+      "id": "prefill-b1-n8065-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 409.73721989602006,
+        "service_us": {
+          "gather": 3.02803945180332,
+          "scan": 254.6931660922867,
+          "topk": 152.01601435193004
+        },
+        "traffic": {
+          "gathered_index_bytes": 1064580,
+          "gather_l2_bytes": 3231556.7464114833,
+          "scan_l2_bytes": 2018701097.4092197,
+          "scan_hbm_bytes": 675658653.8488483,
+          "logits_workspace_bytes": 272532480,
+          "logits_payload_bytes": 130104580,
+          "logits_tile_bytes": 134283264,
+          "topk_l2_bytes": 306312419.7735059,
+          "topk_hbm_bytes": 306312419.7735059,
+          "output_index_bytes": 66068480,
+          "valid_index_bytes": 57683968,
+          "peak_logits_workspace_bytes": 272532480
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 1,
+          "query_per_request": 8065,
+          "chunk_requests": [
+            1
+          ],
+          "valid_pairs": 32526145,
+          "issued_tensor_flops": 550024249344,
+          "chunks": [
+            {
+              "tokens": 8065,
+              "valid_pairs": 32526145,
+              "selected_ids": 14420992,
+              "select_scores": 30427969,
+              "tiles": 4033,
+              "splits": 65568,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 460,
+              "max_tiles_per_cta": 28,
+              "gather_ctas": 253,
+              "logits_stride": 8448,
+              "issued_flops": 550024249344,
+              "tma_k_bytes": 2214584196
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 394.8172756936401,
+        "composition_us": 19.95130320028693,
+        "service_us": {
+          "gather": 3.0257656162575586,
+          "scan": 245.87979534408078,
+          "topk": 125.96041153301485
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 1,
+          "query_per_request": 8065,
+          "visible_pairs": 32526145,
+          "selected_pairs": 14420992,
+          "executed_score_pairs": 32526145,
+          "logical_indices_shape": [
+            8065,
+            2048
+          ],
+          "chunk_requests": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        65
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        2,
+        64
+      ],
+      "catalog_id": "context-2-1-1-64-64-0-0-bfloat16-bfloat16",
+      "id": "prefill-b2-n65-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 7.203677925625836,
+        "service_us": {
+          "gather": 1.838249159380877,
+          "scan": 3.4910324656663416,
+          "topk": 1.874396300578618
+        },
+        "traffic": {
+          "gathered_index_bytes": 17160,
+          "gather_l2_bytes": 52089.569377990425,
+          "scan_l2_bytes": 1750100.2662028791,
+          "scan_hbm_bytes": 0.0,
+          "logits_workspace_bytes": 266240,
+          "logits_payload_bytes": 17160,
+          "logits_tile_bytes": 133120,
+          "topk_l2_bytes": 1741621.7244796827,
+          "topk_hbm_bytes": 0.0,
+          "output_index_bytes": 1064960,
+          "valid_index_bytes": 17160,
+          "peak_logits_workspace_bytes": 266240
+        },
+        "limits": [
+          {
+            "scan": "l2",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 2,
+          "query_per_request": 65,
+          "chunk_requests": [
+            2
+          ],
+          "valid_pairs": 4290,
+          "issued_tensor_flops": 545259520,
+          "chunks": [
+            {
+              "tokens": 130,
+              "valid_pairs": 4290,
+              "selected_ids": 4290,
+              "select_scores": 0,
+              "tiles": 65,
+              "splits": 65,
+              "active_scan_ctas": 65,
+              "max_splits_per_cta": 1,
+              "max_tiles_per_cta": 1,
+              "gather_ctas": 17,
+              "logits_stride": 512,
+              "issued_flops": 545259520,
+              "tma_k_bytes": 845064
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 12.271000305190682,
+        "composition_us": 3.629375423770398,
+        "service_us": {
+          "gather": 2.777499976218678,
+          "scan": 3.7051249310025014,
+          "topk": 2.158999974199105
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 2,
+          "query_per_request": 65,
+          "visible_pairs": 4290,
+          "selected_pairs": 4290,
+          "executed_score_pairs": 4290,
+          "logical_indices_shape": [
+            130,
+            2048
+          ],
+          "chunk_requests": [
+            2
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        897
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        2,
+        1024
+      ],
+      "catalog_id": "context-2-1-1-64-1024-0-0-bfloat16-bfloat16",
+      "id": "prefill-b2-n897-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 23.769682236457832,
+        "service_us": {
+          "gather": 2.4495522760250363,
+          "scan": 15.39816609228661,
+          "topk": 5.921963868146186
+        },
+        "traffic": {
+          "gathered_index_bytes": 236808,
+          "gather_l2_bytes": 718836.0574162679,
+          "scan_l2_bytes": 72675169.7311317,
+          "scan_hbm_bytes": 0.0,
+          "logits_workspace_bytes": 16533504,
+          "logits_payload_bytes": 3222024,
+          "logits_tile_bytes": 4208640,
+          "topk_l2_bytes": 24034379.79781962,
+          "topk_hbm_bytes": 0.0,
+          "output_index_bytes": 14696448,
+          "valid_index_bytes": 3222024,
+          "peak_logits_workspace_bytes": 16533504
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 2,
+          "query_per_request": 897,
+          "chunk_requests": [
+            2
+          ],
+          "valid_pairs": 805506,
+          "issued_tensor_flops": 17238589440,
+          "chunks": [
+            {
+              "tokens": 1794,
+              "valid_pairs": 805506,
+              "selected_ids": 805506,
+              "select_scores": 0,
+              "tiles": 897,
+              "splits": 2055,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 19,
+              "max_tiles_per_cta": 7,
+              "gather_ctas": 57,
+              "logits_stride": 2304,
+              "issued_flops": 17238589440,
+              "tma_k_bytes": 68361480
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 28.695875393168535,
+        "composition_us": 5.181203916436061,
+        "service_us": {
+          "gather": 2.8684530770988204,
+          "scan": 15.033452913485235,
+          "topk": 5.612765486148419
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 2,
+          "query_per_request": 897,
+          "visible_pairs": 805506,
+          "selected_pairs": 805506,
+          "executed_score_pairs": 805506,
+          "logical_indices_shape": [
+            1794,
+            2048
+          ],
+          "chunk_requests": [
+            2
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        2945
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        2,
+        3072
+      ],
+      "catalog_id": "context-2-1-1-64-3072-0-0-bfloat16-bfloat16",
+      "id": "prefill-b2-n2945-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 120.75024064093702,
+        "service_us": {
+          "gather": 2.669510037260933,
+          "scan": 82.93316609228664,
+          "topk": 35.14756451138945
+        },
+        "traffic": {
+          "gathered_index_bytes": 777480,
+          "gather_l2_bytes": 2360058.1818181816,
+          "scan_l2_bytes": 591605369.302838,
+          "scan_hbm_bytes": 145883897.46027273,
+          "logits_workspace_bytes": 150784000,
+          "logits_payload_bytes": 34703880,
+          "logits_tile_bytes": 37795840,
+          "topk_l2_bytes": 108097498.75461507,
+          "topk_hbm_bytes": 79640792.15157132,
+          "output_index_bytes": 48250880,
+          "valid_index_bytes": 31481856,
+          "peak_logits_workspace_bytes": 150784000
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 2,
+          "query_per_request": 2945,
+          "chunk_requests": [
+            2
+          ],
+          "valid_pairs": 8675970,
+          "issued_tensor_flops": 154811760640,
+          "chunks": [
+            {
+              "tokens": 5890,
+              "valid_pairs": 8675970,
+              "selected_ids": 7870464,
+              "select_scores": 4479618,
+              "tiles": 2945,
+              "splits": 18455,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 137,
+              "max_tiles_per_cta": 20,
+              "gather_ctas": 185,
+              "logits_stride": 6400,
+              "issued_flops": 154811760640,
+              "tma_k_bytes": 622550280
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 134.6230416869124,
+        "composition_us": 18.368327537245946,
+        "service_us": {
+          "gather": 3.028104173305716,
+          "scan": 75.52488646372997,
+          "topk": 37.70172351263076
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 2,
+          "query_per_request": 2945,
+          "visible_pairs": 8675970,
+          "selected_pairs": 7870464,
+          "executed_score_pairs": 8675970,
+          "logical_indices_shape": [
+            5890,
+            2048
+          ],
+          "chunk_requests": [
+            2
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        4033
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        2,
+        4096
+      ],
+      "catalog_id": "context-2-1-1-64-4096-0-0-bfloat16-bfloat16",
+      "id": "prefill-b2-n4033-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 215.9125339823496,
+        "service_us": {
+          "gather": 3.0482768057005023,
+          "scan": 139.77316609228666,
+          "topk": 73.09109108436243
+        },
+        "traffic": {
+          "gathered_index_bytes": 1064712,
+          "gather_l2_bytes": 3231957.4354066984,
+          "scan_l2_bytes": 1067074700.417221,
+          "scan_hbm_bytes": 357149583.2470487,
+          "logits_workspace_bytes": 272566272,
+          "logits_payload_bytes": 65076488,
+          "logits_tile_bytes": 69269504,
+          "topk_l2_bytes": 186725607.49618304,
+          "topk_hbm_bytes": 186725607.49618304,
+          "output_index_bytes": 66076672,
+          "valid_index_bytes": 49307648,
+          "peak_logits_workspace_bytes": 272566272
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 2,
+          "query_per_request": 4033,
+          "chunk_requests": [
+            2
+          ],
+          "valid_pairs": 16269122,
+          "issued_tensor_flops": 283727888384,
+          "chunks": [
+            {
+              "tokens": 8066,
+              "valid_pairs": 16269122,
+              "selected_ids": 12326912,
+              "select_scores": 12072770,
+              "tiles": 4033,
+              "splits": 33823,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 239,
+              "max_tiles_per_cta": 28,
+              "gather_ctas": 253,
+              "logits_stride": 8448,
+              "issued_flops": 283727888384,
+              "tma_k_bytes": 1142152968
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 232.54074447322637,
+        "composition_us": 19.099995954093174,
+        "service_us": {
+          "gather": 3.2398438543168595,
+          "scan": 132.36784195760265,
+          "topk": 77.83306270721368
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 2,
+          "query_per_request": 4033,
+          "visible_pairs": 16269122,
+          "selected_pairs": 12326912,
+          "executed_score_pairs": 16269122,
+          "logical_indices_shape": [
+            8066,
+            2048
+          ],
+          "chunk_requests": [
+            2
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        4,
+        65
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        4,
+        64
+      ],
+      "catalog_id": "context-4-1-1-64-64-0-0-bfloat16-bfloat16",
+      "id": "prefill-b4-n65-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 7.9055486965011115,
+        "service_us": {
+          "gather": 2.0723613038963724,
+          "scan": 3.642574875809904,
+          "topk": 2.190612516794835
+        },
+        "traffic": {
+          "gathered_index_bytes": 34320,
+          "gather_l2_bytes": 104179.13875598085,
+          "scan_l2_bytes": 4376246.414400601,
+          "scan_hbm_bytes": 0.0,
+          "logits_workspace_bytes": 798720,
+          "logits_payload_bytes": 34320,
+          "logits_tile_bytes": 266240,
+          "topk_l2_bytes": 3483243.4489593655,
+          "topk_hbm_bytes": 0.0,
+          "output_index_bytes": 2129920,
+          "valid_index_bytes": 34320,
+          "peak_logits_workspace_bytes": 798720
+        },
+        "limits": [
+          {
+            "scan": "l2",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 4,
+          "query_per_request": 65,
+          "chunk_requests": [
+            4
+          ],
+          "valid_pairs": 8580,
+          "issued_tensor_flops": 1090519040,
+          "chunks": [
+            {
+              "tokens": 260,
+              "valid_pairs": 8580,
+              "selected_ids": 8580,
+              "select_scores": 0,
+              "tiles": 130,
+              "splits": 130,
+              "active_scan_ctas": 130,
+              "max_splits_per_cta": 1,
+              "max_tiles_per_cta": 1,
+              "gather_ctas": 17,
+              "logits_stride": 768,
+              "issued_flops": 1090519040,
+              "tma_k_bytes": 2805264
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 13.344000064535066,
+        "composition_us": 4.029374984384049,
+        "service_us": {
+          "gather": 2.8474999489844777,
+          "scan": 4.054375101986807,
+          "topk": 2.4127500291797332
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 4,
+          "query_per_request": 65,
+          "visible_pairs": 8580,
+          "selected_pairs": 8580,
+          "executed_score_pairs": 8580,
+          "logical_indices_shape": [
+            260,
+            2048
+          ],
+          "chunk_requests": [
+            4
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        4,
+        193
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        4,
+        256
+      ],
+      "catalog_id": "context-4-1-1-64-256-0-0-bfloat16-bfloat16",
+      "id": "prefill-b4-n193-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 11.081897486215496,
+        "service_us": {
+          "gather": 2.46771347172865,
+          "scan": 5.178166092286604,
+          "topk": 3.436017922200241
+        },
+        "traffic": {
+          "gathered_index_bytes": 101904,
+          "gather_l2_bytes": 309331.90430622007,
+          "scan_l2_bytes": 16100264.186765641,
+          "scan_hbm_bytes": 0.0,
+          "logits_workspace_bytes": 3952640,
+          "logits_payload_bytes": 299536,
+          "logits_tile_bytes": 790528,
+          "topk_l2_bytes": 10342553.625371655,
+          "topk_hbm_bytes": 0.0,
+          "output_index_bytes": 6324224,
+          "valid_index_bytes": 299536,
+          "peak_logits_workspace_bytes": 3952640
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 4,
+          "query_per_request": 193,
+          "chunk_requests": [
+            4
+          ],
+          "valid_pairs": 74884,
+          "issued_tensor_flops": 3238002688,
+          "chunks": [
+            {
+              "tokens": 772,
+              "valid_pairs": 74884,
+              "selected_ids": 74884,
+              "select_scores": 0,
+              "tiles": 386,
+              "splits": 386,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 3,
+              "max_tiles_per_cta": 3,
+              "gather_ctas": 25,
+              "logits_stride": 1280,
+              "issued_flops": 3238002688,
+              "tma_k_bytes": 12283392
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 15.516000115894713,
+        "composition_us": 3.4480627400625963,
+        "service_us": {
+          "gather": 2.881687443732517,
+          "scan": 5.854499999259133,
+          "topk": 3.3317499328404665
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 4,
+          "query_per_request": 193,
+          "visible_pairs": 74884,
+          "selected_pairs": 74884,
+          "executed_score_pairs": 74884,
+          "logical_indices_shape": [
+            772,
+            2048
+          ],
+          "chunk_requests": [
+            4
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        4,
+        543
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        4,
+        512
+      ],
+      "catalog_id": "context-4-1-1-64-512-0-0-bfloat16-bfloat16",
+      "id": "prefill-b4-n543-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 22.09769791047002,
+        "service_us": {
+          "gather": 2.5031084905777656,
+          "scan": 12.753166092286607,
+          "topk": 6.841423327605648
+        },
+        "traffic": {
+          "gathered_index_bytes": 286704,
+          "gather_l2_bytes": 870296.4976076555,
+          "scan_l2_bytes": 65916511.35719081,
+          "scan_hbm_bytes": 0.0,
+          "logits_workspace_bytes": 22241280,
+          "logits_payload_bytes": 2363136,
+          "logits_tile_bytes": 3543040,
+          "topk_l2_bytes": 29098479.888999008,
+          "topk_hbm_bytes": 0.0,
+          "output_index_bytes": 17793024,
+          "valid_index_bytes": 2363136,
+          "peak_logits_workspace_bytes": 22241280
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 4,
+          "query_per_request": 543,
+          "chunk_requests": [
+            4
+          ],
+          "valid_pairs": 590784,
+          "issued_tensor_flops": 14512291840,
+          "chunks": [
+            {
+              "tokens": 2172,
+              "valid_pairs": 590784,
+              "selected_ids": 590784,
+              "select_scores": 0,
+              "tiles": 1086,
+              "splits": 1730,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 13,
+              "max_tiles_per_cta": 8,
+              "gather_ctas": 68,
+              "logits_stride": 2560,
+              "issued_flops": 14512291840,
+              "tma_k_bytes": 57987072
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 26.597499828009557,
+        "composition_us": 4.146291300761128,
+        "service_us": {
+          "gather": 2.8985208979671975,
+          "scan": 13.38750014838297,
+          "topk": 6.165187480898264
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 4,
+          "query_per_request": 543,
+          "visible_pairs": 590784,
+          "selected_pairs": 590784,
+          "executed_score_pairs": 590784,
+          "logical_indices_shape": [
+            2172,
+            2048
+          ],
+          "chunk_requests": [
+            4
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        4,
+        993
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        4,
+        1024
+      ],
+      "catalog_id": "context-4-1-1-64-1024-0-0-bfloat16-bfloat16",
+      "id": "prefill-b4-n993-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 41.28531502208795,
+        "service_us": {
+          "gather": 2.502347223817307,
+          "scan": 27.563166092286618,
+          "topk": 11.219801705984025
+        },
+        "traffic": {
+          "gathered_index_bytes": 524304,
+          "gather_l2_bytes": 1591536.688995215,
+          "scan_l2_bytes": 172474437.1928535,
+          "scan_hbm_bytes": 7000913.40571847,
+          "logits_workspace_bytes": 69144576,
+          "logits_payload_bytes": 7896336,
+          "logits_tile_bytes": 10002432,
+          "topk_l2_bytes": 53213242.227948464,
+          "topk_hbm_bytes": 6453485.904336856,
+          "output_index_bytes": 32538624,
+          "valid_index_bytes": 7896336,
+          "peak_logits_workspace_bytes": 69144576
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 4,
+          "query_per_request": 993,
+          "chunk_requests": [
+            4
+          ],
+          "valid_pairs": 1974084,
+          "issued_tensor_flops": 40969961472,
+          "chunks": [
+            {
+              "tokens": 3972,
+              "valid_pairs": 1974084,
+              "selected_ids": 1974084,
+              "select_scores": 0,
+              "tiles": 1986,
+              "splits": 4884,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 36,
+              "max_tiles_per_cta": 14,
+              "gather_ctas": 125,
+              "logits_stride": 4352,
+              "issued_flops": 40969961472,
+              "tma_k_bytes": 164618784
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 48.32862525654491,
+        "composition_us": 6.800078760534234,
+        "service_us": {
+          "gather": 3.040968710593006,
+          "scan": 28.394531189405825,
+          "topk": 10.093046596011845
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 4,
+          "query_per_request": 993,
+          "visible_pairs": 1974084,
+          "selected_pairs": 1974084,
+          "executed_score_pairs": 1974084,
+          "logical_indices_shape": [
+            3972,
+            2048
+          ],
+          "chunk_requests": [
+            4
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        8,
+        33
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        8,
+        32
+      ],
+      "catalog_id": "context-8-1-1-64-32-0-0-bfloat16-bfloat16",
+      "id": "prefill-b8-n33-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 7.983193679369897,
+        "service_us": {
+          "gather": 2.1585832437490278,
+          "scan": 3.624268189096305,
+          "topk": 2.2003422465245643
+        },
+        "traffic": {
+          "gathered_index_bytes": 34848,
+          "gather_l2_bytes": 105781.8947368421,
+          "scan_l2_bytes": 4251631.9358791355,
+          "scan_hbm_bytes": 0.0,
+          "logits_workspace_bytes": 811008,
+          "logits_payload_bytes": 17952,
+          "logits_tile_bytes": 270336,
+          "topk_l2_bytes": 3536831.8097125865,
+          "topk_hbm_bytes": 0.0,
+          "output_index_bytes": 2162688,
+          "valid_index_bytes": 17952,
+          "peak_logits_workspace_bytes": 811008
+        },
+        "limits": [
+          {
+            "scan": "l2",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 8,
+          "query_per_request": 33,
+          "chunk_requests": [
+            8
+          ],
+          "valid_pairs": 4488,
+          "issued_tensor_flops": 1107296256,
+          "chunks": [
+            {
+              "tokens": 264,
+              "valid_pairs": 4488,
+              "selected_ids": 4488,
+              "select_scores": 0,
+              "tiles": 132,
+              "splits": 132,
+              "active_scan_ctas": 132,
+              "max_splits_per_cta": 1,
+              "max_tiles_per_cta": 1,
+              "gather_ctas": 17,
+              "logits_stride": 768,
+              "issued_flops": 1107296256,
+              "tma_k_bytes": 2604096
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 13.123999699018896,
+        "composition_us": 3.800499631324783,
+        "service_us": {
+          "gather": 2.796500048134476,
+          "scan": 4.117499978747219,
+          "topk": 2.409500040812418
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 8,
+          "query_per_request": 33,
+          "visible_pairs": 4488,
+          "selected_pairs": 4488,
+          "executed_score_pairs": 4488,
+          "logical_indices_shape": [
+            264,
+            2048
+          ],
+          "chunk_requests": [
+            8
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        8,
+        111
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        8,
+        128
+      ],
+      "catalog_id": "context-8-1-1-64-128-0-0-bfloat16-bfloat16",
+      "id": "prefill-b8-n111-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 11.465471128279857,
+        "service_us": {
+          "gather": 2.569124951630848,
+          "scan": 5.178166092286606,
+          "topk": 3.7181800843624035
+        },
+        "traffic": {
+          "gathered_index_bytes": 117216,
+          "gather_l2_bytes": 355811.82775119616,
+          "scan_l2_bytes": 18199408.292936206,
+          "scan_hbm_bytes": 0.0,
+          "logits_workspace_bytes": 4546560,
+          "logits_payload_bytes": 198912,
+          "logits_tile_bytes": 909312,
+          "topk_l2_bytes": 11896616.087215064,
+          "topk_hbm_bytes": 0.0,
+          "output_index_bytes": 7274496,
+          "valid_index_bytes": 198912,
+          "peak_logits_workspace_bytes": 4546560
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 8,
+          "query_per_request": 111,
+          "chunk_requests": [
+            8
+          ],
+          "valid_pairs": 49728,
+          "issued_tensor_flops": 3724541952,
+          "chunks": [
+            {
+              "tokens": 888,
+              "valid_pairs": 49728,
+              "selected_ids": 49728,
+              "select_scores": 0,
+              "tiles": 444,
+              "splits": 444,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 3,
+              "max_tiles_per_cta": 3,
+              "gather_ctas": 28,
+              "logits_stride": 1280,
+              "issued_flops": 3724541952,
+              "tma_k_bytes": 13721664
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 16.32199971936643,
+        "composition_us": 3.6983746831538156,
+        "service_us": {
+          "gather": 2.8280001133680344,
+          "scan": 6.212750013219193,
+          "topk": 3.5828749096253887
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 8,
+          "query_per_request": 111,
+          "visible_pairs": 49728,
+          "selected_pairs": 49728,
+          "executed_score_pairs": 49728,
+          "logical_indices_shape": [
+            888,
+            2048
+          ],
+          "chunk_requests": [
+            8
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        8,
+        495
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        8,
+        512
+      ],
+      "catalog_id": "context-8-1-1-64-512-0-0-bfloat16-bfloat16",
+      "id": "prefill-b8-n495-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 34.060450597553775,
+        "service_us": {
+          "gather": 2.58667198847233,
+          "scan": 20.28316609228661,
+          "topk": 11.190612516794836
+        },
+        "traffic": {
+          "gathered_index_bytes": 522720,
+          "gather_l2_bytes": 1586728.4210526315,
+          "scan_l2_bytes": 114356720.3823767,
+          "scan_hbm_bytes": 4581578.27065089,
+          "logits_workspace_bytes": 68935680,
+          "logits_payload_bytes": 3928320,
+          "logits_tile_bytes": 6029312,
+          "topk_l2_bytes": 53052477.145688795,
+          "topk_hbm_bytes": 6350439.180074975,
+          "output_index_bytes": 32440320,
+          "valid_index_bytes": 3928320,
+          "peak_logits_workspace_bytes": 68935680
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 8,
+          "query_per_request": 495,
+          "chunk_requests": [
+            8
+          ],
+          "valid_pairs": 982080,
+          "issued_tensor_flops": 24696061952,
+          "chunks": [
+            {
+              "tokens": 3960,
+              "valid_pairs": 982080,
+              "selected_ids": 982080,
+              "select_scores": 0,
+              "tiles": 1980,
+              "splits": 2944,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 22,
+              "max_tiles_per_cta": 14,
+              "gather_ctas": 124,
+              "logits_stride": 4352,
+              "issued_flops": 24696061952,
+              "tma_k_bytes": 99230208
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 38.317500827057906,
+        "composition_us": 5.388917418410223,
+        "service_us": {
+          "gather": 3.0026874325509803,
+          "scan": 20.28427124605514,
+          "topk": 9.641624730041562
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 8,
+          "query_per_request": 495,
+          "visible_pairs": 982080,
+          "selected_pairs": 982080,
+          "executed_score_pairs": 982080,
+          "logical_indices_shape": [
+            3960,
+            2048
+          ],
+          "chunk_requests": [
+            8
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        8,
+        993
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        8,
+        1024
+      ],
+      "catalog_id": "context-8-1-1-64-1024-0-0-bfloat16-bfloat16",
+      "id": "prefill-b8-n993-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 75.44700995083237,
+        "service_us": {
+          "gather": 3.1474205309400904,
+          "scan": 51.418166092286626,
+          "topk": 20.881423327605653
+        },
+        "traffic": {
+          "gathered_index_bytes": 1048608,
+          "gather_l2_bytes": 3183073.37799043,
+          "scan_l2_bytes": 345279880.3581653,
+          "scan_hbm_bytes": 115565072.74073072,
+          "logits_workspace_bytes": 268443648,
+          "logits_payload_bytes": 15792672,
+          "logits_tile_bytes": 20004864,
+          "topk_l2_bytes": 106426484.45589693,
+          "topk_hbm_bytes": 106426484.45589693,
+          "output_index_bytes": 65077248,
+          "valid_index_bytes": 15792672,
+          "peak_logits_workspace_bytes": 268443648
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 8,
+          "query_per_request": 993,
+          "chunk_requests": [
+            8
+          ],
+          "valid_pairs": 3948168,
+          "issued_tensor_flops": 81939922944,
+          "chunks": [
+            {
+              "tokens": 7944,
+              "valid_pairs": 3948168,
+              "selected_ids": 3948168,
+              "select_scores": 0,
+              "tiles": 3972,
+              "splits": 9768,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 70,
+              "max_tiles_per_cta": 27,
+              "gather_ctas": 249,
+              "logits_stride": 8448,
+              "issued_flops": 81939922944,
+              "tma_k_bytes": 329658912
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 81.8986640466998,
+        "composition_us": 13.716081955256726,
+        "service_us": {
+          "gather": 3.121458340804869,
+          "scan": 46.89270669283966,
+          "topk": 18.168417057798553
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 8,
+          "query_per_request": 993,
+          "visible_pairs": 3948168,
+          "selected_pairs": 3948168,
+          "executed_score_pairs": 3948168,
+          "logical_indices_shape": [
+            7944,
+            2048
+          ],
+          "chunk_requests": [
+            8
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        16,
+        33
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        16,
+        32
+      ],
+      "catalog_id": "context-16-1-1-64-32-0-0-bfloat16-bfloat16",
+      "id": "prefill-b16-n33-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 9.738699973606005,
+        "service_us": {
+          "gather": 2.713029472632674,
+          "scan": 4.183166092286605,
+          "topk": 2.842504408686726
+        },
+        "traffic": {
+          "gathered_index_bytes": 69696,
+          "gather_l2_bytes": 211563.7894736842,
+          "scan_l2_bytes": 9961681.163942866,
+          "scan_hbm_bytes": 0.0,
+          "logits_workspace_bytes": 2162688,
+          "logits_payload_bytes": 35904,
+          "logits_tile_bytes": 540672,
+          "topk_l2_bytes": 7073663.619425173,
+          "topk_hbm_bytes": 0.0,
+          "output_index_bytes": 4325376,
+          "valid_index_bytes": 35904,
+          "peak_logits_workspace_bytes": 2162688
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 16,
+          "query_per_request": 33,
+          "chunk_requests": [
+            16
+          ],
+          "valid_pairs": 8976,
+          "issued_tensor_flops": 2214592512,
+          "chunks": [
+            {
+              "tokens": 528,
+              "valid_pairs": 8976,
+              "selected_ids": 8976,
+              "select_scores": 0,
+              "tiles": 264,
+              "splits": 264,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 2,
+              "max_tiles_per_cta": 2,
+              "gather_ctas": 17,
+              "logits_stride": 1024,
+              "issued_flops": 2214592512,
+              "tma_k_bytes": 7064640
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 15.08399995509535,
+        "composition_us": 4.315000143833458,
+        "service_us": {
+          "gather": 2.978500007884577,
+          "scan": 4.910999909043312,
+          "topk": 2.8794998943340033
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 16,
+          "query_per_request": 33,
+          "visible_pairs": 8976,
+          "selected_pairs": 8976,
+          "executed_score_pairs": 8976,
+          "logical_indices_shape": [
+            528,
+            2048
+          ],
+          "chunk_requests": [
+            16
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        16,
+        191
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        16,
+        128
+      ],
+      "catalog_id": "context-16-1-1-64-128-0-0-bfloat16-bfloat16",
+      "id": "prefill-b16-n191-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 24.873185102098418,
+        "service_us": {
+          "gather": 2.7433254119358903,
+          "scan": 13.138166092286609,
+          "topk": 8.99169359787592
+        },
+        "traffic": {
+          "gathered_index_bytes": 403392,
+          "gather_l2_bytes": 1224505.5693779904,
+          "scan_l2_bytes": 65467658.043120235,
+          "scan_hbm_bytes": 0.0,
+          "logits_workspace_bytes": 40681472,
+          "logits_payload_bytes": 1173504,
+          "logits_tile_bytes": 3129344,
+          "topk_l2_bytes": 40941507.61546085,
+          "topk_hbm_bytes": 0.0,
+          "output_index_bytes": 25034752,
+          "valid_index_bytes": 1173504,
+          "peak_logits_workspace_bytes": 40681472
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 16,
+          "query_per_request": 191,
+          "chunk_requests": [
+            16
+          ],
+          "valid_pairs": 293376,
+          "issued_tensor_flops": 12817793024,
+          "chunks": [
+            {
+              "tokens": 3056,
+              "valid_pairs": 293376,
+              "selected_ids": 293376,
+              "select_scores": 0,
+              "tiles": 1528,
+              "splits": 1528,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 11,
+              "max_tiles_per_cta": 11,
+              "gather_ctas": 96,
+              "logits_stride": 3328,
+              "issued_flops": 12817793024,
+              "tma_k_bytes": 50831616
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 28.112999541917816,
+        "composition_us": 4.356499666755553,
+        "service_us": {
+          "gather": 3.077937421039678,
+          "scan": 12.971687450772151,
+          "topk": 7.706875003350433
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 16,
+          "query_per_request": 191,
+          "visible_pairs": 293376,
+          "selected_pairs": 293376,
+          "executed_score_pairs": 293376,
+          "logical_indices_shape": [
+            3056,
+            2048
+          ],
+          "chunk_requests": [
+            16
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        16,
+        495
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        16,
+        512
+      ],
+      "catalog_id": "context-16-1-1-64-512-0-0-bfloat16-bfloat16",
+      "id": "prefill-b16-n495-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 61.50496030409556,
+        "service_us": {
+          "gather": 3.303749262581671,
+          "scan": 37.37816609228662,
+          "topk": 20.823044949227274
+        },
+        "traffic": {
+          "gathered_index_bytes": 1045440,
+          "gather_l2_bytes": 3173456.842105263,
+          "scan_l2_bytes": 228912542.1015704,
+          "scan_hbm_bytes": 76616959.41215003,
+          "logits_workspace_bytes": 259522560,
+          "logits_payload_bytes": 7856640,
+          "logits_tile_bytes": 12058624,
+          "topk_l2_bytes": 106104954.29137759,
+          "topk_hbm_bytes": 106104954.29137759,
+          "output_index_bytes": 64880640,
+          "valid_index_bytes": 7856640,
+          "peak_logits_workspace_bytes": 259522560
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 16,
+          "query_per_request": 495,
+          "chunk_requests": [
+            16
+          ],
+          "valid_pairs": 1964160,
+          "issued_tensor_flops": 49392123904,
+          "chunks": [
+            {
+              "tokens": 7920,
+              "valid_pairs": 1964160,
+              "selected_ids": 1964160,
+              "select_scores": 0,
+              "tiles": 3960,
+              "splits": 5888,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 43,
+              "max_tiles_per_cta": 27,
+              "gather_ctas": 248,
+              "logits_stride": 8192,
+              "issued_flops": 49392123904,
+              "tma_k_bytes": 198713856
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 65.39866623158257,
+        "composition_us": 10.784498997963972,
+        "service_us": {
+          "gather": 3.2601665783052645,
+          "scan": 34.00758479256183,
+          "topk": 17.346415862751503
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 16,
+          "query_per_request": 495,
+          "visible_pairs": 1964160,
+          "selected_pairs": 1964160,
+          "executed_score_pairs": 1964160,
+          "logical_indices_shape": [
+            7920,
+            2048
+          ],
+          "chunk_requests": [
+            16
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        25
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        32,
+        32
+      ],
+      "catalog_id": "context-32-1-1-64-32-0-0-bfloat16-bfloat16",
+      "id": "prefill-b32-n25-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 11.740188356122914,
+        "service_us": {
+          "gather": 3.0578962335279596,
+          "scan": 5.178166092286606,
+          "topk": 3.504126030308349
+        },
+        "traffic": {
+          "gathered_index_bytes": 105600,
+          "gather_l2_bytes": 320551.1961722488,
+          "scan_l2_bytes": 15795401.647043858,
+          "scan_hbm_bytes": 0.0,
+          "logits_workspace_bytes": 4096000,
+          "logits_payload_bytes": 41600,
+          "logits_tile_bytes": 819200,
+          "topk_l2_bytes": 10717672.150644202,
+          "topk_hbm_bytes": 0.0,
+          "output_index_bytes": 6553600,
+          "valid_index_bytes": 41600,
+          "peak_logits_workspace_bytes": 4096000
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 32,
+          "query_per_request": 25,
+          "chunk_requests": [
+            32
+          ],
+          "valid_pairs": 10400,
+          "issued_tensor_flops": 3355443200,
+          "chunks": [
+            {
+              "tokens": 800,
+              "valid_pairs": 10400,
+              "selected_ids": 10400,
+              "select_scores": 0,
+              "tiles": 400,
+              "splits": 400,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 3,
+              "max_tiles_per_cta": 3,
+              "gather_ctas": 25,
+              "logits_stride": 1280,
+              "issued_flops": 3355443200,
+              "tma_k_bytes": 11597520
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 16.5239997052898,
+        "composition_us": 3.8746662321500462,
+        "service_us": {
+          "gather": 3.5005001021393887,
+          "scan": 5.62216667458415,
+          "topk": 3.526666696416214
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 32,
+          "query_per_request": 25,
+          "visible_pairs": 10400,
+          "selected_pairs": 10400,
+          "executed_score_pairs": 10400,
+          "logical_indices_shape": [
+            800,
+            2048
+          ],
+          "chunk_requests": [
+            32
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        111
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        32,
+        128
+      ],
+      "catalog_id": "context-32-1-1-64-128-0-0-bfloat16-bfloat16",
+      "id": "prefill-b32-n111-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 27.400703445223762,
+        "service_us": {
+          "gather": 3.069357268574748,
+          "scan": 14.133166092286608,
+          "topk": 10.198180084362406
+        },
+        "traffic": {
+          "gathered_index_bytes": 468864,
+          "gather_l2_bytes": 1423247.3110047847,
+          "scan_l2_bytes": 75818995.95794296,
+          "scan_hbm_bytes": 287116.6165846028,
+          "logits_workspace_bytes": 54558720,
+          "logits_payload_bytes": 795648,
+          "logits_tile_bytes": 3637248,
+          "topk_l2_bytes": 47586464.34886026,
+          "topk_hbm_bytes": 538404.1667929329,
+          "output_index_bytes": 29097984,
+          "valid_index_bytes": 795648,
+          "peak_logits_workspace_bytes": 54558720
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 32,
+          "query_per_request": 111,
+          "chunk_requests": [
+            32
+          ],
+          "valid_pairs": 198912,
+          "issued_tensor_flops": 14898167808,
+          "chunks": [
+            {
+              "tokens": 3552,
+              "valid_pairs": 198912,
+              "selected_ids": 198912,
+              "select_scores": 0,
+              "tiles": 1776,
+              "splits": 1776,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 12,
+              "max_tiles_per_cta": 12,
+              "gather_ctas": 111,
+              "logits_stride": 3840,
+              "issued_flops": 14898167808,
+              "tma_k_bytes": 58732608
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 32.446998986415565,
+        "composition_us": 5.923998425714672,
+        "service_us": {
+          "gather": 3.490125047392212,
+          "scan": 14.389500400284305,
+          "topk": 8.643375113024376
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 32,
+          "query_per_request": 111,
+          "visible_pairs": 198912,
+          "selected_pairs": 198912,
+          "executed_score_pairs": 198912,
+          "logical_indices_shape": [
+            3552,
+            2048
+          ],
+          "chunk_requests": [
+            32
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        249
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        32,
+        256
+      ],
+      "catalog_id": "context-32-1-1-64-256-0-0-bfloat16-bfloat16",
+      "id": "prefill-b32-n249-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 53.631084822743105,
+        "service_us": {
+          "gather": 3.633117024472461,
+          "scan": 29.058166092286612,
+          "topk": 20.93980170598403
+        },
+        "traffic": {
+          "gathered_index_bytes": 1051776,
+          "gather_l2_bytes": 3192689.913875598,
+          "scan_l2_bytes": 172288233.09863976,
+          "scan_hbm_bytes": 57664820.115677565,
+          "logits_workspace_bytes": 269254656,
+          "logits_payload_bytes": 3984000,
+          "logits_tile_bytes": 8159232,
+          "topk_l2_bytes": 106748014.62041625,
+          "topk_hbm_bytes": 106748014.62041625,
+          "output_index_bytes": 65273856,
+          "valid_index_bytes": 3984000,
+          "peak_logits_workspace_bytes": 269254656
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 32,
+          "query_per_request": 249,
+          "chunk_requests": [
+            32
+          ],
+          "valid_pairs": 996000,
+          "issued_tensor_flops": 33420214272,
+          "chunks": [
+            {
+              "tokens": 7968,
+              "valid_pairs": 996000,
+              "selected_ids": 996000,
+              "select_scores": 0,
+              "tiles": 3984,
+              "splits": 3984,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 27,
+              "max_tiles_per_cta": 27,
+              "gather_ctas": 249,
+              "logits_stride": 8448,
+              "issued_flops": 33420214272,
+              "tma_k_bytes": 134561856
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 59.61866800983747,
+        "composition_us": 12.219334127924718,
+        "service_us": {
+          "gather": 3.6319999198894948,
+          "scan": 27.36683430460592,
+          "topk": 16.40049965741734
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 32,
+          "query_per_request": 249,
+          "visible_pairs": 996000,
+          "selected_pairs": 996000,
+          "executed_score_pairs": 996000,
+          "logical_indices_shape": [
+            7968,
+            2048
+          ],
+          "chunk_requests": [
+            32
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        64,
+        19
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        64,
+        16
+      ],
+      "catalog_id": "context-64-1-1-64-16-0-0-bfloat16-bfloat16",
+      "id": "prefill-b64-n19-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 15.386612853355718,
+        "service_us": {
+          "gather": 3.7024288388688706,
+          "scan": 7.168166092286606,
+          "topk": 4.516017922200241
+        },
+        "traffic": {
+          "gathered_index_bytes": 160512,
+          "gather_l2_bytes": 487237.8181818182,
+          "scan_l2_bytes": 24750331.147588663,
+          "scan_hbm_bytes": 0.0,
+          "logits_workspace_bytes": 7471104,
+          "logits_payload_bytes": 48640,
+          "logits_tile_bytes": 1245184,
+          "topk_l2_bytes": 16290861.668979187,
+          "topk_hbm_bytes": 0.0,
+          "output_index_bytes": 9961472,
+          "valid_index_bytes": 48640,
+          "peak_logits_workspace_bytes": 7471104
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 64,
+          "query_per_request": 19,
+          "chunk_requests": [
+            64
+          ],
+          "valid_pairs": 12160,
+          "issued_tensor_flops": 5100273664,
+          "chunks": [
+            {
+              "tokens": 1216,
+              "valid_pairs": 12160,
+              "selected_ids": 12160,
+              "select_scores": 0,
+              "tiles": 608,
+              "splits": 608,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 5,
+              "max_tiles_per_cta": 5,
+              "gather_ctas": 38,
+              "logits_stride": 1536,
+              "issued_flops": 5100273664,
+              "tma_k_bytes": 18571872
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 19.45066638290882,
+        "composition_us": 3.6589999217540026,
+        "service_us": {
+          "gather": 4.19699982739985,
+          "scan": 7.214666615861158,
+          "topk": 4.380000017893811
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 64,
+          "query_per_request": 19,
+          "visible_pairs": 12160,
+          "selected_pairs": 12160,
+          "executed_score_pairs": 12160,
+          "logical_indices_shape": [
+            1216,
+            2048
+          ],
+          "chunk_requests": [
+            64
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        64,
+        71
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        64,
+        64
+      ],
+      "catalog_id": "context-64-1-1-64-64-0-0-bfloat16-bfloat16",
+      "id": "prefill-b64-n71-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 34.4367316192535,
+        "service_us": {
+          "gather": 3.7124124696315097,
+          "scan": 18.113166092286612,
+          "topk": 12.611153057335379
+        },
+        "traffic": {
+          "gathered_index_bytes": 599808,
+          "gather_l2_bytes": 1820730.794258373,
+          "scan_l2_bytes": 97050949.50796026,
+          "scan_hbm_bytes": 8656763.385189082,
+          "logits_workspace_bytes": 88408064,
+          "logits_payload_bytes": 654336,
+          "logits_tile_bytes": 4653056,
+          "topk_l2_bytes": 60876377.81565907,
+          "topk_hbm_bytes": 16223674.996920206,
+          "output_index_bytes": 37224448,
+          "valid_index_bytes": 654336,
+          "peak_logits_workspace_bytes": 88408064
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 64,
+          "query_per_request": 71,
+          "chunk_requests": [
+            64
+          ],
+          "valid_pairs": 163584,
+          "issued_tensor_flops": 19058917376,
+          "chunks": [
+            {
+              "tokens": 4544,
+              "valid_pairs": 163584,
+              "selected_ids": 163584,
+              "select_scores": 0,
+              "tiles": 2272,
+              "splits": 2272,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 16,
+              "max_tiles_per_cta": 16,
+              "gather_ctas": 142,
+              "logits_stride": 4864,
+              "issued_flops": 19058917376,
+              "tma_k_bytes": 75208320
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 37.75999922072515,
+        "composition_us": 5.445749164209701,
+        "service_us": {
+          "gather": 4.134624890866689,
+          "scan": 17.630875197937712,
+          "topk": 10.548749967711046
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 64,
+          "query_per_request": 71,
+          "visible_pairs": 163584,
+          "selected_pairs": 163584,
+          "executed_score_pairs": 163584,
+          "logical_indices_shape": [
+            4544,
+            2048
+          ],
+          "chunk_requests": [
+            64
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        64,
+        125
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        64,
+        128
+      ],
+      "catalog_id": "context-64-1-1-64-128-0-0-bfloat16-bfloat16",
+      "id": "prefill-b64-n125-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 55.35151798529077,
+        "service_us": {
+          "gather": 4.280712349182288,
+          "scan": 30.053166092286617,
+          "topk": 21.017639543821865
+        },
+        "traffic": {
+          "gathered_index_bytes": 1056000,
+          "gather_l2_bytes": 3205511.961722488,
+          "scan_l2_bytes": 172182710.54717585,
+          "scan_hbm_bytes": 57629501.74924664,
+          "logits_workspace_bytes": 270336000,
+          "logits_payload_bytes": 2016000,
+          "logits_tile_bytes": 8192000,
+          "topk_l2_bytes": 107176721.50644201,
+          "topk_hbm_bytes": 107176721.50644201,
+          "output_index_bytes": 65536000,
+          "valid_index_bytes": 2016000,
+          "peak_logits_workspace_bytes": 270336000
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 64,
+          "query_per_request": 125,
+          "chunk_requests": [
+            64
+          ],
+          "valid_pairs": 504000,
+          "issued_tensor_flops": 33554432000,
+          "chunks": [
+            {
+              "tokens": 8000,
+              "valid_pairs": 504000,
+              "selected_ids": 504000,
+              "select_scores": 0,
+              "tiles": 4000,
+              "splits": 4000,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 28,
+              "max_tiles_per_cta": 28,
+              "gather_ctas": 250,
+              "logits_stride": 8448,
+              "issued_flops": 33554432000,
+              "tma_k_bytes": 134087184
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 59.632000823815666,
+        "composition_us": 11.033000385699175,
+        "service_us": {
+          "gather": 4.348000162281096,
+          "scan": 27.51533268019557,
+          "topk": 16.735667595639825
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 64,
+          "query_per_request": 125,
+          "visible_pairs": 504000,
+          "selected_pairs": 504000,
+          "executed_score_pairs": 504000,
+          "logical_indices_shape": [
+            8000,
+            2048
+          ],
+          "chunk_requests": [
+            64
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        128,
+        15
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        128,
+        16
+      ],
+      "catalog_id": "context-128-1-1-64-16-0-0-bfloat16-bfloat16",
+      "id": "prefill-b128-n15-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 20.378063534575357,
+        "service_us": {
+          "gather": 4.991447087656075,
+          "scan": 9.158166092286608,
+          "topk": 6.228450354632674
+        },
+        "traffic": {
+          "gathered_index_bytes": 253440,
+          "gather_l2_bytes": 769322.8708133971,
+          "scan_l2_bytes": 39953071.010893226,
+          "scan_hbm_bytes": 0.0,
+          "logits_workspace_bytes": 17694720,
+          "logits_payload_bytes": 61440,
+          "logits_tile_bytes": 1966080,
+          "topk_l2_bytes": 25722413.161546085,
+          "topk_hbm_bytes": 0.0,
+          "output_index_bytes": 15728640,
+          "valid_index_bytes": 61440,
+          "peak_logits_workspace_bytes": 17694720
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 128,
+          "query_per_request": 15,
+          "chunk_requests": [
+            128
+          ],
+          "valid_pairs": 15360,
+          "issued_tensor_flops": 8053063680,
+          "chunks": [
+            {
+              "tokens": 1920,
+              "valid_pairs": 15360,
+              "selected_ids": 15360,
+              "select_scores": 0,
+              "tiles": 960,
+              "splits": 960,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 7,
+              "max_tiles_per_cta": 7,
+              "gather_ctas": 60,
+              "logits_stride": 2304,
+              "issued_flops": 8053063680,
+              "tma_k_bytes": 30436032
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 24.551999755203724,
+        "composition_us": 3.758999868296087,
+        "service_us": {
+          "gather": 5.604999954812229,
+          "scan": 9.556000120937824,
+          "topk": 5.631999811157584
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 128,
+          "query_per_request": 15,
+          "visible_pairs": 15360,
+          "selected_pairs": 15360,
+          "executed_score_pairs": 15360,
+          "logical_indices_shape": [
+            1920,
+            2048
+          ],
+          "chunk_requests": [
+            128
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        128,
+        39
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        128,
+        32
+      ],
+      "catalog_id": "context-128-1-1-64-32-0-0-bfloat16-bfloat16",
+      "id": "prefill-b128-n39-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 37.850222322509566,
+        "service_us": {
+          "gather": 5.041173443157843,
+          "scan": 19.10816609228661,
+          "topk": 13.700882787065112
+        },
+        "traffic": {
+          "gathered_index_bytes": 658944,
+          "gather_l2_bytes": 2000239.4641148325,
+          "scan_l2_bytes": 106546191.41834134,
+          "scan_hbm_bytes": 14595629.704149386,
+          "logits_workspace_bytes": 107347968,
+          "logits_payload_bytes": 399360,
+          "logits_tile_bytes": 5111808,
+          "topk_l2_bytes": 66878274.22001982,
+          "topk_hbm_bytes": 27372511.049340125,
+          "output_index_bytes": 40894464,
+          "valid_index_bytes": 399360,
+          "peak_logits_workspace_bytes": 107347968
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 128,
+          "query_per_request": 39,
+          "chunk_requests": [
+            128
+          ],
+          "valid_pairs": 99840,
+          "issued_tensor_flops": 20937965568,
+          "chunks": [
+            {
+              "tokens": 4992,
+              "valid_pairs": 99840,
+              "selected_ids": 99840,
+              "select_scores": 0,
+              "tiles": 2496,
+              "splits": 2496,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 17,
+              "max_tiles_per_cta": 17,
+              "gather_ctas": 156,
+              "logits_stride": 5376,
+              "issued_flops": 20937965568,
+              "tma_k_bytes": 82530096
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 43.40000031515956,
+        "composition_us": 7.344500510953367,
+        "service_us": {
+          "gather": 5.7570000644773245,
+          "scan": 18.87000002898276,
+          "topk": 11.42849971074611
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 128,
+          "query_per_request": 39,
+          "visible_pairs": 99840,
+          "selected_pairs": 99840,
+          "executed_score_pairs": 99840,
+          "logical_indices_shape": [
+            4992,
+            2048
+          ],
+          "chunk_requests": [
+            128
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        128,
+        63
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "catalog_shape": [
+        128,
+        64
+      ],
+      "catalog_id": "context-128-1-1-64-64-0-0-bfloat16-bfloat16",
+      "id": "prefill-b128-n63-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 56.8023843103861,
+        "service_us": {
+          "gather": 5.575902998601942,
+          "scan": 30.053166092286617,
+          "topk": 21.173315219497546
+        },
+        "traffic": {
+          "gathered_index_bytes": 1064448,
+          "gather_l2_bytes": 3231156.0574162677,
+          "scan_l2_bytes": 173155074.01495415,
+          "scan_hbm_bytes": 57954951.511241645,
+          "logits_workspace_bytes": 272498688,
+          "logits_payload_bytes": 1032192,
+          "logits_tile_bytes": 8257536,
+          "topk_l2_bytes": 108034135.27849355,
+          "topk_hbm_bytes": 108034135.27849355,
+          "output_index_bytes": 66060288,
+          "valid_index_bytes": 1032192,
+          "peak_logits_workspace_bytes": 272498688
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 128,
+          "query_per_request": 63,
+          "chunk_requests": [
+            128
+          ],
+          "valid_pairs": 258048,
+          "issued_tensor_flops": 33822867456,
+          "chunks": [
+            {
+              "tokens": 8064,
+              "valid_pairs": 258048,
+              "selected_ids": 258048,
+              "select_scores": 0,
+              "tiles": 4032,
+              "splits": 4032,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 28,
+              "max_tiles_per_cta": 28,
+              "gather_ctas": 252,
+              "logits_stride": 8448,
+              "issued_flops": 33822867456,
+              "tma_k_bytes": 134644224
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 61.97942926415375,
+        "composition_us": 10.783143208495204,
+        "service_us": {
+          "gather": 6.1157140880823135,
+          "scan": 27.943714654871396,
+          "topk": 17.136857312704837
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 128,
+          "query_per_request": 63,
+          "visible_pairs": 258048,
+          "selected_pairs": 258048,
+          "executed_score_pairs": 258048,
+          "logical_indices_shape": [
+            8064,
+            2048
+          ],
+          "chunk_requests": [
+            128
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        1067
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "source": "dense-route control",
+      "id": "prefill-b1-n1067-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "dense_mha",
+          "indexer": "skipped",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 0.0,
+        "service_us": {
+          "gather": 0.0,
+          "scan": 0.0,
+          "topk": 0.0
+        },
+        "traffic": {
+          "peak_logits_workspace_bytes": 0
+        },
+        "limits": [],
+        "geometry": {
+          "batch": 1,
+          "query_per_request": 1067,
+          "chunk_requests": [],
+          "valid_pairs": 0,
+          "issued_tensor_flops": 0,
+          "chunks": []
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "dense_mha",
+          "indexer": "skipped",
+          "graph_mode": "eager"
+        },
+        "latency_us": 0,
+        "composition_us": 0,
+        "service_us": {
+          "gather": 0,
+          "scan": 0,
+          "topk": 0
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 1,
+          "query_per_request": 1067,
+          "visible_pairs": 569778,
+          "selected_pairs": 569778,
+          "executed_score_pairs": 0,
+          "logical_indices_shape": [
+            1067,
+            2048
+          ],
+          "chunk_requests": []
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        1371
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "source": "dense-route control",
+      "id": "prefill-b2-n1371-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "dense_mha",
+          "indexer": "skipped",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 0.0,
+        "service_us": {
+          "gather": 0.0,
+          "scan": 0.0,
+          "topk": 0.0
+        },
+        "traffic": {
+          "peak_logits_workspace_bytes": 0
+        },
+        "limits": [],
+        "geometry": {
+          "batch": 2,
+          "query_per_request": 1371,
+          "chunk_requests": [],
+          "valid_pairs": 0,
+          "issued_tensor_flops": 0,
+          "chunks": []
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "dense_mha",
+          "indexer": "skipped",
+          "graph_mode": "eager"
+        },
+        "latency_us": 0,
+        "composition_us": 0,
+        "service_us": {
+          "gather": 0,
+          "scan": 0,
+          "topk": 0
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 2,
+          "query_per_request": 1371,
+          "visible_pairs": 1881012,
+          "selected_pairs": 1881012,
+          "executed_score_pairs": 0,
+          "logical_indices_shape": [
+            2742,
+            2048
+          ],
+          "chunk_requests": []
+        }
+      }
+    },
+    {
+      "shape": [
+        3,
+        1699
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "source": "dense-route control",
+      "id": "prefill-b3-n1699-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "dense_mha",
+          "indexer": "skipped",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 0.0,
+        "service_us": {
+          "gather": 0.0,
+          "scan": 0.0,
+          "topk": 0.0
+        },
+        "traffic": {
+          "peak_logits_workspace_bytes": 0
+        },
+        "limits": [],
+        "geometry": {
+          "batch": 3,
+          "query_per_request": 1699,
+          "chunk_requests": [],
+          "valid_pairs": 0,
+          "issued_tensor_flops": 0,
+          "chunks": []
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "dense_mha",
+          "indexer": "skipped",
+          "graph_mode": "eager"
+        },
+        "latency_us": 0,
+        "composition_us": 0,
+        "service_us": {
+          "gather": 0,
+          "scan": 0,
+          "topk": 0
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 3,
+          "query_per_request": 1699,
+          "visible_pairs": 4332450,
+          "selected_pairs": 4332450,
+          "executed_score_pairs": 0,
+          "logical_indices_shape": [
+            5097,
+            2048
+          ],
+          "chunk_requests": []
+        }
+      }
+    },
+    {
+      "shape": [
+        4,
+        1963
+      ],
+      "budget": 512,
+      "cohort": "validation",
+      "source": "dense-route control",
+      "id": "prefill-b4-n1963-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "dense_mha",
+          "indexer": "skipped",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 0.0,
+        "service_us": {
+          "gather": 0.0,
+          "scan": 0.0,
+          "topk": 0.0
+        },
+        "traffic": {
+          "peak_logits_workspace_bytes": 0
+        },
+        "limits": [],
+        "geometry": {
+          "batch": 4,
+          "query_per_request": 1963,
+          "chunk_requests": [],
+          "valid_pairs": 0,
+          "issued_tensor_flops": 0,
+          "chunks": []
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "dense_mha",
+          "indexer": "skipped",
+          "graph_mode": "eager"
+        },
+        "latency_us": 0,
+        "composition_us": 0,
+        "service_us": {
+          "gather": 0,
+          "scan": 0,
+          "topk": 0
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 4,
+          "query_per_request": 1963,
+          "visible_pairs": 7710664,
+          "selected_pairs": 7710664,
+          "executed_score_pairs": 0,
+          "logical_indices_shape": [
+            7852,
+            2048
+          ],
+          "chunk_requests": []
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        899
+      ],
+      "budget": 512,
+      "cohort": "workspace",
+      "source": "paired same prompt",
+      "id": "prefill-b2-n899-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 23.781207481649293,
+        "service_us": {
+          "gather": 2.4513477914867674,
+          "scan": 15.398166092286608,
+          "topk": 5.931693597875917
+        },
+        "traffic": {
+          "gathered_index_bytes": 237336,
+          "gather_l2_bytes": 720438.8133971292,
+          "scan_l2_bytes": 73033205.54252028,
+          "scan_hbm_bytes": 0.0,
+          "logits_workspace_bytes": 16570368,
+          "logits_payload_bytes": 3236400,
+          "logits_tile_bytes": 4231168,
+          "topk_l2_bytes": 24087968.15857284,
+          "topk_hbm_bytes": 0.0,
+          "output_index_bytes": 14729216,
+          "valid_index_bytes": 3236400,
+          "peak_logits_workspace_bytes": 16570368
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 2,
+          "query_per_request": 899,
+          "chunk_requests": [
+            2
+          ],
+          "valid_pairs": 809100,
+          "issued_tensor_flops": 17330864128,
+          "chunks": [
+            {
+              "tokens": 1798,
+              "valid_pairs": 809100,
+              "selected_ids": 809100,
+              "select_scores": 0,
+              "tiles": 899,
+              "splits": 2066,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 19,
+              "max_tiles_per_cta": 7,
+              "gather_ctas": 57,
+              "logits_stride": 2304,
+              "issued_flops": 17330864128,
+              "tma_k_bytes": 68735304
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 28.743625392962713,
+        "composition_us": 5.183610162930563,
+        "service_us": {
+          "gather": 2.8693593267234974,
+          "scan": 15.06835916734417,
+          "topk": 5.622296735964483
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 2,
+          "query_per_request": 899,
+          "visible_pairs": 809100,
+          "selected_pairs": 809100,
+          "executed_score_pairs": 809100,
+          "logical_indices_shape": [
+            1798,
+            2048
+          ],
+          "chunk_requests": [
+            2
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        899
+      ],
+      "budget": 4,
+      "cohort": "workspace",
+      "source": "paired same prompt",
+      "id": "prefill-b2-n899-mib4",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 30.89732916109534,
+        "service_us": {
+          "gather": 4.8211232942838045,
+          "scan": 18.586332184573216,
+          "topk": 7.48987368223832
+        },
+        "traffic": {
+          "gathered_index_bytes": 237336,
+          "gather_l2_bytes": 720438.8133971292,
+          "scan_l2_bytes": 72123115.26127085,
+          "scan_hbm_bytes": 0.0,
+          "logits_workspace_bytes": 9205760,
+          "logits_payload_bytes": 3236400,
+          "logits_tile_bytes": 4227072,
+          "topk_l2_bytes": 24087968.15857284,
+          "topk_hbm_bytes": 0.0,
+          "output_index_bytes": 14729216,
+          "valid_index_bytes": 3236400,
+          "peak_logits_workspace_bytes": 4602880
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          },
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 2,
+          "query_per_request": 899,
+          "chunk_requests": [
+            1,
+            1
+          ],
+          "valid_pairs": 809100,
+          "issued_tensor_flops": 17314086912,
+          "chunks": [
+            {
+              "tokens": 899,
+              "valid_pairs": 404550,
+              "selected_ids": 404550,
+              "select_scores": 0,
+              "tiles": 450,
+              "splits": 1032,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 10,
+              "max_tiles_per_cta": 4,
+              "gather_ctas": 29,
+              "logits_stride": 1280,
+              "issued_flops": 8657043456,
+              "tma_k_bytes": 33784344
+            },
+            {
+              "tokens": 899,
+              "valid_pairs": 404550,
+              "selected_ids": 404550,
+              "select_scores": 0,
+              "tiles": 450,
+              "splits": 1032,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 10,
+              "max_tiles_per_cta": 4,
+              "gather_ctas": 29,
+              "logits_stride": 1280,
+              "issued_flops": 8657043456,
+              "tma_k_bytes": 33784344
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 41.01249897212256,
+        "composition_us": 8.696624745425652,
+        "service_us": {
+          "gather": 5.900999791265349,
+          "scan": 18.82018692413112,
+          "topk": 7.594687511300435
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 2,
+          "query_per_request": 899,
+          "visible_pairs": 809100,
+          "selected_pairs": 809100,
+          "executed_score_pairs": 809100,
+          "logical_indices_shape": [
+            1798,
+            2048
+          ],
+          "chunk_requests": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        3,
+        667
+      ],
+      "budget": 512,
+      "cohort": "workspace",
+      "source": "paired same prompt",
+      "id": "prefill-b3-n667-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 22.2214924652809,
+        "service_us": {
+          "gather": 2.477848991334593,
+          "scan": 13.318166092286607,
+          "topk": 6.4254773816597
+        },
+        "traffic": {
+          "gathered_index_bytes": 264132,
+          "gather_l2_bytes": 801778.6794258372,
+          "scan_l2_bytes": 68156934.25845475,
+          "scan_hbm_bytes": 0.0,
+          "logits_workspace_bytes": 18441216,
+          "logits_payload_bytes": 2673336,
+          "logits_tile_bytes": 3803136,
+          "topk_l2_bytes": 26807577.46679881,
+          "topk_hbm_bytes": 0.0,
+          "output_index_bytes": 16392192,
+          "valid_index_bytes": 2673336,
+          "peak_logits_workspace_bytes": 18441216
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 3,
+          "query_per_request": 667,
+          "chunk_requests": [
+            3
+          ],
+          "valid_pairs": 668334,
+          "issued_tensor_flops": 15577645056,
+          "chunks": [
+            {
+              "tokens": 2001,
+              "valid_pairs": 668334,
+              "selected_ids": 668334,
+              "select_scores": 0,
+              "tiles": 1001,
+              "splits": 1857,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 15,
+              "max_tiles_per_cta": 7,
+              "gather_ctas": 63,
+              "logits_stride": 2304,
+              "issued_flops": 15577645056,
+              "tma_k_bytes": 61719372
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 27.6626248487446,
+        "composition_us": 4.980031034392596,
+        "service_us": {
+          "gather": 2.8325547127678874,
+          "scan": 13.863179703548667,
+          "topk": 5.986859398035449
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 3,
+          "query_per_request": 667,
+          "visible_pairs": 668334,
+          "selected_pairs": 668334,
+          "executed_score_pairs": 668334,
+          "logical_indices_shape": [
+            2001,
+            2048
+          ],
+          "chunk_requests": [
+            3
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        3,
+        667
+      ],
+      "budget": 4,
+      "cohort": "workspace",
+      "source": "paired same prompt",
+      "id": "prefill-b3-n667-mib4",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 37.04604496290052,
+        "service_us": {
+          "gather": 7.289709135656197,
+          "scan": 20.214498276859818,
+          "topk": 9.541837550384502
+        },
+        "traffic": {
+          "gathered_index_bytes": 264132,
+          "gather_l2_bytes": 801778.6794258374,
+          "scan_l2_bytes": 66440467.93598893,
+          "scan_hbm_bytes": 0.0,
+          "logits_workspace_bytes": 8196096,
+          "logits_payload_bytes": 2673336,
+          "logits_tile_bytes": 3796992,
+          "topk_l2_bytes": 26807577.466798812,
+          "topk_hbm_bytes": 0.0,
+          "output_index_bytes": 16392192,
+          "valid_index_bytes": 2673336,
+          "peak_logits_workspace_bytes": 2732032
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          },
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          },
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 3,
+          "query_per_request": 667,
+          "chunk_requests": [
+            1,
+            1,
+            1
+          ],
+          "valid_pairs": 668334,
+          "issued_tensor_flops": 15552479232,
+          "chunks": [
+            {
+              "tokens": 667,
+              "valid_pairs": 222778,
+              "selected_ids": 222778,
+              "select_scores": 0,
+              "tiles": 334,
+              "splits": 618,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 6,
+              "max_tiles_per_cta": 3,
+              "gather_ctas": 21,
+              "logits_stride": 1024,
+              "issued_flops": 5184159744,
+              "tma_k_bytes": 19843560
+            },
+            {
+              "tokens": 667,
+              "valid_pairs": 222778,
+              "selected_ids": 222778,
+              "select_scores": 0,
+              "tiles": 334,
+              "splits": 618,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 6,
+              "max_tiles_per_cta": 3,
+              "gather_ctas": 21,
+              "logits_stride": 1024,
+              "issued_flops": 5184159744,
+              "tma_k_bytes": 19843560
+            },
+            {
+              "tokens": 667,
+              "valid_pairs": 222778,
+              "selected_ids": 222778,
+              "select_scores": 0,
+              "tiles": 334,
+              "splits": 618,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 6,
+              "max_tiles_per_cta": 3,
+              "gather_ctas": 21,
+              "logits_stride": 1024,
+              "issued_flops": 5184159744,
+              "tma_k_bytes": 19843560
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 50.53387537918752,
+        "composition_us": 10.158985589441727,
+        "service_us": {
+          "gather": 8.694984078829293,
+          "scan": 21.806718397783698,
+          "topk": 9.873187313132803
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 3,
+          "query_per_request": 667,
+          "visible_pairs": 668334,
+          "selected_pairs": 668334,
+          "executed_score_pairs": 668334,
+          "logical_indices_shape": [
+            2001,
+            2048
+          ],
+          "chunk_requests": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        5,
+        503
+      ],
+      "budget": 512,
+      "cohort": "workspace",
+      "source": "paired same prompt",
+      "id": "prefill-b5-n503-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 23.945434552698178,
+        "service_us": {
+          "gather": 2.5215208084815983,
+          "scan": 13.748166092286608,
+          "topk": 7.675747651929971
+        },
+        "traffic": {
+          "gathered_index_bytes": 331980,
+          "gather_l2_bytes": 1007732.8229665072,
+          "scan_l2_bytes": 72953147.13250716,
+          "scan_hbm_bytes": 0.0,
+          "logits_workspace_bytes": 28328960,
+          "logits_payload_bytes": 2535120,
+          "logits_tile_bytes": 3850240,
+          "topk_l2_bytes": 33693681.82358771,
+          "topk_hbm_bytes": 0.0,
+          "output_index_bytes": 20602880,
+          "valid_index_bytes": 2535120,
+          "peak_logits_workspace_bytes": 28328960
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 5,
+          "query_per_request": 503,
+          "chunk_requests": [
+            5
+          ],
+          "valid_pairs": 633780,
+          "issued_tensor_flops": 15770583040,
+          "chunks": [
+            {
+              "tokens": 2515,
+              "valid_pairs": 633780,
+              "selected_ids": 633780,
+              "select_scores": 0,
+              "tiles": 1258,
+              "splits": 1880,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 14,
+              "max_tiles_per_cta": 9,
+              "gather_ctas": 79,
+              "logits_stride": 2816,
+              "issued_flops": 15770583040,
+              "tma_k_bytes": 63381648
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 28.401500273806352,
+        "composition_us": 4.195864572769398,
+        "service_us": {
+          "gather": 2.940812541358658,
+          "scan": 14.462151335465023,
+          "topk": 6.802671824213272
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 5,
+          "query_per_request": 503,
+          "visible_pairs": 633780,
+          "selected_pairs": 633780,
+          "executed_score_pairs": 633780,
+          "logical_indices_shape": [
+            2515,
+            2048
+          ],
+          "chunk_requests": [
+            5
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        5,
+        503
+      ],
+      "budget": 4,
+      "cohort": "workspace",
+      "source": "paired same prompt",
+      "id": "prefill-b5-n503-mib4",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 36.82797269054334,
+        "service_us": {
+          "gather": 6.906366593028746,
+          "scan": 19.12949827685982,
+          "topk": 10.792107820654774
+        },
+        "traffic": {
+          "gathered_index_bytes": 331980,
+          "gather_l2_bytes": 1007732.822966507,
+          "scan_l2_bytes": 72797599.21311888,
+          "scan_hbm_bytes": 0.0,
+          "logits_workspace_bytes": 11846656,
+          "logits_payload_bytes": 2535120,
+          "logits_tile_bytes": 3850240,
+          "topk_l2_bytes": 33693681.82358771,
+          "topk_hbm_bytes": 0.0,
+          "output_index_bytes": 20602880,
+          "valid_index_bytes": 2535120,
+          "peak_logits_workspace_bytes": 5150720
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          },
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          },
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 5,
+          "query_per_request": 503,
+          "chunk_requests": [
+            2,
+            2,
+            1
+          ],
+          "valid_pairs": 633780,
+          "issued_tensor_flops": 15770583040,
+          "chunks": [
+            {
+              "tokens": 1006,
+              "valid_pairs": 253512,
+              "selected_ids": 253512,
+              "select_scores": 0,
+              "tiles": 503,
+              "splits": 752,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 6,
+              "max_tiles_per_cta": 4,
+              "gather_ctas": 32,
+              "logits_stride": 1280,
+              "issued_flops": 6308233216,
+              "tma_k_bytes": 25312584
+            },
+            {
+              "tokens": 1006,
+              "valid_pairs": 253512,
+              "selected_ids": 253512,
+              "select_scores": 0,
+              "tiles": 503,
+              "splits": 752,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 6,
+              "max_tiles_per_cta": 4,
+              "gather_ctas": 32,
+              "logits_stride": 1280,
+              "issued_flops": 6308233216,
+              "tma_k_bytes": 25312584
+            },
+            {
+              "tokens": 503,
+              "valid_pairs": 126756,
+              "selected_ids": 126756,
+              "select_scores": 0,
+              "tiles": 252,
+              "splits": 376,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 3,
+              "max_tiles_per_cta": 2,
+              "gather_ctas": 32,
+              "logits_stride": 768,
+              "issued_flops": 3154116608,
+              "tma_k_bytes": 12558480
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 54.11516768799629,
+        "composition_us": 12.764542403601808,
+        "service_us": {
+          "gather": 8.350979257860066,
+          "scan": 22.216187651793007,
+          "topk": 10.783458374741409
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 5,
+          "query_per_request": 503,
+          "visible_pairs": 633780,
+          "selected_pairs": 633780,
+          "executed_score_pairs": 633780,
+          "logical_indices_shape": [
+            2515,
+            2048
+          ],
+          "chunk_requests": [
+            2,
+            2,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        7,
+        509
+      ],
+      "budget": 512,
+      "cohort": "workspace",
+      "source": "paired same prompt",
+      "id": "prefill-b7-n509-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 31.556096414014995,
+        "service_us": {
+          "gather": 2.5629934806092205,
+          "scan": 18.768166092286613,
+          "topk": 10.224936841119163
+        },
+        "traffic": {
+          "gathered_index_bytes": 470316,
+          "gather_l2_bytes": 1427654.889952153,
+          "scan_l2_bytes": 103818588.56514871,
+          "scan_hbm_bytes": 437408.68360915966,
+          "logits_workspace_bytes": 54727680,
+          "logits_payload_bytes": 3634260,
+          "logits_tile_bytes": 5476352,
+          "topk_l2_bytes": 47733832.34093161,
+          "topk_hbm_bytes": 600873.7880984675,
+          "output_index_bytes": 29188096,
+          "valid_index_bytes": 3634260,
+          "peak_logits_workspace_bytes": 54727680
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 7,
+          "query_per_request": 509,
+          "chunk_requests": [
+            7
+          ],
+          "valid_pairs": 908565,
+          "issued_tensor_flops": 22431137792,
+          "chunks": [
+            {
+              "tokens": 3563,
+              "valid_pairs": 908565,
+              "selected_ids": 908565,
+              "select_scores": 0,
+              "tiles": 1782,
+              "splits": 2674,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 20,
+              "max_tiles_per_cta": 13,
+              "gather_ctas": 112,
+              "logits_stride": 3840,
+              "issued_flops": 22431137792,
+              "tma_k_bytes": 90342912
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 35.80850067858895,
+        "composition_us": 5.1541150857398605,
+        "service_us": {
+          "gather": 2.9843541345447497,
+          "scan": 18.800484747771407,
+          "topk": 8.869546710532934
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 7,
+          "query_per_request": 509,
+          "visible_pairs": 908565,
+          "selected_pairs": 908565,
+          "executed_score_pairs": 908565,
+          "logical_indices_shape": [
+            3563,
+            2048
+          ],
+          "chunk_requests": [
+            7
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        7,
+        509
+      ],
+      "budget": 4,
+      "cohort": "workspace",
+      "source": "paired same prompt",
+      "id": "prefill-b7-n509-mib4",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 50.62352066735713,
+        "service_us": {
+          "gather": 9.381379204004329,
+          "scan": 26.342664369146426,
+          "topk": 14.899477094206372
+        },
+        "traffic": {
+          "gathered_index_bytes": 470316,
+          "gather_l2_bytes": 1427654.8899521532,
+          "scan_l2_bytes": 103623380.89430034,
+          "scan_hbm_bytes": 0.0,
+          "logits_workspace_bytes": 17200128,
+          "logits_payload_bytes": 3634260,
+          "logits_tile_bytes": 5470208,
+          "topk_l2_bytes": 47733832.34093162,
+          "topk_hbm_bytes": 0.0,
+          "output_index_bytes": 29188096,
+          "valid_index_bytes": 3634260,
+          "peak_logits_workspace_bytes": 5212160
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          },
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          },
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          },
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 7,
+          "query_per_request": 509,
+          "chunk_requests": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "valid_pairs": 908565,
+          "issued_tensor_flops": 22405971968,
+          "chunks": [
+            {
+              "tokens": 1018,
+              "valid_pairs": 259590,
+              "selected_ids": 259590,
+              "select_scores": 0,
+              "tiles": 509,
+              "splits": 763,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 6,
+              "max_tiles_per_cta": 4,
+              "gather_ctas": 32,
+              "logits_stride": 1280,
+              "issued_flops": 6400507904,
+              "tma_k_bytes": 25749768
+            },
+            {
+              "tokens": 1018,
+              "valid_pairs": 259590,
+              "selected_ids": 259590,
+              "select_scores": 0,
+              "tiles": 509,
+              "splits": 763,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 6,
+              "max_tiles_per_cta": 4,
+              "gather_ctas": 32,
+              "logits_stride": 1280,
+              "issued_flops": 6400507904,
+              "tma_k_bytes": 25749768
+            },
+            {
+              "tokens": 1018,
+              "valid_pairs": 259590,
+              "selected_ids": 259590,
+              "select_scores": 0,
+              "tiles": 509,
+              "splits": 763,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 6,
+              "max_tiles_per_cta": 4,
+              "gather_ctas": 32,
+              "logits_stride": 1280,
+              "issued_flops": 6400507904,
+              "tma_k_bytes": 25749768
+            },
+            {
+              "tokens": 509,
+              "valid_pairs": 129795,
+              "selected_ids": 129795,
+              "select_scores": 0,
+              "tiles": 255,
+              "splits": 382,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 3,
+              "max_tiles_per_cta": 2,
+              "gather_ctas": 32,
+              "logits_stride": 768,
+              "issued_flops": 3204448256,
+              "tma_k_bytes": 12858252
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 74.16183476743754,
+        "composition_us": 17.39977172231496,
+        "service_us": {
+          "gather": 11.125000141570734,
+          "scan": 30.796062829419192,
+          "topk": 14.841000074132655
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 7,
+          "query_per_request": 509,
+          "visible_pairs": 908565,
+          "selected_pairs": 908565,
+          "executed_score_pairs": 908565,
+          "logical_indices_shape": [
+            3563,
+            2048
+          ],
+          "chunk_requests": [
+            2,
+            2,
+            2,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        6,
+        739
+      ],
+      "budget": 512,
+      "cohort": "workspace",
+      "source": "paired same prompt",
+      "id": "prefill-b6-n739-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 41.367819659962706,
+        "service_us": {
+          "gather": 2.5460680779082816,
+          "scan": 26.478166092286614,
+          "topk": 12.343585489767811
+        },
+        "traffic": {
+          "gathered_index_bytes": 585288,
+          "gather_l2_bytes": 1776655.0047846888,
+          "scan_l2_bytes": 159819668.6220792,
+          "scan_hbm_bytes": 13392555.139427513,
+          "logits_workspace_bytes": 86267904,
+          "logits_payload_bytes": 6562320,
+          "logits_tile_bytes": 8927232,
+          "topk_l2_bytes": 59402697.89494549,
+          "topk_hbm_bytes": 14872502.91077163,
+          "output_index_bytes": 36323328,
+          "valid_index_bytes": 6562320,
+          "peak_logits_workspace_bytes": 86267904
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 6,
+          "query_per_request": 739,
+          "chunk_requests": [
+            6
+          ],
+          "valid_pairs": 1640580,
+          "issued_tensor_flops": 36565942272,
+          "chunks": [
+            {
+              "tokens": 4434,
+              "valid_pairs": 1640580,
+              "selected_ids": 1640580,
+              "select_scores": 0,
+              "tiles": 2217,
+              "splits": 4359,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 33,
+              "max_tiles_per_cta": 15,
+              "gather_ctas": 139,
+              "logits_stride": 4864,
+              "issued_flops": 36565942272,
+              "tma_k_bytes": 146904648
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 48.02562585246051,
+        "composition_us": 7.5377900056992075,
+        "service_us": {
+          "gather": 2.9727499877481023,
+          "scan": 26.681468763854355,
+          "topk": 10.833617095158843
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 6,
+          "query_per_request": 739,
+          "visible_pairs": 1640580,
+          "selected_pairs": 1640580,
+          "executed_score_pairs": 1640580,
+          "logical_indices_shape": [
+            4434,
+            2048
+          ],
+          "chunk_requests": [
+            6
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        6,
+        739
+      ],
+      "budget": 4,
+      "cohort": "workspace",
+      "source": "paired same prompt",
+      "id": "prefill-b6-n739-mib4",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 74.99519049621718,
+        "service_us": {
+          "gather": 14.431708030917715,
+          "scan": 40.42899655371964,
+          "topk": 20.134485911579816
+        },
+        "traffic": {
+          "gathered_index_bytes": 585288,
+          "gather_l2_bytes": 1776655.004784689,
+          "scan_l2_bytes": 158022628.47737026,
+          "scan_hbm_bytes": 0.0,
+          "logits_workspace_bytes": 18161664,
+          "logits_payload_bytes": 6562320,
+          "logits_tile_bytes": 8921088,
+          "topk_l2_bytes": 59402697.89494549,
+          "topk_hbm_bytes": 0.0,
+          "output_index_bytes": 36323328,
+          "valid_index_bytes": 6562320,
+          "peak_logits_workspace_bytes": 3026944
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          },
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          },
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          },
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          },
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          },
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 6,
+          "query_per_request": 739,
+          "chunk_requests": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "valid_pairs": 1640580,
+          "issued_tensor_flops": 36540776448,
+          "chunks": [
+            {
+              "tokens": 739,
+              "valid_pairs": 273430,
+              "selected_ids": 273430,
+              "select_scores": 0,
+              "tiles": 370,
+              "splits": 726,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 6,
+              "max_tiles_per_cta": 3,
+              "gather_ctas": 24,
+              "logits_stride": 1024,
+              "issued_flops": 6090129408,
+              "tma_k_bytes": 24096600
+            },
+            {
+              "tokens": 739,
+              "valid_pairs": 273430,
+              "selected_ids": 273430,
+              "select_scores": 0,
+              "tiles": 370,
+              "splits": 726,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 6,
+              "max_tiles_per_cta": 3,
+              "gather_ctas": 24,
+              "logits_stride": 1024,
+              "issued_flops": 6090129408,
+              "tma_k_bytes": 24096600
+            },
+            {
+              "tokens": 739,
+              "valid_pairs": 273430,
+              "selected_ids": 273430,
+              "select_scores": 0,
+              "tiles": 370,
+              "splits": 726,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 6,
+              "max_tiles_per_cta": 3,
+              "gather_ctas": 24,
+              "logits_stride": 1024,
+              "issued_flops": 6090129408,
+              "tma_k_bytes": 24096600
+            },
+            {
+              "tokens": 739,
+              "valid_pairs": 273430,
+              "selected_ids": 273430,
+              "select_scores": 0,
+              "tiles": 370,
+              "splits": 726,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 6,
+              "max_tiles_per_cta": 3,
+              "gather_ctas": 24,
+              "logits_stride": 1024,
+              "issued_flops": 6090129408,
+              "tma_k_bytes": 24096600
+            },
+            {
+              "tokens": 739,
+              "valid_pairs": 273430,
+              "selected_ids": 273430,
+              "select_scores": 0,
+              "tiles": 370,
+              "splits": 726,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 6,
+              "max_tiles_per_cta": 3,
+              "gather_ctas": 24,
+              "logits_stride": 1024,
+              "issued_flops": 6090129408,
+              "tma_k_bytes": 24096600
+            },
+            {
+              "tokens": 739,
+              "valid_pairs": 273430,
+              "selected_ids": 273430,
+              "select_scores": 0,
+              "tiles": 370,
+              "splits": 726,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 6,
+              "max_tiles_per_cta": 3,
+              "gather_ctas": 24,
+              "logits_stride": 1024,
+              "issued_flops": 6090129408,
+              "tma_k_bytes": 24096600
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 107.92574954393785,
+        "composition_us": 22.147220177430427,
+        "service_us": {
+          "gather": 17.491218142822618,
+          "scan": 47.59593647395377,
+          "topk": 20.69137474973104
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 6,
+          "query_per_request": 739,
+          "visible_pairs": 1640580,
+          "selected_pairs": 1640580,
+          "executed_score_pairs": 1640580,
+          "logical_indices_shape": [
+            4434,
+            2048
+          ],
+          "chunk_requests": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        9,
+        421
+      ],
+      "budget": 512,
+      "cohort": "workspace",
+      "source": "paired same prompt",
+      "id": "prefill-b9-n421-mib512",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 31.626942290793345,
+        "service_us": {
+          "gather": 2.6041096276578424,
+          "scan": 18.24816609228661,
+          "topk": 10.774666570848893
+        },
+        "traffic": {
+          "gathered_index_bytes": 500148,
+          "gather_l2_bytes": 1518210.6028708133,
+          "scan_l2_bytes": 103708956.3667279,
+          "scan_hbm_bytes": 2360680.9530306244,
+          "logits_workspace_bytes": 62078976,
+          "logits_payload_bytes": 3197916,
+          "logits_tile_bytes": 5419008,
+          "topk_l2_bytes": 50761574.7234886,
+          "topk_hbm_bytes": 3452238.5181265813,
+          "output_index_bytes": 31039488,
+          "valid_index_bytes": 3197916,
+          "peak_logits_workspace_bytes": 62078976
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 9,
+          "query_per_request": 421,
+          "chunk_requests": [
+            9
+          ],
+          "valid_pairs": 799479,
+          "issued_tensor_flops": 22196256768,
+          "chunks": [
+            {
+              "tokens": 3789,
+              "valid_pairs": 799479,
+              "selected_ids": 799479,
+              "select_scores": 0,
+              "tiles": 1895,
+              "splits": 2646,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 19,
+              "max_tiles_per_cta": 13,
+              "gather_ctas": 119,
+              "logits_stride": 4096,
+              "issued_flops": 22196256768,
+              "tma_k_bytes": 88416636
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 36.02031267837447,
+        "composition_us": 5.188781413153265,
+        "service_us": {
+          "gather": 3.020679652081526,
+          "scan": 18.57086748805159,
+          "topk": 9.239984125088085
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 9,
+          "query_per_request": 421,
+          "visible_pairs": 799479,
+          "selected_pairs": 799479,
+          "executed_score_pairs": 799479,
+          "logical_indices_shape": [
+            3789,
+            2048
+          ],
+          "chunk_requests": [
+            9
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        9,
+        421
+      ],
+      "budget": 4,
+      "cohort": "workspace",
+      "source": "paired same prompt",
+      "id": "prefill-b9-n421-mib4",
+      "resource": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "execution": "vllm_worker",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "FULL_AND_PIECEWISE"
+        },
+        "latency_us": 58.344249327803944,
+        "service_us": {
+          "gather": 11.761031958072415,
+          "scan": 29.57583046143304,
+          "topk": 17.00738690829849
+        },
+        "traffic": {
+          "gathered_index_bytes": 500148,
+          "gather_l2_bytes": 1518210.602870813,
+          "scan_l2_bytes": 100490503.70754124,
+          "scan_hbm_bytes": 0.0,
+          "logits_workspace_bytes": 18537472,
+          "logits_payload_bytes": 3197916,
+          "logits_tile_bytes": 5410816,
+          "topk_l2_bytes": 50761574.7234886,
+          "topk_hbm_bytes": 0.0,
+          "output_index_bytes": 31039488,
+          "valid_index_bytes": 3197916,
+          "peak_logits_workspace_bytes": 4311040
+        },
+        "limits": [
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          },
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          },
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          },
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          },
+          {
+            "scan": "tensor_reduce",
+            "topk": "row_selection"
+          }
+        ],
+        "geometry": {
+          "batch": 9,
+          "query_per_request": 421,
+          "chunk_requests": [
+            2,
+            2,
+            2,
+            2,
+            1
+          ],
+          "valid_pairs": 799479,
+          "issued_tensor_flops": 22162702336,
+          "chunks": [
+            {
+              "tokens": 842,
+              "valid_pairs": 177662,
+              "selected_ids": 177662,
+              "select_scores": 0,
+              "tiles": 421,
+              "splits": 587,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 5,
+              "max_tiles_per_cta": 3,
+              "gather_ctas": 27,
+              "logits_stride": 1280,
+              "issued_flops": 4924112896,
+              "tma_k_bytes": 18849864
+            },
+            {
+              "tokens": 842,
+              "valid_pairs": 177662,
+              "selected_ids": 177662,
+              "select_scores": 0,
+              "tiles": 421,
+              "splits": 587,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 5,
+              "max_tiles_per_cta": 3,
+              "gather_ctas": 27,
+              "logits_stride": 1280,
+              "issued_flops": 4924112896,
+              "tma_k_bytes": 18849864
+            },
+            {
+              "tokens": 842,
+              "valid_pairs": 177662,
+              "selected_ids": 177662,
+              "select_scores": 0,
+              "tiles": 421,
+              "splits": 587,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 5,
+              "max_tiles_per_cta": 3,
+              "gather_ctas": 27,
+              "logits_stride": 1280,
+              "issued_flops": 4924112896,
+              "tma_k_bytes": 18849864
+            },
+            {
+              "tokens": 842,
+              "valid_pairs": 177662,
+              "selected_ids": 177662,
+              "select_scores": 0,
+              "tiles": 421,
+              "splits": 587,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 5,
+              "max_tiles_per_cta": 3,
+              "gather_ctas": 27,
+              "logits_stride": 1280,
+              "issued_flops": 4924112896,
+              "tma_k_bytes": 18849864
+            },
+            {
+              "tokens": 421,
+              "valid_pairs": 88831,
+              "selected_ids": 88831,
+              "select_scores": 0,
+              "tiles": 211,
+              "splits": 294,
+              "active_scan_ctas": 148,
+              "max_splits_per_cta": 3,
+              "max_tiles_per_cta": 2,
+              "gather_ctas": 27,
+              "logits_stride": 768,
+              "issued_flops": 2466250752,
+              "tma_k_bytes": 8937852
+            }
+          ]
+        },
+        "profile_id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d",
+        "hardware_profile_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926"
+      },
+      "legacy": {
+        "status": "estimated",
+        "family": "dsa",
+        "boundary": "indexer",
+        "phase": "prefill",
+        "route": {
+          "main": "sparse_mqa",
+          "indexer": "gather_logits_topk",
+          "graph_mode": "eager"
+        },
+        "latency_us": 86.2282513990067,
+        "composition_us": 20.82853227511805,
+        "service_us": {
+          "gather": 14.206218969775364,
+          "scan": 33.97171906908625,
+          "topk": 17.221781085027033
+        },
+        "profile_id": "f11eeaea94922d09bc6347d2d66bcfc55b151fdf8d15d6aac627de936039af0e",
+        "geometry": {
+          "batch": 9,
+          "query_per_request": 421,
+          "visible_pairs": 799479,
+          "selected_pairs": 799479,
+          "executed_score_pairs": 799479,
+          "logical_indices_shape": [
+            3789,
+            2048
+          ],
+          "chunk_requests": [
+            2,
+            2,
+            2,
+            2,
+            1
+          ]
+        }
+      }
+    }
+  ],
+  "profile": {
+    "kind": "b200_dsa_prefill_indexer",
+    "base_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926",
+    "traffic": {
+      "gather_sector_factor": 1.5177613455125416,
+      "scan_read_factor": 0.7855955524661054,
+      "logit_sector_factor": 1.6785553388918772,
+      "scan_hbm_fraction": 0.33469970106816793,
+      "select_read_factor": 1.6289691188789504,
+      "id_sector_factor": 1.635386985877106
+    },
+    "gather": {
+      "launch_us": 1.6242003031520673,
+      "per_request_us": 0.020063288286685965,
+      "l2_scale": 4.274994023760016
+    },
+    "scan": {
+      "launch_us": 3.188166092286605,
+      "split_us": 0.5200000000000002,
+      "tile_us": 0.47500000000000003,
+      "l2_exposure": 1.5999999999999996
+    },
+    "topk": {
+      "launch_us": 1.5606125167948348,
+      "row_wave_us": 0.36000000000000015,
+      "per_million_scores_us": 4.3000000000000025,
+      "l2_exposure": 0.7
+    },
+    "provenance": {
+      "probe": "757f5152a57e4a56c2a24287b819dc531a926881eb9956b6fbb3687ef9878634",
+      "counters": "72bf515827152a3bb21044ef2424150f78df1b775b20304879b701c6e4954498",
+      "default_worker_pilot": "5d3af7d04410376e96918bddc7e98bc908d6dd47989851280341cbebe02fb6bf"
+    },
+    "id": "4c666039972f4ed96d28e46d073551d57a68639dba0cd5906423c55f8cbf755d"
+  },
+  "catalog_sha256": "b09489bb4247577b93c96a8f03cd3d094b9f0e50b203826cc3c6490dbf1f5df4",
+  "model_sha256": "4bd220e9f9bf8fef50ba1c5191fa5d18197c6e7761c8a62a7f7242682af99199",
+  "id": "1cf970aeaea0b00c2361f4397b9452abb7da75c186f1440de1c8a854f202d0ee"
+}

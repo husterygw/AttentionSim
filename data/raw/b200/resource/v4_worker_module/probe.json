@@ -1,0 +1,5254 @@
+{
+  "protocol": "v4_worker_decode_module_probe",
+  "rows": [
+    {
+      "case": null,
+      "variant": "csa",
+      "past": [
+        101
+      ],
+      "graph_batch": 1,
+      "mode": "FULL",
+      "runtime": {
+        "mode": "FULL",
+        "tokens": 1,
+        "reqs": 1,
+        "uniform": 1
+      },
+      "committed_cache_records": 1,
+      "finite": true,
+      "leaves": {
+        "main_gate": [
+          {
+            "kernel": "nvjet_sm100_tss_64x16_64x16_4x1_h_bz_TNT",
+            "launch": {
+              "grid": [
+                32,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 168456,
+              "registers per thread": 255
+            },
+            "us": 7.071
+          }
+        ],
+        "index_gate": [
+          {
+            "kernel": "nvjet_sm100_tss_32x64_64x16_4x1_v_bz_splitK_TNN",
+            "launch": {
+              "grid": [
+                32,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 205184,
+              "registers per thread": 255
+            },
+            "us": 4.383
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel",
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "us": 3.136
+          }
+        ],
+        "index_weight": [
+          {
+            "kernel": "nvjet_sm100_tst_32x64_64x16_2x1_v_bz_splitK_TNN",
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 205184,
+              "registers per thread": 255
+            },
+            "us": 3.136
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel",
+            "launch": {
+              "grid": [
+                2,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "us": 2.56
+          }
+        ],
+        "input_qkv": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                4,
+                2,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.463
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 34
+            },
+            "us": 6.656
+          }
+        ],
+        "rmsnorm": [
+          {
+            "kernel": "Kernel",
+            "launch": {
+              "grid": [
+                1,
+                2,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 26
+            },
+            "us": 1.664
+          }
+        ],
+        "index_query": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                2,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.368
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 36
+            },
+            "us": 4.607
+          }
+        ],
+        "index_rope": [
+          {
+            "kernel": "kernel_cutlass_device_kernel_tensorptri64gmemo1_tensorptrbf16gmemalign32o64128i64div16i64div161_tensorptrf32gmemalign32o64i64div81_tensorptrbf16gmemalign16o64i64div81_tensorptri8gmemalign_0",
+            "launch": {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 40
+            },
+            "us": 1.984
+          }
+        ],
+        "query_projection": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                2,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.368
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 210748,
+              "registers per thread": 34
+            },
+            "us": 7.552
+          }
+        ],
+        "window_update": [
+          {
+            "kernel": "void vllm::deepseek_v4_fused_ops::fusedDeepseekV4QNormRopeKVRopeQuantInsertKernel",
+            "launch": {
+              "grid": [
+                9,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 44
+            },
+            "us": 2.432
+          }
+        ],
+        "inverse_rope": [
+          {
+            "kernel": "Kernel",
+            "launch": {
+              "grid": [
+                4,
+                64,
+                1
+              ],
+              "block": [
+                32,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 62
+            },
+            "us": 1.952
+          }
+        ],
+        "grouped_projection": [
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 32
+            },
+            "us": 6.912
+          }
+        ],
+        "output_projection": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                4,
+                4,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.463
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 36
+            },
+            "us": 9.504
+          }
+        ]
+      },
+      "parallel_us": {
+        "input_parallel": [
+          10.568000376224518,
+          10.572000406682491,
+          10.532000102102757,
+          10.532000102102757,
+          10.540000163018703,
+          10.579999536275864,
+          10.619999840855598
+        ],
+        "prepare_parallel": [
+          15.068000182509422,
+          15.176000073552132,
+          15.143999829888344,
+          15.188000164926052,
+          15.155999921262264,
+          15.172000043094158,
+          15.176000073552132
+        ]
+      },
+      "worker_trace": null
+    },
+    {
+      "case": null,
+      "variant": "csa",
+      "past": [
+        103
+      ],
+      "graph_batch": 1,
+      "mode": "FULL",
+      "runtime": {
+        "mode": "FULL",
+        "tokens": 1,
+        "reqs": 1,
+        "uniform": 1
+      },
+      "committed_cache_records": 3,
+      "finite": true,
+      "leaves": {
+        "main_gate": [
+          {
+            "kernel": "nvjet_sm100_tss_64x16_64x16_4x1_h_bz_TNT",
+            "launch": {
+              "grid": [
+                32,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 168456,
+              "registers per thread": 255
+            },
+            "us": 7.072
+          }
+        ],
+        "index_gate": [
+          {
+            "kernel": "nvjet_sm100_tss_32x64_64x16_4x1_v_bz_splitK_TNN",
+            "launch": {
+              "grid": [
+                32,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 205184,
+              "registers per thread": 255
+            },
+            "us": 4.383
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel",
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "us": 3.008
+          }
+        ],
+        "index_weight": [
+          {
+            "kernel": "nvjet_sm100_tst_32x64_64x16_2x1_v_bz_splitK_TNN",
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 205184,
+              "registers per thread": 255
+            },
+            "us": 3.104
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel",
+            "launch": {
+              "grid": [
+                2,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "us": 2.56
+          }
+        ],
+        "input_qkv": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                4,
+                2,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.464
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 34
+            },
+            "us": 6.688
+          }
+        ],
+        "rmsnorm": [
+          {
+            "kernel": "Kernel",
+            "launch": {
+              "grid": [
+                1,
+                2,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 26
+            },
+            "us": 1.664
+          }
+        ],
+        "index_query": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                2,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.368
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 36
+            },
+            "us": 4.64
+          }
+        ],
+        "index_rope": [
+          {
+            "kernel": "kernel_cutlass_device_kernel_tensorptri64gmemo1_tensorptrbf16gmemalign32o64128i64div16i64div161_tensorptrf32gmemalign32o64i64div81_tensorptrbf16gmemalign16o64i64div81_tensorptri8gmemalign_0",
+            "launch": {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 40
+            },
+            "us": 1.984
+          }
+        ],
+        "query_projection": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                2,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.335
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 210748,
+              "registers per thread": 34
+            },
+            "us": 7.425
+          }
+        ],
+        "window_update": [
+          {
+            "kernel": "void vllm::deepseek_v4_fused_ops::fusedDeepseekV4QNormRopeKVRopeQuantInsertKernel",
+            "launch": {
+              "grid": [
+                9,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 44
+            },
+            "us": 2.464
+          }
+        ],
+        "inverse_rope": [
+          {
+            "kernel": "Kernel",
+            "launch": {
+              "grid": [
+                4,
+                64,
+                1
+              ],
+              "block": [
+                32,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 62
+            },
+            "us": 1.952
+          }
+        ],
+        "grouped_projection": [
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 32
+            },
+            "us": 6.944
+          }
+        ],
+        "output_projection": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                4,
+                4,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.464
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 36
+            },
+            "us": 9.471
+          }
+        ]
+      },
+      "parallel_us": {
+        "input_parallel": [
+          10.579999536275864,
+          10.347999632358551,
+          10.320000350475311,
+          10.367999784648418,
+          10.591999627649784,
+          10.347999632358551,
+          10.320000350475311
+        ],
+        "prepare_parallel": [
+          16.119999811053276,
+          15.931999310851097,
+          16.464000567793846,
+          16.176000237464905,
+          15.936000272631645,
+          16.1920003592968,
+          15.968000516295433
+        ]
+      },
+      "worker_trace": null
+    },
+    {
+      "case": null,
+      "variant": "csa",
+      "past": [
+        101,
+        101,
+        101,
+        101
+      ],
+      "graph_batch": 4,
+      "mode": "FULL",
+      "runtime": {
+        "mode": "FULL",
+        "tokens": 4,
+        "reqs": 4,
+        "uniform": 1
+      },
+      "committed_cache_records": 4,
+      "finite": true,
+      "leaves": {
+        "main_gate": [
+          {
+            "kernel": "nvjet_sm100_tss_32x64_64x16_4x1_v_bz_splitK_TNN",
+            "launch": {
+              "grid": [
+                128,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 205184,
+              "registers per thread": 255
+            },
+            "us": 6.176
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel",
+            "launch": {
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "us": 4.352
+          }
+        ],
+        "index_gate": [
+          {
+            "kernel": "nvjet_sm100_tss_32x64_64x16_4x1_v_bz_splitK_TNN",
+            "launch": {
+              "grid": [
+                32,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 205184,
+              "registers per thread": 255
+            },
+            "us": 4.352
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel",
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "us": 3.328
+          }
+        ],
+        "index_weight": [
+          {
+            "kernel": "void cutlass::Kernel2",
+            "launch": {
+              "grid": [
+                1,
+                1,
+                16
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 98304,
+              "registers per thread": 96
+            },
+            "us": 3.231
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel",
+            "launch": {
+              "grid": [
+                2,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "us": 2.496
+          }
+        ],
+        "input_qkv": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                4,
+                2,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.463
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 34
+            },
+            "us": 6.688
+          }
+        ],
+        "rmsnorm": [
+          {
+            "kernel": "Kernel",
+            "launch": {
+              "grid": [
+                4,
+                2,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 26
+            },
+            "us": 1.728
+          }
+        ],
+        "index_query": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                2,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.4
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 36
+            },
+            "us": 4.64
+          }
+        ],
+        "index_rope": [
+          {
+            "kernel": "kernel_cutlass_device_kernel_tensorptri64gmemo1_tensorptrbf16gmemalign32o64128i64div16i64div161_tensorptrf32gmemalign32o64i64div81_tensorptrbf16gmemalign16o64i64div81_tensorptri8gmemalign_0",
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 40
+            },
+            "us": 1.984
+          }
+        ],
+        "query_projection": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                2,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.463
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 210748,
+              "registers per thread": 34
+            },
+            "us": 7.391
+          }
+        ],
+        "window_update": [
+          {
+            "kernel": "void vllm::deepseek_v4_fused_ops::fusedDeepseekV4QNormRopeKVRopeQuantInsertKernel",
+            "launch": {
+              "grid": [
+                33,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 44
+            },
+            "us": 2.784
+          }
+        ],
+        "inverse_rope": [
+          {
+            "kernel": "Kernel",
+            "launch": {
+              "grid": [
+                4,
+                64,
+                1
+              ],
+              "block": [
+                32,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 62
+            },
+            "us": 1.984
+          }
+        ],
+        "grouped_projection": [
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 32
+            },
+            "us": 7.072
+          }
+        ],
+        "output_projection": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                4,
+                4,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.464
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 36
+            },
+            "us": 9.536
+          }
+        ]
+      },
+      "parallel_us": {
+        "input_parallel": [
+          13.291999697685242,
+          13.368000276386738,
+          13.384000398218632,
+          13.112000189721584,
+          13.368000276386738,
+          13.151999562978745,
+          13.144000433385372
+        ],
+        "prepare_parallel": [
+          15.855999663472176,
+          15.992000699043274,
+          16.00399985909462,
+          15.947999432682991,
+          16.008000820875168,
+          16.019999980926514,
+          16.011999920010567
+        ]
+      },
+      "worker_trace": null
+    },
+    {
+      "case": null,
+      "variant": "csa",
+      "past": [
+        103,
+        103,
+        103,
+        103
+      ],
+      "graph_batch": 4,
+      "mode": "FULL",
+      "runtime": {
+        "mode": "FULL",
+        "tokens": 4,
+        "reqs": 4,
+        "uniform": 1
+      },
+      "committed_cache_records": 12,
+      "finite": true,
+      "leaves": {
+        "main_gate": [
+          {
+            "kernel": "nvjet_sm100_tss_32x64_64x16_4x1_v_bz_splitK_TNN",
+            "launch": {
+              "grid": [
+                128,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 205184,
+              "registers per thread": 255
+            },
+            "us": 6.208
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel",
+            "launch": {
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "us": 4.224
+          }
+        ],
+        "index_gate": [
+          {
+            "kernel": "nvjet_sm100_tss_32x64_64x16_4x1_v_bz_splitK_TNN",
+            "launch": {
+              "grid": [
+                32,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 205184,
+              "registers per thread": 255
+            },
+            "us": 4.32
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel",
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "us": 3.328
+          }
+        ],
+        "index_weight": [
+          {
+            "kernel": "void cutlass::Kernel2",
+            "launch": {
+              "grid": [
+                1,
+                1,
+                16
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 98304,
+              "registers per thread": 96
+            },
+            "us": 3.2
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel",
+            "launch": {
+              "grid": [
+                2,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "us": 2.336
+          }
+        ],
+        "input_qkv": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                4,
+                2,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.464
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 34
+            },
+            "us": 6.72
+          }
+        ],
+        "rmsnorm": [
+          {
+            "kernel": "Kernel",
+            "launch": {
+              "grid": [
+                4,
+                2,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 26
+            },
+            "us": 1.727
+          }
+        ],
+        "index_query": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                2,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.495
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 36
+            },
+            "us": 4.64
+          }
+        ],
+        "index_rope": [
+          {
+            "kernel": "kernel_cutlass_device_kernel_tensorptri64gmemo1_tensorptrbf16gmemalign32o64128i64div16i64div161_tensorptrf32gmemalign32o64i64div81_tensorptrbf16gmemalign16o64i64div81_tensorptri8gmemalign_0",
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 40
+            },
+            "us": 1.984
+          }
+        ],
+        "query_projection": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                2,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.432
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 210748,
+              "registers per thread": 34
+            },
+            "us": 7.36
+          }
+        ],
+        "window_update": [
+          {
+            "kernel": "void vllm::deepseek_v4_fused_ops::fusedDeepseekV4QNormRopeKVRopeQuantInsertKernel",
+            "launch": {
+              "grid": [
+                33,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 44
+            },
+            "us": 2.815
+          }
+        ],
+        "inverse_rope": [
+          {
+            "kernel": "Kernel",
+            "launch": {
+              "grid": [
+                4,
+                64,
+                1
+              ],
+              "block": [
+                32,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 62
+            },
+            "us": 2.016
+          }
+        ],
+        "grouped_projection": [
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 32
+            },
+            "us": 7.04
+          }
+        ],
+        "output_projection": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                4,
+                4,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.464
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 36
+            },
+            "us": 9.504
+          }
+        ]
+      },
+      "parallel_us": {
+        "input_parallel": [
+          13.043999671936035,
+          13.132000342011452,
+          13.207999989390373,
+          13.08399997651577,
+          13.140000402927399,
+          13.08399997651577,
+          13.155999593436718
+        ],
+        "prepare_parallel": [
+          16.64000004529953,
+          16.704000532627106,
+          16.736000776290894,
+          16.699999570846558,
+          16.923999413847923,
+          16.7239997535944,
+          16.656000167131424
+        ]
+      },
+      "worker_trace": null
+    },
+    {
+      "case": null,
+      "variant": "csa",
+      "past": [
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101
+      ],
+      "graph_batch": 16,
+      "mode": "FULL",
+      "runtime": {
+        "mode": "FULL",
+        "tokens": 16,
+        "reqs": 16,
+        "uniform": 1
+      },
+      "committed_cache_records": 16,
+      "finite": true,
+      "leaves": {
+        "main_gate": [
+          {
+            "kernel": "nvjet_sm100_tss_32x64_64x16_4x1_v_bz_splitK_TNN",
+            "launch": {
+              "grid": [
+                128,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 205184,
+              "registers per thread": 255
+            },
+            "us": 6.24
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel",
+            "launch": {
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "us": 4.512
+          }
+        ],
+        "index_gate": [
+          {
+            "kernel": "nvjet_sm100_tss_32x64_64x16_4x1_v_bz_splitK_TNN",
+            "launch": {
+              "grid": [
+                32,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 205184,
+              "registers per thread": 255
+            },
+            "us": 4.352
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel",
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "us": 3.36
+          }
+        ],
+        "index_weight": [
+          {
+            "kernel": "nvjet_sm100_tst_32x64_64x16_2x1_v_bz_splitK_TNN",
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 205184,
+              "registers per thread": 255
+            },
+            "us": 3.168
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel",
+            "launch": {
+              "grid": [
+                2,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "us": 2.496
+          }
+        ],
+        "input_qkv": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                16,
+                2,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.432
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 34
+            },
+            "us": 6.655
+          }
+        ],
+        "rmsnorm": [
+          {
+            "kernel": "Kernel",
+            "launch": {
+              "grid": [
+                16,
+                2,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 26
+            },
+            "us": 1.696
+          }
+        ],
+        "index_query": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.463
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 36
+            },
+            "us": 4.576
+          }
+        ],
+        "index_rope": [
+          {
+            "kernel": "kernel_cutlass_device_kernel_tensorptri64gmemo1_tensorptrbf16gmemalign32o64128i64div16i64div161_tensorptrf32gmemalign32o64i64div81_tensorptrbf16gmemalign16o64i64div81_tensorptri8gmemalign_0",
+            "launch": {
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 40
+            },
+            "us": 1.984
+          }
+        ],
+        "query_projection": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.4
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 210748,
+              "registers per thread": 34
+            },
+            "us": 6.912
+          }
+        ],
+        "window_update": [
+          {
+            "kernel": "void vllm::deepseek_v4_fused_ops::fusedDeepseekV4QNormRopeKVRopeQuantInsertKernel",
+            "launch": {
+              "grid": [
+                130,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 44
+            },
+            "us": 2.848
+          }
+        ],
+        "inverse_rope": [
+          {
+            "kernel": "Kernel",
+            "launch": {
+              "grid": [
+                16,
+                64,
+                1
+              ],
+              "block": [
+                32,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 62
+            },
+            "us": 2.432
+          }
+        ],
+        "grouped_projection": [
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 32
+            },
+            "us": 6.816
+          }
+        ],
+        "output_projection": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                16,
+                4,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.495
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 36
+            },
+            "us": 9.472
+          }
+        ]
+      },
+      "parallel_us": {
+        "input_parallel": [
+          17.65199936926365,
+          17.72800087928772,
+          17.75199919939041,
+          17.69999973475933,
+          17.72800087928772,
+          17.735999077558517,
+          17.720000818371773
+        ],
+        "prepare_parallel": [
+          15.879999846220016,
+          15.92399924993515,
+          15.955999493598938,
+          15.696000307798386,
+          15.963999554514885,
+          15.955999493598938,
+          15.963999554514885
+        ]
+      },
+      "worker_trace": null
+    },
+    {
+      "case": null,
+      "variant": "csa",
+      "past": [
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103
+      ],
+      "graph_batch": 16,
+      "mode": "FULL",
+      "runtime": {
+        "mode": "FULL",
+        "tokens": 16,
+        "reqs": 16,
+        "uniform": 1
+      },
+      "committed_cache_records": 48,
+      "finite": true,
+      "leaves": {
+        "main_gate": [
+          {
+            "kernel": "nvjet_sm100_tss_32x64_64x16_4x1_v_bz_splitK_TNN",
+            "launch": {
+              "grid": [
+                128,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 205184,
+              "registers per thread": 255
+            },
+            "us": 6.175
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel",
+            "launch": {
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "us": 4.512
+          }
+        ],
+        "index_gate": [
+          {
+            "kernel": "nvjet_sm100_tss_32x64_64x16_4x1_v_bz_splitK_TNN",
+            "launch": {
+              "grid": [
+                32,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 205184,
+              "registers per thread": 255
+            },
+            "us": 4.384
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel",
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "us": 3.36
+          }
+        ],
+        "index_weight": [
+          {
+            "kernel": "nvjet_sm100_tst_32x64_64x16_2x1_v_bz_splitK_TNN",
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 205184,
+              "registers per thread": 255
+            },
+            "us": 3.168
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel",
+            "launch": {
+              "grid": [
+                2,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "us": 2.528
+          }
+        ],
+        "input_qkv": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                16,
+                2,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.432
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 34
+            },
+            "us": 6.688
+          }
+        ],
+        "rmsnorm": [
+          {
+            "kernel": "Kernel",
+            "launch": {
+              "grid": [
+                16,
+                2,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 26
+            },
+            "us": 1.696
+          }
+        ],
+        "index_query": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.432
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 36
+            },
+            "us": 4.512
+          }
+        ],
+        "index_rope": [
+          {
+            "kernel": "kernel_cutlass_device_kernel_tensorptri64gmemo1_tensorptrbf16gmemalign32o64128i64div16i64div161_tensorptrf32gmemalign32o64i64div81_tensorptrbf16gmemalign16o64i64div81_tensorptri8gmemalign_0",
+            "launch": {
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 40
+            },
+            "us": 1.984
+          }
+        ],
+        "query_projection": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.432
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 210748,
+              "registers per thread": 34
+            },
+            "us": 6.911
+          }
+        ],
+        "window_update": [
+          {
+            "kernel": "void vllm::deepseek_v4_fused_ops::fusedDeepseekV4QNormRopeKVRopeQuantInsertKernel",
+            "launch": {
+              "grid": [
+                130,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 44
+            },
+            "us": 2.848
+          }
+        ],
+        "inverse_rope": [
+          {
+            "kernel": "Kernel",
+            "launch": {
+              "grid": [
+                16,
+                64,
+                1
+              ],
+              "block": [
+                32,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 62
+            },
+            "us": 2.432
+          }
+        ],
+        "grouped_projection": [
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 32
+            },
+            "us": 6.784
+          }
+        ],
+        "output_projection": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                16,
+                4,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.464
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 36
+            },
+            "us": 9.472
+          }
+        ]
+      },
+      "parallel_us": {
+        "input_parallel": [
+          17.395999282598495,
+          17.503999173641205,
+          17.49200001358986,
+          17.472000792622566,
+          17.495999112725258,
+          17.49200001358986,
+          17.472000792622566
+        ],
+        "prepare_parallel": [
+          16.88399910926819,
+          17.023999243974686,
+          16.963999718427658,
+          17.01599918305874,
+          17.03999936580658,
+          16.995999962091446,
+          17.044000327587128
+        ]
+      },
+      "worker_trace": null
+    },
+    {
+      "case": null,
+      "variant": "csa",
+      "past": [
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101
+      ],
+      "graph_batch": 40,
+      "mode": "FULL",
+      "runtime": {
+        "mode": "FULL",
+        "tokens": 40,
+        "reqs": 40,
+        "uniform": 1
+      },
+      "committed_cache_records": 40,
+      "finite": true,
+      "leaves": {
+        "main_gate": [
+          {
+            "kernel": "nvjet_sm100_tss_64x24_64x16_2x2_h_bz_splitK_TNT",
+            "launch": {
+              "grid": [
+                128,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 184704,
+              "registers per thread": 255
+            },
+            "us": 4.544
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel",
+            "launch": {
+              "grid": [
+                64,
+                3,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "us": 3.808
+          }
+        ],
+        "index_gate": [
+          {
+            "kernel": "nvjet_sm100_tss_64x8_64x16_1x4_h_bz_TNT",
+            "launch": {
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 152072,
+              "registers per thread": 255
+            },
+            "us": 7.04
+          }
+        ],
+        "index_weight": [
+          {
+            "kernel": "nvjet_sm100_tst_64x8_64x16_1x4_h_bz_splitK_TNT",
+            "launch": {
+              "grid": [
+                32,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 151936,
+              "registers per thread": 255
+            },
+            "us": 3.072
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel",
+            "launch": {
+              "grid": [
+                2,
+                3,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "us": 2.752
+          }
+        ],
+        "input_qkv": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                40,
+                2,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.464
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 34
+            },
+            "us": 6.752
+          }
+        ],
+        "rmsnorm": [
+          {
+            "kernel": "Kernel",
+            "launch": {
+              "grid": [
+                40,
+                2,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 26
+            },
+            "us": 1.696
+          }
+        ],
+        "index_query": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                20,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.463
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 223036,
+              "registers per thread": 38
+            },
+            "us": 5.056
+          }
+        ],
+        "index_rope": [
+          {
+            "kernel": "kernel_cutlass_device_kernel_tensorptri64gmemo1_tensorptrbf16gmemalign32o64128i64div16i64div161_tensorptrf32gmemalign32o64i64div81_tensorptrbf16gmemalign16o64i64div81_tensorptri8gmemalign_0",
+            "launch": {
+              "grid": [
+                160,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 40
+            },
+            "us": 2.112
+          }
+        ],
+        "query_projection": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                20,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.464
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 201020,
+              "registers per thread": 53
+            },
+            "us": 7.296
+          }
+        ],
+        "window_update": [
+          {
+            "kernel": "void vllm::deepseek_v4_fused_ops::fusedDeepseekV4QNormRopeKVRopeQuantInsertKernel",
+            "launch": {
+              "grid": [
+                325,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 44
+            },
+            "us": 3.328
+          }
+        ],
+        "inverse_rope": [
+          {
+            "kernel": "Kernel",
+            "launch": {
+              "grid": [
+                40,
+                64,
+                1
+              ],
+              "block": [
+                32,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 62
+            },
+            "us": 3.712
+          }
+        ],
+        "grouped_projection": [
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 223036,
+              "registers per thread": 38
+            },
+            "us": 7.936
+          }
+        ],
+        "output_projection": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                40,
+                4,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.624
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 36
+            },
+            "us": 10.112
+          }
+        ]
+      },
+      "parallel_us": {
+        "input_parallel": [
+          14.840000309050083,
+          14.495999552309513,
+          14.48800042271614,
+          14.4640002399683,
+          14.948000200092793,
+          15.224000439047813,
+          14.89999983459711
+        ],
+        "prepare_parallel": [
+          17.659999430179596,
+          17.799999564886093,
+          17.772000283002853,
+          17.80400052666664,
+          17.7800003439188,
+          17.791999503970146,
+          17.767999321222305
+        ]
+      },
+      "worker_trace": null
+    },
+    {
+      "case": null,
+      "variant": "csa",
+      "past": [
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103
+      ],
+      "graph_batch": 40,
+      "mode": "FULL",
+      "runtime": {
+        "mode": "FULL",
+        "tokens": 40,
+        "reqs": 40,
+        "uniform": 1
+      },
+      "committed_cache_records": 120,
+      "finite": true,
+      "leaves": {
+        "main_gate": [
+          {
+            "kernel": "nvjet_sm100_tss_64x24_64x16_2x2_h_bz_splitK_TNT",
+            "launch": {
+              "grid": [
+                128,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 184704,
+              "registers per thread": 255
+            },
+            "us": 4.544
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel",
+            "launch": {
+              "grid": [
+                64,
+                3,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "us": 3.968
+          }
+        ],
+        "index_gate": [
+          {
+            "kernel": "nvjet_sm100_tss_64x8_64x16_1x4_h_bz_TNT",
+            "launch": {
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 152072,
+              "registers per thread": 255
+            },
+            "us": 7.039
+          }
+        ],
+        "index_weight": [
+          {
+            "kernel": "nvjet_sm100_tst_64x8_64x16_1x4_h_bz_splitK_TNT",
+            "launch": {
+              "grid": [
+                32,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 151936,
+              "registers per thread": 255
+            },
+            "us": 3.007
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel",
+            "launch": {
+              "grid": [
+                2,
+                3,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "us": 2.752
+          }
+        ],
+        "input_qkv": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                40,
+                2,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.464
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 34
+            },
+            "us": 6.72
+          }
+        ],
+        "rmsnorm": [
+          {
+            "kernel": "Kernel",
+            "launch": {
+              "grid": [
+                40,
+                2,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 26
+            },
+            "us": 1.696
+          }
+        ],
+        "index_query": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                20,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.463
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 223036,
+              "registers per thread": 38
+            },
+            "us": 5.024
+          }
+        ],
+        "index_rope": [
+          {
+            "kernel": "kernel_cutlass_device_kernel_tensorptri64gmemo1_tensorptrbf16gmemalign32o64128i64div16i64div161_tensorptrf32gmemalign32o64i64div81_tensorptrbf16gmemalign16o64i64div81_tensorptri8gmemalign_0",
+            "launch": {
+              "grid": [
+                160,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 40
+            },
+            "us": 2.08
+          }
+        ],
+        "query_projection": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                20,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.464
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 201020,
+              "registers per thread": 53
+            },
+            "us": 7.232
+          }
+        ],
+        "window_update": [
+          {
+            "kernel": "void vllm::deepseek_v4_fused_ops::fusedDeepseekV4QNormRopeKVRopeQuantInsertKernel",
+            "launch": {
+              "grid": [
+                325,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 44
+            },
+            "us": 3.36
+          }
+        ],
+        "inverse_rope": [
+          {
+            "kernel": "Kernel",
+            "launch": {
+              "grid": [
+                40,
+                64,
+                1
+              ],
+              "block": [
+                32,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 62
+            },
+            "us": 3.68
+          }
+        ],
+        "grouped_projection": [
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 223036,
+              "registers per thread": 38
+            },
+            "us": 7.968
+          }
+        ],
+        "output_projection": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                40,
+                4,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.624
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 36
+            },
+            "us": 9.919
+          }
+        ]
+      },
+      "parallel_us": {
+        "input_parallel": [
+          14.844000339508057,
+          14.411999844014645,
+          14.415999874472618,
+          14.423999935388565,
+          14.440000057220459,
+          14.407999813556671,
+          14.415999874472618
+        ],
+        "prepare_parallel": [
+          18.424000591039658,
+          18.79199966788292,
+          18.804000690579414,
+          18.743999302387238,
+          18.78800056874752,
+          18.81599985063076,
+          18.79199966788292
+        ]
+      },
+      "worker_trace": null
+    },
+    {
+      "case": null,
+      "variant": "csa",
+      "past": [
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101
+      ],
+      "graph_batch": 80,
+      "mode": "FULL",
+      "runtime": {
+        "mode": "FULL",
+        "tokens": 80,
+        "reqs": 80,
+        "uniform": 1
+      },
+      "committed_cache_records": 80,
+      "finite": true,
+      "leaves": {
+        "main_gate": [
+          {
+            "kernel": "nvjet_sm100_tss_32x64_64x16_2x2_2cta_h_bz_TNN",
+            "launch": {
+              "grid": [
+                128,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 172552,
+              "registers per thread": 255
+            },
+            "us": 9.855
+          }
+        ],
+        "index_gate": [
+          {
+            "kernel": "nvjet_sm100_tss_64x16_64x16_2x1_2cta_v_bz_splitK_TNT",
+            "launch": {
+              "grid": [
+                80,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 156032,
+              "registers per thread": 255
+            },
+            "us": 4.447
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel",
+            "launch": {
+              "grid": [
+                16,
+                5,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "us": 3.392
+          }
+        ],
+        "index_weight": [
+          {
+            "kernel": "nvjet_sm100_tst_64x16_64x16_1x4_h_bz_splitK_TNT",
+            "launch": {
+              "grid": [
+                32,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 168320,
+              "registers per thread": 255
+            },
+            "us": 3.135
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel",
+            "launch": {
+              "grid": [
+                2,
+                5,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "us": 2.816
+          }
+        ],
+        "input_qkv": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                80,
+                2,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.656
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 34
+            },
+            "us": 6.752
+          }
+        ],
+        "rmsnorm": [
+          {
+            "kernel": "Kernel",
+            "launch": {
+              "grid": [
+                80,
+                2,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 26
+            },
+            "us": 1.728
+          }
+        ],
+        "index_query": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                40,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.464
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 213820,
+              "registers per thread": 37
+            },
+            "us": 5.12
+          }
+        ],
+        "index_rope": [
+          {
+            "kernel": "kernel_cutlass_device_kernel_tensorptri64gmemo1_tensorptrbf16gmemalign32o64128i64div16i64div161_tensorptrf32gmemalign32o64i64div81_tensorptrbf16gmemalign16o64i64div81_tensorptri8gmemalign_0",
+            "launch": {
+              "grid": [
+                320,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 40
+            },
+            "us": 2.239
+          }
+        ],
+        "query_projection": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                40,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.463
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 203580,
+              "registers per thread": 53
+            },
+            "us": 8.096
+          }
+        ],
+        "window_update": [
+          {
+            "kernel": "void vllm::deepseek_v4_fused_ops::fusedDeepseekV4QNormRopeKVRopeQuantInsertKernel",
+            "launch": {
+              "grid": [
+                650,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 44
+            },
+            "us": 4.192
+          }
+        ],
+        "inverse_rope": [
+          {
+            "kernel": "Kernel",
+            "launch": {
+              "grid": [
+                80,
+                64,
+                1
+              ],
+              "block": [
+                32,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 62
+            },
+            "us": 6.304
+          }
+        ],
+        "grouped_projection": [
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 213820,
+              "registers per thread": 38
+            },
+            "us": 8.16
+          }
+        ],
+        "output_projection": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                80,
+                4,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.784
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 223036,
+              "registers per thread": 38
+            },
+            "us": 10.176
+          }
+        ]
+      },
+      "parallel_us": {
+        "input_parallel": [
+          19.711999222636223,
+          19.551999866962433,
+          19.551999866962433,
+          19.548000767827034,
+          19.564000889658928,
+          19.519999623298645,
+          19.571999087929726
+        ],
+        "prepare_parallel": [
+          19.724000245332718,
+          19.759999588131905,
+          19.812000915408134,
+          20.015999674797058,
+          19.79600079357624,
+          19.79600079357624,
+          19.53599974513054
+        ]
+      },
+      "worker_trace": null
+    },
+    {
+      "case": null,
+      "variant": "csa",
+      "past": [
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103
+      ],
+      "graph_batch": 80,
+      "mode": "FULL",
+      "runtime": {
+        "mode": "FULL",
+        "tokens": 80,
+        "reqs": 80,
+        "uniform": 1
+      },
+      "committed_cache_records": 240,
+      "finite": true,
+      "leaves": {
+        "main_gate": [
+          {
+            "kernel": "nvjet_sm100_tss_32x64_64x16_2x2_2cta_h_bz_TNN",
+            "launch": {
+              "grid": [
+                128,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 172552,
+              "registers per thread": 255
+            },
+            "us": 9.856
+          }
+        ],
+        "index_gate": [
+          {
+            "kernel": "nvjet_sm100_tss_64x16_64x16_2x1_2cta_v_bz_splitK_TNT",
+            "launch": {
+              "grid": [
+                80,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 156032,
+              "registers per thread": 255
+            },
+            "us": 4.416
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel",
+            "launch": {
+              "grid": [
+                16,
+                5,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "us": 3.393
+          }
+        ],
+        "index_weight": [
+          {
+            "kernel": "nvjet_sm100_tst_64x16_64x16_1x4_h_bz_splitK_TNT",
+            "launch": {
+              "grid": [
+                32,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 168320,
+              "registers per thread": 255
+            },
+            "us": 3.072
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel",
+            "launch": {
+              "grid": [
+                2,
+                5,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "us": 2.784
+          }
+        ],
+        "input_qkv": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                80,
+                2,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.623
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 34
+            },
+            "us": 6.751
+          }
+        ],
+        "rmsnorm": [
+          {
+            "kernel": "Kernel",
+            "launch": {
+              "grid": [
+                80,
+                2,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 26
+            },
+            "us": 1.728
+          }
+        ],
+        "index_query": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                40,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.495
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 213820,
+              "registers per thread": 37
+            },
+            "us": 5.151
+          }
+        ],
+        "index_rope": [
+          {
+            "kernel": "kernel_cutlass_device_kernel_tensorptri64gmemo1_tensorptrbf16gmemalign32o64128i64div16i64div161_tensorptrf32gmemalign32o64i64div81_tensorptrbf16gmemalign16o64i64div81_tensorptri8gmemalign_0",
+            "launch": {
+              "grid": [
+                320,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 40
+            },
+            "us": 2.24
+          }
+        ],
+        "query_projection": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                40,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.432
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 203580,
+              "registers per thread": 53
+            },
+            "us": 8.096
+          }
+        ],
+        "window_update": [
+          {
+            "kernel": "void vllm::deepseek_v4_fused_ops::fusedDeepseekV4QNormRopeKVRopeQuantInsertKernel",
+            "launch": {
+              "grid": [
+                650,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 44
+            },
+            "us": 4.192
+          }
+        ],
+        "inverse_rope": [
+          {
+            "kernel": "Kernel",
+            "launch": {
+              "grid": [
+                80,
+                64,
+                1
+              ],
+              "block": [
+                32,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 62
+            },
+            "us": 6.304
+          }
+        ],
+        "grouped_projection": [
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 213820,
+              "registers per thread": 38
+            },
+            "us": 8.128
+          }
+        ],
+        "output_projection": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                80,
+                4,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.784
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 223036,
+              "registers per thread": 38
+            },
+            "us": 10.144
+          }
+        ]
+      },
+      "parallel_us": {
+        "input_parallel": [
+          19.443999975919724,
+          19.260000437498093,
+          19.29599978029728,
+          19.252000376582146,
+          19.352000206708908,
+          19.26800049841404,
+          19.303999841213226
+        ],
+        "prepare_parallel": [
+          22.76800014078617,
+          22.39600010216236,
+          22.39999920129776,
+          22.90399931371212,
+          22.840000689029694,
+          23.447999730706215,
+          22.924000397324562
+        ]
+      },
+      "worker_trace": null
+    },
+    {
+      "case": null,
+      "variant": "csa",
+      "past": [
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101
+      ],
+      "graph_batch": 128,
+      "mode": "FULL",
+      "runtime": {
+        "mode": "FULL",
+        "tokens": 128,
+        "reqs": 128,
+        "uniform": 1
+      },
+      "committed_cache_records": 128,
+      "finite": true,
+      "leaves": {
+        "main_gate": [
+          {
+            "kernel": "nvjet_sm100_tss_64x32_64x16_2x2_2cta_h_bz_TNT",
+            "launch": {
+              "grid": [
+                128,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 172552,
+              "registers per thread": 255
+            },
+            "us": 7.52
+          }
+        ],
+        "index_gate": [
+          {
+            "kernel": "nvjet_sm100_tss_64x32_64x16_2x4_2cta_h_bz_TNT",
+            "launch": {
+              "grid": [
+                32,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 172552,
+              "registers per thread": 255
+            },
+            "us": 7.2
+          }
+        ],
+        "index_weight": [
+          {
+            "kernel": "nvjet_sm100_tst_32x64_64x16_2x2_2cta_h_bz_splitK_TNN",
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 172416,
+              "registers per thread": 255
+            },
+            "us": 3.232
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel",
+            "launch": {
+              "grid": [
+                2,
+                8,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "us": 2.976
+          }
+        ],
+        "input_qkv": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                128,
+                2,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.624
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 34
+            },
+            "us": 6.847
+          }
+        ],
+        "rmsnorm": [
+          {
+            "kernel": "Kernel",
+            "launch": {
+              "grid": [
+                128,
+                2,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 26
+            },
+            "us": 1.696
+          }
+        ],
+        "index_query": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.464
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 224060,
+              "registers per thread": 38
+            },
+            "us": 5.345
+          }
+        ],
+        "index_rope": [
+          {
+            "kernel": "kernel_cutlass_device_kernel_tensorptri64gmemo1_tensorptrbf16gmemalign32o64128i64div16i64div161_tensorptrf32gmemalign32o64i64div81_tensorptrbf16gmemalign16o64i64div81_tensorptri8gmemalign_0",
+            "launch": {
+              "grid": [
+                512,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 40
+            },
+            "us": 2.336
+          }
+        ],
+        "query_projection": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.464
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 203580,
+              "registers per thread": 53
+            },
+            "us": 6.848
+          }
+        ],
+        "window_update": [
+          {
+            "kernel": "void vllm::deepseek_v4_fused_ops::fusedDeepseekV4QNormRopeKVRopeQuantInsertKernel",
+            "launch": {
+              "grid": [
+                1040,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 44
+            },
+            "us": 5.12
+          }
+        ],
+        "inverse_rope": [
+          {
+            "kernel": "Kernel",
+            "launch": {
+              "grid": [
+                128,
+                64,
+                1
+              ],
+              "block": [
+                32,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 62
+            },
+            "us": 9.472
+          }
+        ],
+        "grouped_projection": [
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 224060,
+              "registers per thread": 38
+            },
+            "us": 8.512
+          }
+        ],
+        "output_projection": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                128,
+                4,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 3.136
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 223036,
+              "registers per thread": 38
+            },
+            "us": 10.368
+          }
+        ]
+      },
+      "parallel_us": {
+        "input_parallel": [
+          19.95999924838543,
+          19.780000671744347,
+          19.783999770879745,
+          19.780000671744347,
+          19.780000671744347,
+          19.783999770879745,
+          19.788000732660294
+        ],
+        "prepare_parallel": [
+          20.975999534130096,
+          20.78399993479252,
+          21.067999303340912,
+          21.088000386953354,
+          21.067999303340912,
+          20.81199921667576,
+          20.80399915575981
+        ]
+      },
+      "worker_trace": null
+    },
+    {
+      "case": null,
+      "variant": "csa",
+      "past": [
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103
+      ],
+      "graph_batch": 128,
+      "mode": "FULL",
+      "runtime": {
+        "mode": "FULL",
+        "tokens": 128,
+        "reqs": 128,
+        "uniform": 1
+      },
+      "committed_cache_records": 384,
+      "finite": true,
+      "leaves": {
+        "main_gate": [
+          {
+            "kernel": "nvjet_sm100_tss_64x32_64x16_2x2_2cta_h_bz_TNT",
+            "launch": {
+              "grid": [
+                128,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 172552,
+              "registers per thread": 255
+            },
+            "us": 7.551
+          }
+        ],
+        "index_gate": [
+          {
+            "kernel": "nvjet_sm100_tss_64x32_64x16_2x4_2cta_h_bz_TNT",
+            "launch": {
+              "grid": [
+                32,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 172552,
+              "registers per thread": 255
+            },
+            "us": 7.104
+          }
+        ],
+        "index_weight": [
+          {
+            "kernel": "nvjet_sm100_tst_32x64_64x16_2x2_2cta_h_bz_splitK_TNN",
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 172416,
+              "registers per thread": 255
+            },
+            "us": 3.2
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel",
+            "launch": {
+              "grid": [
+                2,
+                8,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "us": 2.976
+          }
+        ],
+        "input_qkv": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                128,
+                2,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.591
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 230204,
+              "registers per thread": 34
+            },
+            "us": 6.848
+          }
+        ],
+        "rmsnorm": [
+          {
+            "kernel": "Kernel",
+            "launch": {
+              "grid": [
+                128,
+                2,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 26
+            },
+            "us": 1.728
+          }
+        ],
+        "index_query": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.464
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 224060,
+              "registers per thread": 38
+            },
+            "us": 5.376
+          }
+        ],
+        "index_rope": [
+          {
+            "kernel": "kernel_cutlass_device_kernel_tensorptri64gmemo1_tensorptrbf16gmemalign32o64128i64div16i64div161_tensorptrf32gmemalign32o64i64div81_tensorptrbf16gmemalign16o64i64div81_tensorptri8gmemalign_0",
+            "launch": {
+              "grid": [
+                512,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 40
+            },
+            "us": 2.368
+          }
+        ],
+        "query_projection": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 2.432
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 203580,
+              "registers per thread": 53
+            },
+            "us": 6.816
+          }
+        ],
+        "window_update": [
+          {
+            "kernel": "void vllm::deepseek_v4_fused_ops::fusedDeepseekV4QNormRopeKVRopeQuantInsertKernel",
+            "launch": {
+              "grid": [
+                1040,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 44
+            },
+            "us": 5.28
+          }
+        ],
+        "inverse_rope": [
+          {
+            "kernel": "Kernel",
+            "launch": {
+              "grid": [
+                128,
+                64,
+                1
+              ],
+              "block": [
+                32,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 62
+            },
+            "us": 9.472
+          }
+        ],
+        "grouped_projection": [
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 224060,
+              "registers per thread": 38
+            },
+            "us": 8.576
+          }
+        ],
+        "output_projection": [
+          {
+            "kernel": "void per_token_group_quant_8bit_packed_register_kernel",
+            "launch": {
+              "grid": [
+                128,
+                4,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 25
+            },
+            "us": 3.136
+          },
+          {
+            "kernel": "void deep_gemm::sm100_fp8_fp4_gemm_1d1d_impl",
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 223036,
+              "registers per thread": 38
+            },
+            "us": 10.432
+          }
+        ]
+      },
+      "parallel_us": {
+        "input_parallel": [
+          19.443999975919724,
+          19.303999841213226,
+          19.29599978029728,
+          19.252000376582146,
+          19.29599978029728,
+          19.26800049841404,
+          19.300000742077827
+        ],
+        "prepare_parallel": [
+          23.547999560832977,
+          23.600000888109207,
+          23.919999599456787,
+          24.18000064790249,
+          23.6200001090765,
+          23.692000657320023,
+          23.67199957370758
+        ]
+      },
+      "worker_trace": null
+    }
+  ],
+  "vllm": "0.32.0",
+  "torch": "2.13.0+cu130",
+  "device": "NVIDIA B200",
+  "sm_count": 148,
+  "setup": {
+    "capture_sizes": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56,
+      64,
+      72,
+      80,
+      88,
+      96,
+      104,
+      112,
+      120,
+      128
+    ],
+    "full_capture_context_is_none": true,
+    "runner": "vllm.v1.worker.gpu.model_runner"
+  },
+  "forecast_id": null,
+  "id": "2617b4c61e2a887aa6923a6c6a39dd82a5cef32e721a9b3ab8b2cf9c44deacbd"
+}

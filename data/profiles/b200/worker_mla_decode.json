@@ -1,0 +1,169 @@
+{
+  "kind": "b200_worker_mla_bf16_p32",
+  "base_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926",
+  "main": {
+    "internal_split_v": {
+      "l2_read_per_operand": 1.000546580032476,
+      "warm_shell_us": 10.24,
+      "steady_tile_us": 4.863499999999999,
+      "exposed_l2_fraction": 1.0,
+      "cold_ready_us": 10.030650171580934,
+      "append_ready_credit_us": 0.5770000000000017,
+      "cold_overlap_us": 2.895650171580936
+    },
+    "internal_full_v": {
+      "l2_read_per_operand": 1.8477839052287581,
+      "warm_shell_us": 12.992,
+      "steady_tile_us": 6.687999999999999,
+      "exposed_l2_fraction": 0.8814717859925625,
+      "cold_ready_us": 13.146354270364442,
+      "append_ready_credit_us": 0.4799999999999969,
+      "cold_overlap_us": 1.786354270364443
+    },
+    "separate": {
+      "l2_read_per_operand": 1.2143177927276234,
+      "main_partial_write_ratio": 2.991778706395349,
+      "warm_shell_us": 8.64,
+      "steady_tile_us": 0.0,
+      "exposed_l2_fraction": 0.7698875346683185,
+      "cold_ready_us": 0.943732555817214,
+      "append_ready_credit_us": 0.17600000000000016,
+      "cold_overlap_us": 0.0
+    }
+  },
+  "dispatch": {
+    "1": {
+      "mode": "internal_split_v",
+      "main_kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP32MultiCtasKvVarSeqQ16Kv256StaticSwapsAbForGen",
+      "main_block": [
+        512,
+        1,
+        1
+      ],
+      "partners": 1,
+      "v_parts": 2,
+      "reducer_kernel": null,
+      "reducer_block": null,
+      "q_tile": 16,
+      "kv_tile": 256
+    },
+    "2": {
+      "mode": "internal_full_v",
+      "main_kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512PagedKvDenseP32MultiCtasKvVarSeqQ16Kv256StaticSwapsAbForGen",
+      "main_block": [
+        512,
+        1,
+        1
+      ],
+      "partners": 1,
+      "v_parts": 1,
+      "reducer_kernel": null,
+      "reducer_block": null,
+      "q_tile": 16,
+      "kv_tile": 256
+    },
+    "4": {
+      "mode": "separate",
+      "main_kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP32MultiCtasKvGmemSepVarSeqQ64Kv128Static2CtaKeepsAbForGen",
+      "main_block": [
+        384,
+        1,
+        1
+      ],
+      "partners": 2,
+      "v_parts": 1,
+      "reducer_kernel": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, false, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+      "reducer_block": [
+        512,
+        1,
+        1
+      ],
+      "q_tile": 64,
+      "kv_tile": 128
+    },
+    "8": {
+      "mode": "separate",
+      "main_kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP32MultiCtasKvGmemSepVarSeqQ64Kv128Static2CtaKeepsAbForGen",
+      "main_block": [
+        384,
+        1,
+        1
+      ],
+      "partners": 2,
+      "v_parts": 1,
+      "reducer_kernel": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, false, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+      "reducer_block": [
+        512,
+        1,
+        1
+      ],
+      "q_tile": 64,
+      "kv_tile": 128
+    },
+    "16": {
+      "mode": "separate",
+      "main_kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP32MultiCtasKvGmemSepVarSeqQ64Kv128Static2CtaKeepsAbForGen",
+      "main_block": [
+        384,
+        1,
+        1
+      ],
+      "partners": 2,
+      "v_parts": 1,
+      "reducer_kernel": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, false, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+      "reducer_block": [
+        512,
+        1,
+        1
+      ],
+      "q_tile": 64,
+      "kv_tile": 128
+    },
+    "32": {
+      "mode": "separate",
+      "main_kernel": "fmhaSm100fKernel_QkvBfloat16OBfloat16HQk576HV512HVPerCta256PagedKvDenseP32MultiCtasKvGmemSepVarSeqQ64Kv128Static2CtaKeepsAbForGen",
+      "main_block": [
+        384,
+        1,
+        1
+      ],
+      "partners": 2,
+      "v_parts": 1,
+      "reducer_kernel": "void tensorrt_llm::kernels::fmhaReductionKernel<64, 512, false, __nv_bfloat16, __nv_bfloat16, false>(KernelParams, bool, bool, bool, int, int, int, int)",
+      "reducer_block": [
+        512,
+        1,
+        1
+      ],
+      "q_tile": 64,
+      "kv_tile": 128
+    }
+  },
+  "merge": {
+    "service": [
+      3.367410047504278,
+      0.3924147106081246,
+      1.5504350483775178,
+      0.16358377312242486
+    ],
+    "l2_ratio": 1.5149537317961166,
+    "without_append_us": 0.3199999999999996
+  },
+  "update_us": {
+    "1": 1.824,
+    "2": 2.016,
+    "4": 1.9845000000000002,
+    "8": 2.016,
+    "16": 2.016,
+    "32": 2.016
+  },
+  "provenance": {
+    "probes": "17d59a51acb6c63d933b4a9d5894e3f998cca6599d37e421b208af103a8e004a",
+    "counters": "e2bd0395264c9137856cc169ef31583b32a381604040b6937fb52bc04ff8a50a",
+    "native_dispatch": "d1f311f181e6dae835869ba0c46afdd2d409003fb91131a1977c53a4be1f20bf",
+    "runtime": "vllm 0.32.0",
+    "layout": "BF16 latent 512+64, P32, batch uniform",
+    "worker_validation": "35cceb1263c3ede39098436c222446ba380bd2ba92fc2dad291a47f9cfb5d417"
+  },
+  "id": "cb6617379ff556f6f9d3ca6545afcf4228f614fb5fba1144ebfb9d744a20ef0f"
+}

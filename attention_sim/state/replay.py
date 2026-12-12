@@ -16,11 +16,18 @@ def replay(spec):
         events = []
         for token in step["tokens"]:
             view = txn.full(token["pool_size"], token["selected"])
-            events.append(dict(mode="full", view=asdict(view)))
+            producer = view
+            full = dict(mode="full", view=asdict(view))
+            if "candidate_blocks" in token:
+                txn.publish_candidates(view, token["candidate_blocks"], token["candidate_block_size"])
+                size, blocks = txn.candidate_blocks(view)
+                full.update(candidate_blocks=blocks, candidate_block_size=size)
+            events.append(full)
             for layer in token.get("layers", []):
                 mode = layer["mode"]
                 if mode == "reindex":
-                    view = txn.reindex(view, layer["selected"])
+                    view = txn.reindex(view, layer["selected"],
+                                       candidate_view=producer if "candidate_blocks" in full else None)
                 elif mode == "reuse":
                     view = txn.reuse(view)
                 else:

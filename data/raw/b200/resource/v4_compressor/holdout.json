@@ -1,0 +1,6141 @@
+{
+  "device": "NVIDIA B200",
+  "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+  "vllm": "0.32.0",
+  "torch": "2.13.0+cu130",
+  "frozen_id": "8c1cf88b28dafeeb36c7f02a32e3499d3ec5b87b341e260b9384724e221becd7",
+  "protocol": "native_v4_compressor_cuda_graph",
+  "rows": [
+    {
+      "id": "csa_main-0-zero",
+      "numeric": {
+        "committed": 0,
+        "max_abs": 0.0
+      },
+      "graph_us": [
+        3.068000078201294,
+        3.0720001086592674,
+        3.0720001086592674,
+        3.0720001086592674,
+        3.0720001086592674,
+        3.0720001086592674,
+        3.0720001086592674
+      ],
+      "activity_us": [
+        2.9432421875,
+        2.9119921875,
+        2.9432421875,
+        2.9119921875,
+        2.9119921875
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.6,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 26
+          },
+          "samples_us": [
+            1.6,
+            1.6,
+            1.6,
+            1.6,
+            1.6
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o2048i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641__tensorptrbf_0",
+          "us": 1.12,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              64,
+              1,
+              1
+            ],
+            "shared memory": 44,
+            "registers per thread": 56
+          },
+          "samples_us": [
+            1.12,
+            1.12,
+            1.12,
+            1.12,
+            1.12
+          ],
+          "starts_us": [
+            1.8232421875,
+            1.7919921875,
+            1.8232421875,
+            1.7919921875,
+            1.7919921875
+          ]
+        }
+      },
+      "combination": {
+        "graph_us": [
+          21.247999742627144,
+          21.503999829292297,
+          21.503999829292297,
+          21.503999829292297,
+          21.503999829292297,
+          21.503999829292297,
+          21.503999829292297
+        ],
+        "launches": [
+          {
+            "kernel": "Kernel",
+            "start_us": 0.0,
+            "duration_us": 1.664,
+            "stream": 147,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 26
+            }
+          },
+          {
+            "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o2048i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641__tensorptrbf_0",
+            "start_us": 1.8564453125,
+            "duration_us": 1.568,
+            "stream": 147,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                64,
+                1,
+                1
+              ],
+              "shared memory": 44,
+              "registers per thread": 56
+            }
+          },
+          {
+            "kernel": "Kernel",
+            "start_us": 2.3681640625,
+            "duration_us": 1.664,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 20
+            }
+          },
+          {
+            "kernel": "_fused_kv_compress_norm_rope_insert_indexer_attn",
+            "start_us": 4.51171875,
+            "duration_us": 1.216,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                1,
+                1
+              ],
+              "shared memory": 512,
+              "registers per thread": 70
+            }
+          },
+          {
+            "kernel": "void at::native::vectorized_elementwise_kernel",
+            "start_us": 6.6884765625,
+            "duration_us": 1.024,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 16
+            }
+          },
+          {
+            "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+            "start_us": 7.6796875,
+            "duration_us": 3.296,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 220160,
+              "registers per thread": 168
+            }
+          },
+          {
+            "kernel": "void vllm::cooperative::cooperative_topk_cs16",
+            "start_us": 11.072265625,
+            "duration_us": 1.216,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                1,
+                16,
+                1
+              ],
+              "block": [
+                1024,
+                1,
+                1
+              ],
+              "shared memory": 156576,
+              "registers per thread": 48
+            }
+          },
+          {
+            "kernel": "Kernel",
+            "start_us": 12.2236328125,
+            "duration_us": 1.44,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            }
+          },
+          {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "start_us": 13.568359375,
+            "duration_us": 11.327,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            }
+          }
+        ],
+        "checked_cache_regions": 0,
+        "replay_numeric": true,
+        "main": {
+          "committed": 0,
+          "max_abs": 0.0
+        },
+        "index": {
+          "committed": 0,
+          "max_abs": 0.0
+        },
+        "selector": {
+          "counts": [
+            63
+          ],
+          "checked_rows": 1,
+          "score_max_abs": 3.0695881036990613e-07
+        },
+        "new_records_read": 0,
+        "core_max_abs": 0.00020146729544016223
+      }
+    },
+    {
+      "id": "csa_main-0-commit",
+      "numeric": {
+        "committed": 1,
+        "max_abs": 0.12656314964277904
+      },
+      "graph_us": [
+        9.727999567985535,
+        9.592000395059586,
+        9.576000273227692,
+        9.544000029563904,
+        9.556000120937824,
+        9.564000181853771,
+        9.564000181853771
+      ],
+      "activity_us": [
+        9.6319921875,
+        9.6319921875,
+        9.6639921875,
+        9.6319921875,
+        9.63221875
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.6,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 26
+          },
+          "samples_us": [
+            1.6,
+            1.6,
+            1.6,
+            1.6,
+            1.6
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o2048i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641__tensorptrbf_0",
+          "us": 7.84,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              64,
+              1,
+              1
+            ],
+            "shared memory": 44,
+            "registers per thread": 56
+          },
+          "samples_us": [
+            7.84,
+            7.84,
+            7.872,
+            7.84,
+            7.808
+          ],
+          "starts_us": [
+            1.7919921875,
+            1.7919921875,
+            1.7919921875,
+            1.7919921875,
+            1.82421875
+          ]
+        }
+      },
+      "combination": {
+        "graph_us": [
+          27.904000133275986,
+          28.16000021994114,
+          28.16000021994114,
+          28.16000021994114,
+          28.16000021994114,
+          28.15599925816059,
+          28.16000021994114
+        ],
+        "launches": [
+          {
+            "kernel": "Kernel",
+            "start_us": 0.0,
+            "duration_us": 1.632,
+            "stream": 154,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 26
+            }
+          },
+          {
+            "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o2048i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641__tensorptrbf_0",
+            "start_us": 1.82421875,
+            "duration_us": 8.384,
+            "stream": 154,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                64,
+                1,
+                1
+              ],
+              "shared memory": 44,
+              "registers per thread": 56
+            }
+          },
+          {
+            "kernel": "Kernel",
+            "start_us": 2.240234375,
+            "duration_us": 1.664,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 20
+            }
+          },
+          {
+            "kernel": "_fused_kv_compress_norm_rope_insert_indexer_attn",
+            "start_us": 4.3837890625,
+            "duration_us": 4.224,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                1,
+                1
+              ],
+              "shared memory": 512,
+              "registers per thread": 70
+            }
+          },
+          {
+            "kernel": "void at::native::vectorized_elementwise_kernel",
+            "start_us": 11.6806640625,
+            "duration_us": 1.184,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 16
+            }
+          },
+          {
+            "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+            "start_us": 12.83203125,
+            "duration_us": 3.488,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 220160,
+              "registers per thread": 168
+            }
+          },
+          {
+            "kernel": "void vllm::cooperative::cooperative_topk_cs16",
+            "start_us": 16.2880859375,
+            "duration_us": 1.216,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                1,
+                16,
+                1
+              ],
+              "block": [
+                1024,
+                1,
+                1
+              ],
+              "shared memory": 156576,
+              "registers per thread": 48
+            }
+          },
+          {
+            "kernel": "Kernel",
+            "start_us": 17.408203125,
+            "duration_us": 1.44,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            }
+          },
+          {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "start_us": 18.7841796875,
+            "duration_us": 11.36,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            }
+          }
+        ],
+        "checked_cache_regions": 4,
+        "replay_numeric": true,
+        "main": {
+          "committed": 1,
+          "max_abs": 0.1266417205638568
+        },
+        "index": {
+          "committed": 1,
+          "max_abs": 0.06580002731399093
+        },
+        "selector": {
+          "counts": [
+            64
+          ],
+          "checked_rows": 1,
+          "score_max_abs": 1.2536997040513143e-07
+        },
+        "new_records_read": 1,
+        "core_max_abs": 0.00027653389162179964
+      }
+    },
+    {
+      "id": "csa_main-1-zero",
+      "numeric": {
+        "committed": 0,
+        "max_abs": 0.0
+      },
+      "graph_us": [
+        3.1479999888688326,
+        2.9279999434947968,
+        2.9319999739527702,
+        2.899999963119626,
+        2.9120000544935465,
+        2.9039999935775995,
+        2.9319999739527702
+      ],
+      "activity_us": [
+        2.8799921875,
+        2.8475390625,
+        2.8487421875,
+        2.8807421875,
+        2.8497421875
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.568,
+          "launch": {
+            "grid": [
+              2,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 26
+          },
+          "samples_us": [
+            1.6,
+            1.536,
+            1.568,
+            1.568,
+            1.569
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o2048i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641__tensorptrbf_0",
+          "us": 1.089,
+          "launch": {
+            "grid": [
+              2,
+              1,
+              1
+            ],
+            "block": [
+              64,
+              1,
+              1
+            ],
+            "shared memory": 44,
+            "registers per thread": 56
+          },
+          "samples_us": [
+            1.088,
+            1.12,
+            1.088,
+            1.12,
+            1.089
+          ],
+          "starts_us": [
+            1.7919921875,
+            1.7275390625,
+            1.7607421875,
+            1.7607421875,
+            1.7607421875
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_main-1-commit",
+      "numeric": {
+        "committed": 2,
+        "max_abs": 0.12552476609847263
+      },
+      "graph_us": [
+        7.331999950110912,
+        7.280000019818544,
+        7.5159999541938305,
+        7.476000115275383,
+        7.519999984651804,
+        7.499999832361937,
+        7.2639998979866505
+      ],
+      "activity_us": [
+        7.3912421875,
+        7.3599921875,
+        7.3599921875,
+        7.3589921875,
+        7.3599921875
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.6,
+          "launch": {
+            "grid": [
+              2,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 26
+          },
+          "samples_us": [
+            1.631,
+            1.6,
+            1.6,
+            1.599,
+            1.6
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o2048i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641__tensorptrbf_0",
+          "us": 5.568,
+          "launch": {
+            "grid": [
+              2,
+              1,
+              1
+            ],
+            "block": [
+              64,
+              1,
+              1
+            ],
+            "shared memory": 44,
+            "registers per thread": 56
+          },
+          "samples_us": [
+            5.568,
+            5.568,
+            5.568,
+            5.567,
+            5.568
+          ],
+          "starts_us": [
+            1.8232421875,
+            1.7919921875,
+            1.7919921875,
+            1.7919921875,
+            1.7919921875
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_main-2-zero",
+      "numeric": {
+        "committed": 0,
+        "max_abs": 0.0
+      },
+      "graph_us": [
+        3.1560000497847795,
+        3.1640001107007265,
+        3.152000019326806,
+        3.128000069409609,
+        3.0559999868273735,
+        2.9279999434947968,
+        3.1679999083280563
+      ],
+      "activity_us": [
+        2.8789921874999997,
+        2.879765625,
+        2.8799921875,
+        2.8807421875,
+        2.879765625
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.568,
+          "launch": {
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 26
+          },
+          "samples_us": [
+            1.6,
+            1.568,
+            1.568,
+            1.568,
+            1.569
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o2048i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641__tensorptrbf_0",
+          "us": 1.12,
+          "launch": {
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              64,
+              1,
+              1
+            ],
+            "shared memory": 44,
+            "registers per thread": 56
+          },
+          "samples_us": [
+            1.087,
+            1.12,
+            1.088,
+            1.12,
+            1.12
+          ],
+          "starts_us": [
+            1.7919921875,
+            1.759765625,
+            1.7919921875,
+            1.7607421875,
+            1.759765625
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_main-2-commit",
+      "numeric": {
+        "committed": 4,
+        "max_abs": 0.1322232287032925
+      },
+      "graph_us": [
+        9.727999567985535,
+        9.727999567985535,
+        9.727999567985535,
+        9.855999611318111,
+        9.727999567985535,
+        9.727999567985535,
+        9.727999567985535
+      ],
+      "activity_us": [
+        9.4719921875,
+        9.50396875,
+        9.4719921875,
+        9.4719921875,
+        9.4719921875
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.6,
+          "launch": {
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 26
+          },
+          "samples_us": [
+            1.6,
+            1.6,
+            1.6,
+            1.6,
+            1.568
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o2048i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641__tensorptrbf_0",
+          "us": 7.68,
+          "launch": {
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              64,
+              1,
+              1
+            ],
+            "shared memory": 44,
+            "registers per thread": 56
+          },
+          "samples_us": [
+            7.68,
+            7.711,
+            7.68,
+            7.68,
+            7.68
+          ],
+          "starts_us": [
+            1.7919921875,
+            1.79296875,
+            1.7919921875,
+            1.7919921875,
+            1.7919921875
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_main-3-zero",
+      "numeric": {
+        "committed": 0,
+        "max_abs": 0.0
+      },
+      "graph_us": [
+        3.0720001086592674,
+        3.0720001086592674,
+        3.0720001086592674,
+        3.1999999191612005,
+        3.0720001086592674,
+        3.0720001086592674,
+        3.0720001086592674
+      ],
+      "activity_us": [
+        3.0719921875000002,
+        3.0399921875,
+        3.0399921875,
+        3.03996875,
+        3.0397656250000002
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.568,
+          "launch": {
+            "grid": [
+              8,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 26
+          },
+          "samples_us": [
+            1.6,
+            1.568,
+            1.568,
+            1.6,
+            1.568
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o2048i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641__tensorptrbf_0",
+          "us": 1.248,
+          "launch": {
+            "grid": [
+              8,
+              1,
+              1
+            ],
+            "block": [
+              64,
+              1,
+              1
+            ],
+            "shared memory": 44,
+            "registers per thread": 56
+          },
+          "samples_us": [
+            1.28,
+            1.248,
+            1.248,
+            1.247,
+            1.28
+          ],
+          "starts_us": [
+            1.7919921875,
+            1.7919921875,
+            1.7919921875,
+            1.79296875,
+            1.759765625
+          ]
+        }
+      },
+      "combination": {
+        "graph_us": [
+          35.840000957250595,
+          35.840000957250595,
+          35.840000957250595,
+          35.840000957250595,
+          35.840000957250595,
+          36.0959991812706,
+          35.840000957250595
+        ],
+        "launches": [
+          {
+            "kernel": "Kernel",
+            "start_us": 0.0,
+            "duration_us": 1.76,
+            "stream": 169,
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 26
+            }
+          },
+          {
+            "kernel": "Kernel",
+            "start_us": 1.7275390625,
+            "duration_us": 1.792,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 20
+            }
+          },
+          {
+            "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o2048i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641__tensorptrbf_0",
+            "start_us": 2.2080078125,
+            "duration_us": 1.28,
+            "stream": 169,
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                64,
+                1,
+                1
+              ],
+              "shared memory": 44,
+              "registers per thread": 56
+            }
+          },
+          {
+            "kernel": "_fused_kv_compress_norm_rope_insert_indexer_attn",
+            "start_us": 3.9677734375,
+            "duration_us": 1.6,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                1,
+                1
+              ],
+              "shared memory": 512,
+              "registers per thread": 70
+            }
+          },
+          {
+            "kernel": "void at::native::vectorized_elementwise_kernel",
+            "start_us": 6.943359375,
+            "duration_us": 1.088,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 16
+            }
+          },
+          {
+            "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+            "start_us": 7.8076171875,
+            "duration_us": 3.488,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 220160,
+              "registers per thread": 168
+            }
+          },
+          {
+            "kernel": "void vllm::cooperative::cooperative_topk_cs8",
+            "start_us": 11.3916015625,
+            "duration_us": 3.264,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                8,
+                8,
+                1
+              ],
+              "block": [
+                1024,
+                1,
+                1
+              ],
+              "shared memory": 156512,
+              "registers per thread": 48
+            }
+          },
+          {
+            "kernel": "Kernel",
+            "start_us": 14.6875,
+            "duration_us": 1.536,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            }
+          },
+          {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "start_us": 16.255859375,
+            "duration_us": 22.656,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                1,
+                8,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            }
+          }
+        ],
+        "checked_cache_regions": 0,
+        "replay_numeric": true,
+        "main": {
+          "committed": 0,
+          "max_abs": 0.0
+        },
+        "index": {
+          "committed": 0,
+          "max_abs": 0.0
+        },
+        "selector": {
+          "counts": [
+            512,
+            512,
+            512,
+            512,
+            512,
+            512,
+            512,
+            512
+          ],
+          "checked_rows": 3,
+          "score_max_abs": 4.298859246354425e-07
+        },
+        "new_records_read": 0,
+        "core_max_abs": 0.00016900583440608574
+      }
+    },
+    {
+      "id": "csa_main-3-commit",
+      "numeric": {
+        "committed": 8,
+        "max_abs": 0.13092162550504005
+      },
+      "graph_us": [
+        9.727999567985535,
+        9.727999567985535,
+        9.855999611318111,
+        9.727999567985535,
+        9.53999999910593,
+        9.727999567985535,
+        9.727999567985535
+      ],
+      "activity_us": [
+        9.47196875,
+        9.471765625,
+        9.50421875,
+        9.504992187500001,
+        9.439765625
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.6,
+          "launch": {
+            "grid": [
+              8,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 26
+          },
+          "samples_us": [
+            1.6,
+            1.568,
+            1.6,
+            1.6,
+            1.567
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o2048i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641__tensorptrbf_0",
+          "us": 7.68,
+          "launch": {
+            "grid": [
+              8,
+              1,
+              1
+            ],
+            "block": [
+              64,
+              1,
+              1
+            ],
+            "shared memory": 44,
+            "registers per thread": 56
+          },
+          "samples_us": [
+            7.679,
+            7.712,
+            7.68,
+            7.713,
+            7.68
+          ],
+          "starts_us": [
+            1.79296875,
+            1.759765625,
+            1.82421875,
+            1.7919921875,
+            1.759765625
+          ]
+        }
+      },
+      "combination": {
+        "graph_us": [
+          42.24000126123428,
+          42.49599948525429,
+          42.49599948525429,
+          42.36400127410889,
+          42.49199852347374,
+          42.49599948525429,
+          42.49599948525429
+        ],
+        "launches": [
+          {
+            "kernel": "Kernel",
+            "start_us": 0.0,
+            "duration_us": 1.631,
+            "stream": 176,
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 26
+            }
+          },
+          {
+            "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o2048i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641__tensorptrbf_0",
+            "start_us": 1.85546875,
+            "duration_us": 8.48,
+            "stream": 176,
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                64,
+                1,
+                1
+              ],
+              "shared memory": 44,
+              "registers per thread": 56
+            }
+          },
+          {
+            "kernel": "Kernel",
+            "start_us": 2.2392578125,
+            "duration_us": 1.824,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 20
+            }
+          },
+          {
+            "kernel": "_fused_kv_compress_norm_rope_insert_indexer_attn",
+            "start_us": 4.51171875,
+            "duration_us": 4.192,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                1,
+                1
+              ],
+              "shared memory": 512,
+              "registers per thread": 70
+            }
+          },
+          {
+            "kernel": "void at::native::vectorized_elementwise_kernel",
+            "start_us": 11.8076171875,
+            "duration_us": 1.056,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 16
+            }
+          },
+          {
+            "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+            "start_us": 12.7998046875,
+            "duration_us": 3.776,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 220160,
+              "registers per thread": 168
+            }
+          },
+          {
+            "kernel": "void vllm::cooperative::cooperative_topk_cs8",
+            "start_us": 16.5107421875,
+            "duration_us": 3.328,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                8,
+                8,
+                1
+              ],
+              "block": [
+                1024,
+                1,
+                1
+              ],
+              "shared memory": 156512,
+              "registers per thread": 48
+            }
+          },
+          {
+            "kernel": "Kernel",
+            "start_us": 19.7421875,
+            "duration_us": 1.664,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 16,
+              "registers per thread": 31
+            }
+          },
+          {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "start_us": 21.310546875,
+            "duration_us": 22.751,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                1,
+                8,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            }
+          }
+        ],
+        "checked_cache_regions": 32,
+        "replay_numeric": true,
+        "main": {
+          "committed": 8,
+          "max_abs": 0.2037716078635281
+        },
+        "index": {
+          "committed": 8,
+          "max_abs": 0.12957755679041627
+        },
+        "selector": {
+          "counts": [
+            512,
+            512,
+            512,
+            512,
+            512,
+            512,
+            512,
+            512
+          ],
+          "checked_rows": 3,
+          "score_max_abs": 4.80094289656563e-07
+        },
+        "new_records_read": 4,
+        "core_max_abs": 0.0001536798040904161
+      }
+    },
+    {
+      "id": "csa_main-4-zero",
+      "numeric": {
+        "committed": 0,
+        "max_abs": 0.0
+      },
+      "graph_us": [
+        3.43999988399446,
+        3.584000049158931,
+        3.8399999029934406,
+        3.584000049158931,
+        3.7120000924915075,
+        3.456000005826354,
+        3.584000049158931
+      ],
+      "activity_us": [
+        3.3599921875,
+        3.4556953125,
+        3.488671875,
+        3.4876953125,
+        3.487671875
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.696,
+          "launch": {
+            "grid": [
+              16,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 26
+          },
+          "samples_us": [
+            1.568,
+            1.696,
+            1.696,
+            1.696,
+            1.696
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o2048i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641__tensorptrbf_0",
+          "us": 1.599,
+          "launch": {
+            "grid": [
+              16,
+              1,
+              1
+            ],
+            "block": [
+              64,
+              1,
+              1
+            ],
+            "shared memory": 44,
+            "registers per thread": 56
+          },
+          "samples_us": [
+            1.568,
+            1.568,
+            1.6,
+            1.6,
+            1.599
+          ],
+          "starts_us": [
+            1.7919921875,
+            1.8876953125,
+            1.888671875,
+            1.8876953125,
+            1.888671875
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_main-4-commit",
+      "numeric": {
+        "committed": 16,
+        "max_abs": 0.169483525008844
+      },
+      "graph_us": [
+        9.983999654650688,
+        9.820000268518925,
+        9.840000420808792,
+        9.820000268518925,
+        9.775999933481216,
+        9.847999550402164,
+        9.832000359892845
+      ],
+      "activity_us": [
+        9.92021875,
+        10.015921875,
+        10.015921875,
+        10.015921875,
+        10.0168984375
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.728,
+          "launch": {
+            "grid": [
+              16,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 26
+          },
+          "samples_us": [
+            1.6,
+            1.728,
+            1.728,
+            1.729,
+            1.728
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o2048i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641__tensorptrbf_0",
+          "us": 8.096,
+          "launch": {
+            "grid": [
+              16,
+              1,
+              1
+            ],
+            "block": [
+              64,
+              1,
+              1
+            ],
+            "shared memory": 44,
+            "registers per thread": 56
+          },
+          "samples_us": [
+            8.096,
+            8.096,
+            8.096,
+            8.096,
+            8.096
+          ],
+          "starts_us": [
+            1.82421875,
+            1.919921875,
+            1.919921875,
+            1.919921875,
+            1.9208984375
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_main-5-zero",
+      "numeric": {
+        "committed": 0,
+        "max_abs": 0.0
+      },
+      "graph_us": [
+        3.584000049158931,
+        3.584000049158931,
+        3.584000049158931,
+        3.5800000187009573,
+        3.584000049158931,
+        3.584000049158931,
+        3.584000049158931
+      ],
+      "activity_us": [
+        3.4230156249999997,
+        3.5841484374999997,
+        3.5841484374999997,
+        3.5841484374999997,
+        3.5841250000000002
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.76,
+          "launch": {
+            "grid": [
+              32,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 26
+          },
+          "samples_us": [
+            1.6,
+            1.76,
+            1.76,
+            1.76,
+            1.76
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o2048i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641__tensorptrbf_0",
+          "us": 1.632,
+          "launch": {
+            "grid": [
+              32,
+              1,
+              1
+            ],
+            "block": [
+              64,
+              1,
+              1
+            ],
+            "shared memory": 44,
+            "registers per thread": 56
+          },
+          "samples_us": [
+            1.632,
+            1.632,
+            1.632,
+            1.632,
+            1.631
+          ],
+          "starts_us": [
+            1.791015625,
+            1.9521484375,
+            1.9521484375,
+            1.9521484375,
+            1.953125
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_main-5-commit",
+      "numeric": {
+        "committed": 32,
+        "max_abs": 0.20669661774218717
+      },
+      "graph_us": [
+        10.239999741315842,
+        10.239999741315842,
+        10.239999741315842,
+        10.239999741315842,
+        10.239999741315842,
+        10.227999649941921,
+        10.239999741315842
+      ],
+      "activity_us": [
+        10.11046875,
+        10.271625,
+        10.2726015625,
+        10.3036015625,
+        10.239625
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.823,
+          "launch": {
+            "grid": [
+              32,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 26
+          },
+          "samples_us": [
+            1.664,
+            1.824,
+            1.824,
+            1.823,
+            1.823
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o2048i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641__tensorptrbf_0",
+          "us": 8.256,
+          "launch": {
+            "grid": [
+              32,
+              1,
+              1
+            ],
+            "block": [
+              64,
+              1,
+              1
+            ],
+            "shared memory": 44,
+            "registers per thread": 56
+          },
+          "samples_us": [
+            8.255,
+            8.256,
+            8.256,
+            8.287,
+            8.224
+          ],
+          "starts_us": [
+            1.85546875,
+            2.015625,
+            2.0166015625,
+            2.0166015625,
+            2.015625
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_main-6-zero",
+      "numeric": {
+        "committed": 0,
+        "max_abs": 0.0
+      },
+      "graph_us": [
+        3.584000049158931,
+        3.584000049158931,
+        3.584000049158931,
+        3.5800000187009573,
+        3.584000049158931,
+        3.584000049158931,
+        3.584000049158931
+      ],
+      "activity_us": [
+        3.6466250000000002,
+        3.6153984374999997,
+        3.6151718749999997,
+        3.6161484374999997,
+        3.6163749999999997
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.76,
+          "launch": {
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 26
+          },
+          "samples_us": [
+            1.823,
+            1.792,
+            1.76,
+            1.76,
+            1.76
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o2048i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641__tensorptrbf_0",
+          "us": 1.632,
+          "launch": {
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "block": [
+              64,
+              1,
+              1
+            ],
+            "shared memory": 44,
+            "registers per thread": 56
+          },
+          "samples_us": [
+            1.631,
+            1.632,
+            1.664,
+            1.664,
+            1.632
+          ],
+          "starts_us": [
+            2.015625,
+            1.9833984375,
+            1.951171875,
+            1.9521484375,
+            1.984375
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_main-6-commit",
+      "numeric": {
+        "committed": 32,
+        "max_abs": 0.16667865121752534
+      },
+      "graph_us": [
+        10.239999741315842,
+        10.239999741315842,
+        10.243999771773815,
+        10.495999827980995,
+        10.239999741315842,
+        10.495999827980995,
+        10.495999827980995
+      ],
+      "activity_us": [
+        10.144671875,
+        10.335625,
+        10.2716015625,
+        10.3036484375,
+        10.302625
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.824,
+          "launch": {
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 26
+          },
+          "samples_us": [
+            1.664,
+            1.824,
+            1.824,
+            1.824,
+            1.823
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o2048i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641__tensorptrbf_0",
+          "us": 8.287,
+          "launch": {
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "block": [
+              64,
+              1,
+              1
+            ],
+            "shared memory": 44,
+            "registers per thread": 56
+          },
+          "samples_us": [
+            8.256,
+            8.32,
+            8.255,
+            8.289,
+            8.287
+          ],
+          "starts_us": [
+            1.888671875,
+            2.015625,
+            2.0166015625,
+            2.0146484375,
+            2.015625
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_main-7-zero",
+      "numeric": {
+        "committed": 0,
+        "max_abs": 0.0
+      },
+      "graph_us": [
+        3.584000049158931,
+        3.584000049158931,
+        3.584000049158931,
+        3.584000049158931,
+        3.7120000924915075,
+        3.4000000450760126,
+        3.584000049158931
+      ],
+      "activity_us": [
+        3.648078125,
+        3.6478515625,
+        3.680078125,
+        3.680078125,
+        3.680078125
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.888,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 26
+          },
+          "samples_us": [
+            1.888,
+            1.856,
+            1.888,
+            1.888,
+            1.888
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o2048i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641__tensorptrbf_0",
+          "us": 1.6,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              64,
+              1,
+              1
+            ],
+            "shared memory": 44,
+            "registers per thread": 56
+          },
+          "samples_us": [
+            1.568,
+            1.6,
+            1.6,
+            1.6,
+            1.6
+          ],
+          "starts_us": [
+            2.080078125,
+            2.0478515625,
+            2.080078125,
+            2.080078125,
+            2.080078125
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_main-7-commit",
+      "numeric": {
+        "committed": 64,
+        "max_abs": 0.23991284954170045
+      },
+      "graph_us": [
+        10.495999827980995,
+        10.583999566733837,
+        10.591999627649784,
+        10.607999749481678,
+        10.607999749481678,
+        10.564000345766544,
+        10.615999810397625
+      ],
+      "activity_us": [
+        10.7828046875,
+        10.6883046875,
+        10.68828125,
+        10.7195546875,
+        10.7195546875
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.92,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 26
+          },
+          "samples_us": [
+            1.984,
+            1.92,
+            1.92,
+            1.92,
+            1.92
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o2048i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641__tensorptrbf_0",
+          "us": 8.576,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              64,
+              1,
+              1
+            ],
+            "shared memory": 44,
+            "registers per thread": 56
+          },
+          "samples_us": [
+            8.608,
+            8.576,
+            8.575,
+            8.576,
+            8.576
+          ],
+          "starts_us": [
+            2.1748046875,
+            2.1123046875,
+            2.11328125,
+            2.1435546875,
+            2.1435546875
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_index-0-zero",
+      "numeric": {
+        "committed": 0,
+        "max_abs": 0.0
+      },
+      "graph_us": [
+        3.0720001086592674,
+        3.1999999191612005,
+        3.0720001086592674,
+        3.0720001086592674,
+        3.0720001086592674,
+        3.1999999191612005,
+        3.1999999191612005
+      ],
+      "activity_us": [
+        3.1362890625,
+        3.1362890625,
+        3.1040625,
+        3.1362890625,
+        3.1040625
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.472,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.504,
+            1.504,
+            1.472,
+            1.472,
+            1.471
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "_fused_kv_compress_norm_rope_insert_indexer_attn",
+          "us": 1.44,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              32,
+              1,
+              1
+            ],
+            "shared memory": 512,
+            "registers per thread": 70
+          },
+          "samples_us": [
+            1.44,
+            1.44,
+            1.44,
+            1.44,
+            1.44
+          ],
+          "starts_us": [
+            1.6962890625,
+            1.6962890625,
+            1.6640625,
+            1.6962890625,
+            1.6640625
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_index-0-commit",
+      "numeric": {
+        "committed": 1,
+        "max_abs": 0.10190971646328428
+      },
+      "graph_us": [
+        5.768000148236752,
+        5.888000130653381,
+        5.888000130653381,
+        5.888000130653381,
+        5.888000130653381,
+        6.016000173985958,
+        5.888000130653381
+      ],
+      "activity_us": [
+        5.920515625,
+        5.8882890625,
+        5.9193125,
+        5.9202890625,
+        5.8892890625
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.504,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.504,
+            1.504,
+            1.504,
+            1.504,
+            1.504
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "_fused_kv_compress_norm_rope_insert_indexer_attn",
+          "us": 4.193,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              32,
+              1,
+              1
+            ],
+            "shared memory": 512,
+            "registers per thread": 70
+          },
+          "samples_us": [
+            4.192,
+            4.192,
+            4.224,
+            4.224,
+            4.193
+          ],
+          "starts_us": [
+            1.728515625,
+            1.6962890625,
+            1.6953125,
+            1.6962890625,
+            1.6962890625
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_index-1-zero",
+      "numeric": {
+        "committed": 0,
+        "max_abs": 0.0
+      },
+      "graph_us": [
+        3.0720001086592674,
+        3.0720001086592674,
+        3.1999999191612005,
+        3.0720001086592674,
+        3.0720001086592674,
+        3.1999999191612005,
+        3.0720001086592674
+      ],
+      "activity_us": [
+        3.1343359375,
+        3.1040625,
+        3.1362890625,
+        3.1353125,
+        3.1353125
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.504,
+          "launch": {
+            "grid": [
+              2,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.504,
+            1.472,
+            1.504,
+            1.504,
+            1.504
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "_fused_kv_compress_norm_rope_insert_indexer_attn",
+          "us": 1.44,
+          "launch": {
+            "grid": [
+              2,
+              1,
+              1
+            ],
+            "block": [
+              32,
+              1,
+              1
+            ],
+            "shared memory": 512,
+            "registers per thread": 70
+          },
+          "samples_us": [
+            1.44,
+            1.44,
+            1.44,
+            1.44,
+            1.44
+          ],
+          "starts_us": [
+            1.6943359375,
+            1.6640625,
+            1.6962890625,
+            1.6953125,
+            1.6953125
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_index-1-commit",
+      "numeric": {
+        "committed": 2,
+        "max_abs": 0.1259939841906803
+      },
+      "graph_us": [
+        6.399999838322401,
+        6.399999838322401,
+        6.399999838322401,
+        6.399999838322401,
+        6.399999838322401,
+        6.399999838322401,
+        6.399999838322401
+      ],
+      "activity_us": [
+        6.0480625,
+        6.0800625,
+        6.1113125,
+        6.0802890625,
+        6.1122890625
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.504,
+          "launch": {
+            "grid": [
+              2,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.472,
+            1.472,
+            1.504,
+            1.504,
+            1.504
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "_fused_kv_compress_norm_rope_insert_indexer_attn",
+          "us": 4.416,
+          "launch": {
+            "grid": [
+              2,
+              1,
+              1
+            ],
+            "block": [
+              32,
+              1,
+              1
+            ],
+            "shared memory": 512,
+            "registers per thread": 70
+          },
+          "samples_us": [
+            4.384,
+            4.416,
+            4.416,
+            4.384,
+            4.416
+          ],
+          "starts_us": [
+            1.6640625,
+            1.6640625,
+            1.6953125,
+            1.6962890625,
+            1.6962890625
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_index-2-zero",
+      "numeric": {
+        "committed": 0,
+        "max_abs": 0.0
+      },
+      "graph_us": [
+        3.068000078201294,
+        3.0720001086592674,
+        3.1999999191612005,
+        3.1999999191612005,
+        3.0720001086592674,
+        3.0720001086592674,
+        3.0720001086592674
+      ],
+      "activity_us": [
+        2.9753125000000002,
+        2.9440625000000002,
+        2.9762890625000002,
+        2.9762890625000002,
+        2.9430859375000002
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.504,
+          "launch": {
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.504,
+            1.472,
+            1.504,
+            1.504,
+            1.472
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "_fused_kv_compress_norm_rope_insert_indexer_attn",
+          "us": 1.28,
+          "launch": {
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              32,
+              1,
+              1
+            ],
+            "shared memory": 512,
+            "registers per thread": 70
+          },
+          "samples_us": [
+            1.28,
+            1.28,
+            1.28,
+            1.28,
+            1.28
+          ],
+          "starts_us": [
+            1.6953125,
+            1.6640625,
+            1.6962890625,
+            1.6962890625,
+            1.6630859375
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_index-2-commit",
+      "numeric": {
+        "committed": 4,
+        "max_abs": 0.1293250203311347
+      },
+      "graph_us": [
+        5.888000130653381,
+        5.967999808490276,
+        5.987999960780144,
+        5.888000130653381,
+        5.97199983894825,
+        5.979999899864197,
+        5.98399993032217
+      ],
+      "activity_us": [
+        5.7273125,
+        5.6962890625,
+        5.7273125,
+        5.6960625,
+        5.6960625
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.504,
+          "launch": {
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.504,
+            1.504,
+            1.504,
+            1.472,
+            1.472
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "_fused_kv_compress_norm_rope_insert_indexer_attn",
+          "us": 4.032,
+          "launch": {
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              32,
+              1,
+              1
+            ],
+            "shared memory": 512,
+            "registers per thread": 70
+          },
+          "samples_us": [
+            4.032,
+            4.0,
+            4.032,
+            4.032,
+            4.032
+          ],
+          "starts_us": [
+            1.6953125,
+            1.6962890625,
+            1.6953125,
+            1.6640625,
+            1.6640625
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_index-3-zero",
+      "numeric": {
+        "committed": 0,
+        "max_abs": 0.0
+      },
+      "graph_us": [
+        3.0720001086592674,
+        3.0720001086592674,
+        3.0720001086592674,
+        3.0720001086592674,
+        3.0720001086592674,
+        3.0720001086592674,
+        3.0720001086592674
+      ],
+      "activity_us": [
+        2.9762890625000002,
+        2.9753125000000002,
+        2.9762890625000002,
+        2.9772656250000002,
+        2.9753125000000002
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.504,
+          "launch": {
+            "grid": [
+              8,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.504,
+            1.504,
+            1.503,
+            1.504,
+            1.505
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "_fused_kv_compress_norm_rope_insert_indexer_attn",
+          "us": 1.28,
+          "launch": {
+            "grid": [
+              8,
+              1,
+              1
+            ],
+            "block": [
+              32,
+              1,
+              1
+            ],
+            "shared memory": 512,
+            "registers per thread": 70
+          },
+          "samples_us": [
+            1.28,
+            1.28,
+            1.28,
+            1.28,
+            1.28
+          ],
+          "starts_us": [
+            1.6962890625,
+            1.6953125,
+            1.6962890625,
+            1.697265625,
+            1.6953125
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_index-3-commit",
+      "numeric": {
+        "committed": 8,
+        "max_abs": 0.12205003473834486
+      },
+      "graph_us": [
+        5.888000130653381,
+        5.723999813199043,
+        5.944000091403723,
+        5.723999813199043,
+        5.956000182777643,
+        5.756000056862831,
+        5.704000126570463
+      ],
+      "activity_us": [
+        5.6953125,
+        5.6310859375,
+        5.6633125,
+        5.6308359375000006,
+        5.6320625
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.471,
+          "launch": {
+            "grid": [
+              8,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.504,
+            1.471,
+            1.504,
+            1.44,
+            1.44
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "_fused_kv_compress_norm_rope_insert_indexer_attn",
+          "us": 3.968,
+          "launch": {
+            "grid": [
+              8,
+              1,
+              1
+            ],
+            "block": [
+              32,
+              1,
+              1
+            ],
+            "shared memory": 512,
+            "registers per thread": 70
+          },
+          "samples_us": [
+            4.0,
+            3.968,
+            3.968,
+            3.999,
+            3.968
+          ],
+          "starts_us": [
+            1.6953125,
+            1.6630859375,
+            1.6953125,
+            1.6318359375,
+            1.6640625
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_index-4-zero",
+      "numeric": {
+        "committed": 0,
+        "max_abs": 0.0
+      },
+      "graph_us": [
+        3.4080001059919596,
+        3.4360000863671303,
+        3.4280000254511833,
+        3.3839999232441187,
+        3.4360000863671303,
+        3.387999953702092,
+        3.415999934077263
+      ],
+      "activity_us": [
+        3.3920624999999998,
+        3.55321875,
+        3.5502656249999998,
+        3.5512421874999998,
+        3.5522187499999998
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.632,
+          "launch": {
+            "grid": [
+              16,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.472,
+            1.633,
+            1.631,
+            1.632,
+            1.632
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "_fused_kv_compress_norm_rope_insert_indexer_attn",
+          "us": 1.728,
+          "launch": {
+            "grid": [
+              16,
+              1,
+              1
+            ],
+            "block": [
+              32,
+              1,
+              1
+            ],
+            "shared memory": 512,
+            "registers per thread": 70
+          },
+          "samples_us": [
+            1.728,
+            1.729,
+            1.728,
+            1.728,
+            1.728
+          ],
+          "starts_us": [
+            1.6640625,
+            1.82421875,
+            1.822265625,
+            1.8232421875,
+            1.82421875
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_index-4-commit",
+      "numeric": {
+        "committed": 16,
+        "max_abs": 0.1303196943762419
+      },
+      "graph_us": [
+        6.287999916821718,
+        6.252000108361244,
+        6.227999925613403,
+        6.231999956071377,
+        6.22399989515543,
+        6.252000108361244,
+        6.231999956071377
+      ],
+      "activity_us": [
+        6.1132890625,
+        6.27221875,
+        6.2712421875,
+        6.24021875,
+        6.24021875
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.632,
+          "launch": {
+            "grid": [
+              16,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.504,
+            1.632,
+            1.631,
+            1.632,
+            1.632
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "_fused_kv_compress_norm_rope_insert_indexer_attn",
+          "us": 4.417,
+          "launch": {
+            "grid": [
+              16,
+              1,
+              1
+            ],
+            "block": [
+              32,
+              1,
+              1
+            ],
+            "shared memory": 512,
+            "registers per thread": 70
+          },
+          "samples_us": [
+            4.417,
+            4.448,
+            4.448,
+            4.416,
+            4.416
+          ],
+          "starts_us": [
+            1.6962890625,
+            1.82421875,
+            1.8232421875,
+            1.82421875,
+            1.82421875
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_index-5-zero",
+      "numeric": {
+        "committed": 0,
+        "max_abs": 0.0
+      },
+      "graph_us": [
+        3.6559998989105225,
+        3.584000049158931,
+        3.4280000254511833,
+        3.404000075533986,
+        3.4080001059919596,
+        3.4080001059919596,
+        3.432000055909157
+      ],
+      "activity_us": [
+        3.2953125,
+        3.4552187500000002,
+        3.4552421874999997,
+        3.4884453124999997,
+        3.4564453125
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.632,
+          "launch": {
+            "grid": [
+              32,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.504,
+            1.632,
+            1.632,
+            1.664,
+            1.664
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "_fused_kv_compress_norm_rope_insert_indexer_attn",
+          "us": 1.631,
+          "launch": {
+            "grid": [
+              32,
+              1,
+              1
+            ],
+            "block": [
+              32,
+              1,
+              1
+            ],
+            "shared memory": 512,
+            "registers per thread": 70
+          },
+          "samples_us": [
+            1.6,
+            1.631,
+            1.632,
+            1.632,
+            1.6
+          ],
+          "starts_us": [
+            1.6953125,
+            1.82421875,
+            1.8232421875,
+            1.8564453125,
+            1.8564453125
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_index-5-commit",
+      "numeric": {
+        "committed": 32,
+        "max_abs": 0.13855724305133155
+      },
+      "graph_us": [
+        6.283999886363745,
+        6.244000047445297,
+        6.252000108361244,
+        6.231999956071377,
+        6.244000047445297,
+        6.256000138819218,
+        6.22399989515543
+      ],
+      "activity_us": [
+        6.2393125,
+        6.4004453125,
+        6.4004453125,
+        6.431671875,
+        6.4004453125
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.664,
+          "launch": {
+            "grid": [
+              32,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.504,
+            1.664,
+            1.664,
+            1.696,
+            1.664
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "_fused_kv_compress_norm_rope_insert_indexer_attn",
+          "us": 4.544,
+          "launch": {
+            "grid": [
+              32,
+              1,
+              1
+            ],
+            "block": [
+              32,
+              1,
+              1
+            ],
+            "shared memory": 512,
+            "registers per thread": 70
+          },
+          "samples_us": [
+            4.544,
+            4.544,
+            4.544,
+            4.543,
+            4.544
+          ],
+          "starts_us": [
+            1.6953125,
+            1.8564453125,
+            1.8564453125,
+            1.888671875,
+            1.8564453125
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_index-6-zero",
+      "numeric": {
+        "committed": 0,
+        "max_abs": 0.0
+      },
+      "graph_us": [
+        3.659999929368496,
+        3.43999988399446,
+        3.6879999097436666,
+        3.67600005120039,
+        3.6800000816583633,
+        3.6279999185353518,
+        3.667999990284443
+      ],
+      "activity_us": [
+        3.679921875,
+        3.679921875,
+        3.648671875,
+        3.6476953125,
+        3.6484453125
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.696,
+          "launch": {
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.728,
+            1.728,
+            1.696,
+            1.664,
+            1.664
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "_fused_kv_compress_norm_rope_insert_indexer_attn",
+          "us": 1.76,
+          "launch": {
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "block": [
+              32,
+              1,
+              1
+            ],
+            "shared memory": 512,
+            "registers per thread": 70
+          },
+          "samples_us": [
+            1.76,
+            1.76,
+            1.76,
+            1.76,
+            1.792
+          ],
+          "starts_us": [
+            1.919921875,
+            1.919921875,
+            1.888671875,
+            1.8876953125,
+            1.8564453125
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_index-6-commit",
+      "numeric": {
+        "committed": 32,
+        "max_abs": 0.2049495928562477
+      },
+      "graph_us": [
+        6.295999977737665,
+        6.399999838322401,
+        6.399999838322401,
+        6.399999838322401,
+        6.395999807864428,
+        6.252000108361244,
+        6.227999925613403
+      ],
+      "activity_us": [
+        6.270765625,
+        6.400671875,
+        6.3994453125,
+        6.36746875,
+        6.39846875
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.663,
+          "launch": {
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.568,
+            1.696,
+            1.663,
+            1.664,
+            1.663
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "_fused_kv_compress_norm_rope_insert_indexer_attn",
+          "us": 4.512,
+          "launch": {
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "block": [
+              32,
+              1,
+              1
+            ],
+            "shared memory": 512,
+            "registers per thread": 70
+          },
+          "samples_us": [
+            4.511,
+            4.512,
+            4.543,
+            4.512,
+            4.543
+          ],
+          "starts_us": [
+            1.759765625,
+            1.888671875,
+            1.8564453125,
+            1.85546875,
+            1.85546875
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_index-7-zero",
+      "numeric": {
+        "committed": 0,
+        "max_abs": 0.0
+      },
+      "graph_us": [
+        3.8399999029934406,
+        3.8399999029934406,
+        3.9679999463260174,
+        3.8399999029934406,
+        3.8399999029934406,
+        3.8399999029934406,
+        3.8399999029934406
+      ],
+      "activity_us": [
+        3.7106250000000003,
+        3.6784218749999997,
+        3.6793984374999997,
+        3.6481484374999997,
+        3.6803749999999997
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.792,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.824,
+            1.792,
+            1.792,
+            1.728,
+            1.792
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "_fused_kv_compress_norm_rope_insert_indexer_attn",
+          "us": 1.696,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              32,
+              1,
+              1
+            ],
+            "shared memory": 512,
+            "registers per thread": 70
+          },
+          "samples_us": [
+            1.695,
+            1.696,
+            1.696,
+            1.696,
+            1.696
+          ],
+          "starts_us": [
+            2.015625,
+            1.982421875,
+            1.9833984375,
+            1.9521484375,
+            1.984375
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "csa_index-7-commit",
+      "numeric": {
+        "committed": 64,
+        "max_abs": 0.13261692077894205
+      },
+      "graph_us": [
+        6.539999973028898,
+        6.500000134110451,
+        6.6559999249875546,
+        6.6559999249875546,
+        6.6559999249875546,
+        6.6559999249875546,
+        6.6559999249875546
+      ],
+      "activity_us": [
+        6.720078125,
+        6.624375,
+        6.624375,
+        6.6566015625,
+        6.656375
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.792,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.856,
+            1.792,
+            1.792,
+            1.792,
+            1.792
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "commit": {
+          "kernel": "_fused_kv_compress_norm_rope_insert_indexer_attn",
+          "us": 4.64,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              32,
+              1,
+              1
+            ],
+            "shared memory": 512,
+            "registers per thread": 70
+          },
+          "samples_us": [
+            4.64,
+            4.64,
+            4.64,
+            4.64,
+            4.672
+          ],
+          "starts_us": [
+            2.080078125,
+            1.984375,
+            1.984375,
+            2.0166015625,
+            1.984375
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "hca_main-0-zero",
+      "numeric": {
+        "committed": 0,
+        "max_abs": 0.0
+      },
+      "graph_us": [
+        4.095999989658594,
+        4.095999989658594,
+        4.095999989658594,
+        4.224000032991171,
+        4.095999989658594,
+        4.095999989658594,
+        4.095999989658594
+      ],
+      "activity_us": [
+        4.0013828125,
+        3.96840625,
+        3.9674296875,
+        3.99965625,
+        3.9693828125
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.824,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.824,
+            1.824,
+            1.792,
+            1.824,
+            1.793
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pool": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641_tensorptrf32_0",
+          "us": 1.056,
+          "launch": {
+            "grid": [
+              8,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 6312,
+            "registers per thread": 80
+          },
+          "samples_us": [
+            1.056,
+            1.024,
+            1.056,
+            1.056,
+            1.057
+          ],
+          "starts_us": [
+            1.728515625,
+            1.728515625,
+            1.6953125,
+            1.7275390625,
+            1.6962890625
+          ]
+        },
+        "store": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemo5125121_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptrbf16gmemalign8o5121__tensorptrf32gmemo64641_tensorptri8gmemalign16o1168i_0",
+          "us": 1.152,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 32,
+            "registers per thread": 22
+          },
+          "samples_us": [
+            1.184,
+            1.152,
+            1.152,
+            1.152,
+            1.152
+          ],
+          "starts_us": [
+            2.8173828125,
+            2.81640625,
+            2.8154296875,
+            2.84765625,
+            2.8173828125
+          ]
+        }
+      },
+      "combination": {
+        "graph_us": [
+          22.016000002622604,
+          22.016000002622604,
+          22.143999114632607,
+          22.143999114632607,
+          22.143999114632607,
+          22.143999114632607,
+          22.143999114632607
+        ],
+        "launches": [
+          {
+            "kernel": "Kernel",
+            "start_us": 0.0,
+            "duration_us": 1.824,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 20
+            }
+          },
+          {
+            "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641_tensorptrf32_0",
+            "start_us": 1.759765625,
+            "duration_us": 1.184,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 6312,
+              "registers per thread": 80
+            }
+          },
+          {
+            "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemo5125121_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptrbf16gmemalign8o5121__tensorptrf32gmemo64641_tensorptri8gmemalign16o47808_0",
+            "start_us": 2.84765625,
+            "duration_us": 1.216,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 32,
+              "registers per thread": 22
+            }
+          },
+          {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "start_us": 4.0,
+            "duration_us": 11.04,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                1,
+                148,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            }
+          },
+          {
+            "kernel": "void smxx::decode::flash_fwd_mla_combine_kernel",
+            "start_us": 10.943359375,
+            "duration_us": 11.424,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                8
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 5120,
+              "registers per thread": 48
+            }
+          }
+        ],
+        "checked_cache_regions": 0,
+        "replay_numeric": true,
+        "main": {
+          "committed": 0,
+          "max_abs": 0.0
+        },
+        "new_records_read": 0,
+        "core_max_abs": 0.00010907692865438912
+      }
+    },
+    {
+      "id": "hca_main-0-commit",
+      "numeric": {
+        "committed": 1,
+        "max_abs": 0.1215418871760705
+      },
+      "graph_us": [
+        6.1160000041127205,
+        6.000000052154064,
+        6.099999882280827,
+        6.08400022611022,
+        6.08400022611022,
+        5.987999960780144,
+        6.095999851822853
+      ],
+      "activity_us": [
+        6.2717890625,
+        6.2725390625,
+        6.2405390625,
+        6.2395859375,
+        6.2715625
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.791,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.792,
+            1.792,
+            1.76,
+            1.76,
+            1.791
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pool": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641_tensorptrf32_0",
+          "us": 2.752,
+          "launch": {
+            "grid": [
+              8,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 6312,
+            "registers per thread": 80
+          },
+          "samples_us": [
+            2.752,
+            2.752,
+            2.72,
+            2.753,
+            2.752
+          ],
+          "starts_us": [
+            1.6953125,
+            1.6962890625,
+            1.6962890625,
+            1.6953125,
+            1.6953125
+          ]
+        },
+        "store": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemo5125121_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptrbf16gmemalign8o5121__tensorptrf32gmemo64641_tensorptri8gmemalign16o1168i_0",
+          "us": 1.889,
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 32,
+            "registers per thread": 22
+          },
+          "samples_us": [
+            1.888,
+            1.92,
+            1.888,
+            1.889,
+            1.92
+          ],
+          "starts_us": [
+            4.3837890625,
+            4.3525390625,
+            4.3525390625,
+            4.3505859375,
+            4.3515625
+          ]
+        }
+      },
+      "combination": {
+        "graph_us": [
+          24.064000695943832,
+          24.191999807953835,
+          24.191999807953835,
+          24.064000695943832,
+          24.064000695943832,
+          24.191999807953835,
+          24.188000708818436
+        ],
+        "launches": [
+          {
+            "kernel": "Kernel",
+            "start_us": 0.0,
+            "duration_us": 1.696,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 20
+            }
+          },
+          {
+            "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641_tensorptrf32_0",
+            "start_us": 1.7275390625,
+            "duration_us": 2.784,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 6312,
+              "registers per thread": 80
+            }
+          },
+          {
+            "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemo5125121_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptrbf16gmemalign8o5121__tensorptrf32gmemo64641_tensorptri8gmemalign16o47808_0",
+            "start_us": 4.416015625,
+            "duration_us": 1.76,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 32,
+              "registers per thread": 22
+            }
+          },
+          {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "start_us": 6.111328125,
+            "duration_us": 11.008,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                1,
+                148,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            }
+          },
+          {
+            "kernel": "void smxx::decode::flash_fwd_mla_combine_kernel",
+            "start_us": 13.0234375,
+            "duration_us": 11.552,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                8
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 5120,
+              "registers per thread": 48
+            }
+          }
+        ],
+        "checked_cache_regions": 2,
+        "replay_numeric": true,
+        "main": {
+          "committed": 1,
+          "max_abs": 0.12151951538562145
+        },
+        "new_records_read": 1,
+        "core_max_abs": 0.00013611736292924725
+      }
+    },
+    {
+      "id": "hca_main-1-zero",
+      "numeric": {
+        "committed": 0,
+        "max_abs": 0.0
+      },
+      "graph_us": [
+        4.352000076323748,
+        4.352000076323748,
+        4.348000045865774,
+        4.348000045865774,
+        4.352000076323748,
+        4.348000045865774,
+        4.352000076323748
+      ],
+      "activity_us": [
+        4.4155859374999995,
+        4.3843359374999995,
+        4.3843359374999995,
+        4.4153593749999995,
+        4.4163359374999995
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.824,
+          "launch": {
+            "grid": [
+              2,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.823,
+            1.824,
+            1.824,
+            1.824,
+            1.824
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pool": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641_tensorptrf32_0",
+          "us": 1.312,
+          "launch": {
+            "grid": [
+              16,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 6312,
+            "registers per thread": 80
+          },
+          "samples_us": [
+            1.28,
+            1.312,
+            1.28,
+            1.312,
+            1.313
+          ],
+          "starts_us": [
+            1.759765625,
+            1.728515625,
+            1.7275390625,
+            1.7275390625,
+            1.7275390625
+          ]
+        },
+        "store": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemo5125121_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptrbf16gmemalign8o5121__tensorptrf32gmemo64641_tensorptri8gmemalign16o47808_0",
+          "us": 1.44,
+          "launch": {
+            "grid": [
+              2,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 32,
+            "registers per thread": 22
+          },
+          "samples_us": [
+            1.44,
+            1.44,
+            1.44,
+            1.472,
+            1.472
+          ],
+          "starts_us": [
+            2.9755859375,
+            2.9443359375,
+            2.9443359375,
+            2.943359375,
+            2.9443359375
+          ]
+        }
+      },
+      "combination": {
+        "graph_us": [
+          14.84800036996603,
+          14.84800036996603,
+          14.84800036996603,
+          14.84800036996603,
+          15.104000456631184,
+          15.104000456631184,
+          15.104000456631184
+        ],
+        "launches": [
+          {
+            "kernel": "Kernel",
+            "start_us": 0.0,
+            "duration_us": 1.728,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                2,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 20
+            }
+          },
+          {
+            "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641_tensorptrf32_0",
+            "start_us": 1.7919921875,
+            "duration_us": 1.12,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 6312,
+              "registers per thread": 80
+            }
+          },
+          {
+            "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemo5125121_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptrbf16gmemalign8o5121__tensorptrf32gmemo64641_tensorptri8gmemalign16o47808_0",
+            "start_us": 2.9755859375,
+            "duration_us": 1.056,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                2,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 32,
+              "registers per thread": 22
+            }
+          },
+          {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "start_us": 4.095703125,
+            "duration_us": 10.848,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                1,
+                2,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            }
+          }
+        ],
+        "checked_cache_regions": 0,
+        "replay_numeric": true,
+        "main": {
+          "committed": 0,
+          "max_abs": 0.0
+        },
+        "new_records_read": 0,
+        "core_max_abs": 0.00030850190917862397
+      }
+    },
+    {
+      "id": "hca_main-1-commit",
+      "numeric": {
+        "committed": 2,
+        "max_abs": 0.13506994273687756
+      },
+      "graph_us": [
+        6.399999838322401,
+        6.6559999249875546,
+        6.399999838322401,
+        6.6559999249875546,
+        6.351999938488007,
+        6.351999938488007,
+        6.504000164568424
+      ],
+      "activity_us": [
+        6.5603984375,
+        6.5923984375,
+        6.5271953125,
+        6.5603984375,
+        6.528171875
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.632,
+          "launch": {
+            "grid": [
+              2,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.664,
+            1.632,
+            1.631,
+            1.664,
+            1.632
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pool": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641_tensorptrf32_0",
+          "us": 2.816,
+          "launch": {
+            "grid": [
+              16,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 6312,
+            "registers per thread": 80
+          },
+          "samples_us": [
+            2.817,
+            2.848,
+            2.816,
+            2.816,
+            2.816
+          ],
+          "starts_us": [
+            1.7275390625,
+            1.6962890625,
+            1.6953125,
+            1.728515625,
+            1.6962890625
+          ]
+        },
+        "store": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemo5125121_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptrbf16gmemalign8o5121__tensorptrf32gmemo64641_tensorptri8gmemalign16o47808_0",
+          "us": 1.952,
+          "launch": {
+            "grid": [
+              2,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 32,
+            "registers per thread": 22
+          },
+          "samples_us": [
+            1.952,
+            1.984,
+            1.952,
+            1.952,
+            1.952
+          ],
+          "starts_us": [
+            4.6083984375,
+            4.6083984375,
+            4.5751953125,
+            4.6083984375,
+            4.576171875
+          ]
+        }
+      },
+      "combination": {
+        "graph_us": [
+          17.152000218629837,
+          17.131999135017395,
+          17.09200069308281,
+          17.108000814914703,
+          17.079999670386314,
+          17.076000571250916,
+          17.06000044941902
+        ],
+        "launches": [
+          {
+            "kernel": "Kernel",
+            "start_us": 0.0,
+            "duration_us": 1.696,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                2,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 20
+            }
+          },
+          {
+            "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641_tensorptrf32_0",
+            "start_us": 1.759765625,
+            "duration_us": 2.784,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 6312,
+              "registers per thread": 80
+            }
+          },
+          {
+            "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemo5125121_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptrbf16gmemalign8o5121__tensorptrf32gmemo64641_tensorptri8gmemalign16o47808_0",
+            "start_us": 4.576171875,
+            "duration_us": 1.792,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                2,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 32,
+              "registers per thread": 22
+            }
+          },
+          {
+            "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+            "start_us": 6.2724609375,
+            "duration_us": 11.104,
+            "stream": 7,
+            "launch": {
+              "grid": [
+                1,
+                2,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 219136,
+              "registers per thread": 168
+            }
+          }
+        ],
+        "checked_cache_regions": 4,
+        "replay_numeric": true,
+        "main": {
+          "committed": 2,
+          "max_abs": 0.13107310869976585
+        },
+        "new_records_read": 2,
+        "core_max_abs": 0.0006334452417912084
+      }
+    },
+    {
+      "id": "hca_main-2-zero",
+      "numeric": {
+        "committed": 0,
+        "max_abs": 0.0
+      },
+      "graph_us": [
+        4.095999989658594,
+        4.095999989658594,
+        4.095999989658594,
+        4.095999989658594,
+        4.095999989658594,
+        4.095999989658594,
+        4.095999989658594
+      ],
+      "activity_us": [
+        4.2563359375,
+        4.255359375,
+        4.2563359375,
+        4.255359375,
+        4.2563359375
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.632,
+          "launch": {
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.632,
+            1.632,
+            1.632,
+            1.632,
+            1.633
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pool": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641_tensorptrf32_0",
+          "us": 1.184,
+          "launch": {
+            "grid": [
+              32,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 6312,
+            "registers per thread": 80
+          },
+          "samples_us": [
+            1.184,
+            1.184,
+            1.184,
+            1.184,
+            1.183
+          ],
+          "starts_us": [
+            1.6962890625,
+            1.6962890625,
+            1.6962890625,
+            1.6953125,
+            1.697265625
+          ]
+        },
+        "store": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemo5125121_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptrbf16gmemalign8o5121__tensorptrf32gmemo64641_tensorptri8gmemalign16o47808_0",
+          "us": 1.312,
+          "launch": {
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 32,
+            "registers per thread": 22
+          },
+          "samples_us": [
+            1.312,
+            1.312,
+            1.312,
+            1.312,
+            1.312
+          ],
+          "starts_us": [
+            2.9443359375,
+            2.943359375,
+            2.9443359375,
+            2.943359375,
+            2.9443359375
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "hca_main-2-commit",
+      "numeric": {
+        "committed": 4,
+        "max_abs": 0.12535167190607366
+      },
+      "graph_us": [
+        6.512000225484371,
+        6.6559999249875546,
+        6.6559999249875546,
+        6.6559999249875546,
+        6.6559999249875546,
+        6.6559999249875546,
+        6.783999968320131
+      ],
+      "activity_us": [
+        6.8471953125,
+        6.847421875,
+        6.879421875,
+        6.816171875,
+        6.8481484375
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.824,
+          "launch": {
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.792,
+            1.824,
+            1.825,
+            1.793,
+            1.824
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pool": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641_tensorptrf32_0",
+          "us": 2.945,
+          "launch": {
+            "grid": [
+              32,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 6312,
+            "registers per thread": 80
+          },
+          "samples_us": [
+            2.944,
+            2.976,
+            2.945,
+            2.977,
+            2.945
+          ],
+          "starts_us": [
+            1.7275390625,
+            1.7275390625,
+            1.759765625,
+            1.6953125,
+            1.7275390625
+          ]
+        },
+        "store": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemo5125121_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptrbf16gmemalign8o5121__tensorptrf32gmemo64641_tensorptri8gmemalign16o47808_0",
+          "us": 2.271,
+          "launch": {
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 32,
+            "registers per thread": 22
+          },
+          "samples_us": [
+            2.272,
+            2.24,
+            2.272,
+            2.24,
+            2.271
+          ],
+          "starts_us": [
+            4.5751953125,
+            4.607421875,
+            4.607421875,
+            4.576171875,
+            4.5771484375
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "hca_main-3-zero",
+      "numeric": {
+        "committed": 0,
+        "max_abs": 0.0
+      },
+      "graph_us": [
+        4.095999989658594,
+        4.095999989658594,
+        4.095999989658594,
+        4.224000032991171,
+        4.095999989658594,
+        4.095999989658594,
+        4.095999989658594
+      ],
+      "activity_us": [
+        4.1918828125,
+        4.1906796875,
+        4.15965625,
+        4.15965625,
+        4.19165625
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.824,
+          "launch": {
+            "grid": [
+              8,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.856,
+            1.824,
+            1.824,
+            1.824,
+            1.824
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pool": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641_tensorptrf32_0",
+          "us": 1.184,
+          "launch": {
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 6312,
+            "registers per thread": 80
+          },
+          "samples_us": [
+            1.216,
+            1.183,
+            1.184,
+            1.216,
+            1.184
+          ],
+          "starts_us": [
+            1.759765625,
+            1.759765625,
+            1.759765625,
+            1.7275390625,
+            1.759765625
+          ]
+        },
+        "store": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemo5125121_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptrbf16gmemalign8o5121__tensorptrf32gmemo64641_tensorptri8gmemalign16o47808_0",
+          "us": 1.312,
+          "launch": {
+            "grid": [
+              8,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 32,
+            "registers per thread": 22
+          },
+          "samples_us": [
+            1.312,
+            1.344,
+            1.312,
+            1.312,
+            1.344
+          ],
+          "starts_us": [
+            2.8798828125,
+            2.8466796875,
+            2.84765625,
+            2.84765625,
+            2.84765625
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "hca_main-3-commit",
+      "numeric": {
+        "committed": 8,
+        "max_abs": 0.13263424892994458
+      },
+      "graph_us": [
+        6.632000207901001,
+        6.6559999249875546,
+        6.6559999249875546,
+        6.6559999249875546,
+        6.6559999249875546,
+        6.6559999249875546,
+        6.6559999249875546
+      ],
+      "activity_us": [
+        6.7836484375,
+        6.783875,
+        6.783875,
+        6.7828984375,
+        6.783875
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.664,
+          "launch": {
+            "grid": [
+              8,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.664,
+            1.664,
+            1.664,
+            1.664,
+            1.664
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pool": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641_tensorptrf32_0",
+          "us": 2.88,
+          "launch": {
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 6312,
+            "registers per thread": 80
+          },
+          "samples_us": [
+            2.848,
+            2.88,
+            2.88,
+            2.879,
+            2.88
+          ],
+          "starts_us": [
+            1.7275390625,
+            1.7275390625,
+            1.7275390625,
+            1.728515625,
+            1.728515625
+          ]
+        },
+        "store": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemo5125121_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptrbf16gmemalign8o5121__tensorptrf32gmemo64641_tensorptri8gmemalign16o47808_0",
+          "us": 2.112,
+          "launch": {
+            "grid": [
+              8,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 32,
+            "registers per thread": 22
+          },
+          "samples_us": [
+            2.144,
+            2.112,
+            2.112,
+            2.112,
+            2.112
+          ],
+          "starts_us": [
+            4.6396484375,
+            4.671875,
+            4.671875,
+            4.6708984375,
+            4.671875
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "hca_main-4-zero",
+      "numeric": {
+        "committed": 0,
+        "max_abs": 0.0
+      },
+      "graph_us": [
+        4.608000162988901,
+        4.608000162988901,
+        4.736000206321478,
+        4.608000162988901,
+        4.608000162988901,
+        4.608000162988901,
+        4.604000132530928
+      ],
+      "activity_us": [
+        4.6727890625,
+        4.7997421875,
+        4.7684921875,
+        4.79996875,
+        4.7997421875
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.76,
+          "launch": {
+            "grid": [
+              16,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.632,
+            1.76,
+            1.76,
+            1.791,
+            1.792
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pool": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641_tensorptrf32_0",
+          "us": 1.407,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 6312,
+            "registers per thread": 80
+          },
+          "samples_us": [
+            1.407,
+            1.408,
+            1.376,
+            1.376,
+            1.408
+          ],
+          "starts_us": [
+            1.6962890625,
+            1.82421875,
+            1.82421875,
+            1.8544921875,
+            1.82421875
+          ]
+        },
+        "store": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemo5125121_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptrbf16gmemalign8o5121__tensorptrf32gmemo64641_tensorptri8gmemalign16o47808_0",
+          "us": 1.664,
+          "launch": {
+            "grid": [
+              16,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 32,
+            "registers per thread": 22
+          },
+          "samples_us": [
+            1.664,
+            1.664,
+            1.664,
+            1.632,
+            1.664
+          ],
+          "starts_us": [
+            3.0087890625,
+            3.1357421875,
+            3.1044921875,
+            3.16796875,
+            3.1357421875
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "hca_main-4-commit",
+      "numeric": {
+        "committed": 16,
+        "max_abs": 0.1773607994851103
+      },
+      "graph_us": [
+        7.056000176817179,
+        6.912000011652708,
+        6.912000011652708,
+        7.172000128775835,
+        6.912000011652708,
+        6.912000011652708,
+        7.168000098317862
+      ],
+      "activity_us": [
+        7.1038046875,
+        7.199734375,
+        7.231734375,
+        7.199734375,
+        7.2647109375
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.888,
+          "launch": {
+            "grid": [
+              16,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.792,
+            1.92,
+            1.888,
+            1.888,
+            1.92
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pool": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641_tensorptrf32_0",
+          "us": 3.168,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 6312,
+            "registers per thread": 80
+          },
+          "samples_us": [
+            3.2,
+            3.168,
+            3.168,
+            3.168,
+            3.2
+          ],
+          "starts_us": [
+            1.6953125,
+            1.8232421875,
+            1.82421875,
+            1.8232421875,
+            1.82421875
+          ]
+        },
+        "store": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemo5125121_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptrbf16gmemalign8o5121__tensorptrf32gmemo64641_tensorptri8gmemalign16o47808_0",
+          "us": 2.304,
+          "launch": {
+            "grid": [
+              16,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 32,
+            "registers per thread": 22
+          },
+          "samples_us": [
+            2.304,
+            2.272,
+            2.304,
+            2.272,
+            2.336
+          ],
+          "starts_us": [
+            4.7998046875,
+            4.927734375,
+            4.927734375,
+            4.927734375,
+            4.9287109375
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "hca_main-5-zero",
+      "numeric": {
+        "committed": 0,
+        "max_abs": 0.0
+      },
+      "graph_us": [
+        4.863999783992767,
+        4.736000206321478,
+        4.867999814450741,
+        4.863999783992767,
+        4.991999827325344,
+        4.863999783992767,
+        4.739999771118164
+      ],
+      "activity_us": [
+        4.990921875,
+        4.9274453125,
+        4.928421875,
+        4.927671875,
+        4.9274453125
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.984,
+          "launch": {
+            "grid": [
+              32,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            2.047,
+            1.984,
+            1.984,
+            1.984,
+            1.984
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pool": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641_tensorptrf32_0",
+          "us": 1.44,
+          "launch": {
+            "grid": [
+              256,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 6312,
+            "registers per thread": 80
+          },
+          "samples_us": [
+            1.471,
+            1.44,
+            1.44,
+            1.44,
+            1.44
+          ],
+          "starts_us": [
+            1.919921875,
+            1.8876953125,
+            1.8876953125,
+            1.8876953125,
+            1.8876953125
+          ]
+        },
+        "store": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemo5125121_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptrbf16gmemalign8o5121__tensorptrf32gmemo64641_tensorptri8gmemalign16o47808_0",
+          "us": 1.696,
+          "launch": {
+            "grid": [
+              32,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 32,
+            "registers per thread": 22
+          },
+          "samples_us": [
+            1.696,
+            1.696,
+            1.696,
+            1.664,
+            1.696
+          ],
+          "starts_us": [
+            3.294921875,
+            3.2314453125,
+            3.232421875,
+            3.263671875,
+            3.2314453125
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "hca_main-5-commit",
+      "numeric": {
+        "committed": 32,
+        "max_abs": 0.15186147405046313
+      },
+      "graph_us": [
+        7.832000032067299,
+        7.939999923110008,
+        7.935999892652035,
+        7.935999892652035,
+        8.063999935984612,
+        7.935999892652035,
+        7.939999923110008
+      ],
+      "activity_us": [
+        8.0642890625,
+        8.030859375,
+        8.0318359375,
+        7.999609375,
+        7.967609375
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.952,
+          "launch": {
+            "grid": [
+              32,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            2.016,
+            1.952,
+            1.952,
+            1.952,
+            1.983
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pool": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641_tensorptrf32_0",
+          "us": 3.839,
+          "launch": {
+            "grid": [
+              256,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 6312,
+            "registers per thread": 80
+          },
+          "samples_us": [
+            3.872,
+            3.839,
+            3.84,
+            3.808,
+            3.808
+          ],
+          "starts_us": [
+            1.919921875,
+            1.8876953125,
+            1.8876953125,
+            1.8876953125,
+            1.88671875
+          ]
+        },
+        "store": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemo5125121_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptrbf16gmemalign8o5121__tensorptrf32gmemo64641_tensorptri8gmemalign16o47808_0",
+          "us": 2.4,
+          "launch": {
+            "grid": [
+              32,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 32,
+            "registers per thread": 22
+          },
+          "samples_us": [
+            2.368,
+            2.4,
+            2.4,
+            2.4,
+            2.368
+          ],
+          "starts_us": [
+            5.6962890625,
+            5.630859375,
+            5.6318359375,
+            5.599609375,
+            5.599609375
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "hca_main-6-zero",
+      "numeric": {
+        "committed": 0,
+        "max_abs": 0.0
+      },
+      "graph_us": [
+        5.119999870657921,
+        5.119999870657921,
+        5.119999870657921,
+        5.119999870657921,
+        5.119999870657921,
+        5.119999870657921,
+        4.9600000493228436
+      ],
+      "activity_us": [
+        5.151984375,
+        5.120734375,
+        5.11978125,
+        5.088734375,
+        5.1197578125
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.856,
+          "launch": {
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.888,
+            1.856,
+            1.856,
+            1.856,
+            1.824
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pool": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641_tensorptrf32_0",
+          "us": 1.568,
+          "launch": {
+            "grid": [
+              512,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 6312,
+            "registers per thread": 80
+          },
+          "samples_us": [
+            1.568,
+            1.568,
+            1.567,
+            1.568,
+            1.6
+          ],
+          "starts_us": [
+            1.9521484375,
+            1.9208984375,
+            1.919921875,
+            1.9208984375,
+            1.888671875
+          ]
+        },
+        "store": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemo5125121_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptrbf16gmemalign8o5121__tensorptrf32gmemo64641_tensorptri8gmemalign16o47808_0",
+          "us": 1.568,
+          "launch": {
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 32,
+            "registers per thread": 22
+          },
+          "samples_us": [
+            1.568,
+            1.568,
+            1.569,
+            1.536,
+            1.568
+          ],
+          "starts_us": [
+            3.583984375,
+            3.552734375,
+            3.55078125,
+            3.552734375,
+            3.5517578125
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "hca_main-6-commit",
+      "numeric": {
+        "committed": 32,
+        "max_abs": 0.13269490322885913
+      },
+      "graph_us": [
+        8.332000114023685,
+        8.448000065982342,
+        8.448000065982342,
+        8.320000022649765,
+        8.448000065982342,
+        8.448000065982342,
+        8.448000065982342
+      ],
+      "activity_us": [
+        8.8951875,
+        8.768234375,
+        8.8004609375,
+        8.799484375,
+        8.800437500000001
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.984,
+          "launch": {
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            2.047,
+            1.984,
+            1.952,
+            1.983,
+            1.984
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pool": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641_tensorptrf32_0",
+          "us": 4.448,
+          "launch": {
+            "grid": [
+              512,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 6312,
+            "registers per thread": 80
+          },
+          "samples_us": [
+            4.48,
+            4.448,
+            4.448,
+            4.416,
+            4.48
+          ],
+          "starts_us": [
+            1.951171875,
+            1.888671875,
+            1.8876953125,
+            1.919921875,
+            1.8876953125
+          ]
+        },
+        "store": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemo5125121_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptrbf16gmemalign8o5121__tensorptrf32gmemo64641_tensorptri8gmemalign16o47808_0",
+          "us": 2.528,
+          "launch": {
+            "grid": [
+              64,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 32,
+            "registers per thread": 22
+          },
+          "samples_us": [
+            2.528,
+            2.528,
+            2.528,
+            2.528,
+            2.527
+          ],
+          "starts_us": [
+            6.3671875,
+            6.240234375,
+            6.2724609375,
+            6.271484375,
+            6.2734375
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "hca_main-7-zero",
+      "numeric": {
+        "committed": 0,
+        "max_abs": 0.0
+      },
+      "graph_us": [
+        5.888000130653381,
+        5.888000130653381,
+        5.632000043988228,
+        5.632000043988228,
+        5.640000104904175,
+        5.632000043988228,
+        5.632000043988228
+      ],
+      "activity_us": [
+        6.047859375,
+        5.9843828125,
+        5.9511796875,
+        5.9836328125,
+        5.9843828125
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 2.08,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            2.112,
+            2.08,
+            2.048,
+            2.08,
+            2.08
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pool": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641_tensorptrf32_0",
+          "us": 2.272,
+          "launch": {
+            "grid": [
+              1024,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 6312,
+            "registers per thread": 80
+          },
+          "samples_us": [
+            2.304,
+            2.304,
+            2.272,
+            2.272,
+            2.272
+          ],
+          "starts_us": [
+            2.0478515625,
+            1.984375,
+            1.9833984375,
+            2.015625,
+            2.0166015625
+          ]
+        },
+        "store": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemo5125121_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptrbf16gmemalign8o5121__tensorptrf32gmemo64641_tensorptri8gmemalign16o47808_0",
+          "us": 1.792,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 32,
+            "registers per thread": 22
+          },
+          "samples_us": [
+            1.792,
+            1.792,
+            1.792,
+            1.76,
+            1.792
+          ],
+          "starts_us": [
+            4.255859375,
+            4.1923828125,
+            4.1591796875,
+            4.2236328125,
+            4.1923828125
+          ]
+        }
+      },
+      "combination": null
+    },
+    {
+      "id": "hca_main-7-commit",
+      "numeric": {
+        "committed": 64,
+        "max_abs": 0.21369950551894945
+      },
+      "graph_us": [
+        10.751999914646149,
+        10.456000454723835,
+        10.595999658107758,
+        10.676000267267227,
+        10.456000454723835,
+        10.456000454723835,
+        10.595999658107758
+      ],
+      "activity_us": [
+        11.3595078125,
+        11.072171875,
+        10.911265625,
+        10.7520859375,
+        10.97646875
+      ],
+      "stages": {
+        "save": {
+          "kernel": "Kernel",
+          "us": 1.92,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 20
+          },
+          "samples_us": [
+            1.952,
+            1.92,
+            1.92,
+            1.92,
+            1.92
+          ],
+          "starts_us": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pool": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gmemalign16o1_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptri32gmemoi641_tensorptrf32_0",
+          "us": 6.432,
+          "launch": {
+            "grid": [
+              1024,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 6312,
+            "registers per thread": 80
+          },
+          "samples_us": [
+            6.815,
+            6.528,
+            6.4,
+            6.24,
+            6.432
+          ],
+          "starts_us": [
+            2.0166015625,
+            1.9833984375,
+            1.9833984375,
+            1.984375,
+            1.984375
+          ]
+        },
+        "store": {
+          "kernel": "kernel_cutlass_device_kernel_tensorptrf32gmemo5125121_tensorptri64gmemalign64o1_tensorptri64gmemalign64o1_tensorptrbf16gmemalign8o5121__tensorptrf32gmemo64641_tensorptri8gmemalign16o47808_0",
+          "us": 2.464,
+          "launch": {
+            "grid": [
+              128,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 32,
+            "registers per thread": 22
+          },
+          "samples_us": [
+            2.464,
+            2.496,
+            2.464,
+            2.464,
+            2.496
+          ],
+          "starts_us": [
+            8.8955078125,
+            8.576171875,
+            8.447265625,
+            8.2880859375,
+            8.48046875
+          ]
+        }
+      },
+      "combination": null
+    }
+  ],
+  "id": "beb166dfce3c75dbdecb01ad1c8e9823e4281b495b6a45c86c93cf8bc4cc6cc5"
+}

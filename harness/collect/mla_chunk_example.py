@@ -6,7 +6,7 @@ from statistics import median
 import torch
 
 from attention_sim.hardware.loader import digest
-from attention_sim.paths.mla_prefill import shape_spec
+from attention_sim.paths.mla.prefill import shape_spec
 from attention_sim.runtime import predict
 from benchmarks.flashinfer.mla import samples
 from benchmarks.flashinfer.mla_chunk import Operator

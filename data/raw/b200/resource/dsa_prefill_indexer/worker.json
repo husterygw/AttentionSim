@@ -1,0 +1,556 @@
+{
+  "vllm": "0.32.0",
+  "graph_mode": "FULL_AND_PIECEWISE",
+  "rows": [
+    {
+      "shape": [
+        1,
+        128
+      ],
+      "native": {
+        "main": "sparse_mqa",
+        "chunks": [
+          1
+        ],
+        "graph_launches": 0,
+        "stage_us": {
+          "gather": 3.744,
+          "scan": 4.448,
+          "topk": 2.08
+        },
+        "busy_us": 10.2724609375,
+        "span_us": 105.7919921875,
+        "timeline": [
+          {
+            "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<8>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+            "start_us": 0.0,
+            "duration_us": 3.744,
+            "stream": 29,
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                8,
+                8,
+                1
+              ],
+              "shared memory": 32,
+              "registers per thread": 28
+            }
+          },
+          {
+            "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "start_us": 82.0166015625,
+            "duration_us": 4.448,
+            "stream": 29,
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 220160,
+              "registers per thread": 168
+            }
+          },
+          {
+            "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+            "start_us": 103.7119140625,
+            "duration_us": 2.08,
+            "stream": 29,
+            "launch": {
+              "grid": [
+                128,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 24592,
+              "registers per thread": 40
+            }
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        1,
+        1024
+      ],
+      "native": {
+        "main": "sparse_mqa",
+        "chunks": [
+          1
+        ],
+        "graph_launches": 0,
+        "stage_us": {
+          "gather": 3.936,
+          "scan": 10.016,
+          "topk": 4.288
+        },
+        "busy_us": 18.2392578125,
+        "span_us": 112.9287109375,
+        "timeline": [
+          {
+            "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+            "start_us": 0.0,
+            "duration_us": 3.936,
+            "stream": 29,
+            "launch": {
+              "grid": [
+                32,
+                1,
+                1
+              ],
+              "block": [
+                8,
+                32,
+                1
+              ],
+              "shared memory": 128,
+              "registers per thread": 28
+            }
+          },
+          {
+            "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "start_us": 89.376953125,
+            "duration_us": 10.016,
+            "stream": 29,
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 220160,
+              "registers per thread": 168
+            }
+          },
+          {
+            "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+            "start_us": 108.640625,
+            "duration_us": 4.288,
+            "stream": 29,
+            "launch": {
+              "grid": [
+                1024,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 24592,
+              "registers per thread": 40
+            }
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        1,
+        1025
+      ],
+      "native": {
+        "main": "dense_mha",
+        "chunks": [],
+        "graph_launches": 0,
+        "stage_us": {
+          "gather": 0,
+          "scan": 0,
+          "topk": 0
+        },
+        "busy_us": 0.0,
+        "span_us": 0.0,
+        "timeline": []
+      }
+    },
+    {
+      "shape": [
+        1,
+        1536
+      ],
+      "native": {
+        "main": "dense_mha",
+        "chunks": [],
+        "graph_launches": 0,
+        "stage_us": {
+          "gather": 0,
+          "scan": 0,
+          "topk": 0
+        },
+        "busy_us": 0.0,
+        "span_us": 0.0,
+        "timeline": []
+      }
+    },
+    {
+      "shape": [
+        1,
+        2048
+      ],
+      "native": {
+        "main": "dense_mha",
+        "chunks": [],
+        "graph_launches": 0,
+        "stage_us": {
+          "gather": 0,
+          "scan": 0,
+          "topk": 0
+        },
+        "busy_us": 0.0,
+        "span_us": 0.0,
+        "timeline": []
+      }
+    },
+    {
+      "shape": [
+        1,
+        2049
+      ],
+      "native": {
+        "main": "sparse_mqa",
+        "chunks": [
+          1
+        ],
+        "graph_launches": 0,
+        "stage_us": {
+          "gather": 3.712,
+          "scan": 24.16,
+          "topk": 20.032
+        },
+        "busy_us": 47.904296875,
+        "span_us": 118.8154296875,
+        "timeline": [
+          {
+            "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+            "start_us": 0.0,
+            "duration_us": 3.712,
+            "stream": 29,
+            "launch": {
+              "grid": [
+                65,
+                1,
+                1
+              ],
+              "block": [
+                8,
+                32,
+                1
+              ],
+              "shared memory": 128,
+              "registers per thread": 28
+            }
+          },
+          {
+            "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "start_us": 73.8876953125,
+            "duration_us": 24.16,
+            "stream": 29,
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 220160,
+              "registers per thread": 168
+            }
+          },
+          {
+            "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+            "start_us": 98.783203125,
+            "duration_us": 20.032,
+            "stream": 29,
+            "launch": {
+              "grid": [
+                2049,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 24592,
+              "registers per thread": 40
+            }
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        1,
+        4096
+      ],
+      "native": {
+        "main": "masked_mha",
+        "chunks": [
+          1
+        ],
+        "graph_launches": 0,
+        "stage_us": {
+          "gather": 4.128,
+          "scan": 72.128,
+          "topk": 87.648
+        },
+        "busy_us": 163.904296875,
+        "span_us": 233.44140625,
+        "timeline": [
+          {
+            "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+            "start_us": 0.0,
+            "duration_us": 4.128,
+            "stream": 29,
+            "launch": {
+              "grid": [
+                128,
+                1,
+                1
+              ],
+              "block": [
+                8,
+                32,
+                1
+              ],
+              "shared memory": 128,
+              "registers per thread": 28
+            }
+          },
+          {
+            "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "start_us": 73.408203125,
+            "duration_us": 72.128,
+            "stream": 29,
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 220160,
+              "registers per thread": 168
+            }
+          },
+          {
+            "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+            "start_us": 145.79296875,
+            "duration_us": 87.648,
+            "stream": 29,
+            "launch": {
+              "grid": [
+                4096,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 24592,
+              "registers per thread": 40
+            }
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        1,
+        4097
+      ],
+      "native": {
+        "main": "sparse_mqa",
+        "chunks": [
+          1
+        ],
+        "graph_launches": 0,
+        "stage_us": {
+          "gather": 4.129,
+          "scan": 70.784,
+          "topk": 87.488
+        },
+        "busy_us": 162.4013671875,
+        "span_us": 181.6640625,
+        "timeline": [
+          {
+            "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+            "start_us": 0.0,
+            "duration_us": 4.129,
+            "stream": 29,
+            "launch": {
+              "grid": [
+                129,
+                1,
+                1
+              ],
+              "block": [
+                8,
+                32,
+                1
+              ],
+              "shared memory": 128,
+              "registers per thread": 28
+            }
+          },
+          {
+            "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "start_us": 23.1357421875,
+            "duration_us": 70.784,
+            "stream": 29,
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 220160,
+              "registers per thread": 168
+            }
+          },
+          {
+            "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+            "start_us": 94.17578125,
+            "duration_us": 87.488,
+            "stream": 29,
+            "launch": {
+              "grid": [
+                4097,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 24592,
+              "registers per thread": 40
+            }
+          }
+        ]
+      }
+    },
+    {
+      "shape": [
+        4,
+        1024
+      ],
+      "native": {
+        "main": "sparse_mqa",
+        "chunks": [
+          4
+        ],
+        "graph_launches": 0,
+        "stage_us": {
+          "gather": 4.256,
+          "scan": 27.456,
+          "topk": 11.712
+        },
+        "busy_us": 43.423828125,
+        "span_us": 55.83984375,
+        "timeline": [
+          {
+            "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+            "start_us": 0.0,
+            "duration_us": 4.256,
+            "stream": 29,
+            "launch": {
+              "grid": [
+                128,
+                1,
+                1
+              ],
+              "block": [
+                8,
+                32,
+                1
+              ],
+              "shared memory": 128,
+              "registers per thread": 28
+            }
+          },
+          {
+            "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+            "start_us": 16.3837890625,
+            "duration_us": 27.456,
+            "stream": 29,
+            "launch": {
+              "grid": [
+                148,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "shared memory": 220160,
+              "registers per thread": 168
+            }
+          },
+          {
+            "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+            "start_us": 44.1279296875,
+            "duration_us": 11.712,
+            "stream": 29,
+            "launch": {
+              "grid": [
+                4096,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 24592,
+              "registers per thread": 40
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "id": "5d3af7d04410376e96918bddc7e98bc908d6dd47989851280341cbebe02fb6bf"
+}

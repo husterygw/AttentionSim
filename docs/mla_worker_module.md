@@ -7,7 +7,7 @@
 ## 使用
 
 ```python
-from attention_sim.paths.mla import shape_spec
+from attention_sim.paths.mla.decode import shape_spec
 from attention_sim.runtime import predict
 
 work = dict(
@@ -36,6 +36,63 @@ B200 返回阶段耗时、后端、32-token KV 页和 8192-token graph 捕获上
 对 32-token 页和 8192-token graph 捕获上界，单独核对 FlashInfer kernel 名。在当前 H=128 路径，batch 1–2 使用内部归约，batch 3 起使用带独立归约的 kernel。主 kernel 使用按页取整的有效 KV 字节数，独立归约按 partial 输出及最终输出字节数计时。独立原语覆盖 KV=31/32/33、长 KV 和分派边界，共 204 组主核与归约几何，各做一次热和条件化测量，另有 24 个投影原语配置。B300 和 DV 系列按相同分派缩放工作量，用目标 L2 和显存带宽处理额外片外访问。[原语计时](../data/raw/b200/mla/worker_decode_primitives.json) · [decode 固定参数](../data/profiles/b200/mla_worker_decode.json)
 
 ## B200 独立验收
+
+### BF16 absorbed decode 资源模型
+
+资源路径使用本机 vLLM 0.32.0 的 `FLASHINFER_MLA`，固定 B200、TP1、128 个 Q 头、BF16 Q/KV、32-token 私有页及 8192-token 捕获上界。每个请求单 token decode，批内长度相等，`B × KV ≤ 8192`。原生 worker 用 scheduler 的实际页表和最终 decode graph 做匹配。诊断中实际 B=3 补到 graph B=4，归并也随 B=4 的 kernel 分派。已验收的资源接口覆盖 B=1、2、4、8、16、32。[本机分派与页表](../data/raw/b200/resource/worker_mla/native_dispatch.json)
+
+| Graph batch | 主核分派 | Q/KV tile | KV 分片预留数 |
+| ---: | --- | --- | ---: |
+| 1 | 256 维 V 分块，归并在主核内 | 16 / 256 | 9 |
+| 2 | 512 维 V，归并在主核内 | 16 / 256 | 9 |
+| 4、8、16、32 | 2 CTA 合作，独立归并 | 64 / 128 | 18、9、4、2 |
+
+一个 BF16 latent 行由 512 维内容和 64 维 RoPE 组成，页占 36 KiB。QK 使用 576 维，PV 使用 512 维，两段共享 latent KV。模型分别报告逻辑 FLOPs 和已发射的 Tensor FLOPs，按实际启用分片计中间结果工作量。以 B=1、KV 从 2304 增至 2305 为例，预留和启用分片仍为 9，主核跨过一轮 KV tile 后，发射 tile 从 9 增至 18。B=2 的同一边界也由硬件计数器确认。[Tensor 与缓存计数器](../data/raw/b200/resource/worker_mla/counters.json) · [跨轮发射对照](../data/raw/b200/resource/worker_mla/issued_tail_probe.json)
+
+资源图依次计入首 tile 复合开销、页表与首读就绪，随后重叠 HBM、L2 和 Tensor/在线归一化的稳态服务。短 KV 下，内部归并的冷态复合就绪开销约为 10–13 µs，独立归并路线约为 1 µs。这些差值由同一 CUDA Graph 内的只读驱逐对照校准。独立归并作为后继 kernel，按启用分片读取 BF16 partial O 与两项 FP32 softmax 统计量，再写出 512 维 BF16 latent 输出。归并阶段也使用单独测得的执行前序差值。[独立回放与数值验证](../data/raw/b200/resource/worker_mla/cache_probe.json.gz) · [资源实现](../attention_sim/paths/mla/worker_bf16.py)
+
+```python
+from attention_sim import Options, predict
+
+options = Options(model="resource", trace=True)
+spec = {
+    "family": "mla",
+    "execution": "vllm_worker",
+    "requests": [{"id": "r0", "query_tokens": 1, "past_tokens": 1023}],
+}
+core = predict(spec, options=options)
+writer = predict({**spec, "boundary": "kv_update"}, options=options)
+```
+
+`main_us` 和 `merge_us` 分别对应主核与可见归并。`kv_update` 单独估计 `concat_and_cache_mla`，每请求写一个 latent 行即 1152 B。Q absorb、V-up 和输出投影使用本页既有的整层计时模型。默认 `after_kv_write` 对应本机 worker。`warm` 和 `cold` 对应独立缓存对照。提供 `requests[].pages` 时须给出请求的完整私有页表。共用页、FP8 和跨设备预测仍属于后续资源验证范围。
+
+确认轮按 `ops_simu` 的形状分布冻结了 24 个新 shape，每个 shape 在本机 worker 上测三次。72 次都匹配原生页表、启动网格和 kernel。用同一批 GPU 活动时间比较新资源模型和旧 worker 模型的对应阶段。[逐例评分](../reports/b200/resource/worker_mla/score.json)
+
+| 边界 | Shape 数 | 资源模型 P50 / P90 | 旧 worker 模型 P50 / P90 |
+| --- | ---: | ---: | ---: |
+| 主核 | 24 | 2.97% / 7.72% | 4.95% / 31.77% |
+| Core，含可见归并 | 24 | 4.19% / 7.77% | 13.56% / 31.77% |
+| 可见归并 | 16 | 6.52% / 17.61% | 12.29% / 45.93% |
+| KV 写入 | 24 | 25.87% / 29.36% | 独立诊断 |
+
+确认轮的缓存方向为 **23/23**，分派方向为 **6/6**。例如 KV=483 时，B=2→4 改用独立归并，core 实测从 24.64 µs 降到 13.25 µs，模型预测从 26.02 µs 降到 13.76 µs。31/32/33 和 63/64/65 的页边界对照核对了页数变化，耗时差落在测量噪声内。KV 写入的 P50 仍高于 15%，返回 `detached_writer_diagnostic`。[页边界独立对照](../data/raw/b200/resource/worker_mla/page_boundary_probe.json) · [固定参数](../data/profiles/b200/worker_mla_decode.json)
+
+在源码目录复算确认轮的预测、评分和发布参数。GPU 重采用同一验证模块的 `native` 和 `controls` 子命令。
+
+```bash
+raw=data/raw/b200/resource/worker_mla
+out=$(mktemp -d)
+python -m harness.calibration.worker_mla build \
+  "$raw/cache_probe.json" "$raw/counters.json" "$raw/native_dispatch.json" "$out/candidate.json"
+python -m harness.validation.worker_mla freeze \
+  "$out/candidate.json" "$raw/cache_probe.json" "$raw/native_dispatch.json" "$out/frozen.json" --confirmation
+python -m harness.validation.worker_mla score \
+  "$out/frozen.json" "$raw/native.json" "$raw/controls.json" "$out/score.json"
+python -m harness.validation.worker_mla publish \
+  "$out/frozen.json" "$out/score.json" "$out/worker_mla_decode.json"
+```
+
+### 既有整层验收
 
 此前的 prefill 面板有 216 条计时。新一轮先锁定 24 个 decode 几何，再冻结模型预测并采集六组共 144 条本机实测。新形状从 `ops_simu` 的长度档选取相邻整数，与此前 worker 面板和本轮校准几何分离。decode 六组均达到 P50 < 15%、P90 < 30%，144 条实测的归约分派都与预测匹配。[新 decode 冻结预测](../reports/b200/mla/worker_decode_frozen.json) · [逐组评分](../reports/b200/mla/worker_decode_score.json) · [GPU 时间线](../data/raw/b200/mla/worker_decode_holdout.json.gz)
 

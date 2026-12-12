@@ -11,7 +11,7 @@ import zlib
 import numpy as np
 from attention_sim.hardware.loader import digest
 from harness.calibration.dsa_module import build
-from attention_sim.paths import dsa_sparse_core
+from attention_sim.paths.dsa import sparse_core as dsa_sparse_core
 from attention_sim.runtime import predict
 from harness.native import persist
 from harness.suites.mla_suite import ROOT

@@ -1,6 +1,6 @@
 import pytest
 from attention_sim.runtime import predict
-from attention_sim.paths.mla_prefill import shape_spec
+from attention_sim.paths.mla.prefill import shape_spec
 from harness.validation.mla_eval import verified
 from harness.validation.mla_prefill import RAW, REPORT, SUITE, catalog
 from harness.validation.mla_prefill_precision import freeze, score

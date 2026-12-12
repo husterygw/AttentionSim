@@ -6,7 +6,7 @@ from pathlib import Path
 from statistics import median
 
 from attention_sim.hardware.loader import digest
-from attention_sim.runtime import predict
+from attention_sim.paths.deepseek_v4.compressor_timing import predict
 from harness.native import persist, sha
 from harness.validation import v4_compressor as baseline
 
@@ -56,8 +56,8 @@ def freeze():
                 cases.append(baseline.spec(v, req, mode))
     return {
         "cases": [dict(spec=s, prediction=predict(s)) for s in cases],
-        "model_sha256": sha(ROOT / "attention_sim/paths/compressor_timing.py"),
-        "base_sha256": sha(ROOT / "attention_sim/paths/v4_compressor.py"),
+        "model_sha256": sha(ROOT / "attention_sim/paths/deepseek_v4/compressor_timing.py"),
+        "base_sha256": sha(ROOT / "attention_sim/paths/deepseek_v4/prepared_compressor.py"),
     }
 
 

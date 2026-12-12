@@ -7,7 +7,7 @@ import vllm
 from benchmarks.flashinfer.mla import samples
 from benchmarks.vllm.dsa_sparse_core import Case, runtime
 from attention_sim.hardware.loader import digest
-from attention_sim.paths.dsa_sparse_core import geometry, HEADS
+from attention_sim.paths.dsa.sparse_core import geometry, HEADS
 from harness.suites.dsa_sparse_core import access, problem
 from harness.native import persist
 

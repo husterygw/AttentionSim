@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from statistics import median
 from attention_sim.hardware.loader import digest
-from attention_sim.paths.dcp_exchange import predict
+from attention_sim.paths.parallel.dcp_exchange import predict
 from harness.native import persist, sha
 from harness.validation import dcp
 
@@ -41,7 +41,7 @@ def freeze():
                 s = dict(tokens=b, heads=h, value_dim=d)
                 cases.append(dict(s, prediction=predict(s)))
     return dict(
-        cases=cases, model_sha256=sha(ROOT / "attention_sim/paths/dcp_exchange.py")
+        cases=cases, model_sha256=sha(ROOT / "attention_sim/paths/parallel/dcp_exchange.py")
     )
 
 

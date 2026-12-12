@@ -1,0 +1,755 @@
+{
+  "vllm": "0.32.0",
+  "layout": {
+    "dtype": "torch.uint8",
+    "shape": [
+      11229,
+      64,
+      132
+    ],
+    "strides": [
+      47808,
+      132,
+      1
+    ],
+    "page_bytes": 8640,
+    "logical_page_tokens": 256,
+    "tokens_per_state": 4
+  },
+  "rows": [
+    {
+      "batch": 1,
+      "past": 2,
+      "schedule": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "graphs": 1,
+      "kernels": [
+        {
+          "kernel": "void deep_gemm::sched::sm100_paged_mqa_logits_metadata",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 140,
+            "registers per thread": 40
+          }
+        },
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          }
+        },
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs16",
+          "launch": {
+            "grid": [
+              1,
+              16,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 156576,
+            "registers per thread": 48
+          }
+        }
+      ],
+      "lengths": [
+        0
+      ],
+      "source_sha256": "a525b0f74c2f40e2ce42aa98b4af6571faeb7432da9892698133105d6e4c38e1"
+    },
+    {
+      "batch": 1,
+      "past": 3,
+      "schedule": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "graphs": 1,
+      "kernels": [
+        {
+          "kernel": "void deep_gemm::sched::sm100_paged_mqa_logits_metadata",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 140,
+            "registers per thread": 40
+          }
+        },
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          }
+        },
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs16",
+          "launch": {
+            "grid": [
+              1,
+              16,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 156576,
+            "registers per thread": 48
+          }
+        }
+      ],
+      "lengths": [
+        1
+      ],
+      "source_sha256": "70f87c20461a92b2ed944159696f5f5d4ac1d94bfd7f8a9325e2457d594f8864"
+    },
+    {
+      "batch": 1,
+      "past": 2046,
+      "schedule": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "graphs": 1,
+      "kernels": [
+        {
+          "kernel": "void deep_gemm::sched::sm100_paged_mqa_logits_metadata",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 140,
+            "registers per thread": 40
+          }
+        },
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          }
+        },
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs16",
+          "launch": {
+            "grid": [
+              1,
+              16,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 156576,
+            "registers per thread": 48
+          }
+        }
+      ],
+      "lengths": [
+        511
+      ],
+      "source_sha256": "6197adad7ed8711af10d448db5cc4f339809baaac2d42c1bbd7123dd84534f64"
+    },
+    {
+      "batch": 1,
+      "past": 2047,
+      "schedule": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "graphs": 1,
+      "kernels": [
+        {
+          "kernel": "void deep_gemm::sched::sm100_paged_mqa_logits_metadata",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 140,
+            "registers per thread": 40
+          }
+        },
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          }
+        },
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs16",
+          "launch": {
+            "grid": [
+              1,
+              16,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 156576,
+            "registers per thread": 48
+          }
+        }
+      ],
+      "lengths": [
+        512
+      ],
+      "source_sha256": "09a9a9b797333b95b88ca14f4c627b1ffdbdb920b3a82c697b1cf86466a4335d"
+    },
+    {
+      "batch": 1,
+      "past": 2051,
+      "schedule": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "graphs": 1,
+      "kernels": [
+        {
+          "kernel": "void deep_gemm::sched::sm100_paged_mqa_logits_metadata",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 140,
+            "registers per thread": 40
+          }
+        },
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          }
+        },
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs16",
+          "launch": {
+            "grid": [
+              1,
+              16,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 156576,
+            "registers per thread": 48
+          }
+        }
+      ],
+      "lengths": [
+        512
+      ],
+      "source_sha256": "c9186db8ce2346d9cce1f8ccc32d632c7e6d9f6857250087556ac7a7b76869d5"
+    },
+    {
+      "batch": 63,
+      "past": 51,
+      "schedule": [
+        0,
+        0,
+        63,
+        63
+      ],
+      "graphs": 1,
+      "kernels": [
+        {
+          "kernel": "void deep_gemm::sched::sm100_paged_mqa_logits_metadata",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 644,
+            "registers per thread": 40
+          }
+        },
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          }
+        },
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs2",
+          "launch": {
+            "grid": [
+              64,
+              2,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 222000,
+            "registers per thread": 48
+          }
+        }
+      ],
+      "lengths": [
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13
+      ],
+      "source_sha256": "3c91d7f5a7c916f62f002cffb6590ff83b76f84ad70cea4c7a48a34b21103169"
+    },
+    {
+      "batch": 64,
+      "past": 51,
+      "schedule": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "graphs": 1,
+      "kernels": [
+        {
+          "kernel": "void deep_gemm::sched::sm100_paged_mqa_logits_metadata",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 644,
+            "registers per thread": 40
+          }
+        },
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          }
+        },
+        {
+          "kernel": "void vllm::cooperative::cooperative_topk_cs2",
+          "launch": {
+            "grid": [
+              64,
+              2,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 222000,
+            "registers per thread": 48
+          }
+        }
+      ],
+      "lengths": [
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13
+      ],
+      "source_sha256": "d369bce10aadd3843338b54d1a54066feec55b7efd57e29241363a8748cde367"
+    },
+    {
+      "batch": 65,
+      "past": 51,
+      "schedule": [
+        0,
+        0,
+        65,
+        65
+      ],
+      "graphs": 1,
+      "kernels": [
+        {
+          "kernel": "void deep_gemm::sched::sm100_paged_mqa_logits_metadata",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 652,
+            "registers per thread": 40
+          }
+        },
+        {
+          "kernel": "void deep_gemm::sm100_paged_mqa_logits",
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          }
+        },
+        {
+          "kernel": "void vllm::filtered_topk::FilteredTopKUnifiedKernel",
+          "launch": {
+            "grid": [
+              65,
+              1,
+              1
+            ],
+            "block": [
+              1024,
+              1,
+              1
+            ],
+            "shared memory": 136704,
+            "registers per thread": 61
+          }
+        }
+      ],
+      "lengths": [
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13
+      ],
+      "source_sha256": "db8cafb6008b2211799215f125e81cd53c233b18a837b0db66e9bd4641f5b2d9"
+    }
+  ],
+  "id": "c99e6ae088753d959be3a8507b3425310007032b303521bedcad6d1ad3e4bac6"
+}

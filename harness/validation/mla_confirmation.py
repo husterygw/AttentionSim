@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from attention_sim.hardware.loader import digest
-from attention_sim.paths.mla import shape_spec
+from attention_sim.paths.mla.decode import shape_spec
 from attention_sim.runtime import predict
 from harness.native import persist
 

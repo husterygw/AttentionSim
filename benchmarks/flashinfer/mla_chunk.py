@@ -144,7 +144,7 @@ class Operator:
         self.out = torch.empty(b * q, h, 128, **OPTS)
         self.current = self.expand(self.latent, self.rope)
         self.history = []
-        for chunk in self.context.chunks:
+        for chunk in self.context.chunks if self.context else ():
             self.gather(chunk)
             data = self.context.workspace[: chunk.num_context_tokens]
             self.history.append(
@@ -189,7 +189,7 @@ class Operator:
 
     def forward(self):
         self.impl.forward_mha(
-            self.q, self.latent, self.rope, self.cache, self.meta, self.scale, self.out
+            self.q, self.latent, self.rope, self.cache, self.meta, self.scale, self.out.flatten(1)
         )
         return self.out
 
@@ -200,7 +200,7 @@ class Operator:
     def suffix(self):
         k, v = self.current
         return self.backend.run_prefill_new_tokens(
-            q=self.prepared_q, k=k, v=v, return_softmax_lse=True
+            q=self.prepared_q, k=k, v=v, return_softmax_lse=self.context is not None
         )
 
     def history_attention(self, i):
@@ -211,6 +211,8 @@ class Operator:
         )
 
     def core(self):
+        if not self.context:
+            return self.suffix()
         suffix, slse = self.suffix()
         for i, chunk in enumerate(self.context.chunks):
             partial, lse = self.history_attention(i)
@@ -278,5 +280,5 @@ class Operator:
                 starts=c.starts.tolist(),
                 lengths=c.seq_lens.tolist(),
             )
-            for c in self.context.chunks
+            for c in (self.context.chunks if self.context else ())
         ]

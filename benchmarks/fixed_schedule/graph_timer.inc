@@ -19,8 +19,12 @@
     }
     check(cudaStreamCreateWithFlags(&stream, cudaStreamNonBlocking));
     check(cudaStreamBeginCapture(stream, cudaStreamCaptureModeGlobal));
+    // Record the isolated core on device so an idle host enqueue gap
+    // cannot appear on only one side of the hot/cold comparison.
+    if(single) check(cudaEventRecordWithFlags(events[0], stream, cudaEventRecordExternal));
     for (int i = 0; i < count; ++i)
       if (op.run(stream) != cutlass::Status::kSuccess) std::exit(4);
+    if(single) check(cudaEventRecordWithFlags(events[1], stream, cudaEventRecordExternal));
     check(cudaStreamEndCapture(stream, &graph));
     check(cudaGraphInstantiate(&exec, graph, 0));
     for (int i = 0; i < 5; ++i) check(cudaGraphLaunch(exec, stream));
@@ -29,9 +33,9 @@
     std::cout << "samples_us";
     for (int i = 0; i < 7; ++i) {
       if(cold) condition_l2<<<256,256,0,stream>>>(evict,checksum,2*cache_bytes/sizeof(unsigned));
-      check(cudaEventRecord(events[0], stream));
+      if(!single) check(cudaEventRecord(events[0], stream));
       check(cudaGraphLaunch(exec, stream));
-      check(cudaEventRecord(events[1], stream));
+      if(!single) check(cudaEventRecord(events[1], stream));
       check(cudaEventSynchronize(events[1]));
       float ms = 0;
       check(cudaEventElapsedTime(&ms, events[0], events[1]));

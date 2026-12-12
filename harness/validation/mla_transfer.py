@@ -9,7 +9,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from attention_sim.hardware.loader import digest
-from attention_sim.paths import mla_deepgemm, mla_resident
+from attention_sim.paths.mla import deepgemm as mla_deepgemm, resident as mla_resident
 from attention_sim.runtime import predict
 from harness.native import persist, sha
 from harness.validation.mla_archive import stats

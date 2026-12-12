@@ -1,6 +1,6 @@
 import pytest
 
-from attention_sim.paths import dsa_module
+from attention_sim.paths.dsa import module as dsa_module
 from attention_sim.runtime import predict
 from harness.validation.dsa_module import problem
 

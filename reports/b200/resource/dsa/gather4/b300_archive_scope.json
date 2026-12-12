@@ -1,0 +1,119 @@
+{
+  "forecast_id": "e50a84067c0933f4cd02cba5dd077985d748a40a12027c0da4596c28f71da4fc",
+  "archive_boundary": "whole attention module from hidden states",
+  "forecast_boundary": "prepared BF16 sparse core including remap",
+  "prepared_core_match": false,
+  "paired_bf16_tp1_module_shapes": 122,
+  "b300_module_shape_overlap": [],
+  "module_ratio_b300_to_b200": {
+    "p50": 0.9628217699696484,
+    "p90": 0.9882704911091336,
+    "max": 1.0597500428008904
+  },
+  "sources": {
+    "b200": {
+      "path": "aiconfigurator/aic-core/src/aiconfigurator_core/systems/data/b200_sxm/sparse_attention/vllm/0.24.0/dsa_context_module_perf.parquet",
+      "sha256": "1a84ef438d329427456e0687b5be1e412f77eff649a023943609daf3c902f798",
+      "rows": 14640,
+      "versions": [
+        "0.24.0"
+      ],
+      "operators": [
+        "dsa_context_module"
+      ],
+      "duration_fields": [
+        "latency"
+      ]
+    },
+    "b300": {
+      "path": "aiconfigurator/aic-core/src/aiconfigurator_core/systems/data/b300_sxm/sparse_attention/vllm/0.24.0/dsa_context_module_perf.parquet",
+      "sha256": "db6515df24242a4b0a5f9befb1c9dc50c897beff2da5040f5e6dc56ee481eded",
+      "rows": 14640,
+      "versions": [
+        "0.24.0"
+      ],
+      "operators": [
+        "dsa_context_module"
+      ],
+      "duration_fields": [
+        "latency"
+      ]
+    },
+    "dense": {
+      "path": "ops_simu/data/attention/calibration/b300_sxm/vllm/0.24.0/context_attention_perf.parquet",
+      "sha256": "e83d02034e362b07460403657b30aeb0143344739760aa3fc6b25462e336e1b7",
+      "rows": 49776,
+      "versions": [
+        "0.24.0"
+      ],
+      "operators": [
+        "context_attention"
+      ],
+      "duration_fields": [
+        "latency"
+      ]
+    },
+    "msa": {
+      "path": "ops_simu/data/msa/calibration/b300_sxm/vllm/0.24.0/msa_context_module_perf.parquet",
+      "sha256": "adb6dbbdd04e165e31764e271e2c2daddbd35f2bfa51c481fab7e1c26422a3a3",
+      "rows": 11712,
+      "versions": [
+        "0.24.0"
+      ],
+      "operators": [
+        "msa_context_module"
+      ],
+      "duration_fields": [
+        "latency"
+      ]
+    }
+  },
+  "target_specs": {
+    "snapshot_sha256": "19bda2bc1022dafa7fdf829a4915e1a8182c0fed0e51b3526a8bfb41bf73a62b",
+    "inventories": {
+      "b200_to_b300.json": "65f73ca0a82efa98d9ac88216d06238553df90fd60cdfa8520e45ad60ef8077f",
+      "b200.json": "f7a8662cecdca77522fda5c8acdd1931db959a719e1d3f4f78fb4f78fa2d0c02",
+      "dv100p.json": "ed5eff289133c8a105cc96e952a9060c7f162cd4348492a79193b7dbcaeae4cc",
+      "dv105.json": "7974b2ac2c3b8a1c21923479d6c1c7b1f1d531c17fd673be0fa3f0c72e5e2791"
+    },
+    "targets": {
+      "b200": {
+        "sm": 148,
+        "l2_bytes": 132644864,
+        "dense_bf16_flops_s": 2250000000000000,
+        "dram_bytes_s": 7700000000000,
+        "memory": "HBM",
+        "scalar_flops_s": 75000000000000.0,
+        "scalar_source": "B200 inventory"
+      },
+      "b300": {
+        "sm": 148,
+        "l2_bytes": 132644864,
+        "dense_bf16_flops_s": 2250000000000000,
+        "dram_bytes_s": 7750000000000,
+        "memory": "HBM",
+        "scalar_flops_s": 75000000000000.0,
+        "scalar_source": "B200 proxy"
+      },
+      "dv100p": {
+        "sm": 80,
+        "l2_bytes": 67108864,
+        "memory": "LPDDR6",
+        "dense_bf16_flops_s": 600000000000000.0,
+        "dram_bytes_s": 1826000000000.0,
+        "scalar_flops_s": 33000000000000.0,
+        "scalar_source": "DV planning assumption"
+      },
+      "dv105": {
+        "sm": 80,
+        "l2_bytes": 67108864,
+        "memory": "LPDDR5X",
+        "dense_bf16_flops_s": 300000000000000.0,
+        "dram_bytes_s": 614400000000,
+        "scalar_flops_s": 33000000000000.0,
+        "scalar_source": "DV planning assumption"
+      }
+    }
+  },
+  "id": "ec4e432918790a9f1d752ac4e3d136c04399669570acc679288e30c0ae3932a9"
+}

@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from statistics import median
 from attention_sim.hardware.loader import digest
-from attention_sim.paths.v4_module_weights import predict
+from attention_sim.paths.deepseek_v4.module_weights import predict
 from harness.native import persist, sha
 from harness.validation import v4_module as baseline
 
@@ -62,7 +62,7 @@ def freeze():
                 )
                 cases.append(dict(spec=s, prediction=predict(s)))
     return dict(
-        cases=cases, model_sha256=sha(ROOT / "attention_sim/paths/v4_module_weights.py")
+        cases=cases, model_sha256=sha(ROOT / "attention_sim/paths/deepseek_v4/module_weights.py")
     )
 
 

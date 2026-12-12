@@ -28,7 +28,7 @@ flowchart TD
 本机 vLLM 0.32.0 的 NVIDIA V3.2 decoder 实例化 `DeepseekV32Attention`。本实验使用这个类的原生 forward、128 个 query 头、64 个 index 头、YaRN、BF16 主 cache 和 E4M3 index cache。索引容量为 2048，候选长度包含本步 token。打分与选择消耗真实 FP8 index 数据，本次 forward 生成的 ID 直接交给 sparse core。[原生模块与数值核验](../benchmarks/vllm/dsa_module.py)
 
 - **投影。** 四个普通 BF16 线性投影复用 gemm-sim 的 B200 库模型。输入 A 投影走 vLLM 的专用分派，按原生执行单测。完整层的权重工作集超过 L2，模型给权重读取施加按 B200 实测 HBM 服务率计算的时间下界。
-- **融合与搬运。** 对专用输入投影、融合 Norm/RoPE 与 cache 写入、Q absorb、融合 Q、Q 拼接和 V-up，在九个 batch 上取真实操作数和 stride 单测。六条曲线共 54 个时间锚点，随包冻结。还复用先前的 indexer 和 sparse core 参数。硬件时间线上，Top-K 完成后主流拼接 Q，辅助流映射 ID，融合 attention 等待两者完成。求总时取两者服务时间的较大值；返回的 `parallel_us` 给出已扣除的重叠估计。实际启动错位可能使这两项只部分重叠。[固定参数](../data/profiles/b200/dsa_module.json) · [原语采样](../data/raw/b200/dsa/module_primitives.json) · [CPU 组合公式](../attention_sim/paths/dsa_module.py)
+- **融合与搬运。** 对专用输入投影、融合 Norm/RoPE 与 cache 写入、Q absorb、融合 Q、Q 拼接和 V-up，在九个 batch 上取真实操作数和 stride 单测。六条曲线共 54 个时间锚点，随包冻结。还复用先前的 indexer 和 sparse core 参数。硬件时间线上，Top-K 完成后主流拼接 Q，辅助流映射 ID，融合 attention 等待两者完成。求总时取两者服务时间的较大值；返回的 `parallel_us` 给出已扣除的重叠估计。实际启动错位可能使这两项只部分重叠。[固定参数](../data/profiles/b200/dsa_module.json) · [原语采样](../data/raw/b200/dsa/module_primitives.json) · [CPU 组合公式](../attention_sim/paths/dsa/module.py)
 - **选区。** 默认从各请求可见 token 中均匀无放回抽取 `min(N,2048)` 个 ID，并随机排列私有物理页。固定种子 34137，可用 `selection_seed` 改变。当每个请求都提供 `selected_ids` 和 `page_table` 时，模型按给定的物理访问顺序预测。两种模式均计入 indexer。单独分析已准备好的 indexer 或 sparse core 可使用已有的两个分段接口。[Indexer](dsa_indexer.md) · [Sparse core](dsa_sparse_core.md)
 
 ## B200 完整 forward 验证

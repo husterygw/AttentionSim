@@ -5,7 +5,7 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import median
 
-from attention_sim.paths.delta import predict
+from attention_sim.paths.delta.prepared import predict
 from harness.native import persist, sha
 from harness.scoring import summary
 

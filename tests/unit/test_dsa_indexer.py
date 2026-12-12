@@ -26,12 +26,10 @@ def test_visibility_and_route(batch, length, route):
 def test_indexer_scope():
     assert predict(spec(1, 65537))["status"] == "unsupported"
     assert predict(spec(129, 1))["status"] == "unsupported"
-    with pytest.raises(ValueError, match="top_k"):
-        predict(dict(spec(1, 128), top_k=1024))
+    assert "top_k" in predict(dict(spec(1, 128), top_k=1024))["reason"]
     ragged = spec(2, 128)
     ragged["requests"][1]["past_tokens"] += 1
-    with pytest.raises(ValueError, match="equal candidate"):
-        predict(ragged)
+    assert "equal candidate" in predict(ragged)["reason"]
 
 
 def test_frozen_services_and_predictions():

@@ -1,0 +1,2263 @@
+{
+  "family": "kda",
+  "profile_id": "26419daa063982b84e6a960f5af68aae5a95440010f95ecb843ad4ab29a1f528",
+  "uuid": "0e56c6a9-0edb-64d8-f57b-571fe4fca0dd",
+  "vllm": "0.32.0",
+  "archive": {
+    "source": "data/kda/calibration/b200_sxm/vllm/0.1.dev19262/kda_perf.parquet",
+    "sha256": "b21968ecb170a3095725a34b45cb16fe19c7dcd30250a04f5802d16a5d3c202a",
+    "shapes": [
+      [
+        12,
+        1
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        12,
+        4
+      ],
+      [
+        12,
+        8
+      ],
+      [
+        12,
+        16
+      ],
+      [
+        12,
+        32
+      ],
+      [
+        12,
+        64
+      ],
+      [
+        12,
+        128
+      ],
+      [
+        12,
+        256
+      ],
+      [
+        12,
+        512
+      ],
+      [
+        12,
+        1024
+      ],
+      [
+        24,
+        1
+      ],
+      [
+        24,
+        2
+      ],
+      [
+        24,
+        4
+      ],
+      [
+        24,
+        8
+      ],
+      [
+        24,
+        16
+      ],
+      [
+        24,
+        32
+      ],
+      [
+        24,
+        64
+      ],
+      [
+        24,
+        128
+      ],
+      [
+        24,
+        256
+      ],
+      [
+        24,
+        512
+      ],
+      [
+        24,
+        1024
+      ],
+      [
+        48,
+        1
+      ],
+      [
+        48,
+        2
+      ],
+      [
+        48,
+        4
+      ],
+      [
+        48,
+        8
+      ],
+      [
+        48,
+        16
+      ],
+      [
+        48,
+        32
+      ],
+      [
+        48,
+        64
+      ],
+      [
+        48,
+        128
+      ],
+      [
+        48,
+        256
+      ],
+      [
+        48,
+        512
+      ],
+      [
+        48,
+        1024
+      ],
+      [
+        96,
+        1
+      ],
+      [
+        96,
+        2
+      ],
+      [
+        96,
+        4
+      ],
+      [
+        96,
+        8
+      ],
+      [
+        96,
+        16
+      ],
+      [
+        96,
+        32
+      ],
+      [
+        96,
+        64
+      ],
+      [
+        96,
+        128
+      ],
+      [
+        96,
+        256
+      ],
+      [
+        96,
+        512
+      ],
+      [
+        96,
+        1024
+      ]
+    ]
+  },
+  "checks": [
+    {
+      "heads": 12,
+      "max_abs_output_error": [
+        0.0009211971432506183,
+        0.0014397180827498413
+      ],
+      "reserved_slot_unchanged": true
+    },
+    {
+      "heads": 24,
+      "max_abs_output_error": [
+        0.0012633344461246976,
+        0.0018439664412772672
+      ],
+      "reserved_slot_unchanged": true
+    },
+    {
+      "heads": 48,
+      "max_abs_output_error": [
+        0.0017924442725651968,
+        0.001387951775863927
+      ],
+      "reserved_slot_unchanged": true
+    },
+    {
+      "heads": 96,
+      "max_abs_output_error": [
+        0.0041718738794729315,
+        0.002464417424026033
+      ],
+      "reserved_slot_unchanged": true
+    }
+  ],
+  "rows": [
+    {
+      "batch": 1,
+      "heads": 12,
+      "samples_us": {
+        "hot": [
+          5.504,
+          5.568,
+          5.504,
+          5.504,
+          5.504
+        ],
+        "cold": [
+          7.424,
+          7.007,
+          7.232,
+          7.04,
+          7.36
+        ],
+        "rotating": [
+          6.624,
+          6.817,
+          6.591,
+          6.655,
+          6.656
+        ]
+      },
+      "launch": {
+        "grid": [
+          1,
+          12,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 2,
+      "heads": 12,
+      "samples_us": {
+        "hot": [
+          5.472,
+          5.504,
+          5.536,
+          5.535,
+          5.504
+        ],
+        "cold": [
+          7.488,
+          7.488,
+          7.328,
+          7.36,
+          7.392
+        ],
+        "rotating": [
+          6.72,
+          6.72,
+          7.072,
+          6.784,
+          6.848
+        ]
+      },
+      "launch": {
+        "grid": [
+          2,
+          12,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 4,
+      "heads": 12,
+      "samples_us": {
+        "hot": [
+          5.472,
+          5.568,
+          5.536,
+          5.569,
+          5.6
+        ],
+        "cold": [
+          7.424,
+          7.232,
+          7.361,
+          7.328,
+          7.328
+        ],
+        "rotating": [
+          6.656,
+          6.912,
+          6.784,
+          6.688,
+          6.944
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          12,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 8,
+      "heads": 12,
+      "samples_us": {
+        "hot": [
+          5.536,
+          5.664,
+          5.632,
+          5.632,
+          5.632
+        ],
+        "cold": [
+          7.968,
+          7.936,
+          7.712,
+          7.584,
+          7.872
+        ],
+        "rotating": [
+          7.648,
+          6.816,
+          7.136,
+          7.328,
+          7.232
+        ]
+      },
+      "launch": {
+        "grid": [
+          8,
+          12,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 12,
+      "heads": 12,
+      "samples_us": {
+        "hot": [
+          5.696,
+          5.792,
+          5.824,
+          5.792,
+          5.76
+        ],
+        "cold": [
+          8.0,
+          8.064,
+          8.16,
+          7.872,
+          7.936
+        ],
+        "rotating": [
+          7.296,
+          7.904,
+          8.736,
+          8.384,
+          8.64
+        ]
+      },
+      "launch": {
+        "grid": [
+          12,
+          12,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 13,
+      "heads": 12,
+      "samples_us": {
+        "hot": [
+          7.04,
+          7.2,
+          7.2,
+          7.232,
+          7.168
+        ],
+        "cold": [
+          8.96,
+          9.184,
+          9.248,
+          9.28,
+          9.184
+        ],
+        "rotating": [
+          8.512,
+          8.992,
+          9.28,
+          9.12,
+          9.536
+        ]
+      },
+      "launch": {
+        "grid": [
+          13,
+          12,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 16,
+      "heads": 12,
+      "samples_us": {
+        "hot": [
+          7.168,
+          7.264,
+          7.296,
+          7.295,
+          7.264
+        ],
+        "cold": [
+          9.28,
+          9.216,
+          9.664,
+          9.6,
+          9.344
+        ],
+        "rotating": [
+          9.472,
+          9.92,
+          9.44,
+          9.727,
+          9.407
+        ]
+      },
+      "launch": {
+        "grid": [
+          16,
+          12,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 32,
+      "heads": 12,
+      "samples_us": {
+        "hot": [
+          9.377,
+          9.536,
+          9.473,
+          9.377,
+          9.408
+        ],
+        "cold": [
+          12.096,
+          11.872,
+          12.48,
+          12.256,
+          12.192
+        ],
+        "rotating": [
+          12.544,
+          12.544,
+          12.896,
+          12.575,
+          12.864
+        ]
+      },
+      "launch": {
+        "grid": [
+          32,
+          12,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 64,
+      "heads": 12,
+      "samples_us": {
+        "hot": [
+          16.64,
+          16.607,
+          16.672,
+          16.608,
+          16.607
+        ],
+        "cold": [
+          19.712,
+          19.712,
+          19.936,
+          20.032,
+          19.648
+        ],
+        "rotating": [
+          24.321,
+          23.648,
+          23.968,
+          24.481,
+          24.384
+        ]
+      },
+      "launch": {
+        "grid": [
+          64,
+          12,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 6
+    },
+    {
+      "batch": 128,
+      "heads": 12,
+      "samples_us": {
+        "hot": [
+          37.088,
+          39.104,
+          38.208,
+          38.816,
+          37.92
+        ]
+      },
+      "launch": {
+        "grid": [
+          128,
+          12,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel"
+    },
+    {
+      "batch": 256,
+      "heads": 12,
+      "samples_us": {
+        "hot": [
+          78.783,
+          80.575,
+          80.416,
+          79.711,
+          80.192
+        ]
+      },
+      "launch": {
+        "grid": [
+          256,
+          12,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel"
+    },
+    {
+      "batch": 512,
+      "heads": 12,
+      "samples_us": {
+        "hot": [
+          155.81,
+          156.323,
+          154.754,
+          154.147,
+          156.163
+        ]
+      },
+      "launch": {
+        "grid": [
+          512,
+          12,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel"
+    },
+    {
+      "batch": 1024,
+      "heads": 12,
+      "samples_us": {
+        "hot": [
+          304.957,
+          307.423,
+          306.623,
+          307.966,
+          307.774
+        ]
+      },
+      "launch": {
+        "grid": [
+          1024,
+          12,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel"
+    },
+    {
+      "batch": 1,
+      "heads": 24,
+      "samples_us": {
+        "hot": [
+          5.472,
+          5.536,
+          5.536,
+          5.568,
+          5.567
+        ],
+        "cold": [
+          7.424,
+          7.36,
+          7.296,
+          7.584,
+          7.328
+        ],
+        "rotating": [
+          6.688,
+          6.688,
+          6.816,
+          6.912,
+          6.911
+        ]
+      },
+      "launch": {
+        "grid": [
+          1,
+          24,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 2,
+      "heads": 24,
+      "samples_us": {
+        "hot": [
+          5.44,
+          5.568,
+          5.568,
+          5.536,
+          5.568
+        ],
+        "cold": [
+          7.615,
+          7.264,
+          7.295,
+          7.424,
+          7.296
+        ],
+        "rotating": [
+          6.784,
+          6.687,
+          6.943,
+          6.88,
+          6.592
+        ]
+      },
+      "launch": {
+        "grid": [
+          2,
+          24,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 4,
+      "heads": 24,
+      "samples_us": {
+        "hot": [
+          5.568,
+          5.664,
+          5.632,
+          5.632,
+          5.6
+        ],
+        "cold": [
+          7.648,
+          7.775,
+          7.871,
+          7.775,
+          7.615
+        ],
+        "rotating": [
+          6.944,
+          7.071,
+          7.104,
+          6.976,
+          7.295
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          24,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 6,
+      "heads": 24,
+      "samples_us": {
+        "hot": [
+          5.664,
+          5.76,
+          5.76,
+          5.728,
+          5.76
+        ],
+        "cold": [
+          8.48,
+          8.384,
+          8.063,
+          8.287,
+          8.255
+        ],
+        "rotating": [
+          7.679,
+          7.807,
+          8.671,
+          8.416,
+          8.48
+        ]
+      },
+      "launch": {
+        "grid": [
+          6,
+          24,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 7,
+      "heads": 24,
+      "samples_us": {
+        "hot": [
+          7.103,
+          7.168,
+          7.232,
+          7.233,
+          7.168
+        ],
+        "cold": [
+          9.023,
+          9.504,
+          8.832,
+          8.992,
+          9.312
+        ],
+        "rotating": [
+          9.248,
+          9.215,
+          9.631,
+          9.311,
+          9.728
+        ]
+      },
+      "launch": {
+        "grid": [
+          7,
+          24,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 8,
+      "heads": 24,
+      "samples_us": {
+        "hot": [
+          7.168,
+          7.296,
+          7.2,
+          7.296,
+          7.264
+        ],
+        "cold": [
+          9.152,
+          9.472,
+          9.536,
+          9.407,
+          9.248
+        ],
+        "rotating": [
+          9.632,
+          9.472,
+          9.632,
+          9.664,
+          9.536
+        ]
+      },
+      "launch": {
+        "grid": [
+          8,
+          24,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 16,
+      "heads": 24,
+      "samples_us": {
+        "hot": [
+          9.44,
+          9.504,
+          9.536,
+          9.343,
+          9.44
+        ],
+        "cold": [
+          11.68,
+          11.809,
+          11.84,
+          11.296,
+          11.553
+        ],
+        "rotating": [
+          12.608,
+          12.512,
+          12.992,
+          12.8,
+          12.929
+        ]
+      },
+      "launch": {
+        "grid": [
+          16,
+          24,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 32,
+      "heads": 24,
+      "samples_us": {
+        "hot": [
+          16.704,
+          16.704,
+          16.64,
+          16.64,
+          16.577
+        ],
+        "cold": [
+          19.775,
+          19.903,
+          19.967,
+          20.351,
+          20.063
+        ],
+        "rotating": [
+          23.712,
+          23.489,
+          24.576,
+          24.993,
+          23.489
+        ]
+      },
+      "launch": {
+        "grid": [
+          32,
+          24,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 6
+    },
+    {
+      "batch": 64,
+      "heads": 24,
+      "samples_us": {
+        "hot": [
+          38.399,
+          37.92,
+          38.559,
+          39.231,
+          38.272
+        ],
+        "cold": [
+          34.368,
+          35.329,
+          35.136,
+          35.009,
+          34.496
+        ],
+        "rotating": [
+          39.967,
+          41.087,
+          40.031,
+          40.607,
+          40.895
+        ]
+      },
+      "launch": {
+        "grid": [
+          64,
+          24,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 3
+    },
+    {
+      "batch": 128,
+      "heads": 24,
+      "samples_us": {
+        "hot": [
+          79.452,
+          77.98,
+          78.397,
+          77.372,
+          76.508
+        ]
+      },
+      "launch": {
+        "grid": [
+          128,
+          24,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel"
+    },
+    {
+      "batch": 256,
+      "heads": 24,
+      "samples_us": {
+        "hot": [
+          150.747,
+          151.067,
+          152.09,
+          151.227,
+          151.259
+        ]
+      },
+      "launch": {
+        "grid": [
+          256,
+          24,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel"
+    },
+    {
+      "batch": 512,
+      "heads": 24,
+      "samples_us": {
+        "hot": [
+          302.044,
+          301.757,
+          299.805,
+          301.948,
+          301.789
+        ]
+      },
+      "launch": {
+        "grid": [
+          512,
+          24,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel"
+    },
+    {
+      "batch": 1024,
+      "heads": 24,
+      "samples_us": {
+        "hot": [
+          607.038,
+          610.205,
+          607.806,
+          611.677,
+          608.51
+        ]
+      },
+      "launch": {
+        "grid": [
+          1024,
+          24,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel"
+    },
+    {
+      "batch": 1,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          5.504,
+          5.6,
+          5.535,
+          5.6,
+          5.599
+        ],
+        "cold": [
+          7.935,
+          7.615,
+          7.839,
+          7.711,
+          7.745
+        ],
+        "rotating": [
+          7.103,
+          6.816,
+          6.752,
+          6.88,
+          7.104
+        ]
+      },
+      "launch": {
+        "grid": [
+          1,
+          48,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 2,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          5.535,
+          5.663,
+          5.632,
+          5.632,
+          5.632
+        ],
+        "cold": [
+          7.744,
+          7.744,
+          7.872,
+          7.84,
+          8.0
+        ],
+        "rotating": [
+          7.136,
+          6.72,
+          7.104,
+          7.776,
+          7.199
+        ]
+      },
+      "launch": {
+        "grid": [
+          2,
+          48,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 3,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          5.632,
+          5.824,
+          5.759,
+          5.728,
+          5.76
+        ],
+        "cold": [
+          7.872,
+          7.84,
+          8.032,
+          8.032,
+          7.84
+        ],
+        "rotating": [
+          7.52,
+          7.84,
+          8.128,
+          8.512,
+          8.416
+        ]
+      },
+      "launch": {
+        "grid": [
+          3,
+          48,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 4,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          7.2,
+          7.392,
+          7.263,
+          7.232,
+          7.232
+        ],
+        "cold": [
+          9.791,
+          9.119,
+          9.663,
+          9.151,
+          9.151
+        ],
+        "rotating": [
+          9.696,
+          9.504,
+          9.408,
+          9.6,
+          9.631
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          48,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 8,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          9.377,
+          9.44,
+          9.376,
+          9.408,
+          9.409
+        ],
+        "cold": [
+          12.128,
+          11.936,
+          12.224,
+          11.904,
+          12.128
+        ],
+        "rotating": [
+          12.8,
+          12.416,
+          13.152,
+          12.576,
+          12.704
+        ]
+      },
+      "launch": {
+        "grid": [
+          8,
+          48,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 16,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          16.767,
+          16.608,
+          16.575,
+          16.511,
+          16.607
+        ],
+        "cold": [
+          19.872,
+          19.584,
+          19.936,
+          19.936,
+          19.36
+        ],
+        "rotating": [
+          24.353,
+          22.849,
+          24.32,
+          23.521,
+          23.745
+        ]
+      },
+      "launch": {
+        "grid": [
+          16,
+          48,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 6
+    },
+    {
+      "batch": 32,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          37.568,
+          37.823,
+          37.887,
+          38.623,
+          37.056
+        ],
+        "cold": [
+          34.175,
+          34.24,
+          34.144,
+          35.04,
+          34.783
+        ],
+        "rotating": [
+          40.478,
+          42.238,
+          39.743,
+          40.797,
+          42.526
+        ]
+      },
+      "launch": {
+        "grid": [
+          32,
+          48,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 3
+    },
+    {
+      "batch": 42,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          51.902,
+          53.183,
+          54.079,
+          53.887,
+          53.407
+        ],
+        "cold": [
+          48.159,
+          47.872,
+          47.999,
+          47.488,
+          47.839
+        ],
+        "rotating": [
+          52.448,
+          52.415,
+          52.16,
+          52.223,
+          52.192
+        ]
+      },
+      "launch": {
+        "grid": [
+          42,
+          48,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 3
+    },
+    {
+      "batch": 43,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          52.576,
+          54.912,
+          53.376,
+          53.983,
+          53.344
+        ],
+        "cold": [
+          48.832,
+          48.128,
+          48.192,
+          49.12,
+          48.32
+        ],
+        "rotating": [
+          54.111,
+          53.215,
+          53.375,
+          53.535,
+          53.056
+        ]
+      },
+      "launch": {
+        "grid": [
+          43,
+          48,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 2
+    },
+    {
+      "batch": 64,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          76.766,
+          77.662,
+          77.726,
+          78.142,
+          76.734
+        ],
+        "cold": [
+          71.839,
+          72.736,
+          71.135,
+          71.136,
+          72.543
+        ],
+        "rotating": [
+          78.273,
+          77.248,
+          78.369,
+          76.897,
+          77.986
+        ]
+      },
+      "launch": {
+        "grid": [
+          64,
+          48,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 2
+    },
+    {
+      "batch": 128,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          146.974,
+          146.879,
+          148.318,
+          149.407,
+          148.638
+        ]
+      },
+      "launch": {
+        "grid": [
+          128,
+          48,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel"
+    },
+    {
+      "batch": 256,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          296.509,
+          295.292,
+          296.189,
+          296.764,
+          297.82
+        ]
+      },
+      "launch": {
+        "grid": [
+          256,
+          48,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel"
+    },
+    {
+      "batch": 512,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          598.844,
+          595.549,
+          597.34,
+          595.645,
+          598.364
+        ]
+      },
+      "launch": {
+        "grid": [
+          512,
+          48,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel"
+    },
+    {
+      "batch": 1024,
+      "heads": 48,
+      "samples_us": {
+        "hot": [
+          1212.498,
+          1213.33,
+          1211.282,
+          1209.265,
+          1210.802
+        ]
+      },
+      "launch": {
+        "grid": [
+          1024,
+          48,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel"
+    },
+    {
+      "batch": 1,
+      "heads": 96,
+      "samples_us": {
+        "hot": [
+          5.536,
+          5.664,
+          5.664,
+          5.664,
+          5.664
+        ],
+        "cold": [
+          7.552,
+          7.584,
+          7.872,
+          7.36,
+          7.904
+        ],
+        "rotating": [
+          7.104,
+          6.784,
+          7.168,
+          7.296,
+          7.776
+        ]
+      },
+      "launch": {
+        "grid": [
+          1,
+          96,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 2,
+      "heads": 96,
+      "samples_us": {
+        "hot": [
+          7.232,
+          7.264,
+          7.264,
+          7.264,
+          7.264
+        ],
+        "cold": [
+          9.024,
+          9.184,
+          9.28,
+          9.184,
+          9.408
+        ],
+        "rotating": [
+          9.184,
+          9.631,
+          9.663,
+          9.76,
+          9.824
+        ]
+      },
+      "launch": {
+        "grid": [
+          2,
+          96,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 4,
+      "heads": 96,
+      "samples_us": {
+        "hot": [
+          9.377,
+          9.472,
+          9.44,
+          9.472,
+          9.408
+        ],
+        "cold": [
+          11.872,
+          12.256,
+          12.32,
+          12.096,
+          11.936
+        ],
+        "rotating": [
+          12.64,
+          13.471,
+          14.303,
+          12.96,
+          12.928
+        ]
+      },
+      "launch": {
+        "grid": [
+          4,
+          96,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 10
+    },
+    {
+      "batch": 8,
+      "heads": 96,
+      "samples_us": {
+        "hot": [
+          16.639,
+          16.543,
+          16.511,
+          16.543,
+          16.543
+        ],
+        "cold": [
+          19.904,
+          19.936,
+          19.744,
+          19.552,
+          19.744
+        ],
+        "rotating": [
+          23.999,
+          23.647,
+          24.063,
+          23.294,
+          22.463
+        ]
+      },
+      "launch": {
+        "grid": [
+          8,
+          96,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 6
+    },
+    {
+      "batch": 16,
+      "heads": 96,
+      "samples_us": {
+        "hot": [
+          36.831,
+          38.814,
+          38.461,
+          38.366,
+          38.014
+        ],
+        "cold": [
+          33.856,
+          33.856,
+          34.208,
+          33.601,
+          34.112
+        ],
+        "rotating": [
+          40.48,
+          40.32,
+          42.048,
+          41.024,
+          41.088
+        ]
+      },
+      "launch": {
+        "grid": [
+          16,
+          96,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 3
+    },
+    {
+      "batch": 21,
+      "heads": 96,
+      "samples_us": {
+        "hot": [
+          53.182,
+          53.215,
+          52.542,
+          52.863,
+          52.99
+        ],
+        "cold": [
+          46.848,
+          47.04,
+          46.817,
+          46.719,
+          47.072
+        ],
+        "rotating": [
+          53.118,
+          51.07,
+          53.15,
+          52.159,
+          53.726
+        ]
+      },
+      "launch": {
+        "grid": [
+          21,
+          96,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 3
+    },
+    {
+      "batch": 22,
+      "heads": 96,
+      "samples_us": {
+        "hot": [
+          54.112,
+          54.624,
+          53.696,
+          54.464,
+          56.703
+        ],
+        "cold": [
+          49.666,
+          48.29,
+          49.954,
+          49.633,
+          48.194
+        ],
+        "rotating": [
+          54.174,
+          53.757,
+          54.141,
+          55.101,
+          53.917
+        ]
+      },
+      "launch": {
+        "grid": [
+          22,
+          96,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 2
+    },
+    {
+      "batch": 32,
+      "heads": 96,
+      "samples_us": {
+        "hot": [
+          77.086,
+          76.478,
+          77.31,
+          77.662,
+          76.606
+        ],
+        "cold": [
+          70.783,
+          72.063,
+          70.142,
+          72.031,
+          71.807
+        ],
+        "rotating": [
+          76.543,
+          77.47,
+          79.007,
+          77.854,
+          77.246
+        ]
+      },
+      "launch": {
+        "grid": [
+          32,
+          96,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 2
+    },
+    {
+      "batch": 64,
+      "heads": 96,
+      "samples_us": {
+        "hot": [
+          146.586,
+          147.098,
+          149.594,
+          149.05,
+          149.434
+        ],
+        "cold": [
+          143.161,
+          141.562,
+          142.106,
+          142.554,
+          141.434
+        ],
+        "rotating": [
+          150.877,
+          148.86,
+          150.013,
+          147.932,
+          149.82
+        ]
+      },
+      "launch": {
+        "grid": [
+          64,
+          96,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel",
+      "ring": 2
+    },
+    {
+      "batch": 128,
+      "heads": 96,
+      "samples_us": {
+        "hot": [
+          296.065,
+          297.184,
+          294.465,
+          295.905,
+          295.649
+        ]
+      },
+      "launch": {
+        "grid": [
+          128,
+          96,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel"
+    },
+    {
+      "batch": 256,
+      "heads": 96,
+      "samples_us": {
+        "hot": [
+          591.677,
+          589.597,
+          593.917,
+          588.413,
+          591.293
+        ]
+      },
+      "launch": {
+        "grid": [
+          256,
+          96,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel"
+    },
+    {
+      "batch": 512,
+      "heads": 96,
+      "samples_us": {
+        "hot": [
+          1190.287,
+          1186.51,
+          1185.552,
+          1187.95,
+          1187.823
+        ]
+      },
+      "launch": {
+        "grid": [
+          512,
+          96,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel"
+    },
+    {
+      "batch": 1024,
+      "heads": 96,
+      "samples_us": {
+        "hot": [
+          2415.088,
+          2417.936,
+          2413.744,
+          2419.952,
+          2418.895
+        ]
+      },
+      "launch": {
+        "grid": [
+          1024,
+          96,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared memory": 36356,
+        "registers per thread": 63
+      },
+      "kernel": "void (anonymous namespace)::kda_decode_fusion_many_heads_kernel"
+    }
+  ]
+}

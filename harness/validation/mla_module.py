@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from attention_sim.hardware.loader import digest
-from attention_sim.paths.mla_module import geometry
+from attention_sim.paths.mla.module import geometry
 from harness.native import persist, sha
 from harness.suites.mla_module import SUITE
 from harness.validation.mla_confirmation import RAW, ROOT
@@ -43,7 +43,7 @@ def pred(c, sku):
 
 
 def freeze():
-    from attention_sim.paths import mla_module
+    from attention_sim.paths.mla import module as mla_module
 
     suite = verified(SUITE)
     rows = [

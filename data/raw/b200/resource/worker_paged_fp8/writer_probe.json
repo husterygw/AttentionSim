@@ -1,0 +1,1286 @@
+{
+  "device": "NVIDIA B200",
+  "uuid": "0e56c6a9-0edb-64d8-f57b-571fe4fca0dd",
+  "vllm": "0.32.0",
+  "torch": "2.13.0+cu130",
+  "rows": {
+    "fp8": {
+      "1": {
+        "update": [
+          {
+            "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, unsigned char, (vllm::Fp8KVCacheDataType)1>(__nv_bfloat16 const*, __nv_bfloat16 const*, unsigned char*, unsigned char*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "us": 2.816,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 46
+            },
+            "samples_us": [
+              3.136,
+              2.784,
+              2.816,
+              2.816,
+              2.816
+            ]
+          }
+        ],
+        "worker_layout": [
+          {
+            "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, unsigned char, (vllm::Fp8KVCacheDataType)1>(__nv_bfloat16 const*, __nv_bfloat16 const*, unsigned char*, unsigned char*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "us": 2.943,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 46
+            },
+            "samples_us": [
+              2.943,
+              2.944,
+              2.912,
+              2.944,
+              2.943
+            ]
+          }
+        ],
+        "conditioned": [
+          {
+            "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul>)",
+            "us": 1.312,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              1.312,
+              1.312,
+              1.28,
+              1.312,
+              1.312
+            ]
+          },
+          {
+            "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul>)",
+            "us": 1.28,
+            "launch": {
+              "grid": [
+                6,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              1.248,
+              1.28,
+              1.28,
+              1.248,
+              1.28
+            ]
+          },
+          {
+            "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, unsigned char, (vllm::Fp8KVCacheDataType)1>(__nv_bfloat16 const*, __nv_bfloat16 const*, unsigned char*, unsigned char*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "us": 3.168,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 46
+            },
+            "samples_us": [
+              3.168,
+              3.2,
+              3.168,
+              3.168,
+              3.168
+            ]
+          }
+        ],
+        "strides": {
+          "key": [
+            1024,
+            128,
+            1
+          ],
+          "value": [
+            1024,
+            128,
+            1
+          ]
+        },
+        "q_quant": [
+          {
+            "kernel": "void vllm::scaled_fp8_quant_kernel_strided_group_shape<c10::BFloat16, c10::Float8_e4m3fn, true, true>(c10::Float8_e4m3fn*, c10::BFloat16 const*, float const*, int, long, long, int, int, long, long)",
+            "us": 2.016,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              2.016,
+              1.985,
+              2.016,
+              2.016,
+              2.016
+            ]
+          }
+        ]
+      },
+      "4": {
+        "update": [
+          {
+            "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, unsigned char, (vllm::Fp8KVCacheDataType)1>(__nv_bfloat16 const*, __nv_bfloat16 const*, unsigned char*, unsigned char*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "us": 2.847,
+            "launch": {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 46
+            },
+            "samples_us": [
+              2.72,
+              2.847,
+              2.847,
+              2.847,
+              2.848
+            ]
+          }
+        ],
+        "worker_layout": [
+          {
+            "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, unsigned char, (vllm::Fp8KVCacheDataType)1>(__nv_bfloat16 const*, __nv_bfloat16 const*, unsigned char*, unsigned char*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "us": 2.976,
+            "launch": {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 46
+            },
+            "samples_us": [
+              2.976,
+              2.976,
+              2.976,
+              2.976,
+              2.976
+            ]
+          }
+        ],
+        "conditioned": [
+          {
+            "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul>)",
+            "us": 1.28,
+            "launch": {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              1.28,
+              1.28,
+              1.28,
+              1.28,
+              1.28
+            ]
+          },
+          {
+            "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul>)",
+            "us": 1.248,
+            "launch": {
+              "grid": [
+                24,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              1.248,
+              1.247,
+              1.248,
+              1.248,
+              1.248
+            ]
+          },
+          {
+            "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, unsigned char, (vllm::Fp8KVCacheDataType)1>(__nv_bfloat16 const*, __nv_bfloat16 const*, unsigned char*, unsigned char*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "us": 3.2,
+            "launch": {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 46
+            },
+            "samples_us": [
+              3.2,
+              3.168,
+              3.232,
+              3.2,
+              3.199
+            ]
+          }
+        ],
+        "strides": {
+          "key": [
+            1024,
+            128,
+            1
+          ],
+          "value": [
+            6144,
+            128,
+            1
+          ]
+        },
+        "q_quant": [
+          {
+            "kernel": "void vllm::scaled_fp8_quant_kernel_strided_group_shape<c10::BFloat16, c10::Float8_e4m3fn, true, true>(c10::Float8_e4m3fn*, c10::BFloat16 const*, float const*, int, long, long, int, int, long, long)",
+            "us": 1.984,
+            "launch": {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              2.016,
+              1.984,
+              1.985,
+              1.952,
+              1.984
+            ]
+          }
+        ]
+      },
+      "8": {
+        "update": [
+          {
+            "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, unsigned char, (vllm::Fp8KVCacheDataType)1>(__nv_bfloat16 const*, __nv_bfloat16 const*, unsigned char*, unsigned char*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "us": 2.88,
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 46
+            },
+            "samples_us": [
+              2.752,
+              2.88,
+              2.848,
+              2.88,
+              2.88
+            ]
+          }
+        ],
+        "worker_layout": [
+          {
+            "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, unsigned char, (vllm::Fp8KVCacheDataType)1>(__nv_bfloat16 const*, __nv_bfloat16 const*, unsigned char*, unsigned char*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "us": 2.976,
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 46
+            },
+            "samples_us": [
+              2.944,
+              2.976,
+              2.976,
+              2.977,
+              2.977
+            ]
+          }
+        ],
+        "conditioned": [
+          {
+            "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul>)",
+            "us": 1.248,
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              1.248,
+              1.28,
+              1.248,
+              1.217,
+              1.248
+            ]
+          },
+          {
+            "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul>)",
+            "us": 1.248,
+            "launch": {
+              "grid": [
+                48,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              1.28,
+              1.248,
+              1.28,
+              1.248,
+              1.248
+            ]
+          },
+          {
+            "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, unsigned char, (vllm::Fp8KVCacheDataType)1>(__nv_bfloat16 const*, __nv_bfloat16 const*, unsigned char*, unsigned char*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "us": 3.008,
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 46
+            },
+            "samples_us": [
+              3.008,
+              2.976,
+              3.008,
+              2.976,
+              3.008
+            ]
+          }
+        ],
+        "strides": {
+          "key": [
+            1024,
+            128,
+            1
+          ],
+          "value": [
+            6144,
+            128,
+            1
+          ]
+        },
+        "q_quant": [
+          {
+            "kernel": "void vllm::scaled_fp8_quant_kernel_strided_group_shape<c10::BFloat16, c10::Float8_e4m3fn, true, true>(c10::Float8_e4m3fn*, c10::BFloat16 const*, float const*, int, long, long, int, int, long, long)",
+            "us": 2.016,
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              2.048,
+              2.016,
+              2.048,
+              2.016,
+              2.016
+            ]
+          }
+        ]
+      },
+      "16": {
+        "update": [
+          {
+            "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, unsigned char, (vllm::Fp8KVCacheDataType)1>(__nv_bfloat16 const*, __nv_bfloat16 const*, unsigned char*, unsigned char*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "us": 2.816,
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 46
+            },
+            "samples_us": [
+              2.688,
+              2.817,
+              2.815,
+              2.816,
+              2.816
+            ]
+          }
+        ],
+        "worker_layout": [
+          {
+            "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, unsigned char, (vllm::Fp8KVCacheDataType)1>(__nv_bfloat16 const*, __nv_bfloat16 const*, unsigned char*, unsigned char*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "us": 3.008,
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 46
+            },
+            "samples_us": [
+              3.008,
+              3.008,
+              2.976,
+              3.008,
+              3.008
+            ]
+          }
+        ],
+        "conditioned": [
+          {
+            "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul>)",
+            "us": 1.28,
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              1.279,
+              1.28,
+              1.248,
+              1.28,
+              1.28
+            ]
+          },
+          {
+            "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul>)",
+            "us": 1.28,
+            "launch": {
+              "grid": [
+                96,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              1.28,
+              1.28,
+              1.28,
+              1.28,
+              1.28
+            ]
+          },
+          {
+            "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, unsigned char, (vllm::Fp8KVCacheDataType)1>(__nv_bfloat16 const*, __nv_bfloat16 const*, unsigned char*, unsigned char*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "us": 3.136,
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 46
+            },
+            "samples_us": [
+              3.135,
+              3.136,
+              3.168,
+              3.136,
+              3.136
+            ]
+          }
+        ],
+        "strides": {
+          "key": [
+            1024,
+            128,
+            1
+          ],
+          "value": [
+            6144,
+            128,
+            1
+          ]
+        },
+        "q_quant": [
+          {
+            "kernel": "void vllm::scaled_fp8_quant_kernel_strided_group_shape<c10::BFloat16, c10::Float8_e4m3fn, true, true>(c10::Float8_e4m3fn*, c10::BFloat16 const*, float const*, int, long, long, int, int, long, long)",
+            "us": 2.015,
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              2.015,
+              1.952,
+              2.016,
+              1.984,
+              2.016
+            ]
+          }
+        ]
+      }
+    },
+    "bf16": {
+      "1": {
+        "update": [
+          {
+            "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "us": 2.24,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              2.144,
+              2.24,
+              2.24,
+              2.208,
+              2.24
+            ]
+          }
+        ],
+        "worker_layout": [
+          {
+            "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "us": 2.367,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              2.336,
+              2.336,
+              2.368,
+              2.367,
+              2.4
+            ]
+          }
+        ],
+        "conditioned": [
+          {
+            "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul>)",
+            "us": 1.408,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              1.408,
+              1.408,
+              1.408,
+              1.376,
+              1.408
+            ]
+          },
+          {
+            "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul>)",
+            "us": 1.44,
+            "launch": {
+              "grid": [
+                6,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              1.44,
+              1.472,
+              1.44,
+              1.44,
+              1.44
+            ]
+          },
+          {
+            "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "us": 2.56,
+            "launch": {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              2.56,
+              2.56,
+              2.592,
+              2.592,
+              2.56
+            ]
+          }
+        ],
+        "strides": {
+          "key": [
+            1024,
+            128,
+            1
+          ],
+          "value": [
+            1024,
+            128,
+            1
+          ]
+        },
+        "q_quant": []
+      },
+      "4": {
+        "update": [
+          {
+            "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "us": 2.209,
+            "launch": {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              2.144,
+              2.209,
+              2.24,
+              2.208,
+              2.24
+            ]
+          }
+        ],
+        "worker_layout": [
+          {
+            "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "us": 2.368,
+            "launch": {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              2.368,
+              2.368,
+              2.368,
+              2.4,
+              2.335
+            ]
+          }
+        ],
+        "conditioned": [
+          {
+            "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul>)",
+            "us": 1.44,
+            "launch": {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              1.44,
+              1.473,
+              1.44,
+              1.44,
+              1.472
+            ]
+          },
+          {
+            "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul>)",
+            "us": 1.408,
+            "launch": {
+              "grid": [
+                24,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              1.409,
+              1.408,
+              1.44,
+              1.408,
+              1.408
+            ]
+          },
+          {
+            "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "us": 2.784,
+            "launch": {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              2.784,
+              2.753,
+              2.784,
+              2.752,
+              2.784
+            ]
+          }
+        ],
+        "strides": {
+          "key": [
+            1024,
+            128,
+            1
+          ],
+          "value": [
+            6144,
+            128,
+            1
+          ]
+        },
+        "q_quant": []
+      },
+      "8": {
+        "update": [
+          {
+            "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "us": 2.208,
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              2.112,
+              2.209,
+              2.208,
+              2.208,
+              2.208
+            ]
+          }
+        ],
+        "worker_layout": [
+          {
+            "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "us": 2.368,
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              2.368,
+              2.368,
+              2.4,
+              2.368,
+              2.368
+            ]
+          }
+        ],
+        "conditioned": [
+          {
+            "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul>)",
+            "us": 1.312,
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              1.312,
+              1.312,
+              1.28,
+              1.312,
+              1.312
+            ]
+          },
+          {
+            "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul>)",
+            "us": 1.28,
+            "launch": {
+              "grid": [
+                48,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              1.28,
+              1.248,
+              1.28,
+              1.28,
+              1.28
+            ]
+          },
+          {
+            "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "us": 2.624,
+            "launch": {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              2.624,
+              2.656,
+              2.592,
+              2.624,
+              2.624
+            ]
+          }
+        ],
+        "strides": {
+          "key": [
+            1024,
+            128,
+            1
+          ],
+          "value": [
+            6144,
+            128,
+            1
+          ]
+        },
+        "q_quant": []
+      },
+      "16": {
+        "update": [
+          {
+            "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "us": 2.208,
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              2.112,
+              2.176,
+              2.24,
+              2.208,
+              2.208
+            ]
+          }
+        ],
+        "worker_layout": [
+          {
+            "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "us": 2.368,
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              2.337,
+              2.368,
+              2.368,
+              2.4,
+              2.336
+            ]
+          }
+        ],
+        "conditioned": [
+          {
+            "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul>)",
+            "us": 1.28,
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              1.28,
+              1.28,
+              1.28,
+              1.28,
+              1.28
+            ]
+          },
+          {
+            "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul>)",
+            "us": 1.28,
+            "launch": {
+              "grid": [
+                96,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              1.248,
+              1.28,
+              1.28,
+              1.28,
+              1.28
+            ]
+          },
+          {
+            "kernel": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+            "us": 2.592,
+            "launch": {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "shared memory": 0,
+              "registers per thread": 32
+            },
+            "samples_us": [
+              2.592,
+              2.592,
+              2.592,
+              2.592,
+              2.624
+            ]
+          }
+        ],
+        "strides": {
+          "key": [
+            1024,
+            128,
+            1
+          ],
+          "value": [
+            6144,
+            128,
+            1
+          ]
+        },
+        "q_quant": []
+      }
+    }
+  },
+  "collector": "df18f68acc94682fae2fa4b5adcf94e538bdcb8d22ffbd6f721b961cfa9b5ab5",
+  "id": "c4a14bd67fa45169f5c9d9734e2f2f735d96bc8a0a63f68d3b165d74b9f5b3a9"
+}

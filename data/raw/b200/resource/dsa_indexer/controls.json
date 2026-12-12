@@ -1,0 +1,371 @@
+{
+  "device": "NVIDIA B200",
+  "uuid": "0e56c6a9-0edb-64d8-f57b-571fe4fca0dd",
+  "vllm": "0.32.0",
+  "torch": "2.13.0+cu130",
+  "rows": [
+    {
+      "shape": [
+        1,
+        3117
+      ],
+      "launch": {
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "block": [
+          384,
+          1,
+          1
+        ],
+        "shared memory": 220160,
+        "registers per thread": 168
+      },
+      "kernel": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+      "warm": [
+        4.256,
+        4.288,
+        4.288,
+        4.256,
+        4.288,
+        4.415,
+        4.416,
+        4.416,
+        4.449,
+        4.448
+      ],
+      "cold": [
+        5.472,
+        5.248,
+        5.248,
+        5.312,
+        5.505,
+        4.8,
+        5.024,
+        4.864,
+        4.991,
+        4.832
+      ]
+    },
+    {
+      "shape": [
+        4,
+        9193
+      ],
+      "launch": {
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "block": [
+          384,
+          1,
+          1
+        ],
+        "shared memory": 220160,
+        "registers per thread": 168
+      },
+      "kernel": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+      "warm": [
+        4.64,
+        4.544,
+        4.544,
+        4.543,
+        4.543,
+        4.673,
+        4.704,
+        4.639,
+        4.64,
+        4.64
+      ],
+      "cold": [
+        6.303,
+        6.208,
+        6.144,
+        6.592,
+        6.304,
+        5.727,
+        5.696,
+        5.569,
+        5.856,
+        6.207
+      ]
+    },
+    {
+      "shape": [
+        8,
+        17141
+      ],
+      "launch": {
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "block": [
+          384,
+          1,
+          1
+        ],
+        "shared memory": 220160,
+        "registers per thread": 168
+      },
+      "kernel": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+      "warm": [
+        5.696,
+        5.696,
+        5.728,
+        5.696,
+        5.696,
+        5.727,
+        5.728,
+        5.728,
+        5.727,
+        5.76
+      ],
+      "cold": [
+        8.192,
+        8.384,
+        8.256,
+        8.192,
+        8.352,
+        7.871,
+        8.416,
+        7.808,
+        7.968,
+        7.872
+      ]
+    },
+    {
+      "shape": [
+        16,
+        25291
+      ],
+      "launch": {
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "block": [
+          384,
+          1,
+          1
+        ],
+        "shared memory": 220160,
+        "registers per thread": 168
+      },
+      "kernel": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+      "warm": [
+        8.607,
+        8.96,
+        8.832,
+        8.864,
+        9.152,
+        8.96,
+        8.768,
+        8.736,
+        8.8,
+        8.544
+      ],
+      "cold": [
+        13.664,
+        13.728,
+        13.088,
+        13.696,
+        13.472,
+        12.992,
+        12.992,
+        12.96,
+        13.28,
+        13.024
+      ]
+    },
+    {
+      "shape": [
+        32,
+        9151
+      ],
+      "launch": {
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "block": [
+          384,
+          1,
+          1
+        ],
+        "shared memory": 220160,
+        "registers per thread": 168
+      },
+      "kernel": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+      "warm": [
+        7.456,
+        7.616,
+        7.52,
+        7.552,
+        7.552,
+        7.52,
+        7.488,
+        7.488,
+        7.424,
+        7.713
+      ],
+      "cold": [
+        11.296,
+        11.616,
+        11.52,
+        11.2,
+        11.52,
+        11.328,
+        11.679,
+        11.36,
+        11.424,
+        11.36
+      ]
+    },
+    {
+      "shape": [
+        63,
+        7373
+      ],
+      "launch": {
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "block": [
+          384,
+          1,
+          1
+        ],
+        "shared memory": 220160,
+        "registers per thread": 168
+      },
+      "kernel": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+      "warm": [
+        9.44,
+        9.856,
+        9.696,
+        9.76,
+        9.632,
+        9.6,
+        9.568,
+        9.568,
+        9.408,
+        9.28
+      ],
+      "cold": [
+        15.136,
+        15.2,
+        15.489,
+        15.52,
+        15.52,
+        15.296,
+        14.848,
+        14.656,
+        15.169,
+        14.944
+      ]
+    },
+    {
+      "shape": [
+        65,
+        6121
+      ],
+      "launch": {
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "block": [
+          384,
+          1,
+          1
+        ],
+        "shared memory": 220160,
+        "registers per thread": 168
+      },
+      "kernel": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+      "warm": [
+        8.736,
+        8.992,
+        8.896,
+        8.832,
+        8.832,
+        8.799,
+        8.671,
+        8.768,
+        8.672,
+        8.768
+      ],
+      "cold": [
+        13.728,
+        13.345,
+        13.919,
+        13.952,
+        13.248,
+        13.408,
+        13.344,
+        13.695,
+        13.119,
+        12.863
+      ]
+    },
+    {
+      "shape": [
+        96,
+        13211
+      ],
+      "launch": {
+        "grid": [
+          148,
+          1,
+          1
+        ],
+        "block": [
+          384,
+          1,
+          1
+        ],
+        "shared memory": 220160,
+        "registers per thread": 168
+      },
+      "kernel": "void deep_gemm::sm100_paged_mqa_logits<1u, 64u, 128u, 64u, false, true, false, 3u, 5u, 256u, 16u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, float*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+      "warm": [
+        30.976,
+        31.807,
+        31.424,
+        31.393,
+        31.552,
+        31.2,
+        32.289,
+        30.944,
+        31.904,
+        31.552
+      ],
+      "cold": [
+        31.393,
+        31.201,
+        30.88,
+        30.976,
+        30.592,
+        30.432,
+        30.752,
+        30.88,
+        30.048,
+        30.624
+      ]
+    }
+  ],
+  "forecast_id": "18921d6ee4ae7ae93b0f4fcbc1feccfbb99a03cf177dc5ed26599cb30256f11c",
+  "protocol": "same_graph_read_evict_abba",
+  "id": "47154d3fb9b8dcc739170e7334e5f6f47666c5b779ce012a224182a173bc3c03"
+}

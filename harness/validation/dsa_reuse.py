@@ -6,7 +6,7 @@ from pathlib import Path
 from statistics import median
 import numpy as np
 from attention_sim.hardware.loader import digest, read_profile
-from attention_sim.paths.dsa_reuse import predict, exposed_service
+from attention_sim.paths.dsa.reuse import predict, exposed_service
 from harness.native import persist, sha
 from harness.scoring import summary
 from harness.validation.delta import ROOT
@@ -73,7 +73,7 @@ def freeze():
                     )
     return dict(
         cases=cases,
-        model_sha256=sha(ROOT / "attention_sim/paths/dsa_reuse.py"),
+        model_sha256=sha(ROOT / "attention_sim/paths/dsa/reuse.py"),
         noise_rule="max(0.25us, 3% of shared median, 3*MAD each group); report all and decisive",
     )
 

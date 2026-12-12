@@ -1,0 +1,4939 @@
+{
+  "device": "NVIDIA B200",
+  "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+  "vllm": "0.32.0",
+  "torch": "2.13.0+cu130",
+  "protocol": "native_prepared_gpu_activity",
+  "collector": "8019f54c0eb685cefb0b8279d2678c336e28fc79fd9854ee72aa4781b332e990",
+  "rows": [
+    {
+      "shape": [
+        1,
+        13
+      ],
+      "logits_shape": [
+        13,
+        13
+      ],
+      "logits_stride": 512,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<1>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 1.92,
+          "launch": {
+            "grid": [
+              13,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              1,
+              1
+            ],
+            "shared memory": 4,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            1.856,
+            1.92,
+            1.92,
+            1.92,
+            1.92
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 3.168,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            3.232,
+            3.105,
+            3.136,
+            3.168,
+            3.168
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 1.664,
+          "launch": {
+            "grid": [
+              13,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            1.696,
+            1.631,
+            1.665,
+            1.632,
+            1.664
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        47
+      ],
+      "logits_shape": [
+        47,
+        47
+      ],
+      "logits_stride": 512,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<2>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.016,
+          "launch": {
+            "grid": [
+              24,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              2,
+              1
+            ],
+            "shared memory": 8,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            1.888,
+            2.016,
+            2.016,
+            1.984,
+            2.016
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 3.2,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            3.168,
+            3.168,
+            3.2,
+            3.232,
+            3.232
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 1.696,
+          "launch": {
+            "grid": [
+              47,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            1.696,
+            1.728,
+            1.696,
+            1.696,
+            1.696
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        113
+      ],
+      "logits_shape": [
+        113,
+        113
+      ],
+      "logits_stride": 512,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<4>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.08,
+          "launch": {
+            "grid": [
+              29,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              4,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            1.888,
+            2.08,
+            2.08,
+            2.08,
+            2.08
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 3.616,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            3.584,
+            3.616,
+            3.68,
+            3.648,
+            3.616
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 1.952,
+          "launch": {
+            "grid": [
+              113,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            1.92,
+            1.952,
+            1.952,
+            1.952,
+            1.952
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        257
+      ],
+      "logits_shape": [
+        257,
+        257
+      ],
+      "logits_stride": 768,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<16>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.016,
+          "launch": {
+            "grid": [
+              17,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              16,
+              1
+            ],
+            "shared memory": 64,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            1.856,
+            1.984,
+            2.016,
+            2.016,
+            2.048
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 3.871,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            3.84,
+            3.84,
+            3.871,
+            3.873,
+            3.904
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 2.08,
+          "launch": {
+            "grid": [
+              257,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            2.048,
+            2.08,
+            2.113,
+            2.08,
+            2.08
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        513
+      ],
+      "logits_shape": [
+        513,
+        513
+      ],
+      "logits_stride": 1024,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.112,
+          "launch": {
+            "grid": [
+              17,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            1.951,
+            2.112,
+            2.112,
+            2.112,
+            2.143
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 5.44,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            5.376,
+            5.344,
+            5.504,
+            5.44,
+            5.536
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 2.944,
+          "launch": {
+            "grid": [
+              513,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            2.88,
+            2.944,
+            2.976,
+            2.911,
+            2.976
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        765
+      ],
+      "logits_shape": [
+        765,
+        765
+      ],
+      "logits_stride": 1024,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.143,
+          "launch": {
+            "grid": [
+              24,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            1.951,
+            2.112,
+            2.144,
+            2.143,
+            2.144
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 7.2,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            7.2,
+            7.072,
+            7.2,
+            7.296,
+            7.296
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 3.52,
+          "launch": {
+            "grid": [
+              765,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            3.552,
+            3.456,
+            3.52,
+            3.584,
+            3.52
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        1009
+      ],
+      "logits_shape": [
+        1009,
+        1009
+      ],
+      "logits_stride": 1280,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.144,
+          "launch": {
+            "grid": [
+              32,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            1.952,
+            2.112,
+            2.144,
+            2.144,
+            2.176
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 9.888,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            9.792,
+            9.888,
+            9.728,
+            9.92,
+            10.016
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 4.256,
+          "launch": {
+            "grid": [
+              1009,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            4.256,
+            4.256,
+            4.256,
+            4.16,
+            4.32
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        2055
+      ],
+      "logits_shape": [
+        2055,
+        2055
+      ],
+      "logits_stride": 2560,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.144,
+          "launch": {
+            "grid": [
+              65,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            1.984,
+            2.144,
+            2.176,
+            2.144,
+            2.143
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 25.408,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            25.407,
+            25.408,
+            25.44,
+            25.536,
+            25.184
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 10.625,
+          "launch": {
+            "grid": [
+              2055,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            10.625,
+            10.688,
+            10.688,
+            10.592,
+            10.56
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        2567
+      ],
+      "logits_shape": [
+        2567,
+        2567
+      ],
+      "logits_stride": 3072,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.368,
+          "launch": {
+            "grid": [
+              81,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            2.272,
+            2.656,
+            2.464,
+            2.368,
+            2.336
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 34.847,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            34.847,
+            34.911,
+            34.847,
+            34.431,
+            34.431
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 17.183,
+          "launch": {
+            "grid": [
+              2567,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            17.183,
+            17.695,
+            16.928,
+            17.055,
+            17.28
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        3101
+      ],
+      "logits_shape": [
+        3101,
+        3101
+      ],
+      "logits_stride": 3584,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.56,
+          "launch": {
+            "grid": [
+              97,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            2.56,
+            2.592,
+            2.465,
+            2.496,
+            2.88
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 47.328,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            47.808,
+            47.68,
+            46.88,
+            47.328,
+            46.816
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 24.447,
+          "launch": {
+            "grid": [
+              3101,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            24.96,
+            24.447,
+            24.544,
+            24.095,
+            24.352
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        3971
+      ],
+      "logits_shape": [
+        3971,
+        3971
+      ],
+      "logits_stride": 4352,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 3.232,
+          "launch": {
+            "grid": [
+              125,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            2.976,
+            3.104,
+            3.393,
+            3.36,
+            3.232
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 72.511,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            74.56,
+            73.503,
+            72.511,
+            71.871,
+            71.712
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 37.696,
+          "launch": {
+            "grid": [
+              3971,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            38.336,
+            37.696,
+            37.28,
+            37.344,
+            37.728
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        4609
+      ],
+      "logits_shape": [
+        4609,
+        4609
+      ],
+      "logits_stride": 5120,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 3.68,
+          "launch": {
+            "grid": [
+              145,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            3.455,
+            3.711,
+            3.969,
+            3.648,
+            3.68
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 93.983,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            97.567,
+            95.614,
+            93.983,
+            92.48,
+            91.07
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 48.608,
+          "launch": {
+            "grid": [
+              4609,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            50.143,
+            48.608,
+            48.158,
+            48.191,
+            48.768
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        5635
+      ],
+      "logits_shape": [
+        5635,
+        5635
+      ],
+      "logits_stride": 6144,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 3.616,
+          "launch": {
+            "grid": [
+              177,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            3.456,
+            3.872,
+            3.52,
+            3.68,
+            3.616
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 132.863,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            139.839,
+            135.839,
+            132.863,
+            132.735,
+            131.231
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 70.719,
+          "launch": {
+            "grid": [
+              5635,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            71.167,
+            71.071,
+            69.823,
+            70.719,
+            69.952
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        6901
+      ],
+      "logits_shape": [
+        6901,
+        6901
+      ],
+      "logits_stride": 7168,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 3.712,
+          "launch": {
+            "grid": [
+              216,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            3.392,
+            3.743,
+            3.712,
+            3.712,
+            3.776
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 187.937,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            198.721,
+            192.609,
+            187.937,
+            186.081,
+            185.121
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 100.897,
+          "launch": {
+            "grid": [
+              6901,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            100.544,
+            100.897,
+            101.152,
+            100.32,
+            101.248
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        8131
+      ],
+      "logits_shape": [
+        8131,
+        8131
+      ],
+      "logits_stride": 8448,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 3.808,
+          "launch": {
+            "grid": [
+              255,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            3.776,
+            3.968,
+            3.776,
+            3.84,
+            3.808
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 255.231,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            267.903,
+            258.846,
+            255.231,
+            252.063,
+            249.79
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 130.015,
+          "launch": {
+            "grid": [
+              8131,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            130.015,
+            129.663,
+            129.632,
+            130.239,
+            130.143
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        19
+      ],
+      "logits_shape": [
+        38,
+        38
+      ],
+      "logits_stride": 512,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<2>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.016,
+          "launch": {
+            "grid": [
+              19,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              2,
+              1
+            ],
+            "shared memory": 8,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            1.888,
+            2.048,
+            2.016,
+            2.016,
+            2.016
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 3.2,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            3.168,
+            3.168,
+            3.2,
+            3.263,
+            3.2
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 1.728,
+          "launch": {
+            "grid": [
+              38,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            1.729,
+            1.696,
+            1.728,
+            1.76,
+            1.727
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        67
+      ],
+      "logits_shape": [
+        134,
+        134
+      ],
+      "logits_stride": 512,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<8>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.048,
+          "launch": {
+            "grid": [
+              17,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              8,
+              1
+            ],
+            "shared memory": 32,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            1.92,
+            2.048,
+            2.048,
+            2.079,
+            2.08
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 3.488,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            3.488,
+            3.488,
+            3.584,
+            3.487,
+            3.52
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 1.984,
+          "launch": {
+            "grid": [
+              134,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            1.984,
+            1.984,
+            1.984,
+            1.984,
+            1.952
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        185
+      ],
+      "logits_shape": [
+        370,
+        370
+      ],
+      "logits_stride": 768,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<16>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.048,
+          "launch": {
+            "grid": [
+              24,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              16,
+              1
+            ],
+            "shared memory": 64,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            1.856,
+            2.048,
+            2.08,
+            2.047,
+            2.08
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 4.16,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            4.032,
+            4.095,
+            4.192,
+            4.16,
+            4.16
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 2.304,
+          "launch": {
+            "grid": [
+              370,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            2.304,
+            2.335,
+            2.304,
+            2.304,
+            2.272
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        341
+      ],
+      "logits_shape": [
+        682,
+        682
+      ],
+      "logits_stride": 1024,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.176,
+          "launch": {
+            "grid": [
+              22,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            1.984,
+            2.176,
+            2.176,
+            2.176,
+            2.176
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 6.176,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            6.176,
+            6.176,
+            6.369,
+            6.144,
+            6.272
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 3.264,
+          "launch": {
+            "grid": [
+              682,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            3.264,
+            3.232,
+            3.264,
+            3.264,
+            3.264
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        641
+      ],
+      "logits_shape": [
+        1282,
+        1282
+      ],
+      "logits_stride": 1792,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.08,
+          "launch": {
+            "grid": [
+              41,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            1.92,
+            2.08,
+            2.08,
+            2.112,
+            2.08
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 9.887,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            9.985,
+            9.887,
+            9.792,
+            9.824,
+            10.047
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 4.768,
+          "launch": {
+            "grid": [
+              1282,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            4.768,
+            4.768,
+            4.8,
+            4.8,
+            4.768
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        911
+      ],
+      "logits_shape": [
+        1822,
+        1822
+      ],
+      "logits_stride": 2304,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.144,
+          "launch": {
+            "grid": [
+              57,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            1.951,
+            2.143,
+            2.144,
+            2.144,
+            2.144
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 14.975,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            14.88,
+            14.975,
+            15.007,
+            14.975,
+            14.783
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 6.143,
+          "launch": {
+            "grid": [
+              1822,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            6.111,
+            6.143,
+            6.111,
+            6.176,
+            6.176
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        2055
+      ],
+      "logits_shape": [
+        4110,
+        4110
+      ],
+      "logits_stride": 4608,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 3.072,
+          "launch": {
+            "grid": [
+              129,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            3.071,
+            3.071,
+            3.552,
+            3.072,
+            3.2
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 46.496,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            46.944,
+            47.008,
+            46.08,
+            45.855,
+            46.496
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 16.032,
+          "launch": {
+            "grid": [
+              4110,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            16.224,
+            16.064,
+            16.032,
+            15.808,
+            15.744
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        3079
+      ],
+      "logits_shape": [
+        6158,
+        6158
+      ],
+      "logits_stride": 6656,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 3.776,
+          "launch": {
+            "grid": [
+              193,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            3.488,
+            3.808,
+            3.776,
+            3.776,
+            3.776
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 88.321,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            90.049,
+            88.833,
+            88.321,
+            86.656,
+            86.433
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 45.345,
+          "launch": {
+            "grid": [
+              6158,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            45.952,
+            45.344,
+            45.345,
+            45.217,
+            45.536
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        4081
+      ],
+      "logits_shape": [
+        8162,
+        8162
+      ],
+      "logits_stride": 8448,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 3.775,
+          "launch": {
+            "grid": [
+              256,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            3.424,
+            3.744,
+            3.775,
+            4.0,
+            3.936
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 143.101,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            148.541,
+            146.333,
+            143.101,
+            141.278,
+            139.87
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 81.887,
+          "launch": {
+            "grid": [
+              8162,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            82.559,
+            82.336,
+            81.887,
+            81.599,
+            81.407
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        3,
+        255
+      ],
+      "logits_shape": [
+        765,
+        765
+      ],
+      "logits_stride": 1024,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.144,
+          "launch": {
+            "grid": [
+              24,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            1.952,
+            2.144,
+            2.144,
+            2.112,
+            2.144
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 5.473,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            5.44,
+            5.376,
+            5.535,
+            5.6,
+            5.473
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 3.232,
+          "launch": {
+            "grid": [
+              765,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            3.296,
+            3.232,
+            3.231,
+            3.232,
+            3.231
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        3,
+        1023
+      ],
+      "logits_shape": [
+        3069,
+        3069
+      ],
+      "logits_stride": 3328,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.176,
+          "launch": {
+            "grid": [
+              96,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            2.048,
+            2.176,
+            2.176,
+            2.176,
+            2.176
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 23.392,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            22.656,
+            23.456,
+            23.424,
+            23.392,
+            23.136
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 9.088,
+          "launch": {
+            "grid": [
+              3069,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            9.088,
+            9.312,
+            9.44,
+            9.055,
+            9.056
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        3,
+        2501
+      ],
+      "logits_shape": [
+        7503,
+        7503
+      ],
+      "logits_stride": 7936,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 3.872,
+          "launch": {
+            "grid": [
+              235,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            3.455,
+            4.032,
+            3.872,
+            3.84,
+            3.872
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 90.304,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            92.767,
+            91.135,
+            90.015,
+            90.304,
+            88.959
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 41.152,
+          "launch": {
+            "grid": [
+              7503,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            41.952,
+            40.96,
+            41.408,
+            40.703,
+            41.152
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        4,
+        31
+      ],
+      "logits_shape": [
+        124,
+        124
+      ],
+      "logits_stride": 512,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<4>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.016,
+          "launch": {
+            "grid": [
+              31,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              4,
+              1
+            ],
+            "shared memory": 16,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            1.823,
+            2.016,
+            2.016,
+            2.016,
+            2.016
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 3.488,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            3.456,
+            3.456,
+            3.488,
+            3.52,
+            3.52
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 1.824,
+          "launch": {
+            "grid": [
+              124,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            1.824,
+            1.824,
+            1.824,
+            1.824,
+            1.825
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        4,
+        79
+      ],
+      "logits_shape": [
+        316,
+        316
+      ],
+      "logits_stride": 768,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<16>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.016,
+          "launch": {
+            "grid": [
+              20,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              16,
+              1
+            ],
+            "shared memory": 64,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            1.824,
+            1.984,
+            2.048,
+            2.016,
+            2.048
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 4.16,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            4.063,
+            4.128,
+            4.16,
+            4.192,
+            4.224
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 2.272,
+          "launch": {
+            "grid": [
+              316,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            2.24,
+            2.272,
+            2.24,
+            2.272,
+            2.304
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        4,
+        181
+      ],
+      "logits_shape": [
+        724,
+        724
+      ],
+      "logits_stride": 1024,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.176,
+          "launch": {
+            "grid": [
+              23,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            1.952,
+            2.144,
+            2.177,
+            2.176,
+            2.176
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 5.44,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            5.44,
+            5.407,
+            5.44,
+            5.376,
+            5.472
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 3.264,
+          "launch": {
+            "grid": [
+              724,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            3.232,
+            3.263,
+            3.296,
+            3.264,
+            3.296
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        4,
+        385
+      ],
+      "logits_shape": [
+        1540,
+        1540
+      ],
+      "logits_stride": 2048,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.112,
+          "launch": {
+            "grid": [
+              49,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            1.952,
+            2.112,
+            2.143,
+            2.111,
+            2.144
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 9.408,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            9.056,
+            9.281,
+            9.568,
+            9.568,
+            9.408
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 5.344,
+          "launch": {
+            "grid": [
+              1540,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            5.281,
+            5.344,
+            5.313,
+            5.344,
+            5.344
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        4,
+        771
+      ],
+      "logits_shape": [
+        3084,
+        3084
+      ],
+      "logits_stride": 3584,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.176,
+          "launch": {
+            "grid": [
+              97,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            1.984,
+            2.176,
+            2.144,
+            2.176,
+            2.176
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 19.552,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            19.327,
+            19.584,
+            19.52,
+            19.552,
+            19.584
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 9.024,
+          "launch": {
+            "grid": [
+              3084,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            8.992,
+            9.024,
+            8.927,
+            9.024,
+            9.056
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        4,
+        1007
+      ],
+      "logits_shape": [
+        4028,
+        4028
+      ],
+      "logits_stride": 4352,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.88,
+          "launch": {
+            "grid": [
+              126,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            2.368,
+            2.944,
+            2.88,
+            2.72,
+            2.912
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 27.775,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            27.775,
+            27.679,
+            28.606,
+            27.998,
+            27.518
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 11.2,
+          "launch": {
+            "grid": [
+              4028,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            11.231,
+            11.231,
+            11.167,
+            11.2,
+            11.2
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        5,
+        778
+      ],
+      "logits_shape": [
+        3890,
+        3890
+      ],
+      "logits_stride": 4352,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.496,
+          "launch": {
+            "grid": [
+              122,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            2.336,
+            2.72,
+            2.496,
+            2.464,
+            2.56
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 23.872,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            23.52,
+            23.808,
+            24.033,
+            24.224,
+            23.872
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 10.688,
+          "launch": {
+            "grid": [
+              3890,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            10.72,
+            10.72,
+            10.656,
+            10.688,
+            10.657
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        8,
+        29
+      ],
+      "logits_shape": [
+        232,
+        232
+      ],
+      "logits_stride": 512,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<8>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.08,
+          "launch": {
+            "grid": [
+              29,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              8,
+              1
+            ],
+            "shared memory": 32,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            1.92,
+            2.049,
+            2.112,
+            2.08,
+            2.112
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 3.712,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            3.712,
+            3.681,
+            3.713,
+            3.712,
+            3.776
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 2.208,
+          "launch": {
+            "grid": [
+              232,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            2.208,
+            2.176,
+            2.24,
+            2.176,
+            2.24
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        8,
+        97
+      ],
+      "logits_shape": [
+        776,
+        776
+      ],
+      "logits_stride": 1280,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.113,
+          "launch": {
+            "grid": [
+              25,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            1.92,
+            2.112,
+            2.113,
+            2.144,
+            2.144
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 5.248,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            5.216,
+            5.184,
+            5.248,
+            5.248,
+            5.312
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 3.392,
+          "launch": {
+            "grid": [
+              776,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            3.328,
+            3.391,
+            3.392,
+            3.392,
+            3.456
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        8,
+        193
+      ],
+      "logits_shape": [
+        1544,
+        1544
+      ],
+      "logits_stride": 2048,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.144,
+          "launch": {
+            "grid": [
+              49,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            1.952,
+            2.112,
+            2.144,
+            2.144,
+            2.144
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 7.776,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            7.744,
+            7.84,
+            7.744,
+            7.776,
+            7.936
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 5.184,
+          "launch": {
+            "grid": [
+              1544,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            5.184,
+            5.183,
+            5.184,
+            5.184,
+            5.216
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        8,
+        385
+      ],
+      "logits_shape": [
+        3080,
+        3080
+      ],
+      "logits_stride": 3584,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.24,
+          "launch": {
+            "grid": [
+              97,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            2.08,
+            2.24,
+            2.272,
+            2.271,
+            2.24
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 15.425,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            15.359,
+            15.328,
+            15.488,
+            15.425,
+            15.552
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 8.544,
+          "launch": {
+            "grid": [
+              3080,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            8.576,
+            8.544,
+            8.544,
+            8.544,
+            8.639
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        8,
+        765
+      ],
+      "logits_shape": [
+        6120,
+        6120
+      ],
+      "logits_stride": 6400,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 3.776,
+          "launch": {
+            "grid": [
+              192,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            3.232,
+            3.648,
+            3.776,
+            3.968,
+            3.808
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 34.816,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            34.753,
+            35.168,
+            34.752,
+            35.104,
+            34.816
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 17.312,
+          "launch": {
+            "grid": [
+              6120,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            17.312,
+            17.537,
+            17.216,
+            17.536,
+            17.056
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        8,
+        1001
+      ],
+      "logits_shape": [
+        8008,
+        8008
+      ],
+      "logits_stride": 8448,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 3.904,
+          "launch": {
+            "grid": [
+              251,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            3.424,
+            3.904,
+            3.777,
+            4.032,
+            4.0
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 51.138,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            51.523,
+            51.649,
+            51.138,
+            51.138,
+            50.594
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 21.889,
+          "launch": {
+            "grid": [
+              8008,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            21.889,
+            21.921,
+            21.729,
+            21.729,
+            21.921
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        16,
+        31
+      ],
+      "logits_shape": [
+        496,
+        496
+      ],
+      "logits_stride": 768,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<16>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.272,
+          "launch": {
+            "grid": [
+              31,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              16,
+              1
+            ],
+            "shared memory": 64,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            2.016,
+            2.272,
+            2.303,
+            2.272,
+            2.304
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 4.256,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            4.288,
+            4.256,
+            4.224,
+            4.255,
+            4.256
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 2.624,
+          "launch": {
+            "grid": [
+              496,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            2.528,
+            2.624,
+            2.624,
+            2.624,
+            2.624
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        16,
+        71
+      ],
+      "logits_shape": [
+        1136,
+        1136
+      ],
+      "logits_stride": 1536,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.336,
+          "launch": {
+            "grid": [
+              36,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            2.112,
+            2.336,
+            2.368,
+            2.369,
+            2.336
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 6.591,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            6.592,
+            6.56,
+            6.591,
+            6.56,
+            6.624
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 4.32,
+          "launch": {
+            "grid": [
+              1136,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            4.288,
+            4.32,
+            4.351,
+            4.32,
+            4.288
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        16,
+        129
+      ],
+      "logits_shape": [
+        2064,
+        2064
+      ],
+      "logits_stride": 2560,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.336,
+          "launch": {
+            "grid": [
+              65,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            2.176,
+            2.304,
+            2.336,
+            2.336,
+            2.336
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 9.696,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            9.472,
+            9.537,
+            9.759,
+            9.697,
+            9.696
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 6.369,
+          "launch": {
+            "grid": [
+              2064,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            6.368,
+            6.401,
+            6.369,
+            6.4,
+            6.336
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        16,
+        253
+      ],
+      "logits_shape": [
+        4048,
+        4048
+      ],
+      "logits_stride": 4352,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.688,
+          "launch": {
+            "grid": [
+              127,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            2.432,
+            2.688,
+            2.784,
+            2.624,
+            2.72
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 16.224,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            15.936,
+            16.256,
+            16.127,
+            16.224,
+            16.288
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 10.305,
+          "launch": {
+            "grid": [
+              4048,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            10.304,
+            10.368,
+            10.431,
+            10.305,
+            10.305
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        16,
+        511
+      ],
+      "logits_shape": [
+        8176,
+        8176
+      ],
+      "logits_stride": 8448,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 4.032,
+          "launch": {
+            "grid": [
+              256,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            3.744,
+            4.096,
+            4.096,
+            4.031,
+            4.032
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 37.759,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            37.727,
+            37.759,
+            37.76,
+            38.08,
+            37.536
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 22.24,
+          "launch": {
+            "grid": [
+              8176,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            22.24,
+            22.336,
+            22.4,
+            22.111,
+            22.175
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        24,
+        321
+      ],
+      "logits_shape": [
+        7704,
+        7704
+      ],
+      "logits_stride": 8192,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 4.192,
+          "launch": {
+            "grid": [
+              241,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            3.68,
+            4.192,
+            4.192,
+            4.48,
+            4.352
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 31.518,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            31.774,
+            31.742,
+            31.422,
+            30.623,
+            31.518
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 19.871,
+          "launch": {
+            "grid": [
+              7704,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            19.775,
+            19.871,
+            20.094,
+            19.839,
+            19.935
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        23
+      ],
+      "logits_shape": [
+        736,
+        736
+      ],
+      "logits_stride": 1024,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.623,
+          "launch": {
+            "grid": [
+              23,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            2.432,
+            2.624,
+            2.592,
+            2.624,
+            2.623
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 5.28,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            5.28,
+            5.28,
+            5.248,
+            5.312,
+            5.248
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 3.264,
+          "launch": {
+            "grid": [
+              736,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            3.264,
+            3.264,
+            3.2,
+            3.232,
+            3.264
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        61
+      ],
+      "logits_shape": [
+        1952,
+        1952
+      ],
+      "logits_stride": 2304,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.592,
+          "launch": {
+            "grid": [
+              61,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            2.528,
+            2.592,
+            2.592,
+            2.624,
+            2.623
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 9.248,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            9.183,
+            9.247,
+            9.408,
+            9.248,
+            9.504
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 5.951,
+          "launch": {
+            "grid": [
+              1952,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            5.951,
+            5.92,
+            5.92,
+            6.016,
+            5.952
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        121
+      ],
+      "logits_shape": [
+        3872,
+        3872
+      ],
+      "logits_stride": 4352,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 2.976,
+          "launch": {
+            "grid": [
+              121,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            2.848,
+            2.976,
+            3.104,
+            2.976,
+            3.104
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 15.36,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            15.232,
+            15.36,
+            15.648,
+            15.359,
+            15.456
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 10.08,
+          "launch": {
+            "grid": [
+              3872,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            10.048,
+            10.016,
+            10.112,
+            10.08,
+            10.112
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        253
+      ],
+      "logits_shape": [
+        8096,
+        8096
+      ],
+      "logits_stride": 8448,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 4.416,
+          "launch": {
+            "grid": [
+              253,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            4.095,
+            4.415,
+            4.672,
+            4.416,
+            4.479
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 29.791,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            29.438,
+            30.271,
+            29.599,
+            29.983,
+            29.791
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 20.767,
+          "launch": {
+            "grid": [
+              8096,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            20.8,
+            20.767,
+            20.831,
+            20.736,
+            20.64
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        64,
+        29
+      ],
+      "logits_shape": [
+        1856,
+        1856
+      ],
+      "logits_stride": 2304,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 3.456,
+          "launch": {
+            "grid": [
+              58,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            3.264,
+            3.36,
+            3.456,
+            3.456,
+            3.456
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 8.704,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            8.703,
+            8.704,
+            8.704,
+            8.704,
+            8.736
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 6.016,
+          "launch": {
+            "grid": [
+              1856,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            6.016,
+            5.984,
+            6.048,
+            6.016,
+            6.048
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        64,
+        59
+      ],
+      "logits_shape": [
+        3776,
+        3776
+      ],
+      "logits_stride": 4096,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 3.52,
+          "launch": {
+            "grid": [
+              118,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            3.36,
+            3.52,
+            3.552,
+            3.584,
+            3.52
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 14.911,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            14.816,
+            14.975,
+            15.168,
+            14.911,
+            14.656
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 9.76,
+          "launch": {
+            "grid": [
+              3776,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            9.696,
+            9.887,
+            9.76,
+            9.695,
+            9.792
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        64,
+        121
+      ],
+      "logits_shape": [
+        7744,
+        7744
+      ],
+      "logits_stride": 8192,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 5.472,
+          "launch": {
+            "grid": [
+              242,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            4.992,
+            5.535,
+            5.472,
+            5.792,
+            5.344
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 28.351,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            28.511,
+            28.896,
+            28.255,
+            28.351,
+            28.351
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 20.8,
+          "launch": {
+            "grid": [
+              7744,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            20.8,
+            21.088,
+            21.216,
+            20.736,
+            20.672
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        128,
+        13
+      ],
+      "logits_shape": [
+        1664,
+        1664
+      ],
+      "logits_stride": 2048,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 4.96,
+          "launch": {
+            "grid": [
+              52,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            4.832,
+            4.96,
+            4.96,
+            4.927,
+            4.96
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 8.511,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            8.352,
+            8.447,
+            8.544,
+            8.511,
+            8.543
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 5.472,
+          "launch": {
+            "grid": [
+              1664,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            5.407,
+            5.472,
+            5.472,
+            5.44,
+            5.504
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        128,
+        31
+      ],
+      "logits_shape": [
+        3968,
+        3968
+      ],
+      "logits_stride": 4352,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 5.312,
+          "launch": {
+            "grid": [
+              124,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            5.024,
+            5.312,
+            5.312,
+            5.312,
+            5.248
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 15.936,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            15.743,
+            15.968,
+            15.936,
+            15.776,
+            16.0
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 10.464,
+          "launch": {
+            "grid": [
+              3968,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            10.464,
+            10.463,
+            10.464,
+            10.527,
+            10.4
+          ]
+        }
+      }
+    },
+    {
+      "shape": [
+        128,
+        61
+      ],
+      "logits_shape": [
+        7808,
+        7808
+      ],
+      "logits_stride": 8192,
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)",
+          "us": 7.008,
+          "launch": {
+            "grid": [
+              244,
+              1,
+              1
+            ],
+            "block": [
+              8,
+              32,
+              1
+            ],
+            "shared memory": 128,
+            "registers per thread": 28
+          },
+          "samples_us": [
+            6.592,
+            7.296,
+            7.008,
+            7.008,
+            7.072
+          ]
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64u, 128u, false, false, false, false, 2u, 256u, 3u, 5u, 148u, 128u, 256u, cutlass::float_e4m3_t, float, float, 2u>(unsigned int, unsigned int, unsigned int, unsigned int const*, unsigned int const*, unsigned int const*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "us": 28.671,
+          "launch": {
+            "grid": [
+              148,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 220160,
+            "registers per thread": 168
+          },
+          "samples_us": [
+            28.512,
+            29.504,
+            28.671,
+            29.024,
+            28.288
+          ]
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)",
+          "us": 20.096,
+          "launch": {
+            "grid": [
+              7808,
+              1,
+              1
+            ],
+            "block": [
+              512,
+              1,
+              1
+            ],
+            "shared memory": 24592,
+            "registers per thread": 40
+          },
+          "samples_us": [
+            20.063,
+            20.096,
+            20.287,
+            20.192,
+            20.033
+          ]
+        }
+      }
+    }
+  ],
+  "id": "757f5152a57e4a56c2a24287b819dc531a926881eb9956b6fbb3687ef9878634"
+}

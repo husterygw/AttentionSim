@@ -7,8 +7,8 @@ from pathlib import Path
 from statistics import median
 import numpy as np
 from attention_sim.hardware.loader import digest
-from attention_sim.paths.mla import shape_spec
-from attention_sim.paths.mla_gated import HEADS, primitive_times
+from attention_sim.paths.mla.decode import shape_spec
+from attention_sim.paths.mla.gated import HEADS, primitive_times
 from attention_sim.runtime import predict
 from harness.validation.mla_eval import verified
 from harness.native import persist

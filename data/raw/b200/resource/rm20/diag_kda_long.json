@@ -1,0 +1,490 @@
+{
+  "family": "kda",
+  "phase": "long",
+  "forecast": null,
+  "meta": {
+    "runner": "V2",
+    "cache": {
+      "model.layers.0.self_attn": {
+        "type": "MambaSpec",
+        "block_size": 16,
+        "dtype": "(torch.bfloat16, torch.float32)",
+        "bytes_per_page": 6512640
+      }
+    },
+    "state_shape": [
+      659,
+      96,
+      128,
+      128
+    ],
+    "state_stride": [
+      1628160,
+      16384,
+      128,
+      1
+    ],
+    "conv_shape": [
+      659,
+      3,
+      36864
+    ],
+    "precision": [
+      "torch.bfloat16",
+      "torch.float32"
+    ]
+  },
+  "rows": [
+    {
+      "b": 8,
+      "p": 6144,
+      "q": 384,
+      "samples": [
+        {
+          "steps": [
+            {
+              "tokens": 384,
+              "graphs": 0,
+              "launches": [
+                {
+                  "stage": "conv",
+                  "us": 74.432,
+                  "grid": [
+                    384,
+                    48,
+                    1
+                  ],
+                  "block": [
+                    128,
+                    1,
+                    1
+                  ],
+                  "shared memory": 0,
+                  "registers per thread": 32
+                },
+                {
+                  "stage": "conv",
+                  "us": 66.592,
+                  "grid": [
+                    384,
+                    48,
+                    1
+                  ],
+                  "block": [
+                    128,
+                    1,
+                    1
+                  ],
+                  "shared memory": 0,
+                  "registers per thread": 32
+                },
+                {
+                  "stage": "conv",
+                  "us": 66.432,
+                  "grid": [
+                    384,
+                    48,
+                    1
+                  ],
+                  "block": [
+                    128,
+                    1,
+                    1
+                  ],
+                  "shared memory": 0,
+                  "registers per thread": 32
+                },
+                {
+                  "stage": "prepare",
+                  "us": 112.545,
+                  "grid": [
+                    200,
+                    96,
+                    1
+                  ],
+                  "block": [
+                    128,
+                    1,
+                    1
+                  ],
+                  "shared memory": 21504,
+                  "registers per thread": 55
+                },
+                {
+                  "stage": "propagate",
+                  "us": 173.984,
+                  "grid": [
+                    96,
+                    8,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ],
+                  "shared memory": 98432,
+                  "registers per thread": 128
+                },
+                {
+                  "stage": "export",
+                  "us": 31.584,
+                  "grid": [
+                    8,
+                    6144,
+                    1
+                  ],
+                  "block": [
+                    128,
+                    1,
+                    1
+                  ],
+                  "shared memory": 512,
+                  "registers per thread": 22
+                },
+                {
+                  "stage": "output_gate",
+                  "us": 49.632,
+                  "grid": [
+                    18432,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ],
+                  "shared memory": 64,
+                  "registers per thread": 32
+                }
+              ]
+            }
+          ],
+          "exports": [
+            {
+              "stride": 49376,
+              "offsets": [
+                368,
+                368,
+                368,
+                368,
+                368,
+                368,
+                368,
+                368
+              ],
+              "slots": [
+                27,
+                20,
+                29,
+                31,
+                33,
+                35,
+                37,
+                39
+              ]
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "tokens": 384,
+              "graphs": 0,
+              "launches": [
+                {
+                  "stage": "conv",
+                  "us": 82.945,
+                  "grid": [
+                    384,
+                    48,
+                    1
+                  ],
+                  "block": [
+                    128,
+                    1,
+                    1
+                  ],
+                  "shared memory": 0,
+                  "registers per thread": 32
+                },
+                {
+                  "stage": "conv",
+                  "us": 79.328,
+                  "grid": [
+                    384,
+                    48,
+                    1
+                  ],
+                  "block": [
+                    128,
+                    1,
+                    1
+                  ],
+                  "shared memory": 0,
+                  "registers per thread": 32
+                },
+                {
+                  "stage": "conv",
+                  "us": 79.488,
+                  "grid": [
+                    384,
+                    48,
+                    1
+                  ],
+                  "block": [
+                    128,
+                    1,
+                    1
+                  ],
+                  "shared memory": 0,
+                  "registers per thread": 32
+                },
+                {
+                  "stage": "prepare",
+                  "us": 136.992,
+                  "grid": [
+                    200,
+                    96,
+                    1
+                  ],
+                  "block": [
+                    128,
+                    1,
+                    1
+                  ],
+                  "shared memory": 21504,
+                  "registers per thread": 55
+                },
+                {
+                  "stage": "propagate",
+                  "us": 209.76,
+                  "grid": [
+                    96,
+                    8,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ],
+                  "shared memory": 98432,
+                  "registers per thread": 128
+                },
+                {
+                  "stage": "export",
+                  "us": 38.08,
+                  "grid": [
+                    8,
+                    6144,
+                    1
+                  ],
+                  "block": [
+                    128,
+                    1,
+                    1
+                  ],
+                  "shared memory": 512,
+                  "registers per thread": 22
+                },
+                {
+                  "stage": "output_gate",
+                  "us": 58.112,
+                  "grid": [
+                    18432,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ],
+                  "shared memory": 64,
+                  "registers per thread": 32
+                }
+              ]
+            }
+          ],
+          "exports": [
+            {
+              "stride": 49376,
+              "offsets": [
+                368,
+                368,
+                368,
+                368,
+                368,
+                368,
+                368,
+                368
+              ],
+              "slots": [
+                43,
+                36,
+                45,
+                47,
+                49,
+                51,
+                53,
+                55
+              ]
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "tokens": 384,
+              "graphs": 0,
+              "launches": [
+                {
+                  "stage": "conv",
+                  "us": 84.832,
+                  "grid": [
+                    384,
+                    48,
+                    1
+                  ],
+                  "block": [
+                    128,
+                    1,
+                    1
+                  ],
+                  "shared memory": 0,
+                  "registers per thread": 32
+                },
+                {
+                  "stage": "conv",
+                  "us": 80.672,
+                  "grid": [
+                    384,
+                    48,
+                    1
+                  ],
+                  "block": [
+                    128,
+                    1,
+                    1
+                  ],
+                  "shared memory": 0,
+                  "registers per thread": 32
+                },
+                {
+                  "stage": "conv",
+                  "us": 81.248,
+                  "grid": [
+                    384,
+                    48,
+                    1
+                  ],
+                  "block": [
+                    128,
+                    1,
+                    1
+                  ],
+                  "shared memory": 0,
+                  "registers per thread": 32
+                },
+                {
+                  "stage": "prepare",
+                  "us": 138.816,
+                  "grid": [
+                    200,
+                    96,
+                    1
+                  ],
+                  "block": [
+                    128,
+                    1,
+                    1
+                  ],
+                  "shared memory": 21504,
+                  "registers per thread": 55
+                },
+                {
+                  "stage": "propagate",
+                  "us": 213.025,
+                  "grid": [
+                    96,
+                    8,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ],
+                  "shared memory": 98432,
+                  "registers per thread": 128
+                },
+                {
+                  "stage": "export",
+                  "us": 38.816,
+                  "grid": [
+                    8,
+                    6144,
+                    1
+                  ],
+                  "block": [
+                    128,
+                    1,
+                    1
+                  ],
+                  "shared memory": 512,
+                  "registers per thread": 22
+                },
+                {
+                  "stage": "output_gate",
+                  "us": 59.552,
+                  "grid": [
+                    18432,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ],
+                  "shared memory": 64,
+                  "registers per thread": 32
+                }
+              ]
+            }
+          ],
+          "exports": [
+            {
+              "stride": 49376,
+              "offsets": [
+                368,
+                368,
+                368,
+                368,
+                368,
+                368,
+                368,
+                368
+              ],
+              "slots": [
+                59,
+                52,
+                61,
+                63,
+                65,
+                67,
+                69,
+                71
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "device": "b200",
+  "vllm": "0.32.0",
+  "budget": 8192
+}

@@ -1,0 +1,538 @@
+{
+  "vllm": "0.32.0",
+  "protocol": "default_backend_worker_cuda_graph",
+  "variant": "hca",
+  "layout": {
+    "model.layers.0.attn.swa_cache": {
+      "backend": "DEEPSEEK_SPARSE_SWA",
+      "shape": [
+        11229,
+        64,
+        584
+      ],
+      "strides": [
+        47808,
+        584,
+        1
+      ],
+      "dtype": "torch.uint8",
+      "logical_page_tokens": 64,
+      "bytes_per_page": 37440,
+      "tokens_per_state": 1,
+      "kernel_block_size": null
+    },
+    "model.layers.0.attn": {
+      "backend": "FLASHMLA_SPARSE_DSV4",
+      "shape": [
+        11229,
+        2,
+        584
+      ],
+      "strides": [
+        47808,
+        584,
+        1
+      ],
+      "dtype": "torch.uint8",
+      "logical_page_tokens": 256,
+      "bytes_per_page": 1728,
+      "tokens_per_state": 128,
+      "kernel_block_size": null
+    }
+  },
+  "rows": [
+    {
+      "batch": 1,
+      "past": 126,
+      "schedule": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "graph_launches": 1,
+      "kernels": [
+        {
+          "kernel": "_compute_swa_indices_and_lens_kernel",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          }
+        },
+        {
+          "kernel": "_compute_swa_indices_and_lens_kernel",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          }
+        },
+        {
+          "kernel": "_compute_swa_indices_and_lens_kernel",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          }
+        },
+        {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          }
+        },
+        {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          }
+        },
+        {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          }
+        }
+      ],
+      "compressed": {
+        "width": 128,
+        "lengths": [
+          0
+        ]
+      },
+      "source_sha256": "0af7e8f61f01650c582ded472ed9ff3c083aec381c57b0254eaa7c0012c3ea12"
+    },
+    {
+      "batch": 1,
+      "past": 127,
+      "schedule": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "graph_launches": 1,
+      "kernels": [
+        {
+          "kernel": "_compute_swa_indices_and_lens_kernel",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          }
+        },
+        {
+          "kernel": "_compute_swa_indices_and_lens_kernel",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          }
+        },
+        {
+          "kernel": "_compute_swa_indices_and_lens_kernel",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          }
+        },
+        {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          }
+        },
+        {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          }
+        },
+        {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          }
+        }
+      ],
+      "compressed": {
+        "width": 128,
+        "lengths": [
+          1
+        ]
+      },
+      "source_sha256": "75c91271a68efb421c37c2562e299c681f36116c4404b4df61b83afa5908fb94"
+    },
+    {
+      "batch": 1,
+      "past": 129,
+      "schedule": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "graph_launches": 1,
+      "kernels": [
+        {
+          "kernel": "_compute_swa_indices_and_lens_kernel",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          }
+        },
+        {
+          "kernel": "_compute_swa_indices_and_lens_kernel",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          }
+        },
+        {
+          "kernel": "_compute_swa_indices_and_lens_kernel",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          }
+        },
+        {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          }
+        },
+        {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          }
+        },
+        {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          }
+        }
+      ],
+      "compressed": {
+        "width": 128,
+        "lengths": [
+          1
+        ]
+      },
+      "source_sha256": "d340e5bb7f1f73b0155bb59c2cb4ebd622de69902883efdd4265d745e21d7660"
+    },
+    {
+      "batch": 4,
+      "past": 1025,
+      "schedule": [
+        0,
+        0,
+        4,
+        4
+      ],
+      "graph_launches": 1,
+      "kernels": [
+        {
+          "kernel": "_compute_swa_indices_and_lens_kernel",
+          "launch": {
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          }
+        },
+        {
+          "kernel": "_compute_swa_indices_and_lens_kernel",
+          "launch": {
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          }
+        },
+        {
+          "kernel": "_compute_swa_indices_and_lens_kernel",
+          "launch": {
+            "grid": [
+              4,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "shared memory": 0,
+            "registers per thread": 32
+          }
+        },
+        {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "launch": {
+            "grid": [
+              1,
+              4,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          }
+        },
+        {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "launch": {
+            "grid": [
+              1,
+              4,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          }
+        },
+        {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "launch": {
+            "grid": [
+              1,
+              4,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          }
+        }
+      ],
+      "compressed": {
+        "width": 128,
+        "lengths": [
+          8,
+          8,
+          8,
+          8
+        ]
+      },
+      "source_sha256": "c2631544dd8dbaf856c1f9024aca4b9fde8d9168fe5146e248c4ddb125875e14"
+    }
+  ],
+  "collector": "c7e64bcfb8bf7881afaa68eeee5fcf49bee09774c5c7744896971c5255fb8b1e",
+  "id": "8bc02475719798324b3131fa04b02e995003c3a04fe006163662b132b27b9afa"
+}

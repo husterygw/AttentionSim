@@ -1,0 +1,727 @@
+{
+  "rows": [
+    {
+      "shape": [
+        1,
+        113
+      ],
+      "uuid": "00b9aa95-8372-b6d3-9dc9-cc9d7a0e80be",
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<4>(const char *, char *, char *, const int *, const int *, int, long, long, long, long, long, int, int, int)",
+          "grid": [
+            29,
+            1,
+            1
+          ],
+          "l2_read": 100736,
+          "l2_write": 27872,
+          "dram_read": 0,
+          "dram_write": 0,
+          "tensor_flops": 0
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64, 128, 0, 0, 0, 0, 2, 256, 3, 5, 148, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, const unsigned int *, const unsigned int *, T15 *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "l2_read": 1729120,
+          "l2_write": 176288,
+          "dram_read": 256,
+          "dram_write": 11008,
+          "tensor_flops": 478150656
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, 0>(const float *, const int *, const int *, int *, int, int, int, int)",
+          "grid": [
+            113,
+            1,
+            1
+          ],
+          "l2_read": 533664,
+          "l2_write": 1493984,
+          "dram_read": 0,
+          "dram_write": 26624,
+          "tensor_flops": 0
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        1009
+      ],
+      "uuid": "00b9aa95-8372-b6d3-9dc9-cc9d7a0e80be",
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(const char *, char *, char *, const int *, const int *, int, long, long, long, long, long, int, int, int)",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "l2_read": 138912,
+          "l2_write": 203936,
+          "dram_read": 0,
+          "dram_write": 0,
+          "tensor_flops": 0
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64, 128, 0, 0, 0, 0, 2, 256, 3, 5, 148, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, const unsigned int *, const unsigned int *, T15 *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "l2_read": 21881984,
+          "l2_write": 3864032,
+          "dram_read": 512,
+          "dram_write": 7680,
+          "tensor_flops": 10502537216
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, 0>(const float *, const int *, const int *, int *, int, int, int, int)",
+          "grid": [
+            1009,
+            1,
+            1
+          ],
+          "l2_read": 64704,
+          "l2_write": 13517664,
+          "dram_read": 512,
+          "dram_write": 22528,
+          "tensor_flops": 0
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        2055
+      ],
+      "uuid": "00b9aa95-8372-b6d3-9dc9-cc9d7a0e80be",
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(const char *, char *, char *, const int *, const int *, int, long, long, long, long, long, int, int, int)",
+          "grid": [
+            65,
+            1,
+            1
+          ],
+          "l2_read": 285920,
+          "l2_write": 407744,
+          "dram_read": 0,
+          "dram_write": 44544,
+          "tensor_flops": 0
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64, 128, 0, 0, 0, 0, 2, 256, 3, 5, 148, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, const unsigned int *, const unsigned int *, T15 *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "l2_read": 83086976,
+          "l2_write": 14294528,
+          "dram_read": 5888,
+          "dram_write": 1474304,
+          "tensor_flops": 38956695552
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, 0>(const float *, const int *, const int *, int *, int, int, int, int)",
+          "grid": [
+            2055,
+            1,
+            1
+          ],
+          "l2_read": 243840,
+          "l2_write": 27044640,
+          "dram_read": 1792,
+          "dram_write": 1267712,
+          "tensor_flops": 0
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        3971
+      ],
+      "uuid": "00b9aa95-8372-b6d3-9dc9-cc9d7a0e80be",
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(const char *, char *, char *, const int *, const int *, int, long, long, long, long, long, int, int, int)",
+          "grid": [
+            125,
+            1,
+            1
+          ],
+          "l2_read": 800544,
+          "l2_write": 790592,
+          "dram_read": 463104,
+          "dram_write": 252928,
+          "tensor_flops": 0
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64, 128, 0, 0, 0, 0, 2, 256, 3, 5, 148, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, const unsigned int *, const unsigned int *, T15 *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "l2_read": 425668480,
+          "l2_write": 50488128,
+          "dram_read": 27372288,
+          "dram_write": 35253760,
+          "tensor_flops": 137707388928
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, 0>(const float *, const int *, const int *, int *, int, int, int, int)",
+          "grid": [
+            3971,
+            1,
+            1
+          ],
+          "l2_read": 33726720,
+          "l2_write": 50447136,
+          "dram_read": 11520,
+          "dram_write": 25347840,
+          "tensor_flops": 0
+        }
+      }
+    },
+    {
+      "shape": [
+        1,
+        8131
+      ],
+      "uuid": "00b9aa95-8372-b6d3-9dc9-cc9d7a0e80be",
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(const char *, char *, char *, const int *, const int *, int, long, long, long, long, long, int, int, int)",
+          "grid": [
+            255,
+            1,
+            1
+          ],
+          "l2_read": 1642432,
+          "l2_write": 1627936,
+          "dram_read": 1074432,
+          "dram_write": 350976,
+          "tensor_flops": 0
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64, 128, 0, 0, 0, 0, 2, 256, 3, 5, 148, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, const unsigned int *, const unsigned int *, T15 *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "l2_read": 1894280448,
+          "l2_write": 204770144,
+          "dram_read": 69267456,
+          "dram_write": 96489216,
+          "tensor_flops": 558882619392
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, 0>(const float *, const int *, const int *, int *, int, int, int, int)",
+          "grid": [
+            8131,
+            1,
+            1
+          ],
+          "l2_read": 253471776,
+          "l2_write": 101605760,
+          "dram_read": 122946816,
+          "dram_write": 105432832,
+          "tensor_flops": 0
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        2055
+      ],
+      "uuid": "00b9aa95-8372-b6d3-9dc9-cc9d7a0e80be",
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(const char *, char *, char *, const int *, const int *, int, long, long, long, long, long, int, int, int)",
+          "grid": [
+            129,
+            1,
+            1
+          ],
+          "l2_read": 790848,
+          "l2_write": 818240,
+          "dram_read": 423168,
+          "dram_write": 297984,
+          "tensor_flops": 0
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64, 128, 0, 0, 0, 0, 2, 256, 3, 5, 148, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, const unsigned int *, const unsigned int *, T15 *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "l2_read": 242856192,
+          "l2_write": 31953248,
+          "dram_read": 11098624,
+          "dram_write": 17986816,
+          "tensor_flops": 77972111360
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, 0>(const float *, const int *, const int *, int *, int, int, int, int)",
+          "grid": [
+            4110,
+            1,
+            1
+          ],
+          "l2_read": 436736,
+          "l2_write": 54186432,
+          "dram_read": 18688,
+          "dram_write": 12425728,
+          "tensor_flops": 0
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        4081
+      ],
+      "uuid": "00b9aa95-8372-b6d3-9dc9-cc9d7a0e80be",
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(const char *, char *, char *, const int *, const int *, int, long, long, long, long, long, int, int, int)",
+          "grid": [
+            256,
+            1,
+            1
+          ],
+          "l2_read": 1620480,
+          "l2_write": 1634752,
+          "dram_read": 1075456,
+          "dram_write": 709120,
+          "tensor_flops": 0
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64, 128, 0, 0, 0, 0, 2, 256, 3, 5, 148, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, const unsigned int *, const unsigned int *, T15 *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "l2_read": 980672288,
+          "l2_write": 106259680,
+          "dram_read": 69198336,
+          "dram_write": 73402624,
+          "tensor_flops": 290170339328
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, 0>(const float *, const int *, const int *, int *, int, int, int, int)",
+          "grid": [
+            8162,
+            1,
+            1
+          ],
+          "l2_read": 86909472,
+          "l2_write": 104116384,
+          "dram_read": 45382656,
+          "dram_write": 62771712,
+          "tensor_flops": 0
+        }
+      }
+    },
+    {
+      "shape": [
+        3,
+        2501
+      ],
+      "uuid": "00b9aa95-8372-b6d3-9dc9-cc9d7a0e80be",
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(const char *, char *, char *, const int *, const int *, int, long, long, long, long, long, int, int, int)",
+          "grid": [
+            235,
+            1,
+            1
+          ],
+          "l2_read": 1528128,
+          "l2_write": 1506496,
+          "dram_read": 984064,
+          "dram_write": 586496,
+          "tensor_flops": 0
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64, 128, 0, 0, 0, 0, 2, 256, 3, 5, 148, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, const unsigned int *, const unsigned int *, T15 *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "l2_read": 571044160,
+          "l2_write": 67062688,
+          "dram_read": 62678272,
+          "dram_write": 62587648,
+          "tensor_flops": 169936420864
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, 0>(const float *, const int *, const int *, int *, int, int, int, int)",
+          "grid": [
+            7503,
+            1,
+            1
+          ],
+          "l2_read": 18729536,
+          "l2_write": 97771392,
+          "dram_read": 1705728,
+          "dram_write": 37991424,
+          "tensor_flops": 0
+        }
+      }
+    },
+    {
+      "shape": [
+        4,
+        31
+      ],
+      "uuid": "00b9aa95-8372-b6d3-9dc9-cc9d7a0e80be",
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<4>(const char *, char *, char *, const int *, const int *, int, long, long, long, long, long, int, int, int)",
+          "grid": [
+            31,
+            1,
+            1
+          ],
+          "l2_read": 22176,
+          "l2_write": 36640,
+          "dram_read": 256,
+          "dram_write": 0,
+          "tensor_flops": 0
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64, 128, 0, 0, 0, 0, 2, 256, 3, 5, 148, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, const unsigned int *, const unsigned int *, T15 *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "l2_read": 1700736,
+          "l2_write": 223392,
+          "dram_read": 0,
+          "dram_write": 512,
+          "tensor_flops": 520093696
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, 0>(const float *, const int *, const int *, int *, int, int, int, int)",
+          "grid": [
+            124,
+            1,
+            1
+          ],
+          "l2_read": 32128,
+          "l2_write": 1698656,
+          "dram_read": 0,
+          "dram_write": 0,
+          "tensor_flops": 0
+        }
+      }
+    },
+    {
+      "shape": [
+        4,
+        1007
+      ],
+      "uuid": "00b9aa95-8372-b6d3-9dc9-cc9d7a0e80be",
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(const char *, char *, char *, const int *, const int *, int, long, long, long, long, long, int, int, int)",
+          "grid": [
+            126,
+            1,
+            1
+          ],
+          "l2_read": 780576,
+          "l2_write": 805888,
+          "dram_read": 301056,
+          "dram_write": 163328,
+          "tensor_flops": 0
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64, 128, 0, 0, 0, 0, 2, 256, 3, 5, 148, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, const unsigned int *, const unsigned int *, T15 *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "l2_read": 123990976,
+          "l2_write": 18152704,
+          "dram_read": 4000768,
+          "dram_write": 6864384,
+          "tensor_flops": 41909485568
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, 0>(const float *, const int *, const int *, int *, int, int, int, int)",
+          "grid": [
+            4028,
+            1,
+            1
+          ],
+          "l2_read": 241888,
+          "l2_write": 54456128,
+          "dram_read": 14592,
+          "dram_write": 5883904,
+          "tensor_flops": 0
+        }
+      }
+    },
+    {
+      "shape": [
+        8,
+        1001
+      ],
+      "uuid": "00b9aa95-8372-b6d3-9dc9-cc9d7a0e80be",
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(const char *, char *, char *, const int *, const int *, int, long, long, long, long, long, int, int, int)",
+          "grid": [
+            251,
+            1,
+            1
+          ],
+          "l2_read": 1624192,
+          "l2_write": 1616064,
+          "dram_read": 1040640,
+          "dram_write": 1170176,
+          "tensor_flops": 0
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64, 128, 0, 0, 0, 0, 2, 256, 3, 5, 148, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, const unsigned int *, const unsigned int *, T15 *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "l2_read": 315609632,
+          "l2_write": 34094176,
+          "dram_read": 66629632,
+          "dram_write": 50416128,
+          "tensor_flops": 83013664768
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, 0>(const float *, const int *, const int *, int *, int, int, int, int)",
+          "grid": [
+            8008,
+            1,
+            1
+          ],
+          "l2_read": 517568,
+          "l2_write": 108146368,
+          "dram_read": 98304,
+          "dram_write": 31353088,
+          "tensor_flops": 0
+        }
+      }
+    },
+    {
+      "shape": [
+        16,
+        253
+      ],
+      "uuid": "00b9aa95-8372-b6d3-9dc9-cc9d7a0e80be",
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(const char *, char *, char *, const int *, const int *, int, long, long, long, long, long, int, int, int)",
+          "grid": [
+            127,
+            1,
+            1
+          ],
+          "l2_read": 709024,
+          "l2_write": 806048,
+          "dram_read": 209920,
+          "dram_write": 98560,
+          "tensor_flops": 0
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64, 128, 0, 0, 0, 0, 2, 256, 3, 5, 148, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, const unsigned int *, const unsigned int *, T15 *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "l2_read": 61671680,
+          "l2_write": 7014176,
+          "dram_read": 1773312,
+          "dram_write": 2696960,
+          "tensor_flops": 16978542592
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, 0>(const float *, const int *, const int *, int *, int, int, int, int)",
+          "grid": [
+            4048,
+            1,
+            1
+          ],
+          "l2_read": 248288,
+          "l2_write": 54998720,
+          "dram_read": 13824,
+          "dram_write": 3260928,
+          "tensor_flops": 0
+        }
+      }
+    },
+    {
+      "shape": [
+        32,
+        253
+      ],
+      "uuid": "00b9aa95-8372-b6d3-9dc9-cc9d7a0e80be",
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(const char *, char *, char *, const int *, const int *, int, long, long, long, long, long, int, int, int)",
+          "grid": [
+            253,
+            1,
+            1
+          ],
+          "l2_read": 1664768,
+          "l2_write": 1607456,
+          "dram_read": 1048064,
+          "dram_write": 1039872,
+          "tensor_flops": 0
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64, 128, 0, 0, 0, 0, 2, 256, 3, 5, 148, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, const unsigned int *, const unsigned int *, T15 *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "l2_read": 189462912,
+          "l2_write": 14005152,
+          "dram_read": 67017472,
+          "dram_write": 39135744,
+          "tensor_flops": 33957085184
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, 0>(const float *, const int *, const int *, int *, int, int, int, int)",
+          "grid": [
+            8096,
+            1,
+            1
+          ],
+          "l2_read": 541408,
+          "l2_write": 109920096,
+          "dram_read": 181760,
+          "dram_write": 30355456,
+          "tensor_flops": 0
+        }
+      }
+    },
+    {
+      "shape": [
+        64,
+        121
+      ],
+      "uuid": "00b9aa95-8372-b6d3-9dc9-cc9d7a0e80be",
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(const char *, char *, char *, const int *, const int *, int, long, long, long, long, long, int, int, int)",
+          "grid": [
+            242,
+            1,
+            1
+          ],
+          "l2_read": 1581632,
+          "l2_write": 1561408,
+          "dram_read": 1004288,
+          "dram_write": 1191936,
+          "tensor_flops": 0
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64, 128, 0, 0, 0, 0, 2, 256, 3, 5, 148, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, const unsigned int *, const unsigned int *, T15 *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "l2_read": 183209216,
+          "l2_write": 13427136,
+          "dram_read": 64057600,
+          "dram_write": 37068032,
+          "tensor_flops": 32480690176
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, 0>(const float *, const int *, const int *, int *, int, int, int, int)",
+          "grid": [
+            7744,
+            1,
+            1
+          ],
+          "l2_read": 524928,
+          "l2_write": 105116448,
+          "dram_read": 158464,
+          "dram_write": 29031168,
+          "tensor_flops": 0
+        }
+      }
+    },
+    {
+      "shape": [
+        128,
+        61
+      ],
+      "uuid": "00b9aa95-8372-b6d3-9dc9-cc9d7a0e80be",
+      "stages": {
+        "gather": {
+          "kernel": "void vllm::cp_gather_indexer_k_quant_cache_kernel<32>(const char *, char *, char *, const int *, const int *, int, long, long, long, long, long, int, int, int)",
+          "grid": [
+            244,
+            1,
+            1
+          ],
+          "l2_read": 1593600,
+          "l2_write": 1575424,
+          "dram_read": 1014272,
+          "dram_write": 999936,
+          "tensor_flops": 0
+        },
+        "scan": {
+          "kernel": "void deep_gemm::sm100_mqa_logits<64, 128, 0, 0, 0, 0, 2, 256, 3, 5, 148, 128, 256, cutlass::float_e4m3_t, float, float, 2>(unsigned int, unsigned int, unsigned int, const unsigned int *, const unsigned int *, const unsigned int *, T15 *, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)",
+          "grid": [
+            148,
+            1,
+            1
+          ],
+          "l2_read": 182188128,
+          "l2_write": 13514016,
+          "dram_read": 64587776,
+          "dram_write": 36857856,
+          "tensor_flops": 32749125632
+        },
+        "topk": {
+          "kernel": "void vllm::topKPerRowPrefill<512, 0>(const float *, const int *, const int *, int *, int, int, int, int)",
+          "grid": [
+            7808,
+            1,
+            1
+          ],
+          "l2_read": 518048,
+          "l2_write": 107051328,
+          "dram_read": 161024,
+          "dram_write": 30128128,
+          "tensor_flops": 0
+        }
+      }
+    }
+  ],
+  "csv_sha256": "5938c48d8834c4c6e616e03594e070651c1f4d3b5a243c0410d57bb1ca5c9242",
+  "markers_sha256": "5abb0ca807ada88b6533f744daad88baf6752a549f4eb44adc21d4889d2bc802",
+  "id": "72bf515827152a3bb21044ef2424150f78df1b775b20304879b701c6e4954498"
+}

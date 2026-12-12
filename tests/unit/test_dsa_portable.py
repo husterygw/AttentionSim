@@ -40,8 +40,7 @@ def test_registered_target_overrides_and_scope():
     result = forecast(3067, {"sku": "dv105", "dense_bf16_flops_s": 600e12})
     assert result["latency_us"] < forecast(3067, "dv105")["latency_us"]
     assert forecast(1536, "dv105")["status"] == "unsupported"
-    with pytest.raises(ValueError):
-        predict(dict(problem(1, 128), target_spec="dv105"))
+    assert predict(dict(problem(1, 128), target_spec="dv105"))["status"] == "scenario"
     for spec in (
         "other",
         {"sku": "dv105", "sm": 0},

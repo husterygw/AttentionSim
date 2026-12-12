@@ -7,11 +7,7 @@ from statistics import median
 import numpy as np
 
 from attention_sim.hardware.loader import digest, read_profile
-from attention_sim.paths.mla_worker_module import (
-    decode_features,
-    glue_features,
-    projection_features,
-)
+from attention_sim.paths.mla.worker_module import decode_features, glue_features, projection_features
 from harness.validation.mla_eval import verified
 
 

@@ -1,13 +1,16 @@
 """Freeze forecasts, or score an independently collected vLLM core holdout."""
 
 import argparse
-from collections import Counter
+import gzip
 import json
+from collections import Counter
 from pathlib import Path
 from statistics import median
+
 import numpy as np
+
 from attention_sim.hardware.loader import digest
-from attention_sim.paths import mla
+from attention_sim.paths.mla import decode as mla
 from attention_sim.runtime import predict
 from harness.native import persist, sha
 from harness.suites.mla_suite import ROOT, SUITE
@@ -18,7 +21,12 @@ SCORE = ROOT / "reports/b200/mla/score.json"
 
 
 def verified(path):
-    data = json.loads(Path(path).read_text())
+    """Verify a plain or losslessly packed evidence document by its content ID."""
+    path = Path(path)
+    if path.suffix == ".json" and not path.exists():
+        path = path.with_suffix(".json.gz")
+    with (gzip.open if path.suffix == ".gz" else open)(path, "rt", encoding="utf-8") as stream:
+        data = json.load(stream)
     if data["id"] != digest({k: v for k, v in data.items() if k != "id"}):
         raise ValueError(f"digest mismatch: {path}")
     return data
@@ -45,9 +53,9 @@ def freeze(suite, out, profile=None):
         boundary="prepared_absorbed_mla_decode_core",
     )
     if rows[0]["schedule"].get("status") == "source_derived":
+        from attention_sim.hardware.loader import profile_path
         from attention_sim.microarch import mla_worker
         from attention_sim.schedules import mla as scheduler
-        from attention_sim.hardware.loader import profile_path
 
         doc["source_sha256"] = dict(
             worker=sha(mla_worker.__file__), scheduler=sha(scheduler.__file__)

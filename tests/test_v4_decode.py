@@ -26,16 +26,16 @@ def test_visible_entries_and_page_layout(variant):
         r["qk_pv_flops"] == 2048 * 64 * total
         and r["data_scale_payload_bytes"] == 584 * total
     )
-    assert r["core_us"] == sum(r["service_us"].values())
+    assert r["core_us"] == pytest.approx(r["service_us"]["main"] + r["service_us"]["combine"] - r["service_us"]["pdl_overlap"])
 
 
 def test_dispatch_uses_allocated_index_width_and_ragged_lengths():
     for past, route in [(65662, "direct"), (65663, "split")]:
         r = predict(spec("hca", [0, past]))
-        assert r["route"] == route
+        assert r["dispatch"] == route
         assert r["splits_per_request"][0] == 1
         assert (r["splits_per_request"][1] > 1) == (route == "split")
-    assert predict(spec("swa", [1048575]))["route"] == "direct"
+    assert predict(spec("swa", [1048575]))["dispatch"] == "direct"
 
 
 def test_scope():
@@ -48,6 +48,5 @@ def test_scope():
             requests=[{"id": "x", "query_tokens": 0, "past_tokens": 0}],
         ),
     ]:
-        with pytest.raises(ValueError):
-            predict(s)
+        assert predict(s)["status"] == "unsupported"
     assert predict(spec("swa", [1048576]))["status"] == "unsupported"

@@ -1,0 +1,85 @@
+{
+  "device": "NVIDIA B200",
+  "uuid": "ac4a1281-0d6a-61ed-f34b-0d3a3b4c7cbe",
+  "vllm": "0.32.0",
+  "torch": "2.13.0+cu130",
+  "protocol": "native_metadata_and_prepared_core",
+  "rows": [
+    {
+      "past": 65662,
+      "width": 512,
+      "index_stride": 512,
+      "entries": 512,
+      "splits": [
+        1
+      ],
+      "max_abs": 0.00016849877311497785,
+      "stages": {
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          }
+        }
+      }
+    },
+    {
+      "past": 65663,
+      "width": 640,
+      "index_stride": 640,
+      "entries": 513,
+      "splits": [
+        11
+      ],
+      "max_abs": 0.00016553956743160098,
+      "stages": {
+        "main": {
+          "kernel": "void sm100::decode::sparse::head64::flash_fwd_splitkv_mla_fp8_sparse_kernel",
+          "launch": {
+            "grid": [
+              1,
+              148,
+              1
+            ],
+            "block": [
+              384,
+              1,
+              1
+            ],
+            "shared memory": 219136,
+            "registers per thread": 168
+          }
+        },
+        "combine": {
+          "kernel": "void smxx::decode::flash_fwd_mla_combine_kernel",
+          "launch": {
+            "grid": [
+              1,
+              1,
+              8
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "shared memory": 5120,
+            "registers per thread": 48
+          }
+        }
+      }
+    }
+  ],
+  "id": "591c28d14c634fcb4fbb8dd075998200a0c6d80d26d92321c75f593596995a43"
+}

@@ -9,8 +9,8 @@ from statistics import median
 import numpy as np
 
 from attention_sim.hardware.loader import digest, load
-from attention_sim.paths.v4_decode import demands
-from attention_sim.runtime import predict
+from attention_sim.paths.deepseek_v4.prepared_decode import demands
+from attention_sim.paths.deepseek_v4.prepared_decode import predict
 from harness.native import persist, sha
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -175,7 +175,7 @@ def freeze():
     return {
         "suite_sha256": sha(SUITE),
         "profile_sha256": sha(PROFILE),
-        "solver_sha256": sha(ROOT / "attention_sim/paths/v4_decode.py"),
+        "solver_sha256": sha(ROOT / "attention_sim/paths/deepseek_v4/prepared_decode.py"),
         "cases": cases,
     }
 

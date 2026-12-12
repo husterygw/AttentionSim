@@ -8,7 +8,7 @@ import numpy as np
 
 from attention_sim.hardware.loader import digest
 from attention_sim.microarch.dsa_prefill_resource import estimate as first_estimate, fused, profiles
-from attention_sim.runtime import predict
+from attention_sim.paths.dsa.prefill_core import predict
 from harness.native import persist, sha
 from harness.validation.dsa_prefill_core import problem
 from harness.validation.dsa_prefill_indexer import RAW, REPORT

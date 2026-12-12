@@ -264,5 +264,4 @@ def test_v41_enforces_split_storage_contract():
     assert predict(
         dict(s, swa_cache_dtype="mxfp8", compressed_cache_dtype="nvfp4")
     ) == predict(s)
-    with pytest.raises(ValueError):
-        predict(dict(s, compressed_cache_dtype="bf16"))
+    assert predict(dict(s, compressed_cache_dtype="bf16"))["status"] == "unsupported"

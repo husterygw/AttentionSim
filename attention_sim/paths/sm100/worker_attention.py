@@ -91,7 +91,7 @@ def worker_block_size(family, phase):
 def estimate(case, frozen):
     key = service_key(case)
     if key == "gdn-packed":
-        from attention_sim.paths import gdn_packed
+        from attention_sim.paths.delta import gdn_packed
 
         return gdn_packed.predict(
             {
