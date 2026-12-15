@@ -15,10 +15,10 @@ RAW = ROOT / "data/raw/b200/resource/rm20"
 def build(root=RAW):
     sources = {}
 
-    def read(name):
+    def read(name, *, source_id=None):
         path = root / name
         data = json.loads(path.read_text())
-        sources[name] = sha(path)
+        sources[source_id or name] = sha(path)
         return data
 
     def probes(family):
@@ -53,7 +53,8 @@ def build(root=RAW):
         dual_first=median(time(b, 48, 16) for b in (4, 6)),
         dual_step=median(interval(b, 48) for b in (4, 6)),
     )
-    aux = read("aux.json")
+    # AUX is reserved on Windows. Keep the signed source key stable across the rename.
+    aux = read("auxiliary.json", source_id="aux.json")
     ck = {
         (r["b"], r["q"], r["checkpoint"]): {k: median(v) for k, v in r["samples"].items()} for r in aux["kda"]
     }
