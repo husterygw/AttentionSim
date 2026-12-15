@@ -1,15 +1,12 @@
 import pytest
 
-from attention_sim.paths.dsa import prefill_module as dsa_prefill_module
+from attention_sim.paths.dsa import prefill_core, prefill_module as dsa_prefill_module
 from attention_sim.hardware.loader import read_profile
-from attention_sim.paths.dsa.prefill_indexer import service
 from attention_sim.runtime import predict
 from harness.validation.dsa_prefill_core import problem
 
 
-@pytest.mark.parametrize(
-    "n,route", [(16, "sparse_mqa"), (1536, "dense_mha"), (4096, "masked_mha")]
-)
+@pytest.mark.parametrize("n,route", [(16, "sparse_mqa"), (1536, "dense_mha"), (4096, "masked_mha")])
 def test_module_uses_native_prefill_stages(monkeypatch, n, route):
     dimensions = []
 
@@ -29,20 +26,14 @@ def test_module_uses_native_prefill_stages(monkeypatch, n, route):
         assert ("expanded_kv_proj" in stages) == (route != "sparse_mqa")
         assert ("v_up" in stages) == (route == "sparse_mqa")
         if route == "sparse_mqa":
-            assert out["selection"] == "ordered_curve"
-            mapping = read_profile("dsa_prefill_core.json")["workers"]["short"][
-                "ordered"
-            ]["mapping"]
-            fraction = read_profile("dsa_prefill_module.json")["overlap_fraction"][
-                mode + "/short"
-            ]
+            assert out["selection"] == "ordered_assumption"
+            mapping = prefill_core.predict(problem(2, n))["service_us"]["mapping"]
+            fraction = read_profile("dsa_prefill_module.json")["overlap_fraction"][mode + "/short"]
             assert out["parallel_us"]["concat_and_remap"] == pytest.approx(
-                fraction * min(stages["sparse_q_concat"], service(mapping, 2, n))
+                fraction * min(stages["sparse_q_concat"], mapping)
             )
         assert stages["index_q_proj"] > 0 and stages["index_kw_proj"] > 0
-        assert out["latency_us"] == pytest.approx(
-            sum(stages.values()) - sum(out["parallel_us"].values())
-        )
+        assert out["latency_us"] == pytest.approx(sum(stages.values()) - sum(out["parallel_us"].values()))
     assert set(dimensions) == {2 * n}
 
 

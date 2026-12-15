@@ -180,7 +180,7 @@ def collect(out):
     for i, (b, h, q, k, shared) in enumerate(calibration_shapes()):
         args = inputs(b, h, q, k, shared)
 
-        def run():
+        def run(args=args, q=q, k=k):
             return direct(*args, q, k)
 
         check(args, run(), b, h, q, k)

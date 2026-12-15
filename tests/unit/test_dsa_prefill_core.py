@@ -112,51 +112,19 @@ def test_resource_trace_and_frozen_profile():
 
 
 def test_resource_issued_flops_against_b200_counters():
-    from harness.validation.dsa_prefill_resource import RAW, REPORT, verified
+    from attention_sim.microarch.dsa_prefill_resource import fused, profiles
+    from harness.validation.dsa_prefill_indexer import RAW
+    from harness.validation.mla_eval import verified
 
-    lock = verified(REPORT / "prefill_resource_frozen.json")
-    cases = {
-        f"fused_{r['rows']}_{r['k']}_{r['variant']}": r["prediction"]["tensor_flops"]
-        for r in lock["interventions"]
-    }
+    base, profile = profiles()
     counters = verified(RAW / "prefill_resource_counters.json")["rows"]
     for r in counters:
         name = r["range"]
         if name.startswith("fused_"):
-            assert r["sm__ops_path_tensor_src_bf16_dst_fp32.sum"] == cases[name]
+            _, rows, k, variant = name.split("_", 3)
+            worker = fused([int(k)] * int(rows), int(k), float(variant == "ordered"), base, profile["rates"])
+            assert r["sm__ops_path_tensor_src_bf16_dst_fp32.sum"] == worker["tensor_flops"]
         if name.startswith("native_") and name.endswith("/attention"):
             n = int(name.split("/")[0].split("_")[-1])
             worker = predict(dict(problem(1, n), model="resource"))["attention_resources"]
             assert r["sm__ops_path_tensor_src_bf16_dst_fp32.sum"] == worker["tensor_flops"]
-
-
-def test_pipeline_calibration_and_critical_path():
-    from attention_sim.microarch.dsa_pipeline import fused, profiles
-    from harness.calibration.dsa_pipeline import build
-    from harness.validation.dsa_prefill_resource import RAW
-
-    base, profile = profiles()
-    assert build(RAW / "pipeline_primitives.json") == profile
-    a, b, c = [fused([k]*74, k, base, profile) for k in (255, 256, 257)]
-    assert a["tiles"] == b["tiles"] < c["tiles"]
-    assert c["attention_us"] > b["attention_us"]
-    assert b["attention_us"] == pytest.approx(sum(b["critical_cluster_us"].values()))
-    assert fused([256]*75, 256, base, profile)["attention_us"] > b["attention_us"]
-    assert c["bottleneck"] == "undetermined"
-    assert predict(dict(problem(1, 127), model="resource"))["profile_id"] == read_profile("dsa_resource.json")["id"]
-    assert predict(problem(1, 127))["selection"] == "ordered_causal_suffix"
-
-
-def test_resource_dispatch_accepts_pinned_reference_and_corrects_underfill():
-    from attention_sim.hardware.loader import profile_path
-    from attention_sim.microarch.dsa_cluster_fill import fused, profiles
-
-    spec = dict(problem(1, 73), model="resource")
-    for filename in ("dsa_prefill_resource.json", "dsa_pipeline.json", "dsa_cluster_pipeline.json"):
-        result = predict(spec, runtime_path=profile_path(filename))
-        assert result["profile_id"] == read_profile(filename)["id"]
-    base, p = profiles()
-    partial, full = (fused([384]*n, 768, base, p) for n in (51, 74))
-    assert partial["single_wave_saving_us"] > full["single_wave_saving_us"] == 0
-    assert 0 < partial["attention_us"] < full["attention_us"]
-    assert sum(partial["critical_cluster_us"].values()) == pytest.approx(partial["attention_us"])

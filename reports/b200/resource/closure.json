@@ -60,31 +60,31 @@
         "passed": true
       },
       "prefill_evicted": {
-        "max": 33.12827959888456,
+        "max": 34.49208861076664,
         "n": 12,
-        "p50": 23.69415780362892,
-        "p90": 30.560216968831213,
+        "p50": 24.61412280226758,
+        "p90": 31.312433191150625,
         "passed": false
       },
       "prefill_warm": {
-        "max": 13.71577568090856,
+        "max": 13.537432786244995,
         "n": 24,
-        "p50": 8.831508411242295,
-        "p90": 13.353585037323402,
+        "p50": 7.576030044505854,
+        "p90": 12.951549805607893,
         "passed": true
       },
       "prefill_warmed": {
-        "max": 24.827683661276932,
+        "max": 24.945578020385316,
         "n": 12,
-        "p50": 21.168634110898758,
-        "p90": 24.037179160393414,
+        "p50": 21.6369715411009,
+        "p90": 24.156313284697852,
         "passed": false
       },
       "prefill_wave": {
-        "max": 22.379147985776136,
+        "max": 23.715357713771112,
         "n": 3,
-        "p50": 22.36543822393806,
-        "p90": 22.37640603340852,
+        "p50": 23.71420595829874,
+        "p90": 23.71512736267664,
         "passed": false
       }
     },
@@ -97,10 +97,10 @@
         "passed": true
       },
       "prefill": {
-        "max": 14.434833949303162,
+        "max": 14.440005831983814,
         "n": 24,
-        "p50": 8.491172258000379,
-        "p90": 13.903726059974247,
+        "p50": 8.336862490065966,
+        "p90": 13.943484354845543,
         "passed": true
       }
     }
@@ -210,24 +210,19 @@
     }
   },
   "mla_fp8": {
-    "absorbed_cache": {
-      "correct": 9,
-      "decisive": 12,
-      "passed": false
-    },
     "chunk": {
       "core": {
-        "max": 15.832396233110458,
+        "max": 17.982165259471785,
         "n": 24,
-        "p50": 4.635546950692687,
-        "p90": 12.942070257728894,
+        "p50": 5.244370482656546,
+        "p90": 12.195985097775738,
         "passed": true
       },
       "forward_mha": {
-        "max": 10.96526987508286,
+        "max": 13.81551244465038,
         "n": 24,
-        "p50": 3.932136084007859,
-        "p90": 7.2567742340049985,
+        "p50": 5.024737023687436,
+        "p90": 7.3654469333334,
         "passed": true
       },
       "graph_launches": [
@@ -236,55 +231,22 @@
     },
     "prefill": {
       "core": {
-        "max": 20.591519029730286,
+        "max": 19.319180962647064,
         "n": 24,
-        "p50": 6.317224772685376,
-        "p90": 17.402967920480542,
+        "p50": 7.149300208460618,
+        "p90": 16.739856957922584,
         "passed": true
       },
       "forward_mha": {
-        "max": 16.0111105992356,
+        "max": 24.25455170818952,
         "n": 24,
-        "p50": 4.331775573946672,
-        "p90": 11.82228664381717,
+        "p50": 8.014606365481502,
+        "p90": 15.042957494844432,
         "passed": true
       },
       "graph_launches": [
         0
       ]
-    },
-    "shared_merge_cache": {
-      "correct": 9,
-      "decisive": 12,
-      "passed": false
-    }
-  },
-  "paged_fp8": {
-    "directions": {
-      "bf16_to_fp8": {
-        "correct": 24,
-        "decisive": 24,
-        "passed": true
-      },
-      "shape": {
-        "correct": 30,
-        "decisive": 32,
-        "passed": true
-      }
-    },
-    "previous": {
-      "max": 29.031052314869367,
-      "n": 24,
-      "p50": 9.138273169827238,
-      "p90": 23.205018073464668,
-      "passed": true
-    },
-    "shared": {
-      "max": 25.217558723077225,
-      "n": 24,
-      "p50": 5.013045009431439,
-      "p90": 18.238066467054537,
-      "passed": true
     }
   },
   "primitives": {
@@ -529,8 +491,6 @@
     "sparse_raw.json.gz": "b8a446276bc1f4d43ecaa7261b0b666b9ac4012b7735785edd46ea3620703f14",
     "triplets.json.gz": "09ae7493aca4655a3d3d452c9ac329ee2a83c978cefa901cff489b77eb57f175",
     "triplets_raw.json.gz": "907dd565d5241680e4bcc38cb429a5084fe9267ac0eef355fad6dba3b5607dfb",
-    "v41.json.gz": "c5bebd80b07fbf86e5d9eb0bffc4e157f8a5640147cf24850b79a3575b8837f7",
-    "v41_raw.json.gz": "6ee3f62a3847dac25939f350cca6765bd9c2ab4cefcba22aa336dc42fb129db6",
     "warp_replay.json": "f79637c360c26640050145a7cb874d438f21139b15d6467023b116a8bf0bf22f"
   },
   "scenarios_us": {
@@ -580,33 +540,33 @@
       }
     },
     "expanded": {
-      "b200": 238.74024102870527,
+      "b200": 233.17775300173093,
       "b300": {
-        "cap_sustained_rate": 238.6604143338016,
-        "preserve_efficiency": 238.6604143338016
+        "cap_sustained_rate": 233.09792630682725,
+        "preserve_efficiency": 233.09792630682725
       },
       "dv100p": {
-        "cap_sustained_rate": 747.7427113956307,
-        "preserve_efficiency": 792.5958322409454
+        "cap_sustained_rate": 768.0669967997914,
+        "preserve_efficiency": 806.6090042506705
       },
       "dv105": {
-        "cap_sustained_rate": 1513.2362525889134,
-        "preserve_efficiency": 2004.051773454718
+        "cap_sustained_rate": 1585.1232869662972,
+        "preserve_efficiency": 1998.535419695687
       }
     },
     "expanded_fp8": {
-      "b200": 238.74024102870527,
+      "b200": 233.17775300173093,
       "b300": {
-        "cap_sustained_rate": 238.6604143338016,
-        "preserve_efficiency": 238.6604143338016
+        "cap_sustained_rate": 233.09792630682725,
+        "preserve_efficiency": 233.09792630682725
       },
       "dv100p": {
-        "cap_sustained_rate": 747.7427113956307,
-        "preserve_efficiency": 792.5958322409454
+        "cap_sustained_rate": 768.0669967997914,
+        "preserve_efficiency": 806.6090042506705
       },
       "dv105": {
-        "cap_sustained_rate": 1513.2362525889134,
-        "preserve_efficiency": 2004.051773454718
+        "cap_sustained_rate": 1585.1232869662972,
+        "preserve_efficiency": 1998.535419695687
       }
     },
     "fp8": {
@@ -650,7 +610,7 @@
         "preserve_efficiency": 80.78202992932384
       },
       "dv105": {
-        "cap_sustained_rate": 139.0589741818444,
+        "cap_sustained_rate": 139.05897418184438,
         "preserve_efficiency": 225.2450152667591
       }
     },
@@ -787,29 +747,6 @@
         "p90": 16.51689670150527,
         "passed": true
       }
-    }
-  },
-  "v41": {
-    "directions": {
-      "batch": {
-        "correct": 4,
-        "decisive": 15,
-        "pairs": 60,
-        "passed": false
-      },
-      "parity": {
-        "correct": 0,
-        "decisive": 0,
-        "pairs": 22,
-        "passed": false
-      }
-    },
-    "latency": {
-      "max": 4.860102292048452,
-      "n": 154,
-      "p50": 1.9913757881545424,
-      "p90": 3.7003949887092893,
-      "passed": true
     }
   },
   "warp_mix": {

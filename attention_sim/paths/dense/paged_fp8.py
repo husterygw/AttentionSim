@@ -5,7 +5,6 @@ from math import ceil
 
 from attention_sim.hardware.loader import read_profile
 from attention_sim.paths.dense import paged as bf16
-from attention_sim.paths.sm100 import runtime_profile
 from attention_sim.solvers.resource import solve
 
 FORMAT = "fp8_e4m3"
@@ -17,11 +16,11 @@ PAGE_BYTES = bf16.PAGE * TOKEN_BYTES
 
 def load_worker_profile(hardware, path=None):
     profile = read_profile(PROFILE, path)
-    if (profile.get("kind"), profile.get("base_id"), profile.get("waves_id")) != (
-        "b200_worker_paged_fp8_gqa", hardware["id"], runtime_profile()["id"],
+    if (profile.get("kind"), profile.get("base_id")) != (
+        "b200_worker_paged_fp8_gqa", hardware["id"],
     ):
         raise ValueError("incompatible FP8 TRTLLM worker resource profile")
-    return profile
+    return bf16.compact_profile(profile)
 
 
 def traffic(case, hardware, measured):

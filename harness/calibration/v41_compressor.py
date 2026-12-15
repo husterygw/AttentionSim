@@ -16,7 +16,7 @@ from microbench.v41_compressor import worker_layouts
 
 
 def gemm_comparison(native):
-    from attention_sim.paths.deepseek_v4.worker_module import gemm_profile
+    from harness.validation.v4_reference import gemm_profile
     from gemm_sim.registry import library_prediction
 
     p = gemm_profile("bf16")

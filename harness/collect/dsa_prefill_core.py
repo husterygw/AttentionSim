@@ -9,7 +9,7 @@ import torch
 import vllm
 
 from attention_sim.hardware.loader import digest
-from attention_sim.runtime import predict
+from attention_sim.paths.dsa.prefill_core import predict
 from benchmarks.vllm.dsa_prefill_core import Core, sample
 from benchmarks.vllm.dsa_prefill_indexer import Case as Prompt, Runner, module
 from harness.collect.mla_gated import capture, trace
@@ -23,21 +23,15 @@ def evidence(c, folder):
     names = [e["name"].lower() for e in events]
     sparse = any("sparse_attn_fwd" in name for name in names)
     dense = any("flash_fwd" in name for name in names)
-    mask = any(
-        "scatter_topk" in name or "topk" in name and "mask" in name for name in names
-    )
+    mask = any("scatter_topk" in name or "topk" in name and "mask" in name for name in names)
     mapping = any(
-        "index_remap" in name or "index_to" in name or "logical_to_physical" in name
-        for name in names
+        "index_remap" in name or "index_to" in name or "logical_to_physical" in name for name in names
     )
     if (
         (sparse, mapping) != (c.route == "sparse_mqa",) * 2
         or dense != (c.route != "sparse_mqa")
         or mask != (c.route == "masked_mha")
-        or any(
-            "mqa_logits" in name or "gemm" in name or "top_k_per_row" in name
-            for name in names
-        )
+        or any("mqa_logits" in name or "gemm" in name or "top_k_per_row" in name for name in names)
     ):
         raise ValueError(("unexpected core kernels", c.route, names))
     return [dict(name=e["name"], stream=e["stream"]) for e in events]
@@ -67,7 +61,7 @@ def collect(lock, out, work):
             with p.context("eager"):
                 c = Core(p, archived=(b, n) == (1, 3072))
                 ver = c.verify()
-                near = explicit = ids_sha = page_sha = None
+                near = ids_sha = page_sha = None
                 if c.route != "dense_mha":
                     spec = problem(b, n)
                     mat = c.ids.cpu().numpy().reshape(b, n, 2048)
@@ -76,7 +70,6 @@ def collect(lock, out, work):
                         r.update(selected_ids=ids, page_table=t)
                     prediction = predict(spec)
                     near = prediction["geometry"]["near_slot_fraction"]
-                    explicit = prediction["latency_us"]
                     ids_sha = hashlib.sha256(mat.tobytes()).hexdigest()
                     page_sha = hashlib.sha256(table.tobytes()).hexdigest()
                 observed = sample(c.run)
@@ -89,7 +82,7 @@ def collect(lock, out, work):
                 stages_us=stages,
                 verification=ver,
                 near_slot_fraction=near,
-                explicit_us=explicit,
+                distinct_rows=prediction["geometry"]["distinct_rows"] if c.route == "sparse_mqa" else None,
                 ids_sha256=ids_sha,
                 page_table_sha256=page_sha,
                 kernels=kernels,

@@ -97,12 +97,22 @@ def extract(path, phase, b, q, modes):
     return out
 
 
-def collect(f, phase, confirm):
-    if confirm:
-        from harness.validation.delta_module import panel, forecast
+def additional_panel(phase):
+    if phase == "decode":
+        return [(b, 80, 1) for b in (1, 3, 8, 13, 27, 35, 57, 64)]
+    return [
+        (b, 256 if phase == "chunk" else 0, q)
+        for b,q in ((1,11),(1,84),(1,385),(1,1300),(2,79),(3,192),(4,321),(8,600))
+    ]
 
-        shapes = panel(phase)
-        lock = forecast(f, phase)
+
+def collect(f, phase, confirm, *, additional=False):
+    if confirm:
+        from harness.validation.delta_module import panel, prediction
+        from harness.validation.evidence import forecast_digest
+
+        shapes = additional_panel(phase) if additional else panel(phase)
+        lock = forecast_digest([(s, prediction(f, phase, *s)) for s in shapes], None)
     else:
         lock = None
         shapes = (
@@ -168,7 +178,8 @@ if __name__ == "__main__":
     cli.add_argument("phase", choices=["decode", "prefill", "chunk"])
     cli.add_argument("out", type=Path)
     cli.add_argument("--confirm", action="store_true")
+    cli.add_argument("--additional", action="store_true")
     a = cli.parse_args()
-    data = collect(a.family, a.phase, a.confirm)
+    data = collect(a.family, a.phase, a.confirm or a.additional, additional=a.additional)
     with gzip.open(a.out, "xt") as file:
         json.dump(data, file, allow_nan=False, separators=(",", ":"))

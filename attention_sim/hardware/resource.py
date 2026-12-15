@@ -39,6 +39,9 @@ def phase(profile, route, name, ctas):
 
 
 def stream_rate(profile, level, tile_bytes, ctas):
+    if "worker_rates" in profile:
+        rates = profile["worker_rates"]
+        return min(ctas * rates[level + "_one"], rates[level + "_peak"])
     return curve({
         packet: curve(by_ctas, ctas)
         for packet, by_ctas in profile["memory"][level].items()
@@ -51,4 +54,7 @@ def dense_profile(hardware=None):
     base = load_resource(hardware)
     if hardware is not None and base["id"] != load_resource()["id"]:
         return base
-    return dict(base, steady=read_profile("dense_steady.json"))
+    prefill = read_profile("dense_prefill.json")
+    if prefill["source"] != base["id"]:
+        raise ValueError("incompatible prefill controls")
+    return dict(base, steady=read_profile("dense_steady.json"), prefill=prefill)

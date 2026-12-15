@@ -1,10 +1,11 @@
 """Single-rank B200 DeepSeek-V3.2 first-prompt attention from hidden states."""
 
 from attention_sim.hardware.loader import load, read_profile
-from attention_sim.microarch.projections import gemm_profile, linear_us
+from attention_sim.microarch.projections import worker_profile as gemm_profile, worker_bf16 as linear_us
 from attention_sim.microarch.service_curve import curve
 from attention_sim.paths.dsa import prefill_core as dsa_prefill_core, prefill_indexer as dsa_prefill_indexer
 from attention_sim.paths.dsa.module import DEFAULTS, LINEARS
+from attention_sim.paths.dsa.projections import stages as projected
 
 
 def predict(spec, base_path=None, profile_path=None):
@@ -43,34 +44,38 @@ def predict(spec, base_path=None, profile_path=None):
     b, n = core["geometry"]["batch"], core["geometry"]["query_per_request"]
     tokens = b * n
     base = load(base_path)
-    profile = read_profile("dsa_prefill_module.json", profile_path)
-    if profile["base_id"] != base["id"] or profile["kind"] != "dsa_bf16_prefill_module":
+    compact = mode == "full" and profile_path is None
+    profile = read_profile("dsa_transfers.json" if compact else "dsa_prefill_module.json", profile_path)
+    if profile["base_id"] != base["id"] or (not compact and profile["kind"] != "dsa_bf16_prefill_module"):
         raise ValueError("incompatible first-prompt module profile")
     sparse = route == "sparse_mqa"
-    absorbed = sparse or mode == "full"
-    names = [
-        "input_proj",
-        "norm_rope_cache",
-        "fused_q_absorbed" if absorbed else "fused_q_expanded",
-    ]
-    if absorbed:
-        names.append("q_absorb")
-    names += (
-        ["sparse_q_concat", "v_up"]
-        if sparse
-        else ["expanded_q_concat", "expanded_k_concat", "output_copy"]
-    )
-    stages = {}
-    grids = profile["operators"]
-    for s in names:
-        service = curve(grids[s], tokens)
-        if tokens % 8 and s + "_unaligned" in grids:
-            factors = {
-                m: us / curve(grids[s], int(m))
-                for m, us in grids[s + "_unaligned"].items()
-            }
-            service *= curve(factors, tokens)
-        stages[s] = service
+    if compact:
+        stages = projected(tokens, sparse=sparse, transfers=profile)
+    else:
+        absorbed = sparse or mode == "full"
+        names = [
+            "input_proj",
+            "norm_rope_cache",
+            "fused_q_absorbed" if absorbed else "fused_q_expanded",
+        ]
+        if absorbed:
+            names.append("q_absorb")
+        names += (
+            ["sparse_q_concat", "v_up"]
+            if sparse
+            else ["expanded_q_concat", "expanded_k_concat", "output_copy"]
+        )
+        stages = {}
+        grids = profile["operators"]
+        for s in names:
+            service = curve(grids[s], tokens)
+            if tokens % 8 and s + "_unaligned" in grids:
+                factors = {
+                    m: us / curve(grids[s], int(m))
+                    for m, us in grids[s + "_unaligned"].items()
+                }
+                service *= curve(factors, tokens)
+            stages[s] = service
     hbm = max(base["hbm"].values())
     stages["input_proj"] = max(stages["input_proj"], 2 * 2112 * 7168 / hbm)
     projections = LINEARS if sparse else dict(LINEARS, expanded_kv_proj=(32768, 512))

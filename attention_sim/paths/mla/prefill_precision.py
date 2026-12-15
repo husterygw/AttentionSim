@@ -6,7 +6,7 @@ from attention_sim.microarch.service_curve import curve
 from attention_sim.paths.mla import prefill as mla_prefill
 
 
-def predict(spec, base_path=None, profile_path=None):
+def predict(spec, base_path=None, profile_path=None, *, module=False):
     clean = dict(spec)
     storage = clean.pop("kv_dtype", "bf16")
     compute = clean.pop("prefill_compute_dtype", "bf16")
@@ -33,6 +33,15 @@ def predict(spec, base_path=None, profile_path=None):
     tokens = b * q
 
     def stage(name, n):
+        if module:
+            from attention_sim.microarch.auxiliary import vector
+            if name == "convert":
+                # 192 + 192 + 128 elements per head. Conversion involves
+                # three distinct Q/K/V launches in the prepared path.
+                sustained = p["stage_us"]["convert"]["1048576"] / 1048576
+                return max(3 * vector(0), n*sustained)
+            width = 2 if name=="write_bf16" else 1
+            return vector(n*576*(2+width))
         pts = p["stage_us"][name]
         return curve(pts, n) * max(1, n / max(map(int, pts)))
 

@@ -1,9 +1,11 @@
 """Single-call access and sensitivity on private copies of the frozen inputs."""
 
-from collections import Counter
+import json
+from collections import Counter, defaultdict
 from contextlib import ExitStack
 from functools import partial
 from math import isclose
+from statistics import median
 from unittest.mock import patch
 
 from attention_sim.hardware import resource as profile
@@ -19,11 +21,10 @@ from attention_sim.paths.dsa import execute as dsa_execute
 from attention_sim.paths.dsa import prefill_indexer_resource as dsa_prefill_indexer
 from attention_sim.paths.mla import worker_bf16 as worker_mla
 from attention_sim.paths.mla import worker_expanded as worker_mla_expanded
-from attention_sim.paths.mla import worker_fp8 as worker_mla_fp8
 from attention_sim.problem import Problem
 from harness.validation import dsa_resource, recurrent_panel
 from harness.validation import m7_parameters as mp
-from harness.validation.audit_replay import (
+from harness.validation.panels import (
     WORKERS,
     load,
     m7,
@@ -35,14 +36,18 @@ from harness.validation.audit_replay import (
 # Field selection is explicit. Numeric coordinates, counters and schedules never become coefficients.
 FIELDS = {
     **mp.FIELDS,
+    "gemm_projection": "parameters",
+    "v4_projection": "services",
     "steady": "online_exposed_us",
+    "prefill": "first steady phases",
     "hardware": "memory launch_us first_ready_extra_us routes.prefill.phases_us routes.decode.phases_us routes.prefill.compound routes.decode.compound",
+    "pipeline": "anchors",
+    "v41_resources": "parameters",
     "waves": "services.decode_wide_pipe services.decode_wide_stats",
     "dsa": "services",
     "worker_paged": "shell_us update_us cache",
     "worker_paged_fp8": "shell_us update_us cache q_quant_us memory_service_scale",
     "worker_mla": "main merge update_us",
-    "worker_mla_fp8": "main merge update_us query_us",
     "worker_mla_expanded": "services gemm_grid",
     "dsa_indexer": "scan selection",
     "dsa_prefill_indexer": "traffic gather scan topk",
@@ -59,7 +64,6 @@ WORKER_MODELS = {
     "worker_paged_fp8": worker_paged_fp8,
     "worker_mla": worker_mla,
     "worker_mla_expanded": worker_mla_expanded,
-    "worker_mla_fp8": worker_mla_fp8,
     "dsa_indexer": dsa_indexer,
     "dsa_prefill_indexer": dsa_prefill_indexer,
 }
@@ -110,7 +114,7 @@ class Inputs:
         self.reads = set()
         self.ids = {}
 
-    def copy(self, name, source, *, omit=()):
+    def copy(self, name, source, *, omit=(), fields=None):
         self.ids[name] = source["id"]
 
         def clone(obj):
@@ -127,7 +131,7 @@ class Inputs:
 
         result = clone(source)
         fields = (
-            FIELDS[name].split()
+            (fields or FIELDS[name]).split()
             if name != "page"
             else ["cells." + k + ".steady_per_tile" for k in result["cells"]]
         )
@@ -256,8 +260,6 @@ def worker_jobs(name, hw, inputs, stack):
         pred = frozen["predictions"][r["id"]]
         if name == "worker_paged_fp8":
             spec = panel.case_spec("fp8", b, k)
-        elif name == "worker_mla_fp8":
-            spec = panel.spec("fp8", b, k)
         elif name == "worker_mla_expanded":
             spec = panel.spec(b, r["q"], r["p"])
             for boundary, t in pred["resource"]["boundary_us"].items():
@@ -272,23 +274,16 @@ def worker_jobs(name, hw, inputs, stack):
         else:
             spec = panel.spec(b, k)
         yield route, r["id"], pred.get("core", pred)["latency_us"], partial(model.predict, spec, hw, p)
-        if name == "worker_mla_fp8":
-            yield (
-                "q_core",
-                r["id"],
-                pred["core"]["q_core_us"],
-                partial(model.predict, dict(spec, boundary="q_core"), hw, p),
-            )
 
 
-def delta_jobs(name, hw, inputs, stack):
+def delta_jobs(name, hw, inputs, stack, *, full=False):
     modules = {"recurrent": recurrent, "rm20": chunk, "rm21": delta_module, "speculative": speculative}
     files = ["recurrent_resource", "recurrent_cache", "recurrent_warp"] if name != "rm20" else []
     if name != "recurrent":
         files += ["chunk_resource", "gdn_packed"]
     if name in ("rm21", "speculative"):
         files += ["delta_module_resource"]
-        gemm = inputs.copy("gemm_bf16", delta_projection.hardware("b200"))
+        gemm = inputs.copy("gemm_projection" if "parameters" in delta_projection.hardware("b200") else "gemm_bf16", delta_projection.hardware("b200"))
         for mod in (delta_projection, delta_module, speculative):
             stack.enter_context(patch.object(mod, "hardware", return_value=gemm))
     if name == "speculative":
@@ -302,6 +297,27 @@ def delta_jobs(name, hw, inputs, stack):
         "rm21": ["decode", "prefill", "chunk"],
         "speculative": ["speculative"],
     }
+    if full:
+        for f in ("kda", "gdn"):
+            for phase in phases[name]:
+                panel = json.loads((m7.REPORTS / name / "score.json").read_text())["worker"]
+                rows = panel[f if phase == "speculative" else f + "_" + phase]["rows"]
+                if phase != "speculative":
+                    import gzip
+                    with gzip.open(m7.RAW / "projections" / f"new_{f}_{phase}.json.gz") as source:
+                        rows += json.load(source)["rows"]
+                # Keep the same example as the previous audit, then cover the whole panel.
+                example = {"decode": (16,96,1), "prefill": (4,0,128),
+                           "chunk": (4,512,128), "speculative": (16,128,4)}[phase]
+                for row in sorted(rows, key=lambda r: (r["b"],r["p"],r["q"]) != example):
+                    b,p,q = (row[k] for k in "bpq")
+                    fields = dict(draft_tokens=q-1) if phase == "speculative" else {}
+                    spec = dict(family=f, phase=phase, execution="vllm_worker", **fields,
+                                requests=[dict(id=str(i), query_tokens=q, past_tokens=p) for i in range(b)])
+                    for boundary in (("core","module") if phase == "speculative" else ("module",)):
+                        yield (f + "_" + phase + "/" + boundary, [b,p,q], None,
+                               partial(modules[name].predict, dict(spec, boundary=boundary), hw))
+        return
     for f, h in (("kda", 96), ("gdn", 32)):
         for phase in phases[name]:
             b, p, q = {
@@ -336,7 +352,7 @@ def delta_jobs(name, hw, inputs, stack):
 def v4_jobs(name, hw, inputs, stack):
     panel = m7.PANELS[name]
     frozen = m7.read(m7.REPORTS / name / "frozen.json")
-    p, deps, sources = mp.inputs(name, panel.model, hw)
+    p, deps, sources = mp.inputs(name, panel.model, hw, frozen)
     p = inputs.copy(name, p)
     for key, value in deps.items():
         label = next((k for k, v in sources.items() if v is value), None)
@@ -393,15 +409,17 @@ def jobs(name, hw, inputs, stack):
 
 def category(name, path):
     source = path.split(".")[0]
+    if source == "v41_resources":
+        return "shared_service" if ".rates." in path or ".graph." in path else "local"
     if source.startswith("gemm_"):
         return "external_gemm"
-    if source == "steady":
+    if source in ("steady", "prefill"):
         return "compound"
     if source == "hardware":
         if ".compound." in path:
             return "compound"
         return "shared_service"
-    if source in ("page", "waves"):
+    if source in ("page", "waves", "pipeline"):
         return "compound"
     if path.startswith("worker_mla_expanded.gemm_grid."):
         return "projection_grid"
@@ -415,7 +433,7 @@ def category(name, path):
 
 
 def live_jobs(name, hw, inputs, stack):
-    """Re-evaluate only the paths that changed after the frozen audit."""
+    """Measure current worker and projection paths using public dispatch."""
     from attention_sim import Options, predict
     from attention_sim.paths.dense import paged_fp8 as worker_paged_fp8
     from attention_sim.paths.mla import worker_expanded as worker_mla_expanded
@@ -428,7 +446,24 @@ def live_jobs(name, hw, inputs, stack):
             raise ValueError(f"unavailable release path: {spec}")
         return expected["latency_us"]
 
-    if name == "dense":
+    if name in ("rm21", "speculative"):
+        yield from delta_jobs(name, hw, inputs, stack, full=True)
+    elif name == "v4_worker_module":
+        from attention_sim.paths.deepseek_v4 import worker_module as v4
+        deps = v4.resources(hw)
+        for key, label in (("gemm","gemm_projection"), ("decode","v4_decode"),
+                           ("compression","v4_compressor"), ("csa","v4_csa"), ("indexer","v4_csa_indexer")):
+            deps[key] = inputs.copy(label, deps[key])
+        p = inputs.copy("v4_projection", read_profile(v4.PROFILE))
+        from harness.validation.mla_eval import verified
+        cases = m7.read(m7.REPORTS / name / "frozen.json")["cases"]
+        for i, row in enumerate(cases + verified(m7.RAW / "projections/v4.json")["rows"]):
+            key, past = row["variant"], tuple(row["past"])
+            spec = dict(family="deepseek_v4", variant=key, boundary="module", execution="vllm_worker",
+                        requests=[dict(id=str(i), past_tokens=n) for i,n in enumerate(past)])
+            yield key, i, public(spec), partial(v4.estimate, key, past, hw, p, deps)
+    elif name == "dense":
+        hw["prefill"] = inputs.copy("prefill",read_profile("dense_prefill.json"))
         hw["steady"] = inputs.copy("steady", read_profile("dense_steady.json"))
         for route, shape in (
             ("prefill", [1, 32, 1, 209, 0]),
@@ -441,25 +476,46 @@ def live_jobs(name, hw, inputs, stack):
     elif name == "dsa":
         hw["warp_locality"] = True
         yield from jobs(name, hw, inputs, stack)
-    elif name == "worker_paged_fp8":
-        p = inputs.copy(name, worker_paged_fp8.load_worker_profile(hw), omit=("memory_service_scale",))
-        p["memory_service_scale"] = 1.0
-        cases = [(b, k, case_spec("fp8", b, k)) for b, k in ((1, 2075), (8, 43), (16, 2075), (4, 4096))]
-        expected = [public(spec) for _, _, spec in cases]
-        track_waves(inputs, stack)
-        for (b, k, spec), latency in zip(cases, expected, strict=True):
+    elif name in ("worker_paged", "worker_paged_fp8"):
+        fp8 = name == "worker_paged_fp8"
+        model = worker_paged_fp8 if fp8 else worker_paged
+        p = inputs.copy(name, model.load_worker_profile(hw), omit=("memory_service_scale",))
+        if fp8:
+            p["memory_service_scale"] = 1.0
+        p["pipeline"] = inputs.copy("pipeline", read_profile(worker_paged.PIPELINE))["anchors"]
+        cases = ((1, 2075), (8, 43), (16, 2075), (4, 4096)) if fp8 else ((1, 2069), (8, 37), (16, 2069))
+        for b, k in cases:
+            spec = case_spec("fp8" if fp8 else "bf16", b, k)
             route = p["dispatch"][str(b)]["mode"]
-            yield f"{route}/b{b}", [b, k], latency, partial(worker_paged_fp8.predict, spec, hw, p)
-    elif name == "expanded_fp8":
-        p = inputs.copy("worker_mla_expanded", worker_mla_expanded.load_worker_profile(hw))
+            key = f"{route}/b{b}" if fp8 else route
+            yield key, [b, k], public(spec), partial(model.predict, spec, hw, p)
+    elif name == "v41_module":
+        from attention_sim.paths.deepseek_v41 import resources
+        from harness.calibration.v41_worker_module import spec
+        from harness.validation.v41_resources import inputs as module_inputs
+        p = inputs.copy("v41_resources", resources.load(hw))
+        for i,row in enumerate(module_inputs()["panels"]["primary"]["rows"]):
+            for role in row["roles"]:
+                req=spec(role,row["past"])
+                d,mode,_=resources.layer.parse(req,p["graph_batches"])
+                yield resources.layer.route(d,mode),i,public(req),partial(resources.predict,req,hw,profile=p)
+    elif name == "v41_replay":
+        panel = m7.PANELS[name]
+        p = inputs.copy(name, read_profile(panel.model.PROFILE))
+        frozen = m7.read(m7.REPORTS / name / "frozen.json")
+        for route, i, _, run in mp.cases(name, panel, frozen, hw, p, {}):
+            row = frozen["rows"][i]
+            yield route, i, public(panel.spec(row["lengths"], row["hit"])), run
+    elif name in ("expanded_fp8", "worker_mla_expanded"):
+        p = inputs.copy("worker_mla_expanded", worker_mla_expanded.release_profile(hw))
         for q, past in ((127, 0), (157, 2624)):
             for boundary in ("core", "forward_mha"):
-                spec = dict(mla_panel.spec(4, q, past, boundary=boundary), kv_dtype="fp8_e4m3")
+                spec = dict(mla_panel.spec(4, q, past, boundary=boundary), kv_dtype="fp8_e4m3" if name == "expanded_fp8" else "bf16")
                 route = "chunk" if past else "prefill"
                 expected = public(spec)
                 with (
                     patch.object(profile, "load_resource", return_value=hw),
-                    patch.object(worker_mla_expanded, "load_worker_profile", return_value=p),
+                    patch.object(worker_mla_expanded, "release_profile", return_value=p),
                 ):
                     yield (
                         f"{route}/{boundary}",
@@ -471,78 +527,32 @@ def live_jobs(name, hw, inputs, stack):
         raise ValueError(f"no updated route for {name}")
 
 
+def range_summary(rows):
+    services = [x["service"] for _, x in rows]
+    critical = [x["critical"] for _, x in rows]
+    i, r = max(rows, key=lambda x: x[1]["service"])
+    return dict(n=len(rows), minimum=min(services), median=median(services), maximum=max(services),
+                latency_only_range=[min(critical), max(critical)],
+                example_max=dict(row=i, fields=r["service_fields"]))
+
+
 def audit(name, *, live=False):
     inputs = Inputs()
     hw = inputs.copy("hardware", profile.load_resource())
     with ExitStack() as stack:
         stack.callback(clear_gemm)
         routes = {}
+        counts = defaultdict(list)
         selected = live_jobs if live else jobs
         for route, case, expected, run in selected(name, hw, inputs, stack):
             result = measure(inputs, run, expected)
             classes = Counter(category(name, k) for k in result["service_fields"])
-            routes[route] = dict(case=case, by_category=dict(classes), **result)
+            routes.setdefault(route, dict(case=case, by_category=dict(classes), **result))
+            if live and name in ("v41_module", "v41_replay", "v4_worker_module", "rm21", "speculative"):
+                counts[route].append((case, result))
     return dict(
+        **({"all_cases": {k: range_summary(v) for k, v in counts.items()}} if counts else {}),
         profile_ids=inputs.ids,
         inventory=dict(Counter(k.split(".")[0] for k in inputs.cells)),
         examples=routes,
     )
-
-
-def sharing_experiment(name, score):
-    """Replace a block with the BF16 calibrations, leaving dispatch and bytes unchanged."""
-    from statistics import median
-
-    from attention_sim.paths.dense import paged_fp8 as worker_paged_fp8
-    from attention_sim.paths.mla import worker_fp8 as worker_mla_fp8
-    from harness.scoring import summary
-
-    mla = name == "worker_mla_fp8"
-    panel = validator(WORKERS[name][0])
-    model = worker_mla_fp8 if mla else worker_paged_fp8
-    profiles = load(snapshot(name).with_name("frozen.json"))["profiles"]
-    hardware = profile.load_resource()
-    rows = score["rows"] if mla else score["rows"].values()
-    experiments = {"baseline": {}}
-    for key in ("merge",) if mla else ("shell_us", "cache"):
-        experiments["shared_" + key] = {key: profiles["bf16"][key]}
-    if not mla:
-        experiments["unit_memory_scale"] = {"memory_service_scale": 1.0}
-    results = {}
-    for label, replacement in experiments.items():
-        samples = []
-        for row in rows:
-            r = row["case"]
-            if r["cache"] != "fp8":
-                continue
-            spec = (panel.spec if mla else panel.case_spec)("fp8", r["b"], r["p"] + 1)
-            pred = model.predict(spec, hardware, profiles["fp8"] | replacement)["latency_us"]
-            baseline = row["resource"]["core_us"] if mla else row["predicted_us"]
-            if not replacement and not isclose(pred, baseline, rel_tol=1e-12):
-                raise ValueError("FP8 replay drift")
-            samples.append(
-                dict(
-                    case=r["id"],
-                    predicted_us=pred,
-                    actual_us=median((row["measured"] if mla else row)["core_us"]),
-                )
-            )
-        results[label] = summary(samples)
-    return results
-
-
-def experiments(scores):
-    result = {n: sharing_experiment(n, scores[n]) for n in ("worker_mla_fp8", "worker_paged_fp8")}
-    result["v41_module"] = scores["m7"]["panels"]["v41_module"]["parameters"]["ablation"]
-    for family in ("kda", "gdn"):
-        g = scores["recurrent"]["panels"][family + "_worker_confirm"]["groups"]["worker"]
-        result[family] = {k: g[k] for k in ("resource", "without_compute", "without_issue", "without_hbm")}
-    result["dsa"] = {
-        k: dict(
-            total=v["native_ape_pct"]["total_us"],
-            correct=v["direction_correct"],
-            decisive=v["direction_decisive"],
-        )
-        for k, v in scores["dsa"]["stats"].items()
-    }
-    return result

@@ -24,13 +24,10 @@ SKUS = ("b200", "b300", "dv100p", "dv105")
 def used_shapes():
     shapes = set()
     for path in RAW.glob("*.json"):
-        if "portable" in path.name and path.name != "portable_pilot_holdout.json":
+        # The reuse probes contain physical access traces, not a prefill shape suite.
+        if path.name.startswith(("portable_", "reuse_")):
             continue
-        data = (
-            verified(path)["rows"]
-            if path.name not in ("prefill_resource_cache.json",)
-            else []
-        )
+        data = verified(path)["rows"]
         if not isinstance(data, list):
             continue
         for r in data:
@@ -139,10 +136,6 @@ def freeze():
                 shape=[b, n],
                 seed=61337 + b * 113 + n,
                 targets=targets,
-                baseline_us={
-                    m: predict(dict(spec, model=m))["latency_us"]
-                    for m in ("curve", "resource")
-                },
             )
         )
     doc = dict(
@@ -153,30 +146,25 @@ def freeze():
         profile_id=profile["id"],
         gates=dict(p50_pct=15, p90_pct=30, direction_pct=85, min_decisive=20),
     )
-    # Freeze predictions for replay on the previously examined intervention grid.
-    pilot_axes = verified(RAW / "portable_pilot_cases.json")["rows"]
-    pilot_rows = sorted({r["rows"] for r in pilot_axes})
-    pilot_ks = sorted({r["k"] for r in pilot_axes})
-    doc["pilot_interventions"] = interventions(profile, pilot_rows, pilot_ks)
     return dict(doc, id=digest(doc))
 
 
 def score(lock, holdout, controls):
     lock, holdout, controls = map(verified, (lock, holdout, controls))
     if (
-        holdout["forecast_id"] != lock["id"]
-        or controls["forecast_id"] != lock["id"]
+        holdout["forecast_id"] != lock.get("measurement_lock_id", lock["id"])
+        or controls["forecast_id"] != lock.get("measurement_lock_id", lock["id"])
         or lock["model_sha"] != sha(model.__file__)
         or lock["profile_id"] != read_profile("dsa_portable.json")["id"]
     ):
         raise ValueError("forecast, measurement or model mismatch")
     rows = []
-    errors = {"portable": [], "curve": [], "resource": []}
+    errors = {"portable": []}
     for f, a in zip(lock["rows"], holdout["rows"], strict=True):
         if f["shape"] != a["shape"] or a["route"] != "sparse_mqa":
             raise ValueError("shape or kernel route mismatch")
         actual = median(a["samples_us"])
-        values = dict(portable=f["targets"]["b200"]["latency_us"], **f["baseline_us"])
+        values = dict(portable=f["targets"]["b200"]["latency_us"])
         for method, us in values.items():
             errors[method].append(100 * abs(us / actual - 1))
         rows.append(
@@ -193,12 +181,6 @@ def score(lock, holdout, controls):
         for k, v in errors.items()
     }
     directions_summary = directions(lock, controls, ROW_AXIS, K_AXIS)["summary"]
-    pilot = verified(RAW / "portable_pilot_cases.json")
-    pilot_rows = sorted({r["rows"] for r in pilot["rows"]})
-    pilot_ks = sorted({r["k"] for r in pilot["rows"]})
-    pilot_summary = directions(
-        dict(interventions=lock["pilot_interventions"]), pilot, pilot_rows, pilot_ks
-    )["summary"]
     all_pairs = directions_summary["all"]
     doc = dict(
         forecast_id=lock["id"],
@@ -206,7 +188,6 @@ def score(lock, holdout, controls):
         controls_id=controls["id"],
         errors_pct=quantiles,
         directions=directions_summary,
-        pilot_replay=pilot_summary,
         rows=rows,
         gates=dict(
             accuracy=quantiles["portable"]["p50"] <= 15

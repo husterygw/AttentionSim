@@ -34,4 +34,4 @@ def test_published_v41_module_role_budget_uses_existing_boundaries():
     assert p["status"] == "estimated" and p["graph_batch"] == 4
     assert not {"indexer", "compressor_projection", "index_q", "wk"} & set(p["service_us"])
     assert {"input_qkv", "swa", "core", "output_b"} <= set(p["service_us"])
-    assert predict(dict(spec("swa", (127,)), target_spec="b300"), options=opts)["status"] == "unsupported"
+    assert predict(dict(spec("swa", (127,)), target_spec="b300"), options=opts)["status"] == "scenario"

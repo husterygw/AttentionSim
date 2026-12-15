@@ -157,7 +157,12 @@ def audit(doc, controls=False):
     ):
         raise ValueError("unexpected Worker configuration")
     if doc["forecast"] != forecast(f, q, expected=doc["forecast"]):
-        raise ValueError("stale forecast")
+        # Old observations carry a full pre-compression prediction digest.
+        # Reconstruct that forecast before rescoring the same raw worker calls.
+        from harness.validation.delta_reference import frozen
+        with frozen():
+            if doc["forecast"] != forecast(f, q, expected=doc["forecast"]):
+                raise ValueError("stale forecast")
     rows = []
     cases = [(3, 128), (8, 128), (16, 128)] if controls else panel()
     for (b, p), row in zip(cases, doc["rows"], strict=True):
@@ -358,6 +363,11 @@ def score(root=RAW):
         for item in report[group].values()
     )
     return report
+
+
+def latency_passed(report):
+    return all(w[k]["timing"]["passed"] and all(z["n"] >= 24 and z["passed"] for z in w[k]["by_q"].values())
+               for w in report["worker"].values() for k in ("core", "module"))
 
 
 if __name__ == "__main__":

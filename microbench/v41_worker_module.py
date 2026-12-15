@@ -29,7 +29,7 @@ def probes():
 
 def collect(mode, out, folder, frozen=None):
     folder.mkdir(parents=True, exist_ok=True)
-    if mode == "holdout":
+    if mode == "holdout" or (mode == "probe" and frozen is not None):
         wanted = [(x["past"], x["roles"]) for x in frozen["rows"]]
     elif mode == "probe":
         wanted = probes()

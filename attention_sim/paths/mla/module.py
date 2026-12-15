@@ -3,6 +3,7 @@
 from functools import lru_cache
 
 from attention_sim.hardware.loader import read_profile
+from attention_sim.microarch.projections import worker_linear, worker_profile
 from attention_sim.paths.mla import decode as mla, chunk as mla_chunk, prefill as mla_prefill, prefill_precision as mla_prefill_precision, projected as mla_projected
 from attention_sim.problem import integer
 
@@ -33,8 +34,11 @@ def _profile(name):
 
 
 @lru_cache(maxsize=16384)
-def _attention(b, h, q, p, compute, cache, phase):
+def _attention(b, h, q, p, compute, cache, phase, *, local=False):
     if phase == "generation":
+        if local:
+            from attention_sim.microarch.auxiliary import latent_decode
+            return latent_decode(b,h,p+1,cache)
         return mla_projected.predict(dict(mla.shape_spec(b, h, p + 1), kv_dtype=cache))[
             "service_us"
         ]
@@ -48,16 +52,26 @@ def _attention(b, h, q, p, compute, cache, phase):
         request["past_tokens"] = p
     if p:
         return mla_chunk.predict(spec)["service_us"]
-    out = mla_prefill_precision.predict(spec)
-    prof = _profile("mla_chunk.json")
-    f = mla_chunk.features("concat", h, q, [q] * b, 148, prof["gemm_grid"])
-    concat = sum(f[k] * v for k, v in prof["coefficients"]["concat"].items())
+    out = mla_prefill_precision.predict(spec, module=local)
+    if local:
+        # Concatenating BF16 query content and rotary lanes reads and writes
+        # all 192 elements per head. Reuse the worker's streaming service.
+        concat = copy_us(b * q * h * 192)
+    else:
+        prof = _profile("mla_chunk.json")
+        f = mla_chunk.features("concat", h, q, [q] * b, 148, prof["gemm_grid"])
+        concat = sum(f[k] * v for k, v in prof["coefficients"]["concat"].items())
     return dict(
         core=out["core_us"],
         qkv_convert=out["boundary_us"]["convert"],
         kv_update=out["boundary_us"]["kv_update"],
         current_concat=concat,
     )
+
+
+def copy_us(elements):
+    r = worker_profile()["parameters"]
+    return r["launch"] + max(r["vector"], 4 * elements / r["hbm_peak"])
 
 
 def geometry(b, h, q, p, compute, cache, gemm, phase, sku, local=False):
@@ -128,7 +142,9 @@ def geometry(b, h, q, p, compute, cache, gemm, phase, sku, local=False):
 
     for name, (n, k) in weights.items():
         try:
-            t = linear(sku if point else "b200", gemm, m, n, k)
+            device = sku if point else "b200"
+            t = (worker_linear(device, gemm, m, n, k, pack=True) if local
+                 else linear(device, gemm, m, n, k))
         except ValueError as exc:
             return dict(status="unsupported", reason=f"{name}: {exc}")
         size = n * k * dict(bf16=2, fp8_block=1, nvfp4=0.5625)[gemm] + 2 * m * (n + k)
@@ -166,14 +182,14 @@ def geometry(b, h, q, p, compute, cache, gemm, phase, sku, local=False):
             max(ratio["scalar_flops_s"], ratio["dram_bytes_s"]),
             4 * elements,
         )
-    for name, t in _attention(b, h, q, p, compute, cache, phase).items():
+    for name, t in _attention(b, h, q, p, compute, cache, phase, local=local).items():
         traffic = b * (q + p) * 576 * (2 if cache == "bf16" else 1)
         service = (
             max(ratio["dense_bf16_flops_s"], ratio["sm"], ratio["dram_bytes_s"])
             if not point
             else (
                 ratio["dram_bytes_s"]
-                if name in ("kv_update", "q_prepare", "gather", "history_gather")
+                if name in ("kv_update", "q_prepare", "gather", "history_gather") or (local and name=="current_concat")
                 else ratio["dense_bf16_flops_s"]
             )
         )
@@ -190,6 +206,7 @@ def geometry(b, h, q, p, compute, cache, gemm, phase, sku, local=False):
     )
     if local:
         result["runtime_profile"] = "vllm_032"
+        result["gemm_profile_id"] = worker_profile(sku if point else "b200")["id"]
     if point:
         return dict(
             result,

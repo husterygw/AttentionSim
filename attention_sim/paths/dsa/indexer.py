@@ -41,10 +41,26 @@ def shape(spec):
         names.add(name)
         lengths.add(integer(r["past_tokens"], "past_tokens", 0) + 1)
     if len(lengths) != 1:
-        raise ValueError(
-            "DSA profile requires equal candidate lengths within the batch"
-        )
+        raise ValueError("DSA profile requires equal candidate lengths within the batch")
     return len(rows), lengths.pop()
+
+
+def quantities(b, n, hardware):
+    from attention_sim.paths.dsa.decode_indexer import scan_geometry, selection_route
+
+    sm = hardware["sm"]
+    route, kernel = selection_route(b, n)
+    g = scan_geometry(b, n, sm)
+    footprint = b * (ceil(n / 64) * 64 * 132 + n * 4)
+    tier = "hbm" if footprint > hardware["l2"] else "l2"
+    scan = (1.0, g["splits"] / sm)
+    # Native cooperative selection samples a bounded prefix, then pays a
+    # second launch cost on the long route. Scores remain proportional to B*N.
+    coop = kernel == "cooperative"
+    limit = 16384 if coop else 32768
+    extent = min(n, limit) if coop else n
+    select = (1.0, float(n > 2048), max(0, extent - 2048) / 16384, float(n > limit), b * n / 1e6)
+    return route, kernel, tier, scan, select
 
 
 def predict(spec, base_path=None, profile_path=None):
@@ -56,17 +72,25 @@ def predict(spec, base_path=None, profile_path=None):
             boundary="indexer",
             reason="outside B=1..128, visible length=1..65536",
         )
-    p = read_profile("dsa_indexer.json", profile_path)
-    if p["kind"] != "dsa_fp8_indexer" or p["base_id"] != load(base_path)["id"]:
-        raise ValueError("incompatible DSA profile")
-    topk = "cooperative" if b <= 64 else "persistent"
+    hw = load(base_path)
+    p = read_profile("dsa_scan.json", profile_path)
+    if p["base_id"] != hw["id"]:
+        raise ValueError("incompatible indexer hardware")
+    topk, kernel, tier, x, y = quantities(b, n, hw)
+    if kernel == "sampled":
+        # Sparse length 65536 uses a separate, verified Top-K worker.
+        from attention_sim.hardware.resource import load_resource
+        from attention_sim.paths.dsa import decode_indexer
 
-    def service(table, x):
-        return curve({batch: curve(pts, x) for batch, pts in table.items()}, b)
-
-    scan = service(p["scan_page_us"], ceil(n / 64))
-    size_class = "all" if n <= 2048 else "select"
-    select = service(p["topk_us"][topk][size_class], n)
+        resource = load_resource()
+        p = decode_indexer.load_indexer_profile(resource)
+        result = decode_indexer.predict(dict(spec, boundary="indexer"), resource, p)
+        if result["status"] != "estimated":
+            return result
+        scan, select = (result["service_us"][k] for k in ("scan", "topk"))
+    else:
+        scan = sum(t * c for t, c in zip(x, p["rates"][tier], strict=True))
+        select = sum(t * c for t, c in zip(y, p["rates"][kernel], strict=True))
     return dict(
         status="estimated",
         family="dsa",

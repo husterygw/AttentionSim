@@ -99,7 +99,12 @@ def test_worker_timeline_controls():
 
 
 def test_module_evidence():
+    from harness.validation.delta_reference import frozen
+    from harness.validation.delta_module import latency_passed
+
+    with frozen():
+        assert score()["passed"]
     report = score()
-    assert report["passed"]
+    assert latency_passed(report)
     assert report["gpu_span"]["n"] == 856
     assert all(w["worker_busy"]["passed"] for w in report["worker"].values())

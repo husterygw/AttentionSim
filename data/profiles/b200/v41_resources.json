@@ -1,0 +1,155 @@
+{
+  "base_id": "8984a7fe97cc80e0efcf5e5cb0a800397ed4d999202bdf352c3d810300583926",
+  "revision": "0eee43b12f034b657133cf2afca6a72ebb6efccf",
+  "graph_batches": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    24,
+    32
+  ],
+  "sources": {
+    "hardware": "bd58d616011ad4517e1a87883cc2ed45e973241084069ca2d0a0e316a1698f0a",
+    "module": "5b8425235d4b85fad179a37ff0da9de84a41fad240a951d0f0313d942ebb70f9",
+    "padding": "0728b7e5a2598d559d68344c773ca2486fd4cae9d7c4abb1319aa47b3a8e0531",
+    "index": "09b02c07dafe411dac53abd1635b3cc4e21cf0969952f3f2879d278139060eaf",
+    "compressor": "4774b59c02c7522410e83f32a443b7720bba3981c636b582a74b05a130dfdbb1",
+    "worker": "27f1dbb3b8d21dfb731c1e124c3a056768ce7f95ae9b2c257272e67e2850b821",
+    "decode": "2582400747526bf30eff9ec97d58566296a8d4db16a1c84e7022eba6d63a60a1"
+  },
+  "layouts": {
+    "core": {
+      "0": {
+        "swa": {
+          "shape": [
+            32,
+            528
+          ],
+          "strides": [
+            80896,
+            528,
+            1
+          ],
+          "logical_page": 32,
+          "dtype": "torch.uint8"
+        }
+      },
+      "2": {
+        "swa": {
+          "shape": [
+            32,
+            528
+          ],
+          "strides": [
+            80896,
+            528,
+            1
+          ],
+          "logical_page": 32,
+          "dtype": "torch.uint8"
+        },
+        "compressed": {
+          "shape": [
+            64,
+            288
+          ],
+          "strides": [
+            80896,
+            288,
+            1
+          ],
+          "logical_page": 128,
+          "dtype": "torch.uint8"
+        }
+      },
+      "1": {
+        "swa": {
+          "shape": [
+            32,
+            528
+          ],
+          "strides": [
+            80896,
+            528,
+            1
+          ],
+          "logical_page": 32,
+          "dtype": "torch.uint8"
+        },
+        "compressed": {
+          "shape": [
+            128,
+            288
+          ],
+          "strides": [
+            80896,
+            288,
+            1
+          ],
+          "logical_page": 128,
+          "dtype": "torch.uint8"
+        }
+      }
+    },
+    "index": {
+      "1": {
+        "shape": [
+          128,
+          132
+        ],
+        "strides": [
+          80896,
+          132,
+          1
+        ]
+      },
+      "2": {
+        "shape": [
+          64,
+          132
+        ],
+        "strides": [
+          80896,
+          132,
+          1
+        ]
+      }
+    }
+  },
+  "parameters": {
+    "rates": {
+      "hbm_one": 107436.063,
+      "hbm_peak": 6997441.23,
+      "l2_one": 193179.072,
+      "l2_peak": 17115833.0,
+      "bf16": 1587274785.4292185,
+      "mxfp8": 2859974953.9353538,
+      "scalar": 67778173.3665522
+    },
+    "graph": {
+      "launch": 0.895500008482486,
+      "join": 1.8972500110976398
+    },
+    "projection": {
+      "split_k": 3.216316840079549
+    },
+    "aux": {
+      "vector": 1.152499986346811
+    },
+    "core": {
+      "first": 15.843350374923244,
+      "tile": 1.77892011361136,
+      "extra": 3.214503300419345,
+      "page": 0.00465704899039514,
+      "exposure": 0.8150902522937188
+    },
+    "index": {
+      "scan": 4.512499991517514,
+      "select": 3.584499991517518,
+      "publish": 38.855015592949144
+    }
+  },
+  "id": "1cdb9c99e7b8c978dea0d41d61c8b4baecd9bf8d29edd569940201209c4edfb8"
+}

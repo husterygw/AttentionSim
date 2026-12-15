@@ -1,7 +1,6 @@
 import pytest
 from attention_sim.runtime import predict
-from harness.calibration.dsa_indexer import build
-from harness.validation.dsa_indexer import PROFILE, RAW, REPORT, spec, freeze
+from harness.validation.dsa_indexer import PROFILE, RAW, spec, freeze
 from harness.validation.mla_eval import verified
 
 
@@ -32,6 +31,8 @@ def test_indexer_scope():
     assert "equal candidate" in predict(ragged)["reason"]
 
 
-def test_frozen_services_and_predictions():
-    assert build(RAW / "primitives.json") == verified(PROFILE)
-    assert freeze() == verified(REPORT / "frozen.json")
+def test_frozen_services_and_predictions(tmp_path):
+    from harness.calibration.dsa_indexer import compact
+
+    assert compact(RAW / "primitives.json") == verified(PROFILE)
+    assert len(freeze()["rows"])==49

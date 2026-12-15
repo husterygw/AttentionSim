@@ -11,18 +11,16 @@ from harness.native import persist
 from harness.suites.mla_worker_decode import DECODE_PANEL
 from harness.validation.mla_eval import verified
 from harness.validation.mla_worker_module import (
-    FORECAST,
-    OBSERVATIONS,
     RAW,
     REPORTS,
     ROOT,
     combine,
-    frozen_prediction,
+    case_spec,
     score,
 )
 
 PRIMITIVES = RAW / "worker_decode_primitives.json"
-DECODE_LOCK = REPORTS / "worker_decode_frozen.json"
+DECODE_LOCK = RAW / "worker_decode_cases.json"
 DECODE_OBS = RAW / "worker_decode_holdout.json.gz"
 DECODE_SCORE = REPORTS / "worker_decode_score.json"
 
@@ -50,7 +48,9 @@ def calibrate(work):
 def freeze():
     suite = verified(DECODE_PANEL)
     rows = suite["rows"]
-    results = [frozen_prediction(c, refined_decode=True) for c in rows]
+    from attention_sim.runtime import predict
+
+    results = [predict(case_spec(c)) for c in rows]
     lock = {
         "rows": rows,
         "suite_id": suite["id"],
@@ -65,10 +65,6 @@ def holdout_score():
     return score(DECODE_LOCK, DECODE_OBS)
 
 
-def regression_score():
-    return score(FORECAST, OBSERVATIONS, regression=True)
-
-
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("action", choices=("calibrate", "freeze", "score"))
@@ -81,7 +77,6 @@ def main():
     else:
         combine(a.work, DECODE_LOCK, DECODE_OBS)
         persist(DECODE_SCORE, holdout_score())
-        persist(REPORTS / "worker_decode_regression_score.json", regression_score())
 
 
 if __name__ == "__main__":

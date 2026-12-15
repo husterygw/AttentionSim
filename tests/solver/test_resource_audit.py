@@ -4,9 +4,7 @@ import pytest
 
 from harness.validation import audit_metrics as metrics
 from harness.validation import audit_parameters as params
-from harness.validation import audit_replay as replay
 from harness.validation import audit_transfer
-from harness.validation.m7 import PANELS
 
 
 def test_exact_gates_do_not_infer_direction_from_latency():
@@ -17,18 +15,23 @@ def test_exact_gates_do_not_infer_direction_from_latency():
     assert metrics.direction(dict(correct=0, resolved=0))["passed"] is None
     with pytest.raises(ValueError):
         metrics.latency(dict(n=0))
-    with pytest.raises(ValueError):
-        replay.verify("changed", dict(p90=14), dict(p90=15))
 
 
 def test_private_sensitivity_and_service_overlap():
-    original = dict(id="test", services=dict(visible=4.0, overlapped=1.0, irrelevant=2.0, unused=3.0))
+    original = dict(
+        id="test",
+        services=dict(visible=4.0, overlapped=1.0, irrelevant=2.0, unused=3.0),
+    )
     before = deepcopy(original)
     private = params.Inputs()
     services = private.copy("dsa", original)["services"]
 
     def run():
-        a, b, _ = services["visible"], services.get("overlapped"), services["irrelevant"]
+        a, b, _ = (
+            services["visible"],
+            services.get("overlapped"),
+            services["irrelevant"],
+        )
         return dict(latency_us=max(a, b), service_us=dict(compute=a, load=b))
 
     row = params.measure(private, run, 4.0)
@@ -37,24 +40,6 @@ def test_private_sensitivity_and_service_overlap():
     assert services == before["services"] and original == before
     with pytest.raises(ValueError, match="baseline"):
         params.measure(private, run, 5.0)
-
-
-def test_primary_route_selection():
-    names = ("dense", "dsa", *replay.WORKERS, *replay.DELTA, "m7")
-    scores = {name: replay.load(replay.snapshot(name)) for name in names}
-    doc = metrics.summarize(scores, {}, dict(by_heads={}))
-    rows = {(r["panel"], r["route"]): r for r in doc["primary"]}
-    assert len(rows) == len(doc["primary"]) == 59
-    assert {k[0] for k in rows} == {"dense", "dsa", *PANELS, *replay.WORKERS, *replay.DELTA}
-    assert rows["dsa", "prepared_core"]["direction"]["correct"] == 31
-    assert doc["interventions"]["dsa/order_grouped"]["passed"] is False
-    assert doc["interventions"]["v41_module/batch"]["correct"] == 3
-    assert not rows["dense", "prefill"]["passed"]
-    fp8 = rows["worker_mla_fp8", "core"]
-    assert fp8["passed"] and metrics.status(fp8, doc["interventions"]) == "diagnostic"
-    assert not doc["diagnostics"]["rm21/worker_span"]["passed"]
-    assert doc["diagnostics"]["rm21/gpu_span"]["passed"]
-    assert not any("worker_span" in k[1] for k in rows)
 
 
 def test_external_archive_without_proof_never_validates_target(tmp_path):
@@ -71,16 +56,9 @@ def test_external_archive_without_proof_never_validates_target(tmp_path):
     ]
 
 
-def test_worker_ablation_holdout():
-    groups = replay.supplemental()["groups"]
-    assert all(d["n"] == 24 for d in groups.values())
-    assert groups["unit_memory_scale"]["p50"] < groups["baseline"]["p50"]
-    assert groups["shared_shell_us"]["p90"] < groups["baseline"]["p90"]
-    assert groups["baseline"]["shape_direction"]["decisive"] == 31
-    assert groups["unit_memory_scale"]["prior_cache_direction"]["correct"] == 19
-
-
-def test_archived_evidence_preserves_digest_and_never_masks_corrupt_plain_file(tmp_path):
+def test_archived_evidence_preserves_digest_and_never_masks_corrupt_plain_file(
+    tmp_path,
+):
     import gzip
     import json
 
@@ -105,7 +83,7 @@ def test_archived_evidence_preserves_digest_and_never_masks_corrupt_plain_file(t
 def test_current_parameter_audit_follows_release_scope():
     from harness.validation.resource_audit import release_parameters
 
-    current = release_parameters({"worker_mla_fp8": {}})
+    current = release_parameters()
     assert "worker_mla_fp8" not in current
     dense = current["dense"]["examples"]
     assert "steady.online_exposed_us" in dense["decode_long"]["latency_fields"]

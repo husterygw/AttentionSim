@@ -3,10 +3,10 @@ import pytest
 
 from attention_sim.runtime import predict
 from attention_sim.paths.dsa.sparse_core import geometry
-from harness.calibration.dsa_sparse_core import build
+from harness.calibration.dsa_decode import build
 from harness.suites.dsa_sparse_core import problem
 from harness.validation.mla_eval import verified
-from harness.validation.dsa_sparse_core import EXAMPLE, RAW, ROOT
+from harness.validation.dsa_sparse_core import EXAMPLE, ROOT
 
 
 def test_sparse_slots_and_sentinel():
@@ -35,9 +35,7 @@ def test_sparse_order_and_page_map_have_physical_effects():
 
 
 def test_sparse_profile_and_indexer_example():
-    assert build(RAW / "sparse_primitives.json") == verified(
-        ROOT / "data/profiles/b200/dsa_sparse_core.json"
-    )
+    assert build() == verified(ROOT / "data/profiles/b200/dsa_decode_services.json")
     spec = json.loads(EXAMPLE.read_text())
     assert predict(spec)["geometry"]["selected_per_request"] == 2048
     assert predict(dict(spec, q_heads=7))["status"] == "unsupported"
@@ -50,10 +48,7 @@ def test_sparse_capacity_support():
     spec = problem(8, 2048, table, ids)
     out = predict(spec)
     assert out["status"] == "estimated"
-    assert (
-        out["profile_id"]
-        == verified(ROOT / "data/profiles/b200/dsa_sparse_capacity.json")["id"]
-    )
+    assert out["profile_id"] == verified(ROOT / "data/profiles/b200/dsa_decode_services.json")["id"]
     for req in spec["requests"]:
         req["selected_ids"].pop()
     assert predict(spec)["status"] == "unsupported"

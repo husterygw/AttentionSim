@@ -1,7 +1,6 @@
 """Conditional fixed-schedule projections. No target observations are fitted."""
 
 from copy import deepcopy
-from dataclasses import replace
 from math import isfinite
 
 from attention_sim.hardware.loader import digest
@@ -91,6 +90,14 @@ def fixed(spec, hw, r, options):
 
     problem = Problem.parse(spec)
     route = hw["routes"][problem.route]
+    if problem.route == "prefill" and "prefill" in hw:
+        params = hw["prefill"]
+        for k in ("mma", "online_to_p", "final_stats"):
+            params["phases"][k] *= r["tile" if k == "mma" else "online"]
+        for row in params["steady"].values():
+            row["pipe"] *= r["tile"]
+            row["online"] *= r["online"]
+        return predict_dense(problem, hw, trace=options.trace, solver=options.solver)
     # Preserve setup/barrier and subtract the common loop before changing
     # exposed online time. Do not scale the launch with FLOP throughput.
     for name, table in route["phases_us"].items():
@@ -119,17 +126,11 @@ def paged(spec, hw, r, trace):
     case = bf.spec_shape(dict(spec, kv_dtype="bf16"))
     path = p["dispatch"][str(case.batch)]
     work = model.traffic(case, hw, p["cache"])
-    plan, active = bf._plan(case, hw, p, path, work)
-    ops = tuple(
-        replace(op, demand=replace(op.demand, quantity=op.demand.quantity * r["tile"]))
-        if op.demand.resource == "tensor_online"
-        else op
-        for op in plan.ops
-    )
-    result = solve(replace(plan, ops=ops))
+    plan, active = bf._plan(case, hw, p, path, work, ratios=r)
+    result = solve(plan)
     output = dict(latency_us=result.makespan_us, traffic=work, modeled_active_ctas=active)
     if trace:
-        output["trace"] = [dict(stage=o.label, **vars(result.intervals[o.id])) for o in ops]
+        output["trace"] = [dict(stage=o.label, **vars(result.intervals[o.id])) for o in plan.ops]
     return output
 
 
@@ -148,11 +149,11 @@ def run(spec, hw, r, base, options):
             # target GEMM schedule for the enclosing forward_mha boundary.
             if base["boundary"] != "core":
                 raise ValueError("expanded MLA projection requires target GEMM dispatch")
-            p = model.load_worker_profile(hw)
+            p = model.release_profile(hw)
             c = model.parse(dict(spec, kv_dtype="bf16"))
             stages, _ = model.recipe(c, hw, p["gemm_grid"])
             for k, coeff in p["services"].items():
-                if k.startswith(("current_", "history_")):
+                if k.startswith(("fa4_", "current_", "history_")):
                     coeff[2] *= r["tensor"]
                     coeff[3] *= r["scalar"]
                 elif k in ("copy", "merge", "prepare", "combine"):
@@ -209,23 +210,34 @@ def project(spec, target, hardware, options, base):
     src, dst = (target_specs()[k] for k in ("b200", target))
     source = dense_profile(hardware)
     sparse = spec.get("family") == "dsa" and spec.get("boundary", "core") == "core"
+    module = spec.get("family") == "deepseek_v41" and base.get("boundary") == "module"
     results = {}
     try:
-        if base.get("boundary") not in ("core", "indexer"):
+        if not module and base.get("boundary") not in ("core", "indexer"):
             raise ValueError("target dispatch unavailable at this boundary")
         route = (
             source["routes"].get(base.get("route", "").removeprefix("cutlass_"), {})
             if isinstance(base.get("route"), str)
             else {}
         )
+        if module:
+            from attention_sim.paths.deepseek_v41 import resources
+
+            # MegaAttention launches 512 threads with 128 registers per thread.
+            if dst.get("registers_per_sm", 65536) < 512 * 128:
+                raise ValueError("insufficient registers for MegaAttention")
         check_target(
             dst,
-            smem=route.get("compiled_shared_bytes", 0),
+            smem=(230400 if spec["compress_ratio"] else 228352)
+            if module
+            else route.get("compiled_shared_bytes", 0),
             columns=512 if route else 0,
             cluster=2 if sparse else base.get("cluster_size", 1),
         )
         for policy in POLICIES:
-            if sparse:
+            if module:
+                value = resources.scenario(spec, source, src, dst, policy, trace=options.trace)
+            elif sparse:
                 services = target_services(source, load_sparse_profile(source), src, dst, policy)
                 value = predict_sparse(spec, hardware, options, services=services)
             else:
@@ -259,7 +271,16 @@ def project(spec, target, hardware, options, base):
             "L2 rate at active CTA count",
             "BF16 and scalar throughput proxies",
             "target memory latency unknown",
-        ],
+        ]
+        + (
+            [
+                "MXFP8 scales with BF16, L2 and clock with scalar rate per SM",
+                "B200 launch, synchronization and page latency retained",
+                "direction and bottleneck diagnostics are experimental",
+            ]
+            if module
+            else []
+        ),
         **{
             k: point[k]
             for k in ("traffic", "geometry", "work", "trace", "solver", "service_us", "modeled_active_ctas")

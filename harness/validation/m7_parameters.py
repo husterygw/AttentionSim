@@ -8,9 +8,8 @@ from statistics import median
 from unittest.mock import patch
 
 from attention_sim.hardware.loader import read_profile
-from attention_sim.paths.deepseek_v4 import worker_module as v4
-from attention_sim.paths.deepseek_v41 import worker_module as v41
 from attention_sim.hardware.resource import load_resource
+from harness.validation import v4_reference as v4
 
 # Positive/negative nonzero fitted scalars only. Exclude geometry, launch choices,
 # inventory, interpolation axes, diagnostic measurements, counters and provenance.
@@ -52,16 +51,6 @@ def cases(name, panel, f, hw, p, deps):
     """Call the same estimate functions used at freeze, on published profiles."""
     model = panel.model
     for i, r in enumerate(f.get("cases", f.get("rows"))):
-        if name == "v41_module":
-            for role, forecast in r["forecasts"].items():
-                args = model.parse(panel.spec(role, r["past"]), p["graph_batches"])
-                yield (
-                    forecast["route"],
-                    i,
-                    forecast["latency_us"],
-                    partial(model.estimate, *args, hw, p, deps),
-                )
-            continue
         if name == "v4_decode":
             d = model.Decode(r["variant"], tuple(r["past"]), r["cache"])
             call = partial(model.estimate, d, hw, p, probe_width=r.get("probe_width"))
@@ -99,8 +88,8 @@ def cases(name, panel, f, hw, p, deps):
         yield route, i, expected, call
 
 
-def inputs(name, model, hw):
-    p = read_profile(model.PROFILE)
+def inputs(name, model, hw, frozen):
+    p=read_profile(model.PROFILE)
     deps = {}
     sources = {"hardware": hw, name: p}
     if name.startswith("v4_"):
@@ -117,11 +106,6 @@ def inputs(name, model, hw):
                 ("v4_csa_indexer", "scan"),
             ):
                 sources[key] = deps[k]
-    elif name == "v41_module":
-        deps = v41.profiles(hw)
-        sources.update(
-            v41_decode=deps["core"], v41_compressor=deps["compressor"], v41_indexer=deps["indexer"]
-        )
     return p, deps, sources
 
 
@@ -161,7 +145,7 @@ def sensitivity(jobs, sources, baseline):
 
 def audit(name, panel, f):
     hw = load_resource()
-    p, deps, sources = inputs(name, panel.model, hw)
+    p, deps, sources = inputs(name, panel.model, hw, f)
     jobs = list(cases(name, panel, f, hw, p, deps))
     baseline = [outputs(run()) for _, _, _, run in jobs]
     for (route, i, expected, _), values in zip(jobs, baseline, strict=True):
@@ -197,19 +181,4 @@ def audit(name, panel, f):
             for k, v in counts.items()
         },
     )
-    if name == "v41_module":
-        # Compare an exact latency-only consolidation with dropping the same
-        # costs. Neither experiment changes a published profile or a trace.
-        context = p["context"]
-        offsets = ("input_context", "prepare_context", "output_context")
-        total = sum(context[key] for key in offsets)
-        for key in offsets:
-            context[key] = 0.0
-
-        def delta():
-            return max(abs(run()["latency_us"] - expected) for _, _, expected, run in jobs)
-
-        removed = delta()
-        context["output_context"] = total
-        result["ablation"] = dict(offsets=offsets, drop_max_delta_us=removed, merge_max_delta_us=delta())
     return result

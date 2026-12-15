@@ -9,7 +9,7 @@ from statistics import median
 import numpy as np
 from attention_sim.hardware.loader import digest
 from attention_sim.runtime import predict
-from harness.calibration.dsa_sparse_core import build
+from harness.calibration.dsa_decode import build
 from harness.native import persist
 from harness.suites.dsa_sparse_core import access, problem
 from harness.suites.mla_suite import ROOT
@@ -48,12 +48,7 @@ def freeze(capacity=False):
     with gzip.open(ROOT / "configs/suites/ops_simu.csv.gz", "rt") as f:
         catalog = {}
         for r in csv.DictReader(f):
-            if (
-                r["B200"] == "1"
-                and r["phase"] == "generation"
-                and r["query"] == "1"
-                and r["window"] == "0"
-            ):
+            if r["B200"] == "1" and r["phase"] == "generation" and r["query"] == "1" and r["window"] == "0":
                 catalog.setdefault((int(r["batch"]), int(r["past"]) + 1), r["id"])
     # Entire (B,H,N,K) groups disjoint from primitive training; vary ordering within each.
     shapes = [
@@ -89,8 +84,7 @@ def freeze(capacity=False):
         ]
         extra = []
     trained = {
-        (r["b"], r["h"], r["n"], r["k"])
-        for r in verified(RAW / f"{prefix}_primitives.json")["rows"]
+        (r["b"], r["h"], r["n"], r["k"]) for r in verified(RAW / f"{prefix}_primitives.json")["rows"]
     }
     rows = []
     for b, h, n in shapes + extra:
@@ -122,12 +116,16 @@ def freeze(capacity=False):
 
 def score(lock, actual):
     lock, actual = verified(lock), verified(actual)
-    if actual["forecast_id"] != lock["id"]:
+    if actual["forecast_id"] != lock.get("forecast_id",lock["id"]):
         raise ValueError("invalid forecast lock")
     rows = []
     by_shape = {}
     for r, a in zip(lock["rows"], actual["rows"], strict=True):
-        p = r["prediction"]
+        _, h, n = r["shape"]
+        request = problem(h, n, *operands(r))
+        if digest(request) != r["input_id"]:
+            raise ValueError("sparse operand mismatch")
+        p = predict(request)
         if r["input_id"] != a["input_id"] or p["backend"] != a["backend"]:
             raise ValueError("input or native route mismatch")
         forecast = dict(core=p["latency_us"], gather=p["independent_gather_us"])
@@ -176,9 +174,7 @@ def score(lock, actual):
                     delta_us=measured,
                     forecast_delta_us=pred,
                     threshold_us=threshold,
-                    correct=bool(pred * measured > 0)
-                    if abs(measured) > threshold
-                    else None,
+                    correct=bool(pred * measured > 0) if abs(measured) > threshold else None,
                 )
             )
     groups = {}
@@ -199,16 +195,14 @@ def score(lock, actual):
             )
     direction = {}
     for tag in ("all", "distribution", "order", "page_map"):
-        tests = [
-            v["correct"] for v in interventions if tag == "all" or v["kind"] == tag
-        ]
+        tests = [v["correct"] for v in interventions if tag == "all" or v["kind"] == tag]
         direction[tag] = dict(
             correct=sum(x is True for x in tests),
             significant=sum(x is not None for x in tests),
             tested=len(tests),
         )
     return dict(
-        forecast_id=lock["id"],
+        forecast_id=lock.get("forecast_id",lock["id"]),
         raw_id=actual["id"],
         groups=groups,
         direction=direction,
@@ -225,9 +219,9 @@ if __name__ == "__main__":
     a = ap.parse_args()
     prefix = "sparse_capacity" if a.capacity else "sparse"
     if a.action == "profile":
-        result = build(RAW / f"{prefix}_primitives.json")
+        result = build()
     elif a.action == "freeze":
         result = freeze(a.capacity)
     else:
-        result = score(REPORT / f"{prefix}_frozen.json", RAW / f"{prefix}_holdout.json")
+        result = score(RAW / f"{prefix}_inputs.json", RAW / f"{prefix}_holdout.json")
     persist(a.out, result)

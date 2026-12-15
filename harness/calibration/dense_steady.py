@@ -4,7 +4,7 @@ from statistics import median
 
 from attention_sim.hardware.loader import digest
 from harness.native import sha
-from harness.validation.audit_replay import RAW, load
+from harness.validation.panels import RAW, load
 
 
 def build():

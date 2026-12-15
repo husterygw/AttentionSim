@@ -21,7 +21,7 @@ from harness.validation.mla_release import RAW, ROOT, spec
 REPORTS = ROOT / "reports/b200/mla"
 PRIMITIVES = RAW / "worker_module_primitives.json"
 OBSERVATIONS = RAW / "worker_module_holdout.json.gz"
-FORECAST = REPORTS / "worker_module_frozen.json"
+FORECAST = RAW / "worker_module_cases.json"
 SCORE = REPORTS / "worker_module_score.json"
 
 
@@ -208,22 +208,13 @@ def residual(row, predicted):
     }
 
 
-def frozen_prediction(case, *, refined_decode=False, target="b200"):
-    from attention_sim.paths.mla import worker_module as mla_worker_module
-
-    req = case_spec(case, target)
-    del req["execution"]
-    return mla_worker_module.predict(req, refined_decode=refined_decode)
-
-
-def score(forecast=FORECAST, observations=OBSERVATIONS, *, regression=False):
+def score(forecast=FORECAST, observations=OBSERVATIONS):
     lock = verified(forecast)
     with gzip.open(observations, "rt") as f:
         raw = json.load(f)
-    if (
-        digest({k: v for k, v in raw.items() if k != "id"}) != raw["id"]
-        or raw["forecast_id"] != lock["id"]
-    ):
+    if digest({k: v for k, v in raw.items() if k != "id"}) != raw["id"] or raw[
+        "forecast_id"
+    ] not in (lock.get("measurement_lock_id"), lock["id"]):
         raise ValueError("worker observations mismatch")
     sections = defaultdict(list)
     planned = defaultdict(int)
@@ -231,10 +222,11 @@ def score(forecast=FORECAST, observations=OBSERVATIONS, *, regression=False):
     faults = defaultdict(list)
     worst = {}
     observed_reduction = {}
-    refined = regression or "decode_profile_id" in lock
+    check_decode = "decode_profile_id" in lock
     spans = defaultdict(list)
     span_pairs = defaultdict(list)
-    for c, p, r in zip(lock["rows"], lock["forecast_us"], raw["rows"], strict=True):
+    for c, r in zip(lock["rows"], raw["rows"], strict=True):
+        p = predict(case_spec(c))["latency_us"]
         group = cohort(c)
         planned[group] += 1
         if r["case"] != c:
@@ -265,8 +257,8 @@ def score(forecast=FORECAST, observations=OBSERVATIONS, *, regression=False):
             for s in samples
         ):
             raise ValueError("worker route mismatch")
-        if refined and c["phase"] == "generation":
-            route = frozen_prediction(c, refined_decode=True)
+        if check_decode and c["phase"] == "generation":
+            route = predict(case_spec(c))
             expected = route["external_reduction"]
             seen = {
                 any("fmhaReductionKernel" in e["kernel"] for e in sample["timeline"])
@@ -280,8 +272,6 @@ def score(forecast=FORECAST, observations=OBSERVATIONS, *, regression=False):
                 and route["decode_profile_id"] != lock["decode_profile_id"]
             ):
                 raise ValueError("decode parameters differ from frozen forecast")
-        if regression:
-            p = frozen_prediction(c, refined_decode=True)["latency_us"]
         actual = median(s["busy_us"] for s in samples)
         span = median(s["span_us"] for s in samples)
         spans[c["phase"]].append(span / actual)
@@ -300,7 +290,7 @@ def score(forecast=FORECAST, observations=OBSERVATIONS, *, regression=False):
                 "ape_pct": err,
             }
             if "capture_max_length" in c:
-                route = frozen_prediction(c, refined_decode=refined)
+                route = predict(case_spec(c))
                 if route["profile_id"] != lock["profile_id"]:
                     raise ValueError(
                         "current worker profile differs from frozen forecast"
@@ -342,7 +332,7 @@ def score(forecast=FORECAST, observations=OBSERVATIONS, *, regression=False):
         "span_to_busy_median": {k: median(v) for k, v in sorted(spans.items())},
     }
 
-    if refined:
+    if check_decode:
         from attention_sim.paths.mla.worker_services import PROFILE as DECODE_PROFILE
 
         result["decode_profile_id"] = read_profile(DECODE_PROFILE)["id"]

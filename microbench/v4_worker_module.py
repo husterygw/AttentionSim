@@ -113,15 +113,26 @@ def prepared_stages(path):
     return evidence(output, "v4_worker_decode_module_stage_probe", setup=setup)
 
 
+def additional_panel():
+    return [
+        dict(shape(v, [p] * b), id=f"{v}-{b}-{p}")
+        for b in (1, 3, 7, 13, 21, 34, 51, 64, 72, 91, 111, 128)
+        for p in (137, 255)
+        for v in ("swa", "csa")
+    ]
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command", choices=("audit", "pilot", "probe", "stage-probe", "holdout"))
+    p.add_argument("command", choices=("audit", "pilot", "probe", "stage-probe", "holdout", "additional"))
     p.add_argument("out", type=Path)
     p.add_argument("work", type=Path)
     p.add_argument("--frozen", type=Path)
     a = p.parse_args()
     if a.command == "audit":
         data = audit(a.work)
+    elif a.command == "additional":
+        data = collect(additional_panel(), a.work)
     elif a.command == "pilot":
         data = collect([shape(v, [n]*b) for b, n in ((1,127), (4,4095), (33,2047), (65,1023))
                         for v in ("swa", "csa")], a.work, probes=True, pilot=True)

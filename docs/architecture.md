@@ -66,7 +66,7 @@ flowchart LR
 - **驻留与尾波**。SMEM 是线程块可用的共享内存，TMEM 是 Tensor Core 使用的片上存储。驻留上限限制同时执行的 CTA 数量。后续 CTA 在资源释放后才能进场。分配不均会让最后一批 CTA 拖长完成时间。
 - **建模粒度**。固定核按分块和依赖求解。无法独立测出的同步、转换和控制耗时由复合探针覆盖。分页 worker 等路径可把多步融合成一段服务，不能从这类结果中单独读出每条指令的时间。
 
-[固定核](resource_dense.md) · [分页 worker](worker_attention.md) · [稀疏 gather 流水](resource_dsa.md)
+[固定核](resource_dense.md) · [分页 worker](operators.md#dense) · [稀疏 gather 流水](resource_dsa.md)
 
 ## 3. 手算 README 中的分页 Decode
 
@@ -89,8 +89,10 @@ flowchart LR
 
 ```text
 启动与融合开销 + 页表读取 + 首包额外等待 + max(HBM, L2, 计算) + 尾部交接
-6.90682 + 0.00048 + 0 + max(11.87836, 11.84659, 0.68393) + 0.65887 ≈ 19.44
+6.90682 + 0.00048 + 0 + max(11.87836, 11.84659, 0.63126) + 0.65887 ≈ 19.44
 ```
+
+这里每个 CTA 最多执行 `ceil(17 / 4) = 5` 个分块。首块已经计入启动与融合开销，剩下 4 块的在线统计时间为 `4 × 0.157815`，复合流水线时间为 `4 × 0.214372 − 0.255014`。重叠执行取较大值，得到 0.63126 µs。[流水线参数](../data/profiles/b200/paged_pipeline.json)由独立 CUTLASS 探针推导。短序列每个 CTA 只处理一块时，该增量为零。
 
 这里 HBM 和 L2 只差约 0.032 µs。即便显存更快，L2 也可能立刻成为限制。仅凭最长阶段就断言增加显存带宽能获得同比例加速，容易误判。该公式只适用于这个分派，其他配方按各自依赖求解。
 
@@ -98,10 +100,10 @@ flowchart LR
 
 | 路径 | 需要额外刻画的工作 |
 |---|---|
-| [MLA](mla.md) | 吸收式 Decode 直接处理压缩表示。展开式 Prefill / Chunk 还可能要读取历史、解量化和投影。FP8 历史每行读取 576 B，写出 1152 B BF16，`forward_mha` 包含历史处理，`core` 不重复计入 |
+| [MLA](operators.md#mla) | 吸收式 Decode 直接处理压缩表示。展开式 Prefill / Chunk 还可能要读取历史、解量化和投影。FP8 历史每行读取 576 B，写出 1152 B BF16，`forward_mha` 包含历史处理，`core` 不重复计入 |
 | [DSA](resource_dsa.md) | 独立核算 indexer 和稀疏注意力。用页表把逻辑 ID 转换为物理行，按实际跳址、复用和有效长度估算 gather 与融合核耗时 |
-| [DeepSeek V4.0](v4_decode.md) / [V4.1](m7.md) | 分别跟踪滑窗、压缩、选择和状态发布。按层角色区分全量计算、重新索引与复用 |
-| [KDA / GDN](m8_module.md) | 处理递归状态、分块扫描、门控和投影。带外部投影的路径复用 GemmSim，已融合的阶段只计一次 |
+| [DeepSeek V4.0](operators.md#deepseek) / [V4.1](operators.md#deepseek) | 分别跟踪滑窗、压缩、选择和状态发布。按层角色区分全量计算、重新索引与复用 |
+| [KDA / GDN](operators.md#delta) | 处理递归状态、分块扫描、门控和投影。带外部投影的路径复用 GemmSim，已融合的阶段只计一次 |
 
 [操作与依赖](../attention_sim/ir/resource.py)记录工作量、资源和前置条件。需要状态版本的操作还校验写入范围、提交和回滚。[事件求解器](../attention_sim/solvers/events.py)随并发请求的进入和退出更新带宽分配。支持物理区域缓存的路径会合并尚未完成的填充，并统计脏数据淘汰。各家族仍有专用状态和部分聚合服务，不能将所有输出都解释成逐周期硬件轨迹。
 
@@ -113,4 +115,4 @@ flowchart LR
 
 [同架构迁移](../attention_sim/hardware/migration/resource.py)按目标 SM 数重算并发、波次或 split，区分每 SM 和整卡的吞吐缩放。启动开销沿用 B200 值，L2 取目标并发下的 B200 曲线。显存分别按带宽比缩放、按目标持续带宽封顶。两种结果衡量假设敏感性。返回 `scenario` 时不能宣称已经在目标芯片验证精度。
 
-[验收报告](resource_closure.md)分别列出耗时、干预方向与分项误差。M0–M8 的范围止于已支持的单算子或整层边界。M9 的通信和跨算子联合调度暂缓。
+[验收报告](resource_closure.md)分别列出耗时、干预方向与分项误差。当前验收覆盖单算子或整层的设备时间。独立多卡路径有各自的计时范围，不能据此推断整网的通信重叠或请求排队时间。

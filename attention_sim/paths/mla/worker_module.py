@@ -4,6 +4,7 @@ from math import ceil
 
 from attention_sim.paths.mla import module as mla_module, projected as mla_projected, target as mla_target, worker_services as mla_worker_decode
 from attention_sim.problem import integer
+from attention_sim.microarch.auxiliary import head_bmm, vector
 
 PROFILE = "mla_worker_module.json"
 PAGE_SIZE = 32
@@ -61,7 +62,14 @@ def stage_specs(b, q, p, phase):
     return dims
 
 
-def predict(spec, *, refined_decode=True):
+def projection_cost(dtype, m, n, k, sku, profile, src, tgt, tensor, point):
+    from attention_sim.microarch.projections import worker_linear
+
+    cost = worker_linear(sku if point else "b200", dtype, m, n, k)
+    return 0, cost, 1 if point else tensor
+
+
+def predict(spec):
     page = integer(spec.get("page_size", PAGE_SIZE), "page_size")
     if page != PAGE_SIZE or spec.get("layout", "paged") != "paged":
         raise ValueError("worker MLA requires 32-token private pages")
@@ -146,7 +154,7 @@ def predict(spec, *, refined_decode=True):
     values, intervals = {}, {}
     decode_model = (
         mla_module._profile(mla_worker_decode.PROFILE)
-        if phase == "generation" and refined_decode
+        if phase == "generation"
         else None
     )
 
@@ -158,46 +166,40 @@ def predict(spec, *, refined_decode=True):
             upper + fixed + work * max(1, factor),
         ]
 
+    from attention_sim.microarch.projections import worker_profile
+
+    hw = worker_profile(sku if point else "b200")
+
+    def vector_stage(stage, size, ops=0):
+        add(stage, 0, vector(size, ops, profile=hw), 1 if point else scalar)
+
     for name, (gm, gn, gk) in stage_specs(b, q, p, phase).items():
         if decode_model is not None and name == "output_proj" and gemm != "bf16":
+            if gemm == "nvfp4":
+                from gemm_sim import predict_projection
+                projection = predict_projection(
+                    dict(dtype=gemm,m=gm,n=gn,k=gk,cache="streaming",activation="dynamic"), hw
+                )
+                add("output_quant", 0, projection["stages_us"]["activation_quant"], 1 if point else scalar)
+                add("output_proj", 0, projection["stages_us"]["gemm"], 1 if point else tensor)
+                continue
             for part in mla_worker_decode.output_stages(
                 decode_model, gemm, b, src, tgt, profile["projection"][gemm][0]
             ):
                 add(*part)
             continue
-        _, hot, cold, gemm_work = projection_features(
-            gemm, gm, gn, gk, sku if point else "b200", tgt["l2_bytes"]
-        )
-        start, hot_rate, cold_rate, gemm_factor = profile["projection"][gemm]
-        work = gemm_factor * gemm_work
-        if sku != "b200":
-            hot *= src["sm"] / tgt["sm"]
-            cold *= src["dram_bytes_s"] / tgt["dram_bytes_s"]
-        overhead = start + hot_rate * hot + cold_rate * cold
-        factor = (
-            src["dense_bf16_flops_s"] / tgt["dense_bf16_flops_s"]
-            if gemm == "fp8_block"
-            else 1
-            if point
-            else tensor
-        )
-        add(name, overhead, work, factor)
-    for stage, (start, slope) in profile["glue"].items():
-        if stage == "prefill_output_copy" and phase == "generation":
-            continue
-        _, work = glue_features(stage, m)
-        add(stage, start, slope * work, scalar)
+        add(name, *projection_cost(gemm, gm, gn, gk, sku, profile, src, tgt, tensor, point))
+    vector_stage("dual_norm", m * 2048 * 4, m * 2048 * 6)
+    # Rotary lanes are scattered across heads. Preserve the independent
+    # compiled-kernel probe, which includes the strided cache accesses.
+    start, slope = profile["glue"]["rope"]
+    add("rope", start, slope * glue_features("rope",m)[1], scalar)
+    if phase == "context":
+        vector_stage("prefill_output_copy", m * H * 128 * 4)
     if phase == "generation":
-        for stage, (start, *slopes) in profile["decode"][cache].items():
-            if stage == "core" and decode_model is not None:
-                continue
-            _, *features = decode_features(stage, b, p + 1, cache)
-            add(
-                stage,
-                start,
-                sum(s * f for s, f in zip(slopes, features, strict=True)),
-                tensor if stage == "core" else scalar,
-            )
+        width = 1 if cache == "fp8" else 2
+        vector_stage("kv_update", b * 576 * (2 + width))
+        vector_stage("q_prepare", b * H * 576 * (2 + width))
         if decode_model is not None:
             reduce = mla_worker_decode.has_external_reduction(b)
             start, *slopes = decode_model["core"][cache][
@@ -219,12 +221,12 @@ def predict(spec, *, refined_decode=True):
                     slope * work,
                     src["dram_bytes_s"] / tgt["dram_bytes_s"],
                 )
-        project = mla_module._profile("mla_projected.json")
-        for stage, latency in mla_projected.projection_times(project, b, H).items():
-            add(stage, 0, latency, tensor)
+        projections = head_bmm(b, H, profile=hw)
+        for stage, latency in projections.items():
+            add(stage,0,latency,1 if point else tensor)
     else:
         for stage, latency in mla_module._attention(
-            b, H, q, p, compute, cache, phase
+            b, H, q, p, compute, cache, phase, local=True
         ).items():
             add(stage, 0, latency, tensor if stage == "core" else scalar)
     out = {

@@ -220,10 +220,14 @@ def predict(
                 from attention_sim.paths.mla import target as mla_target
 
                 return mla_target.bound(mla_module.predict(geometry, local=protocol=="local"), geometry)
-            if protocol in ("local","native"):
+            if protocol == "local":
+                # Current vLLM uses a separate activation quantizer and scale pack.
+                # The historical resident and DeepGEMM corrections target 0.24.
+                return mla_module.predict(geometry, local=True)
+            if protocol == "native":
                 from attention_sim.paths.mla import deepgemm as mla_deepgemm
 
-                return mla_deepgemm.predict(geometry, local=protocol=="local")
+                return mla_deepgemm.predict(geometry)
             if protocol == "resident":
                 from attention_sim.paths.mla import resident as mla_resident
 

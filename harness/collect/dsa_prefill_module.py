@@ -74,7 +74,7 @@ def collect(lock, out, work):
             if dest.exists():
                 rows.append(verified(dest))
                 continue
-            c = Case(runner, b, n, 41957 + 31 * b + n)
+            c = Case(runner, b, n, frozen.get("seed", 41957) + 31 * b + n)
             with c.context(mode):
                 run, graph = replay(c, mode)
                 # Both modes use single-forward events. A delayed start allows the CPU

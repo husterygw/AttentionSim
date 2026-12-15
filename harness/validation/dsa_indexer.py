@@ -4,19 +4,17 @@ import argparse
 import csv
 import gzip
 from pathlib import Path
-from statistics import median
 
-import numpy as np
 from attention_sim.hardware.loader import digest
 from attention_sim.paths.dsa.indexer import predict
-from harness.calibration.dsa_indexer import build
+from harness.calibration.dsa_indexer import compact as build
 from harness.native import persist
 from harness.suites.mla_suite import ROOT
 from harness.validation.mla_eval import verified
 
 RAW = ROOT / "data/raw/b200/dsa"
 REPORT = ROOT / "reports/b200/dsa"
-PROFILE = ROOT / "data/profiles/b200/dsa_indexer.json"
+PROFILE = ROOT / "data/profiles/b200/dsa_scan.json"
 
 
 def spec(b, n):
@@ -27,7 +25,7 @@ def spec(b, n):
     )
 
 
-def freeze():
+def freeze(profile_path=None):
     with gzip.open(ROOT / "configs/suites/ops_simu.csv.gz", "rt") as f:
         catalog = {}
         for r in csv.DictReader(f):
@@ -65,7 +63,7 @@ def freeze():
             dict(
                 shape=[b, n],
                 source=catalog[b, n] if (b, n) in shapes else "supplemental",
-                prediction=predict(spec(b, n)),
+                prediction=predict(spec(b, n), profile_path=profile_path),
             )
         )
     doc = dict(
@@ -75,90 +73,12 @@ def freeze():
     return dict(doc, id=digest(doc))
 
 
-def score(lock, actual):
-    lock, actual = verified(lock), verified(actual)
-    if lock["id"] != actual["forecast_id"]:
-        raise ValueError("mismatching DSA prediction lock")
-    rows = []
-    for p, a in zip(lock["rows"], actual["rows"], strict=True):
-        pred = p["prediction"]
-        if p["shape"] != a["shape"] or pred["route"]["topk"] != a["route"]:
-            raise ValueError("DSA holdout shape or route mismatch")
-        if not any("sm100_paged_mqa_logits" in k for k in a["graph"]["scan_kernels"]):
-            raise ValueError("unexpected AB16 kernel")
-        selection = a["graph"]["topk_kernels"]
-        if not selection or not any("topk" in k.lower() for k in selection):
-            raise ValueError("missing native AB17 selection")
-        times = {s: median(t) for s, t in a["samples_us"].items()}
-        forecast = dict(indexer=pred["latency_us"], **pred["service_us"])
-        rows.append(
-            dict(
-                shape=p["shape"],
-                route=a["route"],
-                source=p["source"],
-                predicted_us=forecast,
-                measured_us=times,
-                graph_us=a["graph"]["median_us"],
-                ape={s: 100 * abs(forecast[s] / v - 1) for s, v in times.items()},
-            )
-        )
-    groups = {}
-    for key, subset in dict(
-        all=rows,
-        archive=[r for r in rows if r["source"] != "supplemental"],
-        supplemental=[r for r in rows if r["source"] == "supplemental"],
-        short=[r for r in rows if r["shape"][1] <= 2048],
-        long=[r for r in rows if r["shape"][1] > 2048],
-        cooperative=[r for r in rows if r["route"] == "cooperative"],
-        persistent=[r for r in rows if r["route"] == "persistent"],
-    ).items():
-        groups[key] = {}
-        for s in ("scan", "topk", "indexer"):
-            errors = [r["ape"][s] for r in subset]
-            absolute = [abs(r["predicted_us"][s] - r["measured_us"][s]) for r in subset]
-            groups[key][s] = dict(
-                count=len(errors),
-                p50=float(np.percentile(errors, 50)),
-                p90=float(np.percentile(errors, 90)),
-                median_abs_us=median(absolute),
-            )
-    by_shape = {tuple(r["shape"]): r for r in rows}
-    deltas = []
-    for b in (1, 4, 16, 64, 128):
-        short, long = (by_shape[b, n] for n in (8192, 65536))
-        deltas.append(
-            dict(
-                batch=b,
-                from_candidates=8192,
-                to_candidates=65536,
-                measured_delta_us=long["measured_us"]["indexer"]
-                - short["measured_us"]["indexer"],
-                predicted_delta_us=long["predicted_us"]["indexer"]
-                - short["predicted_us"]["indexer"],
-                timeline_delta_us={
-                    s: long["graph_us"][s] - short["graph_us"][s]
-                    for s in ("scan", "topk", "indexer")
-                },
-            )
-        )
-    return dict(
-        forecast_id=lock["id"],
-        raw_id=actual["id"],
-        groups=groups,
-        context_growth=deltas,
-        rows=rows,
-    )
-
-
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("action", choices=("profile", "freeze", "score"))
-    ap.add_argument("out", type=Path)
-    a = ap.parse_args()
-    if a.action == "profile":
-        result = build(RAW / "primitives.json")
-    elif a.action == "freeze":
-        result = freeze()
-    else:
-        result = score(REPORT / "frozen.json", RAW / "holdout.json")
-    persist(a.out, result)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=("freeze", "profile"))
+    parser.add_argument("out", type=Path)
+    args = parser.parse_args()
+    persist(
+        args.out,
+        freeze() if args.action == "freeze" else build(RAW / "primitives.json"),
+    )

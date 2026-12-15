@@ -42,6 +42,54 @@ def schedule(steps, trace):
     return result.makespan_us, timeline
 
 
+def state_services(f, profile, used, ratio, hbm, gemm, cells):
+    """One publication service for FP32 state and byte accounting for layouts."""
+    def primitive(key, units=None):
+        used.add("gdn.pointwise")
+        fill = profile["gdn"]["pointwise"]
+        if key == "pointwise":
+            return fill
+        if key == "single_read":
+            # One indexed gather reads the entire FP32 state and materializes
+            # a private copy. Reuse the indexed writer's setup and two passes.
+            return primitive("publish", 2)
+        if key == "publish":
+            # The same indexed FP32 state writer publishes 32 or 96 heads.
+            used.update(("gdn.publish.fill", "gdn.publish.step"))
+            setup, step = profile["gdn"]["publish"]
+            return setup + units * (3 if f == "kda" else 1) * step * ratio
+        if key in ("read", "zero"):
+            state = (96 if f == "kda" else 32) * recurrent.STATE
+            return fill + units * state * (2 if key == "read" else 1) / hbm
+        if key in ("pack", "beta"):
+            return fill + units * (4 * 8192 if key == "pack" else 4 * 96) / hbm
+        raise ValueError("unknown state service")
+    return primitive
+
+
+def vector_services(shared, primitive, hbm, ratio):
+    shared.difference_update(k + "." + t for k in ("gdn_gate", "kda_gate", "gdn_packed_conv")
+                             for t in ("fill", "step"))
+
+    def auxiliary(key, units):
+        # Gate reads two BF16 vectors and writes one. The four-tap packed
+        # convolution reads the history and input and publishes state + output.
+        size = units * (2 * (4 + 3 + 1) if key == "gdn_packed_conv" else 128 * 6)
+        return primitive("pointwise") + size / hbm
+
+    return auxiliary
+
+
+def convolution(family, side, n, b, hbm, shared):
+    key = family + "_conv"
+    shared.discard(key + ".step")
+    setup = read_profile("chunk_resource.json")["aux"][key][0]
+    # Three separate KDA streams, one packed GDN stream. Four BF16 taps,
+    # one output per token and a final three-value state per sequence.
+    streams, heads = (3, 96) if family == "kda" else (1, 64)
+    return streams * (setup + (5 * n + 3 * b) * heads * 128 * 2 / hbm)
+
+
 def predict(spec, hw, *, trace=False):
     if spec.get("execution") != "vllm_worker" or spec.get("phase") not in ("decode", "prefill", "chunk"):
         return dict(status="unsupported", reason="requires a TP1 BF16 worker phase")
@@ -72,21 +120,9 @@ def predict(spec, hw, *, trace=False):
     shared.add("hbm.16384.148")
     cells = set()
 
-    def primitive(key, units=None):
-        value = profile[f][key]
-        if units is None:
-            used.add(f + "." + key)
-            return value
-        used.update((f + "." + key + ".fill", f + "." + key + ".step"))
-        return value[0] + units * value[1] * ratio
+    primitive = state_services(f, profile, used, ratio, hbm, gemm, cells)
 
-    def auxiliary(key, units):
-        shared.update((key + ".fill", key + ".step"))
-        if key == "gdn_packed_conv":
-            pair = read_profile("gdn_packed.json")["stages"]["conv"]
-        else:
-            pair = read_profile("chunk_resource.json")["aux"][key]
-        return pair[0] + pair[1] * units * ratio
+    auxiliary = vector_services(shared, primitive, hbm, ratio)
 
     parts = (
         [dict(lengths=[1] * b, backend=core["route"], latency_us=core["latency_us"])]
@@ -104,7 +140,7 @@ def predict(spec, hw, *, trace=False):
 
         def add_projection(name):
             width, k = WEIGHTS[f][name]
-            info, names = projection(target, m, width, k)
+            info, names = projection(target, m, width, k, hbm)
             cells.update(names)
             volume = 2 * width * k
             # An oversized weight must stream. This is a floor, never an
@@ -134,7 +170,7 @@ def predict(spec, hw, *, trace=False):
             if not kda:
                 services["conv"] = auxiliary("gdn_packed_conv", m * 8192)
         else:
-            services["conv"] = side["conv"]
+            services["conv"] = convolution(f, side, n, b, hbm, shared)
             if not kda:
                 services["post_conv"] = primitive("pack", n)
             if kda:
@@ -143,7 +179,7 @@ def predict(spec, hw, *, trace=False):
                 services["beta_layout"] = primitive("beta", n)
             else:
                 services["state_gather"] = (
-                    primitive("single_read") * ratio if b == 1 else primitive("read", b)
+                    primitive("single_read") if b == 1 else primitive("read", b)
                 )
                 services["decay"] = 2 * fill + 2 * n * 32 * 4 / hbm
         services["core"] = part["latency_us"]
@@ -200,9 +236,9 @@ def predict(spec, hw, *, trace=False):
                 "same TP1 operator and graph policy",
                 "target SM count, tensor and memory rates, inherited setup and cache fractions",
                 "module streaming increments scale inversely with DRAM bandwidth",
-                "BF16 GemmSim migrated SM100 search"
+                "BF16 projection with target-scaled SM100 services"
                 if target.startswith("dv")
-                else "BF16 GemmSim B300 profile",
+                else "BF16 projection with B300 specifications",
             ],
         )
     if trace:
@@ -226,7 +262,7 @@ def predict(spec, hw, *, trace=False):
             stream_count=1,
             overlap_us=0.0,
             state_layout="value_key",
-            count_scope="distinct active module and shared scalars plus selected BF16 schedules, excluding rejected candidates",
+            count_scope="distinct active module and shared scalars plus shared BF16 projection services",
         )
 
     return answer

@@ -159,11 +159,44 @@ def services(layers, plan, sms):
         yield "scatter", "scatter", [1, plan["padded"] / 1024, layers["c1_full"]["rows"] / 1024]
 
 
+def shared_features(kind, x):
+    """Shared launches and per-1024-row costs for the fixed V4.1 worker buffers."""
+    if kind == "prep":
+        # One extra producer group for a writer and one for a scoring branch.
+        one, rows, full, full_rows, index, index_rows = x
+        return kind, [one, rows, full + index, full_rows + index_rows]
+    if kind == "gather":
+        # Seven index_select operations on the seven decoder inputs.
+        return "transfer", [7, x[1]]
+    if kind == "scatter":
+        # Each of the two outputs needs a zero, index_copy and copy.
+        # Share one row service for gather/clear. Each live row also
+        # moves through index_copy and the final copy.
+        return "transfer", [6, x[1] + 2 * x[2]]
+    return kind, x
+
+
+def resource_features(kind, features):
+    """One shared projection startup, plus the actual work of each branch."""
+    kind,x = shared_features(kind,features)
+    if kind == "prep":
+        return kind, [*x,0]
+    if kind == "output":
+        return "prep", [1,x[1],0,0,0]
+    if kind == "kv_only":
+        return "prep", [1,0,0,0,x[1]]
+    if kind == "core":
+        # Compressed payload is charged in gather bytes and sparse tiles.
+        return kind, [x[0],*x[2:]]
+    return kind,x
+
+
 def estimate(rows, p, hw, *, control=False, trace=False):
     plan = layout(rows, p["schedule"], control=control)
     layers = work(rows, plan)
     cost = {}
     for stage, kind, x in services(layers, plan, hw["inventory"]["sm_count"]):
+        kind, x = resource_features(kind, x)
         cost[stage] = sum(a * b for a, b in zip(x, p["rates"][kind], strict=True))
     split = plan["graph"] is not None
     kv_write = 0

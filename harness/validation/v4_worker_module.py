@@ -5,7 +5,7 @@ from pathlib import Path
 from statistics import median
 
 from attention_sim.hardware.loader import digest
-from attention_sim.paths.deepseek_v4 import worker_module as model
+from harness.validation import v4_reference as model
 from attention_sim.hardware.resource import load_resource
 from harness.calibration.v4_compressor_resource import INDEX, MAIN
 from harness.native import persist, sha
@@ -30,7 +30,7 @@ PAIRS = {"swa": ((2, 3), (6, 7), (10, 11), (13, 16), (16, 17), (20, 21),
 
 
 def lock_sources():
-    paths = ("attention_sim/paths/deepseek_v4/worker_module.py", "benchmarks/vllm/v4_worker_module.py",
+    paths = ("harness/validation/v4_reference.py", "benchmarks/vllm/v4_worker_module.py",
              "harness/calibration/v4_worker_module.py", "microbench/v4_worker_module.py",
              "harness/validation/v4_worker_module.py")
     return {f: sha(ROOT / f) for f in paths}

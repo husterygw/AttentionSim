@@ -1,4 +1,4 @@
-"""Validate native vLLM 0.32 full-layer graphs and replay the pre-calibration baseline."""
+"""Validate native vLLM 0.32 full-layer graphs with the released predictor."""
 
 import argparse
 import json
@@ -16,7 +16,7 @@ from harness.validation.mla_eval import verified
 from harness.validation.mla_release import LOCK
 
 LOCAL_RAW = RAW / "release_local032.json"
-PRIMARY = ROOT / "reports/b200/mla/release_baseline032_score.json"
+PRIMARY = ROOT / "reports/b200/mla/local_validation_score.json"
 VERSION = "0.32.0"
 PROTOCOL = "TP1, synthetic weights, vLLM DeepseekV2MLAAttention.forward, warm CUDA graph, median of seven samples of eight forwards, microseconds"
 
@@ -31,21 +31,29 @@ def collect(work, lock=None):
 
 
 def score_data(lock, raw, *, forecasts=None):
-    if raw["forecast_id"] != lock["id"] or raw["protocol"] != PROTOCOL:
+    source = lock.get("measurement_lock_id", lock["id"])
+    if raw["forecast_id"] not in (source, lock["id"]) or raw["protocol"] != PROTOCOL:
         raise ValueError("wrong panel or measurement protocol")
+    if forecasts is None:
+        from attention_sim.runtime import predict
+        from harness.validation.mla_release import spec
+
+        forecasts = [
+            predict(spec(c, "b200", "local"))["latency_us"] for c in lock["rows"]
+        ]
     groups = defaultdict(list)
     pairs = defaultdict(dict)
     directions = defaultdict(list)
     backends = defaultdict(int)
     for c, t, r in zip(
         lock["rows"],
-        lock["forecast_us"] if forecasts is None else forecasts,
+        forecasts,
         raw["rows"],
         strict=True,
     ):
         if (
             r["case"] != c
-            or r["suite_id"] != lock["id"]
+            or r["suite_id"] != raw["forecast_id"]
             or r["vllm"].split("+")[0] != VERSION
             or r["device"] != "NVIDIA B200"
             or r["graph"] is not True
@@ -112,7 +120,7 @@ def score_data(lock, raw, *, forecasts=None):
 def score():
     return dict(
         score_data(verified(LOCK), verified(LOCAL_RAW)),
-        role="precalibration_local_baseline",
+        role="local_validation",
     )
 
 
@@ -124,6 +132,6 @@ if __name__ == "__main__":
     )
     a = p.parse_args()
     raw = collect(a.work)
-    report = dict(score_data(verified(LOCK), raw), role="precalibration_local_baseline")
+    report = dict(score_data(verified(LOCK), raw), role="local_validation")
     persist(a.out / LOCAL_RAW.name if a.out else LOCAL_RAW, raw)
     persist(a.out / PRIMARY.name if a.out else PRIMARY, report)

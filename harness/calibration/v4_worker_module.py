@@ -7,7 +7,7 @@ from statistics import median
 import numpy as np
 
 from attention_sim.hardware.loader import digest
-from attention_sim.paths.deepseek_v4 import worker_module as model
+from harness.validation import v4_reference as model
 from attention_sim.hardware.resource import load_resource
 from harness.calibration.dsa_indexer_resource import nonnegative_fit
 from harness.native import persist

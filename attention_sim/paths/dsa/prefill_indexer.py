@@ -35,6 +35,26 @@ def main_route(n):
     return "masked_mha" if n == 4096 else "sparse_mqa"
 
 
+def work(b, n, sm):
+    # FULL captures the indexer even on dense MHA. The default worker
+    # skips it there. Share the physical work of each executed chunk.
+    from attention_sim.paths.dsa.prefill_indexer_resource import chunk_work
+
+    q = chunk_work(b, n, sm)
+    return dict(
+        gather=(1, b - 1),
+        scan=(1, q.max_tiles_per_cta - 1 + q.splits / sm),
+        topk=(1, q.tokens / sm, q.select_scores / 1e6),
+    )
+
+
+def stages(profile, b, n, sm):
+    return {
+        k: sum(x * c for x, c in zip(values, profile["services"][k], strict=True))
+        for k, values in work(b, n, sm).items()
+    }
+
+
 def predict(spec, base_path=None, profile_path=None):
     defaults = dict(DEFAULTS, q_heads=128)
     if set(spec) - defaults.keys() - {
@@ -73,25 +93,17 @@ def predict(spec, base_path=None, profile_path=None):
             "boundary": "indexer",
             "reason": "requires B<=128, total query tokens<=8192, and room for one request's logits",
         }
-    profile = read_profile("dsa_prefill_indexer.json", profile_path)
-    if (
-        profile["base_id"] != load(base_path)["id"]
-        or profile["kind"] != "dsa_fp8_prefill_indexer"
-    ):
+    base = load(base_path)
+    profile=read_profile("dsa_index_stages.json",profile_path)
+    if profile["base_id"]!=base["id"] or profile["kind"]!="dsa_index_stages":
         raise ValueError("incompatible prefill indexer profile")
     main = main_route(n)
     skip = mode == "eager" and main == "dense_mha"
-    chunks = (
-        []
-        if skip
-        else [min(requests_per_chunk, b - i) for i in range(0, b, requests_per_chunk)]
-    )
+    chunks = [] if skip else [min(requests_per_chunk, b - i) for i in range(0, b, requests_per_chunk)]
     k = min(n, 2048)
-    times = {
-        stage: sum(service(grid, count, n) for count in chunks)
-        for stage, grid in profile["operators"].items()
-    }
-    total = sum(service(profile["linked_us"][mode], count, n) for count in chunks)
+    parts = [stages(profile, count, n, base["sm"]) for count in chunks]
+    times = {stage: sum(x[stage] for x in parts) for stage in profile["services"]}
+    total = sum(times.values()) + len(parts) * profile["dispatch_us"][mode]
     return {
         "status": "estimated",
         "family": "dsa",

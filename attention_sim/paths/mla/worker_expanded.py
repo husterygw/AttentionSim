@@ -79,6 +79,18 @@ def load_worker_profile(hardware, path=None):
     return prof
 
 
+def release_profile(hw):
+    p = load_worker_profile(hw)
+    service = read_profile("mla_projection.json")
+    if p["id"] != service["source"]:
+        raise ValueError("mismatched MLA projection services")
+    p["gemm_grid"] = service["services"]
+    p["services"] = {k:v for k,v in p["services"].items() if not k.startswith(("current_", "history_"))}
+    p["services"].update(service["attention"], projection=[])
+    p["id"] = service["id"]
+    return p
+
+
 def attention_work(q, lengths, hardware, *, causal):
     b, sm = len(lengths), hardware["inventory"]["sm_count"]
     if causal:
@@ -112,6 +124,10 @@ def attention_work(q, lengths, hardware, *, causal):
 
 
 def gemm_reference(tokens, grid):
+    if "first_us" in grid:
+        # One 128-row wave is covered by the isolated fill measurement.
+        flops = 2 * max(0, tokens - 128) * 512 * HEADS * 256
+        return grid["first_us"] + flops / grid["bf16"]
     return curve(grid, tokens) * max(1., tokens / max(map(int, grid)))
 
 
@@ -175,7 +191,12 @@ def execute(stages, profile, *, trace=False):
     for i, stage in enumerate(stages):
         ident = str(i)
         label = f"{stage['segment']}_{stage['kind']}"
-        coeff = profile["services"][stage["key"]]
+        key = stage["key"]
+        if stage["kind"] == "attention":
+            shared = "fa4_" + str(stage["geometry"]["q_tile"])
+            if shared in profile["services"]:
+                key = shared
+        coeff = profile["services"][key]
         features = stage["features"]
         if stage["kind"] == "attention":
             g = stage["geometry"]
@@ -193,7 +214,7 @@ def execute(stages, profile, *, trace=False):
                                       ResourceDemand(resource, amount, unit), (ident,)))
             previous = tuple(f"{ident}_{name}" for name, *_ in branches)
         else:
-            ops.append(PhysicalOp(ident, label, group.id, ResourceDemand("fixed", _dot(coeff, features), "us"), previous))
+            ops.append(PhysicalOp(ident, label, group.id, ResourceDemand("fixed", features[1] if stage["kind"] == "projection" and not coeff else _dot(coeff, features), "us"), previous))
             previous = (ident,)
         intervals.append((ident, previous))
     plan = KernelPlan("worker_mla_expanded_fa4", tuple(resources), (group,), tuple(ops))

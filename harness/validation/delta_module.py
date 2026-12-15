@@ -264,7 +264,12 @@ def audit(doc):
     ):
         raise ValueError("incompatible TP1 worker")
     if doc["forecast"] != forecast(f, phase, expected=doc["forecast"]):
-        raise ValueError("stale forecast")
+        # Old observations carry a full pre-compression prediction digest.
+        # Reconstruct that forecast before rescoring the same raw worker calls.
+        from harness.validation.delta_reference import frozen
+        with frozen():
+            if doc["forecast"] != forecast(f, phase, expected=doc["forecast"]):
+                raise ValueError("stale forecast")
     rows = []
     for case, row in zip(panel(phase), doc["rows"], strict=True):
         if tuple(row[k] for k in "bpq") != case:
@@ -368,6 +373,12 @@ def score(root=RAW):
         for w in report["worker"].values()
     )
     return report
+
+
+def latency_passed(report):
+    return all(w["timing"]["passed"] and w["worker_busy"]["passed"]
+               and all(g["passed"] and g["n"] >= 24 for g in w["by_backend"].values())
+               for w in report["worker"].values())
 
 
 if __name__ == "__main__":

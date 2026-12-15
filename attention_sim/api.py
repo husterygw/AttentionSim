@@ -147,7 +147,6 @@ def predict(spec, *, hardware=None, options=None, state=None):
         from attention_sim.paths.dense import paged_fp8 as worker_paged_fp8
         from attention_sim.paths.mla import worker_bf16 as worker_mla
         from attention_sim.paths.mla import worker_expanded as worker_mla_expanded
-        from attention_sim.paths.mla import worker_fp8 as worker_mla_fp8
 
         resource = profiles.load_resource(hardware)
         if spec.get("family") == "mla":
@@ -167,14 +166,15 @@ def predict(spec, *, hardware=None, options=None, state=None):
             if expanded:
                 worker = worker_mla_expanded
             else:
-                worker = worker_mla_fp8 if spec.get("kv_dtype") == worker_mla_fp8.FORMAT else worker_mla
+                if spec.get("kv_dtype")=="fp8_e4m3":
+                    return dict(unsupported, reason="worker decode has no verified resource profile")
+                worker=worker_mla
         else:
             worker = worker_paged_fp8 if spec.get("kv_dtype") == worker_paged_fp8.FORMAT else worker_paged
         try:
-            profile = worker.load_worker_profile(resource)
+            profile = (worker.release_profile(resource) if worker is worker_mla_expanded else worker.load_worker_profile(resource))
         except FileNotFoundError:
             return dict(unsupported, reason="worker decode has no verified resource profile")
-        # Keep the frozen model readable for paired historical replay.
         if worker is worker_paged_fp8:
             profile = dict(profile, memory_service_scale=1.0)
         result = worker.predict(spec, resource, profile, trace=options.trace)

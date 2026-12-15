@@ -36,7 +36,7 @@ def used_shapes(probes, dispatch):
     used.update((r["case"]["b"], r["case"]["p"] + 1) for r in dispatch["rows"])
     used.update(product(PRIMITIVE_BATCHES, PRIMITIVE_LENGTHS))
     folder = ROOT / "data/raw/b200/mla"
-    for name in ("worker_decode_holdout", "worker_module_holdout", "worker_module_initial_holdout"):
+    for name in ("worker_decode_holdout", "worker_module_holdout"):
         with gzip.open(folder / f"{name}.json.gz", "rt") as f:
             archive = json.load(f)
         for row in archive["rows"]:

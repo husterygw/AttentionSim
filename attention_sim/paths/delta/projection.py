@@ -1,10 +1,8 @@
 """TP1 projections. GemmSim owns tiling, split-K, weight misses and reduction."""
 
+from collections import ChainMap
 from functools import lru_cache
-from math import ceil
 
-from attention_sim.hardware.loader import digest
-from attention_sim.hardware.migration.worker import target_specs
 
 WEIGHTS = {
     "kda": {"qkvgfab": (49376, 7168), "fb": (12288, 128), "output": (7168, 12288)},
@@ -14,75 +12,35 @@ WEIGHTS = {
 
 @lru_cache(maxsize=4)
 def hardware(target):
-    from gemm_sim.hardware import load_profile
-    from gemm_sim.hardware.migration.transfer_rules import migrate_library
+    from attention_sim.microarch.projections import worker_profile
 
-    if target in ("b200", "b300"):
-        return load_profile("library", target, precision="bf16")
-    src = load_profile("library", "b200", precision="bf16")
-    specs = target_specs()
-    dst = specs[target]
-    model = migrate_library(
-        src,
-        device=target,
-        sm=dst["sm"],
-        l2_bytes=dst["l2_bytes"],
-        tensor_ratio=dst["dense_bf16_flops_s"] / specs["b200"]["dense_bf16_flops_s"],
-        hbm_ratio=dst["dram_bytes_s"] / specs["b200"]["dram_bytes_s"],
-    )
-    return dict(model, id=digest(model))
-
-
-def coefficients(m, n, k, plan, p):
-    """Distinct interpolated calibration cells of the selected BF16 plan."""
-    tn, tm, bk, cx, cy, group, split = plan
-    blocks = ceil(m / (tm * cy)) * ceil(n / (tn * cx)) * cx * cy * split
-    names = {"launch_us", "epilogue_us", "tmem_us"}
-
-    def points(grid, value):
-        grid = sorted(map(float, grid))
-        return {
-            max((v for v in grid if v <= value), default=grid[0]),
-            min((v for v in grid if v >= value), default=grid[-1]),
-        }
-
-    width = min(tn, tm) if min(tn, tm) < 64 else max(tn, tm)
-    for w in points(p["tensor"][str(group)]["widths"], width):
-        names.update(f"tensor.{group}.{key}.{w:g}" for key in ("flops_per_us", "overlap"))
-    for num in points(p["memory"]["hbm"]["blocks"], blocks):
-        names.add(f"hbm.{num:g}")
-    for count in (1, 6):
-        size = (2 * m * k + count * 2 * n * k + 4 * m * n) / p["l2_bytes"]
-        for ratio in points(p["cache"]["ratios"], size):
-            names.add(f"cache.{ratio!r}")
-    names.update(("tma_ready_us.l2", "tma_ready_us.hbm"))
-    packets = p["packet_bandwidth"]
-    rates = packets["bytes_per_us_per_cta"]
-    for packet in points(rates, 2 * bk * max(tn, tm)):
-        names.add(
-            "packet.saturation"
-            if rates[str(int(packet))] * blocks >= packets["saturation_bytes_per_us"]
-            else f"packet.{packet:g}"
-        )
-    if split > 1:
-        for s in points(p["reduction"], split):
-            grid = p["reduction"][str(int(s))]
-            for size in points(grid, m * n):
-                names.add(f"reduction.{s:g}.{size:g}")
-            if m * n > max(map(int, grid)):
-                names.add("reduce_bytes_per_us")
-    return frozenset(names)
+    return worker_profile(target)
 
 
 @lru_cache(maxsize=4096)
-def projection(target, m, n, k):
-    from gemm_sim.paths.sm100.search import predict
-    from gemm_sim.registry import library_prediction
+def projection(target, m, n, k, hbm=None):
+    from gemm_sim import predict_projection
 
     p = hardware(target)
-    if target in ("b200", "b300"):
-        result = library_prediction(dict(m=m, n=n, k=k, dtype="bf16"), p)["prediction"]
+    if hbm is not None:
+        # The worker streams 128x64 BF16 packets (16 KiB), not 32 KiB.
+        p = dict(p, parameters=ChainMap({"hbm_peak": hbm}, p["parameters"]))
+    # The three module weights are disjoint, with additional state and KV traffic.
+    # Model the cyclic worker scan separately from a repeated isolated weight.
+    # Narrow reductions split across K. Wide projections also split for
+    # small decode tiles. Dispatch is a geometry prior, not a latency table.
+    split = 4 if n <= 64 and m < 1024 else 2 if (m <= 16 and k >= 4096) or (k > 8192 and m <= 128) else 1
+    info = predict_projection(dict(m=m, n=n, k=k, cache="streaming", split_k=split), p)
+    names = {"bf16_fill"}
+    if split > 1:
+        names.update(("launch", "split_k"))
+    bound = info["dominant"]
+    if bound in ("hbm", "l2"):
+        rates = p["parameters"]
+        peak = rates[bound + "_peak"]
+        saturated = min(info["ctas"], p["sm"]) * rates[bound + "_one"] >= peak
+        if not (hbm is not None and bound == "hbm" and saturated):
+            names.add(bound + ("_peak" if saturated else "_one"))
     else:
-        result = predict((m, n, k), p)
-    names = coefficients(m, n, k, result["schedule"], p)
-    return result, names
+        names.add("bf16_step" if bound == "pipeline" else "bf16")
+    return info, frozenset(names)

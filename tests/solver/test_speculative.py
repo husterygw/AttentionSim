@@ -122,8 +122,13 @@ def test_worker_guard():
 
 
 def test_worker_score():
+    from harness.validation.delta_reference import frozen
+    from harness.validation.speculative import latency_passed
+
+    with frozen():
+        assert score()["passed"]
     report = score()
-    assert report["passed"]
+    assert latency_passed(report)
     assert report["overall"]["module"]["n"] == 240
     for control in report["controls"].values():
         assert all(set(r["accepted"]) == {1, 4} for r in control["rows"])

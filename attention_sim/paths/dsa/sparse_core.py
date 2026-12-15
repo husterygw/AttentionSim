@@ -20,9 +20,7 @@ def geometry(spec):
     if set(spec) - defaults.keys() - {"requests", "q_heads"} or any(
         spec.get(k, v) != v for k, v in defaults.items()
     ):
-        raise ValueError(
-            "expected B200 paged BF16 DSA sparse_core, page_size=64, top_k capacity=2048"
-        )
+        raise ValueError("expected B200 paged BF16 DSA sparse_core, page_size=64, top_k capacity=2048")
     h = integer(spec["q_heads"], "q_heads")
     batch = len(spec["requests"])
     if not batch:
@@ -33,8 +31,7 @@ def geometry(spec):
     coords = []
     for req in spec["requests"]:
         if (
-            set(req)
-            != {"id", "past_tokens", "query_tokens", "selected_ids", "page_table"}
+            set(req) != {"id", "past_tokens", "query_tokens", "selected_ids", "page_table"}
             or integer(req["query_tokens"], "query_tokens") != 1
             or not isinstance(req["id"], str)
             or not req["id"]
@@ -66,21 +63,12 @@ def geometry(spec):
             if np.any(ids[pad[0] :] != -1):
                 raise ValueError("invalid IDs must form a -1 suffix")
             ids = ids[: pad[0]]
-        if (
-            not ids.size
-            or np.any(ids < 0)
-            or np.any(ids >= n)
-            or np.unique(ids).size != ids.size
-        ):
-            raise ValueError(
-                "selection contains missing, duplicate or invisible logical tokens"
-            )
+        if not ids.size or np.any(ids < 0) or np.any(ids >= n) or np.unique(ids).size != ids.size:
+            raise ValueError("selection contains missing, duplicate or invisible logical tokens")
         dimensions.add((n, ids.size))
         coords.append(table[ids // 64] * 64 + ids % 64)
     if len(dimensions) != 1:
-        raise ValueError(
-            "validated sparse decode requires uniform lengths and selected counts"
-        )
+        raise ValueError("validated sparse decode requires uniform lengths and selected counts")
     n, k = dimensions.pop()
     return batch, h, n, k, features(np.asarray(coords))
 
@@ -98,31 +86,6 @@ def features(slots):
     ]
 
 
-def _bounds(axis, x):
-    low = max((v for v in axis if v <= x), default=min(axis))
-    high = min((v for v in axis if v >= x), default=max(axis))
-    if low == high:
-        return [(low, 1.0)]
-    f = (x - low) / (high - low)
-    return [(low, 1 - f), (high, f)]
-
-
-def interpolate(grid, b, k, feature):
-    total = 0.0
-    for batch, wb in _bounds(list(map(int, grid)), b):
-        by_count = grid[str(batch)]
-        for count, wk in _bounds(list(map(int, by_count)), k):
-            points = np.asarray(by_count[str(count)])
-            # Compare density and span relative to selected work at adjacent count anchors.
-            target = np.array(feature)
-            target[[0, 3]] += np.log2(count / k)
-            dist = np.linalg.norm((points[:, :4] - target) * [1, 2, 1, 0.45], axis=1)
-            best = np.argsort(dist)[:3]
-            weights = 1 / np.maximum(dist[best], 0.025) ** 2
-            total += wb * wk * np.average(points[best, 4], weights=weights)
-    return float(total)
-
-
 def predict(spec, base_path=None, profile_path=None):
     b, h, n, k, feature = geometry(spec)
     capacity = b > 32
@@ -133,17 +96,13 @@ def predict(spec, base_path=None, profile_path=None):
             boundary="sparse_core",
             reason="requires H=8/16/32/64/128; B<=32 with N<=65536 or B=33..128 with K=2048 and N<=32768",
         )
-    p = read_profile(
-        "dsa_sparse_capacity.json" if capacity else "dsa_sparse_core.json", profile_path
-    )
-    if p["kind"] != "bf16_sparse_core" or p["base_id"] != load(base_path)["id"]:
-        raise ValueError("incompatible B200 AB18 profile")
-    backend = p["backends"][str(h)]
-    fused = interpolate(p["attention_us"][str(h)], b, k, feature)
-    gather = interpolate(p["gather_us"], b, k, feature)
-    convert = float(
-        np.interp(b, *zip(*sorted((int(x), y) for x, y in p["map_us"].items())))
-    )
+    if base_path is not None and load(base_path)["id"] != load()["id"]:
+        raise ValueError("incompatible sparse hardware")
+    from attention_sim.paths.dsa import decode_services
+
+    costs, profile_id = decode_services.services(b, h, k, feature, profile_path)
+    backend = decode_services.backend(h)
+    fused, gather, convert = costs["fused_attention"], costs["gather"], costs["index_mapping"]
     return dict(
         status="estimated",
         family="dsa",
@@ -152,7 +111,7 @@ def predict(spec, base_path=None, profile_path=None):
         latency_us=convert + fused,
         service_us=dict(index_mapping=convert, fused_attention=fused),
         independent_gather_us=gather,
-        profile_id=p["id"],
+        profile_id=profile_id,
         geometry=dict(
             batch=b,
             heads=h,

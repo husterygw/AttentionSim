@@ -3,13 +3,13 @@
 from dataclasses import asdict, dataclass
 from math import ceil
 
-from attention_sim.hardware.loader import page_profile, read_profile
+from attention_sim.hardware.loader import digest, page_profile, read_profile
 from attention_sim.hardware.resource import stream_rate
 from attention_sim.ir.resource import KernelPlan, PhysicalOp, Resource, ResourceDemand, Workgroup
 from attention_sim.microarch.service_curve import curve
-from attention_sim.paths.sm100 import probe_time, runtime_profile
 from attention_sim.solvers.resource import solve
 
+PIPELINE = "paged_pipeline.json"
 PAGE = 16
 KV_HEADS = 8
 Q_HEADS = 32
@@ -74,11 +74,11 @@ def spec_shape(spec):
 
 def load_worker_profile(hardware, path=None):
     profile = read_profile("worker_paged_decode.json", path)
-    if (profile.get("kind"), profile.get("base_id"), profile.get("waves_id")) != (
-        "b200_worker_paged_bf16_gqa", hardware["id"], runtime_profile()["id"],
+    if (profile.get("kind"), profile.get("base_id")) != (
+        "b200_worker_paged_bf16_gqa", hardware["id"],
     ):
         raise ValueError("incompatible TRTLLM worker resource profile")
-    return profile
+    return compact_profile(profile)
 
 
 def traffic(case, hardware, measured):
@@ -97,19 +97,40 @@ def traffic(case, hardware, measured):
                 estimated_hbm_kv_read_bytes=hbm, estimated_l2_service_bytes=payload+hbm*measured["l2_miss_requests_per_byte"])
 
 
-def _plan(case, hw, profile, path, work):
-    waves = runtime_profile()
+def compact_profile(profile):
+    table = read_profile(PIPELINE)
+    if table["waves_id"] != profile["waves_id"]:
+        raise ValueError("incompatible paged decode pipeline")
+    body = {k: v for k, v in profile.items() if k != "id"}
+    body["pipeline"] = table["anchors"]
+    return dict(body, id=digest(body))
+
+
+def steady_us(extra_tiles, rates, ratios=None):
+    """Online and combined pipeline envelopes overlap. First tile belongs to the shell."""
+    if extra_tiles == 0:
+        return 0.
+    online = extra_tiles * rates["online"]
+    pipe = extra_tiles * rates["pipe"] - rates["credit"]
+    if ratios is not None:
+        online *= ratios["online"]
+        pipe *= ratios["tile"]
+    return max(online, pipe)
+
+
+def _plan(case, hw, profile, path, work, *, ratios=None):
     splits = path["grid"][0]
     tiles = ceil(case.length/KV_TILE)
     active = min(hw["inventory"]["sm_count"], KV_HEADS*case.batch*min(splits, tiles))
     l2 = stream_rate(hw, "l2", 16384, active)
     hbm = stream_rate(hw, "hbm", 16384, active)
     tiles_per_cta = ceil(tiles/splits)
-    axes = dict(ctas=active, rows=Q_HEADS//KV_HEADS, tokens=tiles_per_cta*KV_TILE)
-    # Independent CUTLASS pipes provide a per-tile Tensor/online service proxy;
-    # only service beyond the first tile is added to the measured shell.
-    pipe = max(probe_time(waves, name, axes)-probe_time(waves, name, dict(axes, tokens=KV_TILE))
-               for name in ("decode_wide_pipe", "decode_wide_stats")) * Q_TILE/128
+    pipe = 0.
+    if tiles_per_cta > 1:
+        rates = profile["pipeline"].get(str(active))
+        if rates is None:
+            raise ValueError("unverified active CTA count for paged decode")
+        pipe = steady_us(tiles_per_cta - 1, rates, ratios)
     inactive = work["estimated_hbm_kv_read_bytes"] == 0
     tma_ready = hw.get("first_ready_extra_us", {}).get("tma", {})
     startup = profile["shell_us"][path["mode"]]

@@ -53,6 +53,11 @@ def _wave_plan(profile, route, geometry, ctas, steps, traffic, scale, *, first_w
     transport = measured["transport"]
     tile_bytes = 32768 if route == "prefill" else 16384
     rate = sustained if profile.get("steady") else stream_rate
+    compact = profile.get("prefill") if route == "prefill" else None
+    if compact:
+        def rate(profile, level, tile_bytes, ctas):
+            points = profile["memory"][level][str(tile_bytes)]
+            return min(points["1"] * ctas, points[str(max(map(int, points)))])
     resources = (
         Resource("cta_slots", "slot", capacity=profile["inventory"]["sm_count"]),
         Resource("kv_buffers", "slot", capacity=measured["kv_credits"]),
@@ -75,30 +80,42 @@ def _wave_plan(profile, route, geometry, ctas, steps, traffic, scale, *, first_w
         ops.append(PhysicalOp(key, label, group.id, ResourceDemand(resource, quantity, unit), **kwargs))
         return key
 
-    pipe, stats, common = (
-        service(profile, route, name, geometry, ctas) for name in ("pipe", "stats", "common")
-    )
+    if compact:
+        def service_at(field):
+            return curve({n: row[field] for n,row in compact["steady"].items()}, ctas)
+        fill, pipe_step, exposed = map(service_at, ("fill","pipe","online"))
+        phases = dict(compact["phases"].items(), barrier=0.)
+        phases["qk"] = phases["pv"] = phases["mma"]
+        first = compact["first"]
+    else:
+        pipe, stats, common = (
+            service(profile, route, name, geometry, ctas) for name in ("pipe", "stats", "common")
+        )
+        fill = pipe["setup_us"] + max(0.0, stats["setup_us"] - common["setup_us"])
+        pipe_step = pipe["step_us"]
+        exposed = max(0., stats["step_us"] - common["step_us"])
+        phases = {name: phase(profile, route, name, ctas) for name in measured["phases_us"]}
+        ready = profile.get("first_ready_extra_us", {}).get(transport)
+        first = curve(ready, ctas) if ready else 0.
     copy_scale = scale.get("copy_mma_handoff", 1)
     online_scale = scale.get("online_softmax", 1)
     memory_scale = scale.get("memory_tier", 1)
-    setup = (pipe["setup_us"] + max(0.0, stats["setup_us"] - common["setup_us"])) * scale.get("setup", 1)
+    setup = fill * scale.get("setup", 1)
     if not first_wave:
         setup = max(0.0, setup - profile["launch_us"] * scale.get("setup", 1))
     # The detached control bounds the recurrence while the calibrated phases
     # are allowed to take longer under dependencies or memory contention.
-    cadence = pipe["step_us"] * copy_scale + (max(0.0, stats["step_us"] - common["step_us"]) * online_scale)
+    cadence = pipe_step * copy_scale + exposed * online_scale
     steady = profile.get("steady")
     saving = 0.0
     if steady and route == "decode" and geometry == steady["geometry"] and ctas <= steady["max_ctas"]:
         saving = max(0.0, stats["step_us"] - common["step_us"] - steady["online_exposed_us"]) * online_scale
-    phases = {name: phase(profile, route, name, ctas) for name in measured["phases_us"]}
     compute = {name: 2 * max(0.0, phases[name] - phases["barrier"]) * copy_scale for name in ("qk", "pv")}
     issue_cost = phases["copy_issue"] * copy_scale
     previous_issue = add("setup", "setup", "setup", setup)
-    ready_profile = profile.get("first_ready_extra_us", {}).get(transport)
     first_wait = 0.0
-    if ready_profile and traffic["k", 0][1]:
-        first_wait = curve(ready_profile, ctas) * memory_scale
+    if first and traffic["k", 0][1]:
+        first_wait = first * memory_scale
         add("first_k_ready", "first_k_ready", "first_k_ready", first_wait, deps=("setup",))
     memory_ready = {}
     for tensor, j in _copy_order(route, steps):
@@ -130,7 +147,7 @@ def _wave_plan(profile, route, geometry, ctas, steps, traffic, scale, *, first_w
             j = step
             score = Claim(f"score:{j}", f"score_{j % 2}")
             deps = (tensor, memory_ready["k", j])
-            if j == 0 and ready_profile and traffic["k", 0][1]:
+            if j == 0 and first and traffic["k", 0][1]:
                 deps += ("first_k_ready",)
             tensor = add(
                 f"qk:{j}", "qk", "tensor", compute["qk"], deps=deps, acquire=(score,), release=(f"k:{j}",)

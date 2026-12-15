@@ -109,6 +109,11 @@ def score(f, raw):
         or raw["vllm"] != "0.32.0"
     ):
         raise ValueError("measurement or source differs from freeze")
+    return score_rows(f, raw)
+
+
+def score_rows(f, raw):
+    """Score paired timings after the caller verifies the experiment binding."""
     errors, pairs, details, cases = defaultdict(list), [], [], {}
     for locked, obs in zip(f["rows"], raw["rows"], strict=True):
         lengths, hit = locked["lengths"], locked["hit"]

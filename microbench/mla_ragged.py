@@ -111,7 +111,7 @@ def collect(out):
             inputs = tensors(n // h, h)
             stages.append(
                 dict(
-                    kind="convert", size=n, samples_us=samples(lambda: convert(inputs))
+                    kind="convert", size=n, samples_us=samples(lambda inputs=inputs: convert(inputs))
                 )
             )
             del inputs

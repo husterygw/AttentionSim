@@ -98,8 +98,8 @@ def collect(mode, path, frozen=None):
     from attention_sim.hardware.loader import digest
     from harness.native import persist
 
-    if (mode == "holdout") != (frozen is not None):
-        raise ValueError("only holdout collection requires a frozen forecast")
+    if (mode == "holdout" and frozen is None) or (mode == "smoke" and frozen is not None):
+        raise ValueError("holdout requires a forecast, smoke does not accept one")
     cfg = dict(case((2,) * 8), phase="chunk")
     work = path.parent
     work.mkdir(exist_ok=True, parents=True)

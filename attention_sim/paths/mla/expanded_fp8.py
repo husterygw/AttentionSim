@@ -7,7 +7,7 @@ def predict(spec, hw, *, trace=False):
         return dict(status="unsupported",reason="expected E4M3 KV")
     try:
         case = expanded.parse(dict(spec, kv_dtype="bf16"))
-        p=expanded.load_worker_profile(hw)
+        p=expanded.release_profile(hw)
         stages,chunks=expanded.recipe(case,hw,p["gemm_grid"])
     except (KeyError,TypeError,ValueError) as err:
         return dict(status="unsupported",reason=str(err))

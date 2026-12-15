@@ -94,6 +94,11 @@ def commit_speculative(result, accepted):
     ]
 
 
+def output_gate(m,h,shared,hbm,memory):
+    shared.add("gdn.pointwise")
+    return read_profile("delta_module_resource.json")["gdn"]["pointwise"] + m*h*128*6/hbm
+
+
 def predict(spec, hw, *, trace=False):
     try:
         f, h, q, target, worker, boundary, cache, rows = parse(spec)
@@ -170,7 +175,7 @@ def predict(spec, hw, *, trace=False):
         except ImportError:
             return dict(status="unsupported", reason="module requires gemm-sim")
         for name, (n, k) in WEIGHTS[f].items():
-            info, names = projection(target, m, n, k)
+            info, names = projection(target, m, n, k, hbm)
             cells.update(names)
             size = 2 * n * k
             us = max(info["us"], size / hbm if size > dst["l2_bytes"] else 0)
@@ -187,9 +192,7 @@ def predict(spec, hw, *, trace=False):
     components["core"] = core
     if boundary == "module":
         if kda:
-            fill, step = read_profile("chunk_resource.json")["aux"]["kda_gate"]
-            shared.update(("kda_gate.fill", "kda_gate.step"))
-            components["output_gate"] = fill + m * h * step * memory
+            components["output_gate"] = output_gate(m,h,shared,hbm,memory)
         components["output"] = projections["output"]["us"]
     total, timeline = delta_module.schedule([dict(service_us=components)], trace)
     committed = {k: decision(p, q, a) for k, (p, prev, a) in rows.items() if a is not None}

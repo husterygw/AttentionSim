@@ -55,15 +55,17 @@ def build(raw):
     for row in raw["rows"]:
         actual = row["steps"][-1]
         rows = model.requests(spec(row["lengths"], row["hit"]))
+        if any(actual[k] and actual[k]["samples"] for k in ("native", "control")):
+            raise ValueError("whole-graph time not allowed for calibration")
         topology(rows, model.layout(rows, schedule), actual)
         for path in ("native", "control"):
             if actual[path] is None:
                 continue
-            if actual[path]["samples"]:
-                raise ValueError("whole-graph time not allowed for calibration")
             plan = model.layout(rows, schedule, control=path == "control")
             layers = model.work(rows, plan)
             for stage, kind, features in model.services(layers, plan, hw["inventory"]["sm_count"]):
+                transform = model.resource_features
+                kind, features = transform(kind, features)
                 x, y = design[kind]
                 x.append(features)
                 y.append(median(actual[path]["services"][stage]))
